@@ -61,20 +61,24 @@ func TestHeldCameraServesTheNewestFrameAcrossSegments(t *testing.T) {
 	if got := camera.lifetime.Load(); got != 1800 {
 		t.Fatalf("asked for a %d s camera session, want 1800", got)
 	}
+	// Ages are taken from when the snapshot was asked for, so a slow decode under load does not
+	// count against the frame.
+	asked := time.Now()
 	jpeg, at, err := held.Latest(t.Context(), time.Second)
 	if err != nil || !isJPEG(jpeg) {
 		t.Fatalf("first snapshot: %v (%d bytes)", err, len(jpeg))
 	}
-	if age := time.Since(at); age > time.Second {
+	if age := asked.Sub(at); age > time.Second {
 		t.Fatalf("first frame is %s old", age)
 	}
 	// Past one segment span the camera keeps serving from a rotated segment.
 	time.Sleep(heldSegmentSpan + 1500*time.Millisecond)
+	asked = time.Now()
 	jpeg, at, err = held.Latest(t.Context(), time.Second)
 	if err != nil || !isJPEG(jpeg) {
 		t.Fatalf("snapshot after rotation: %v (%d bytes)", err, len(jpeg))
 	}
-	if age := time.Since(at); age > time.Second {
+	if age := asked.Sub(at); age > time.Second {
 		t.Fatalf("frame after rotation is %s old", age)
 	}
 	held.mu.Lock()

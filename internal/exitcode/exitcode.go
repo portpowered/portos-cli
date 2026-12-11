@@ -32,7 +32,6 @@ var providerCodeExits = map[string]int{
 	"go_to_point_failed":                  ExitNotCarriedOut,
 	"go_to_point_timeout":                 ExitNotCarriedOut,
 	"go_to_point_state_unavailable":       ExitFailure,
-	"go_to_point_session_lost":            ExitSessionNotActive,
 	"talkback_busy":                       ExitBusy,
 	"shared_hold_no_talkback":             ExitBusy,
 	"shared_audio_publisher_busy":         ExitBusy,

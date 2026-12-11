@@ -23,7 +23,7 @@ type scriptedMessages struct {
 func (s *scriptedMessages) Send(_ context.Context, request *api.CreateMessageRequest, _ ...string) (*api.MessageRequest, error) {
 	s.sent = append(s.sent, request)
 	if len(s.responses) < len(s.sent) {
-		return &api.MessageRequest{Id: "req", Status: api.SUCCEEDED}, nil
+		return &api.MessageRequest{Id: "req", Status: api.MessageRequestStatusSUCCEEDED}, nil
 	}
 	return s.responses[len(s.sent)-1], nil
 }
@@ -43,13 +43,13 @@ func (c *scriptedMessageClient) Relay() apiclient.RelayClient {
 }
 
 func startOK() *api.MessageRequest {
-	return &api.MessageRequest{Id: "req-start", Status: api.SUCCEEDED}
+	return &api.MessageRequest{Id: "req-start", Status: api.MessageRequestStatusSUCCEEDED}
 }
 
 func moveReply(distance, turned float64) *api.MessageRequest {
 	return &api.MessageRequest{
 		Id:     "req-move",
-		Status: api.SUCCEEDED,
+		Status: api.MessageRequestStatusSUCCEEDED,
 		Results: []api.MessageRequestResult{{
 			RouteId:  "route-1",
 			TargetId: "ep/1",
@@ -73,7 +73,7 @@ func notCarriedOut() *api.MessageRequest {
 	code := "remote_control_move_not_carried_out"
 	return &api.MessageRequest{
 		Id:     "req-fail",
-		Status: api.FAILED,
+		Status: api.MessageRequestStatusFAILED,
 		Errors: []api.MessageRequestError{{
 			TargetId: "ep/1",
 			Error:    &api.Error{Message: "the move was not carried out", Details: &api.ErrorDetails{ProviderCode: &code}},
@@ -169,7 +169,7 @@ func TestMoveStopsOnNotCarriedOut(t *testing.T) {
 }
 
 func TestMoveEndSessionFailureDoesNotMaskMoveFailure(t *testing.T) {
-	cmd, _, _ := newTestMoveCommand(startOK(), notCarriedOut(), &api.MessageRequest{Id: "end", Status: api.FAILED})
+	cmd, _, _ := newTestMoveCommand(startOK(), notCarriedOut(), &api.MessageRequest{Id: "end", Status: api.MessageRequestStatusFAILED})
 	err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m"}})
 	if code := exitcode.Code(err); code != exitcode.ExitNotCarriedOut {
 		t.Fatalf("exit code = %d (%v), want %d", code, err, exitcode.ExitNotCarriedOut)
@@ -177,7 +177,7 @@ func TestMoveEndSessionFailureDoesNotMaskMoveFailure(t *testing.T) {
 }
 
 func TestMoveSkipsEndSessionWhenStartFails(t *testing.T) {
-	cmd, messages, _ := newTestMoveCommand(&api.MessageRequest{Id: "start", Status: api.FAILED})
+	cmd, messages, _ := newTestMoveCommand(&api.MessageRequest{Id: "start", Status: api.MessageRequestStatusFAILED})
 	if err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m"}}); err == nil {
 		t.Fatal("expected an error")
 	}
@@ -206,7 +206,7 @@ func TestMoveResultJSON(t *testing.T) {
 }
 
 func TestMoveQueuedReplyIsAnErrorAndStopsTheRun(t *testing.T) {
-	queued := &api.MessageRequest{Id: "req-q", Status: api.QUEUED}
+	queued := &api.MessageRequest{Id: "req-q", Status: api.MessageRequestStatusQUEUED}
 	cmd, messages, formatter := newTestMoveCommand(startOK(), moveReply(0.98, 0), queued)
 	err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m, forward 1m, forward 1m"}})
 	if err == nil || !strings.Contains(err.Error(), "move") || !strings.Contains(err.Error(), "QUEUED") {
@@ -225,7 +225,7 @@ func TestMoveQueuedReplyIsAnErrorAndStopsTheRun(t *testing.T) {
 }
 
 func TestMoveSucceededWithoutReplyBodyIsAnError(t *testing.T) {
-	bare := &api.MessageRequest{Id: "req-bare", Status: api.SUCCEEDED}
+	bare := &api.MessageRequest{Id: "req-bare", Status: api.MessageRequestStatusSUCCEEDED}
 	cmd, messages, _ := newTestMoveCommand(startOK(), bare)
 	err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m, forward 1m"}})
 	if err == nil || exitcode.Code(err) != exitcode.ExitFailure {
@@ -263,7 +263,7 @@ func TestMoveDecodesTheMoveResponseAmongSeveralResults(t *testing.T) {
 }
 
 func TestMoveQueuedStartSessionIsAnError(t *testing.T) {
-	cmd, messages, _ := newTestMoveCommand(&api.MessageRequest{Id: "start", Status: api.INPROGRESS})
+	cmd, messages, _ := newTestMoveCommand(&api.MessageRequest{Id: "start", Status: api.MessageRequestStatusINPROGRESS})
 	err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m"}})
 	if err == nil || exitcode.Code(err) != exitcode.ExitFailure {
 		t.Fatalf("err = %v", err)

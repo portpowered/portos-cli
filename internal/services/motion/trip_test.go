@@ -111,7 +111,7 @@ func (r *rig) finish(t *testing.T, out <-chan tripOutcome) tripOutcome {
 
 func replyPose(t *testing.T, reply *api.MessageRequest) (pose api.SpatialInterfacePoseAttribute, state string) {
 	t.Helper()
-	require.Equal(t, api.SUCCEEDED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusSUCCEEDED, reply.Status)
 	require.Len(t, reply.Results, 1)
 	raw, err := json.Marshal(reply.Results[0].Message.Body)
 	require.NoError(t, err)
@@ -130,7 +130,7 @@ func requireCode(t *testing.T, err error, code string) {
 	require.Equal(t, code, coded.Code)
 }
 
-func TestGoToPointRunsTheTripAndRestartsTheSession(t *testing.T) {
+func TestGoToPointWithRemoteControlInactiveSendsOnlyTheTrip(t *testing.T) {
 	r := newRig(keepalive.ModePing)
 	r.open(t)
 	r.state.set(travelling(), travelling(), arrivedAt(1.5, 0))
@@ -138,11 +138,10 @@ func TestGoToPointRunsTheTripAndRestartsTheSession(t *testing.T) {
 	require.NoError(t, o.err)
 
 	calls := r.client.snapshot()
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "start-session"}, r.client.names())
-	require.Equal(t, rcNamespace, calls[1].namespace)
-	require.Equal(t, vacNamespace, calls[2].namespace)
-	require.Equal(t, tripBody()["relativeToGroupRouteId"], calls[2].body["relativeToGroupRouteId"])
-	require.Equal(t, tripBody()["point"], calls[2].body["point"])
+	require.Equal(t, []string{"go-to-point"}, r.client.names(), "no end-session and no start-session")
+	require.Equal(t, vacNamespace, calls[0].namespace)
+	require.Equal(t, tripBody()["relativeToGroupRouteId"], calls[0].body["relativeToGroupRouteId"])
+	require.Equal(t, tripBody()["point"], calls[0].body["point"])
 	require.Equal(t, 3, r.state.count())
 
 	pose, state := replyPose(t, o.reply)
@@ -152,15 +151,33 @@ func TestGoToPointRunsTheTripAndRestartsTheSession(t *testing.T) {
 	require.True(t, ok)
 	require.Equal(t, []float32{1.5, 0}, cached.Point.Coordinates)
 
-	// The hold is live for the last metre: a move goes through, with the next seqNum.
+	// The next move starts remote control.
 	r.move(t, agentMove())
-	require.Equal(t, "move", r.client.names()[4])
-	require.Equal(t, 1, r.client.snapshot()[4].body["seqNum"])
+	require.Equal(t, []string{"go-to-point", "start-session", "move"}, r.client.names())
+	require.Equal(t, 1, r.client.snapshot()[2].body["seqNum"])
 }
 
-// The S8 reports no pose while it travels or stops outside remote control, so
-// the arrival pose is read again once the session is back.
-func TestGoToPointReadsTheArrivalPoseAfterTheSessionIsBack(t *testing.T) {
+func TestGoToPointAfterAMoveEndsRemoteControlAndNeverRestartsIt(t *testing.T) {
+	r := newRig(keepalive.ModePing)
+	r.activate(t)
+	r.state.set(travelling(), arrivedAt(1.5, 0))
+	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)
+	trip := []string{"start-session", "move", "end-session", "go-to-point"}
+	require.Equal(t, trip, r.client.names())
+	require.Equal(t, rcNamespace, r.client.snapshot()[2].namespace)
+
+	r.clock.Advance(time.Minute)
+	require.Equal(t, trip, r.client.names(), "no keepalive while remote control is inactive")
+
+	r.move(t, agentMove())
+	require.Equal(t, append(trip, "start-session", "move"), r.client.names(), "the next move starts remote control again")
+	require.Equal(t, 2, r.client.snapshot()[5].body["seqNum"])
+	r.clock.Advance(20 * time.Second)
+	r.waitCalls(t, len(trip)+3) // the keepalive is back
+}
+
+// The S8 may report no pose in the arrival state, so the pose is read once more.
+func TestGoToPointReadsThePoseWhenTheArrivalStateHasNone(t *testing.T) {
 	r := newRig(keepalive.ModePing)
 	r.open(t)
 	stopped := stateStep{state: portos.State{Operational: api.OperationalStateStopped}}
@@ -177,14 +194,26 @@ func TestGoToPointReadsTheArrivalPoseAfterTheSessionIsBack(t *testing.T) {
 	require.Equal(t, []float32{1.5, 0}, cached.Point.Coordinates)
 }
 
-func TestGoToPointTakesTheFrameFromTheLastPose(t *testing.T) {
+func TestGoToPointWithNoPoseReportsTheStateAlone(t *testing.T) {
 	r := newRig(keepalive.ModePing)
 	r.open(t)
-	r.move(t, agentMove()) // moveReply's pose is in the frame "map"
+	r.state.set(travelling(), stateStep{state: portos.State{Operational: api.OperationalStateStopped}})
+	o := r.finish(t, r.startTrip(tripBody()))
+	require.NoError(t, o.err)
+	require.Equal(t, 3, r.state.count(), "the pose was read once more after the arrival")
+	require.Equal(t, map[string]any{"operationalState": "STOPPED"}, o.reply.Results[0].Message.Body)
+	_, _, ok := r.svc.LastPose(holdID)
+	require.False(t, ok)
+}
+
+func TestGoToPointTakesTheFrameFromTheLastPose(t *testing.T) {
+	r := newRig(keepalive.ModePing)
+	r.activate(t) // moveReply's pose is in the frame "map"
 	r.state.set(arrivedAt(1, 1))
 	body := tripBody()
 	delete(body, "relativeToGroupRouteId")
 	require.NoError(t, r.finish(t, r.startTrip(body)).err)
+	require.Equal(t, "go-to-point", r.client.names()[3])
 	require.Equal(t, "map", r.client.snapshot()[3].body["relativeToGroupRouteId"])
 	require.NotContains(t, body, "relativeToGroupRouteId", "the caller's body is not modified")
 }
@@ -196,7 +225,21 @@ func TestGoToPointReadsTheFrameWhenNoPoseIsCached(t *testing.T) {
 	body := tripBody()
 	delete(body, "relativeToGroupRouteId")
 	require.NoError(t, r.finish(t, r.startTrip(body)).err)
-	require.Equal(t, floor, r.client.snapshot()[2].body["relativeToGroupRouteId"])
+	require.Equal(t, floor, r.client.snapshot()[0].body["relativeToGroupRouteId"])
+}
+
+func TestGoToPointTakesTheFrameOfTheLastTripWhenTheRobotReportsNoPose(t *testing.T) {
+	r := newRig(keepalive.ModePing)
+	r.open(t)
+	stopped := stateStep{state: portos.State{Operational: api.OperationalStateStopped}}
+	r.state.set(travelling(), stopped, stopped)
+	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)
+	body := tripBody()
+	delete(body, "relativeToGroupRouteId")
+	require.NoError(t, r.finish(t, r.startTrip(body)).err)
+	trips := r.client.snapshot()
+	require.Equal(t, tripBody()["relativeToGroupRouteId"], trips[len(trips)-1].body["relativeToGroupRouteId"])
+	require.Equal(t, "go-to-point", r.client.names()[1])
 }
 
 func TestGoToPointWithoutAFrameIsRefused(t *testing.T) {
@@ -207,14 +250,14 @@ func TestGoToPointWithoutAFrameIsRefused(t *testing.T) {
 	delete(body, "relativeToGroupRouteId")
 	o := r.finish(t, r.startTrip(body))
 	requireCode(t, o.err, holds.CodeInvalidRequest)
-	require.Equal(t, []string{"start-session"}, r.client.names(), "nothing was sent: the session is untouched")
+	require.Empty(t, r.client.snapshot(), "nothing was sent")
 }
 
-func TestGoToPointRefusalPassesThroughAndRestartsTheSession(t *testing.T) {
+func TestGoToPointRefusalPassesThrough(t *testing.T) {
 	for _, code := range []string{"invalid_value", "value_out_of_range", "map_not_active", "go_to_point_not_started", "remote_control_active"} {
 		t.Run(code, func(t *testing.T) {
 			r := newRig(keepalive.ModePing)
-			r.open(t)
+			r.activate(t)
 			refusal := failedReply(code)
 			r.client.handler = func(_ int, c call) (*api.MessageRequest, error) {
 				if c.name == "go-to-point" {
@@ -225,9 +268,10 @@ func TestGoToPointRefusalPassesThroughAndRestartsTheSession(t *testing.T) {
 			o := r.finish(t, r.startTrip(tripBody()))
 			require.NoError(t, o.err)
 			require.Same(t, refusal, o.reply)
-			require.Equal(t, []string{"start-session", "end-session", "go-to-point", "start-session"}, r.client.names())
+			require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point"}, r.client.names(), "remote control is not started again")
 			require.Zero(t, r.state.count(), "a refused trip waits for nothing")
 			r.move(t, agentMove())
+			require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point", "start-session", "move"}, r.client.names())
 		})
 	}
 }
@@ -240,18 +284,19 @@ func TestGoToPointRobotErrorIsTyped(t *testing.T) {
 	o := r.finish(t, r.startTrip(tripBody()))
 	requireCode(t, o.err, motion.CodeGoToPointFailed)
 	require.Contains(t, o.err.Error(), reason)
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "start-session"}, r.client.names(), "the hold is live again")
+	require.Equal(t, []string{"go-to-point"}, r.client.names())
+	r.requireAlive(t)
 }
 
 func TestGoToPointTimeoutStopsTheRobot(t *testing.T) {
 	r := newRig(keepalive.ModePing)
-	r.open(t)
+	r.activate(t)
 	r.state.set(travelling())
 	o := r.finish(t, r.startTrip(tripBody()))
 	requireCode(t, o.err, motion.CodeGoToPointTimeout)
-	// No keepalive move went out while the session was down for 180 s of fake time.
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "stop", "start-session"}, r.client.names())
-	require.Equal(t, vacNamespace, r.client.snapshot()[3].namespace)
+	// No keepalive move went out during 180 s of fake time.
+	require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point", "stop"}, r.client.names())
+	require.Equal(t, vacNamespace, r.client.snapshot()[4].namespace)
 	require.GreaterOrEqual(t, r.state.count(), int(motion.TripTimeout/motion.TripPollInterval))
 }
 
@@ -262,97 +307,13 @@ func TestGoToPointUnreadableStateIsTyped(t *testing.T) {
 	o := r.finish(t, r.startTrip(tripBody()))
 	requireCode(t, o.err, motion.CodeGoToPointStateUnavailable)
 	require.Equal(t, 3, r.state.count())
-	require.Equal(t, "start-session", r.client.names()[len(r.client.names())-1])
+	require.Equal(t, []string{"go-to-point"}, r.client.names())
 }
 
-func TestGoToPointRefusedRestartEndsTheHold(t *testing.T) {
+func TestGoToPointEndSessionFailureLeavesRemoteControlAlone(t *testing.T) {
 	r := newRig(keepalive.ModePing)
-	r.open(t)
-	r.state.set(arrivedAt(1.5, 0))
-	r.client.handler = func(n int, c call) (*api.MessageRequest, error) {
-		if c.name == "start-session" {
-			return failedReply("remote_control_busy"), nil
-		}
-		return moveReply(0, 0), nil
-	}
-	o := r.finish(t, r.startTrip(tripBody()))
-	requireCode(t, o.err, motion.CodeGoToPointSessionLost)
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "start-session"}, r.client.names(), "a refusal is not sent again")
-	f := <-r.fatals
-	require.Equal(t, holds.ReasonEndpointError, f.reason)
-	require.Equal(t, holdID, f.holdID)
-	_, err := r.svc.Move(context.Background(), holdID, agentMove())
-	require.Error(t, err, "a dead session takes no more moves")
-}
-
-// restartCalls counts the start-session sends after the one that opened the hold.
-func restartCalls(names []string) int {
-	n := -1
-	for _, name := range names {
-		if name == "start-session" {
-			n++
-		}
-	}
-	return n
-}
-
-func TestGoToPointRestartRidesOutASlowProvider(t *testing.T) {
-	for name, failure := range map[string]func() (*api.MessageRequest, error){
-		"provider timeout": func() (*api.MessageRequest, error) {
-			return failedReply(string(api.ErrorCodePROVIDERTIMEOUT)), nil
-		},
-		"no answer":        func() (*api.MessageRequest, error) { return nil, context.DeadlineExceeded },
-		"still moving":     func() (*api.MessageRequest, error) { return failedReply("remote_control_not_started"), nil },
-		"request deadline": func() (*api.MessageRequest, error) { return deadlineReply(), nil },
-	} {
-		t.Run(name, func(t *testing.T) {
-			r := newRig(keepalive.ModePing)
-			r.open(t)
-			r.state.set(arrivedAt(1.5, 0))
-			starts := 0
-			r.client.handler = func(n int, c call) (*api.MessageRequest, error) {
-				if c.name == "start-session" {
-					if starts++; starts < motion.StartAttempts {
-						return failure()
-					}
-				}
-				return moveReply(0, 0), nil
-			}
-			o := r.finish(t, r.startTrip(tripBody()))
-			require.NoError(t, o.err)
-			pose, _ := replyPose(t, o.reply)
-			require.Equal(t, []float32{1.5, 0}, pose.Point.Coordinates)
-			require.Equal(t, motion.StartAttempts, restartCalls(r.client.names()))
-			select {
-			case f := <-r.fatals:
-				t.Fatalf("the hold ended: %v", f)
-			default:
-			}
-		})
-	}
-}
-
-func TestGoToPointRestartEndsTheHoldAfterEveryTryTimesOut(t *testing.T) {
-	r := newRig(keepalive.ModePing)
-	r.open(t)
-	r.state.set(arrivedAt(1.5, 0))
-	r.client.handler = func(n int, c call) (*api.MessageRequest, error) {
-		if c.name == "start-session" {
-			return failedReply(string(api.ErrorCodePROVIDERTIMEOUT)), nil
-		}
-		return moveReply(0, 0), nil
-	}
-	o := r.finish(t, r.startTrip(tripBody()))
-	requireCode(t, o.err, motion.CodeGoToPointSessionLost)
-	require.Equal(t, motion.StartAttempts, restartCalls(r.client.names()))
-	f := <-r.fatals
-	require.Equal(t, holds.ReasonEndpointError, f.reason)
-}
-
-func TestGoToPointEndSessionFailureLeavesTheSessionAlone(t *testing.T) {
-	r := newRig(keepalive.ModePing)
-	r.open(t)
-	r.client.handler = func(n int, c call) (*api.MessageRequest, error) {
+	r.activate(t)
+	r.client.handler = func(_ int, c call) (*api.MessageRequest, error) {
 		if c.name == "end-session" {
 			return failedReply("remote_control_busy"), nil
 		}
@@ -361,9 +322,39 @@ func TestGoToPointEndSessionFailureLeavesTheSessionAlone(t *testing.T) {
 	r.state.set(arrivedAt(1.5, 0))
 	o := r.finish(t, r.startTrip(tripBody()))
 	require.Error(t, o.err)
-	require.Equal(t, []string{"start-session", "end-session"}, r.client.names(), "no go-to-point, and no second start-session")
+	require.Equal(t, []string{"start-session", "move", "end-session"}, r.client.names(), "no go-to-point")
 	r.client.handler = nil
 	r.move(t, agentMove())
+	require.Equal(t, []string{"start-session", "move", "end-session", "move"}, r.client.names(), "remote control is still active")
+}
+
+func TestGoToPointGoesOnWhenRemoteControlHadAlreadyEnded(t *testing.T) {
+	r := newRig(keepalive.ModePing)
+	r.activate(t)
+	r.client.handler = func(_ int, c call) (*api.MessageRequest, error) {
+		if c.name == "end-session" {
+			return failedReply(notActiveCode), nil
+		}
+		return moveReply(0, 0), nil
+	}
+	r.state.set(arrivedAt(1.5, 0))
+	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)
+	require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point"}, r.client.names())
+	r.requireAlive(t)
+}
+
+func TestGoToPointEndsARemoteControlStartThatMayHaveLanded(t *testing.T) {
+	r := newRig(keepalive.ModePing)
+	r.open(t)
+	r.client.handler = failStart(timedOutReply(), nil)
+	_, err := r.moveAdvancing(t)
+	require.NoError(t, err)
+	r.state.set(arrivedAt(1.5, 0))
+	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)
+	tries := repeat("start-session", motion.StartAttempts)
+	require.Equal(t, append(tries, "end-session", "go-to-point"), r.client.names())
+	require.NoError(t, r.svc.Close(context.Background(), holdID, holds.Ending{Reason: holds.ReasonReleased}))
+	require.Equal(t, append(tries, "end-session", "go-to-point", "return-to-dock"), r.client.names(), "the trip ended remote control")
 }
 
 func TestAMoveSentDuringATripWaitsBehindIt(t *testing.T) {
@@ -371,7 +362,7 @@ func TestAMoveSentDuringATripWaitsBehindIt(t *testing.T) {
 	r.open(t)
 	r.state.set(travelling(), travelling(), arrivedAt(1.5, 0))
 	trip := r.startTrip(tripBody())
-	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 3 }, waitFor, pollEvery) // end-session, go-to-point sent
+	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 1 }, waitFor, pollEvery) // go-to-point sent
 
 	moved := make(chan error, 1)
 	go func() { _, err := r.svc.Move(context.Background(), holdID, agentMove()); moved <- err }()
@@ -380,28 +371,16 @@ func TestAMoveSentDuringATripWaitsBehindIt(t *testing.T) {
 
 	require.NoError(t, r.finish(t, trip).err)
 	require.NoError(t, <-moved)
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "start-session", "move"}, r.client.names())
+	require.Equal(t, []string{"go-to-point", "start-session", "move"}, r.client.names())
 	require.Equal(t, 1, r.client.overlap())
-}
-
-func TestKeepaliveWaitsAFullIntervalAfterATrip(t *testing.T) {
-	r := newRig(keepalive.ModePing)
-	r.open(t)
-	r.state.set(arrivedAt(1.5, 0))
-	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)
-	n := len(r.client.snapshot())
-	r.clock.Advance(19 * time.Second)
-	require.Len(t, r.client.snapshot(), n, "the trip restarted the 20 s wait")
-	r.clock.Advance(time.Second)
-	r.waitCalls(t, n+1)
 }
 
 func TestCloseDuringATripStopsTheRobotAndDocksIt(t *testing.T) {
 	r := newRig(keepalive.ModePing)
-	r.open(t)
+	r.activate(t)
 	r.state.set(travelling())
 	trip := r.startTrip(tripBody())
-	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 3 }, waitFor, pollEvery)
+	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 4 }, waitFor, pollEvery)
 
 	closed := make(chan error, 1)
 	go func() {
@@ -410,12 +389,12 @@ func TestCloseDuringATripStopsTheRobotAndDocksIt(t *testing.T) {
 	require.NoError(t, <-closed)
 	o := <-trip
 	require.Error(t, o.err)
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "stop", "return-to-dock"}, r.client.names(), "the session was already down, so close sends only the dock")
+	require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point", "stop", "return-to-dock"}, r.client.names(), "remote control had ended, so close sends only the dock")
 }
 
-func TestCallerGivingUpStopsTheTripAndRestartsTheSession(t *testing.T) {
+func TestCallerGivingUpStopsTheTrip(t *testing.T) {
 	r := newRig(keepalive.ModePing)
-	r.open(t)
+	r.activate(t)
 	r.state.set(travelling())
 	ctx, cancel := context.WithCancel(context.Background())
 	out := make(chan tripOutcome, 1)
@@ -423,11 +402,11 @@ func TestCallerGivingUpStopsTheTripAndRestartsTheSession(t *testing.T) {
 		reply, err := r.svc.GoToPoint(ctx, holdID, tripBody())
 		out <- tripOutcome{reply, err}
 	}()
-	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 3 }, waitFor, pollEvery)
+	require.Eventually(t, func() bool { return len(r.client.snapshot()) >= 4 }, waitFor, pollEvery)
 	cancel()
 	o := <-out
 	require.ErrorIs(t, o.err, context.Canceled)
-	require.Equal(t, []string{"start-session", "end-session", "go-to-point", "stop", "start-session"}, r.client.names())
+	require.Equal(t, []string{"start-session", "move", "end-session", "go-to-point", "stop"}, r.client.names())
 }
 
 func TestGoToPointWithoutAStateReaderIsRefused(t *testing.T) {
@@ -436,5 +415,5 @@ func TestGoToPointWithoutAStateReaderIsRefused(t *testing.T) {
 	require.NoError(t, svc.Open(context.Background(), holdID, endpointID))
 	_, err := svc.GoToPoint(context.Background(), holdID, tripBody())
 	require.Error(t, err)
-	require.Equal(t, []string{"start-session"}, r.client.names())
+	require.Empty(t, r.client.snapshot())
 }

@@ -10,7 +10,7 @@ metadata:
 
 # Robot navigation
 
-You drive the robot by running the `port` CLI from scripts in your own machine. The CLI's session host keeps the robot under remote control while you think, and every move comes back measured: where the robot is now, how far it went and how far it turned. You correct from those numbers. You never guess.
+You drive the robot by running the `port` CLI from scripts in your own machine. From your first move, the CLI's session host keeps the robot under remote control while you think, and every move comes back measured: where the robot is now, how far it went and how far it turned. You correct from those numbers. You never guess.
 
 Everything you learn about the house goes into files you keep: places, routes, traps, calibration, and tricks (scripts plus a card each). Read them first every time.
 
@@ -41,22 +41,22 @@ cp -rn "portos-cli-${VERSION#v}/skills/robot-navigation/tricks" ~/robot/
 
 | Command | Does |
 | --- | --- |
-| `port session hold <robot> --motion --json` | Drives the robot off its dock into remote control and prints `{holdId, lease}`. Ends by itself after `--dead-man` (10 minutes) with no command |
+| `port session hold <robot> --motion --json` | Holds the robot and prints `{holdId, lease}`. It sends the robot nothing: your first move starts remote control and drives it off its dock. Ends by itself after `--dead-man` (10 minutes) with no command |
 | `port session hold <robot> --motion --camera --json` | The same, and keeps the camera open: snapshots under the lease take about a second instead of a new camera connection each time. Use it when a trick looks often |
 | `port session status --json` | The holds, their state, the camera's state, and why an ended hold ended |
 | `port session release <holdId>` | Ends the session; the robot returns to its dock |
 | `port message remote-control/move <robot> --wait --body '{"velocity":0.2,"omega":0,"duration":5000}' --json` | One move. The reply body has `pose`, `distanceMetres` and `turnedDegrees` |
 | `port message move <robot> "rotate 90, forward 1m"` | The same moves from a short grammar, for one-off use |
-| `port message go-to-point <robot> --frame <routeId> -- <x> <y> --json` | Sends the robot to a point in metres by its own path planning (it does not clean), waits for it to arrive, and prints the arrival pose. The `--` lets a coordinate be negative. Needs the lease: the host ends your session, sends the robot, and starts the session again. `--frame` is optional under a hold |
+| `port message go-to-point <robot> --frame <routeId> -- <x> <y> --json` | Sends the robot to a point in metres by its own path planning (it does not clean), waits for it to arrive, and prints the arrival pose. The `--` lets a coordinate be negative. Needs the lease: the host ends remote control when it is on and sends the robot. Remote control stays off after the trip until your next move. `--frame` is optional under a hold |
 | `port endpoint attribute <robot> spatial/pose --force` | Reads the pose from the robot |
 | `port message snapshot <robot> --output frame.jpg` | Saves the camera's current frame (from the held camera when your hold has one) |
 | `port message record <robot> --output clip.mp4 --duration 30 --json` | Records the camera, with sound when it opens its own session. Under a `--camera` hold it records the held camera instead, at most 600 seconds, and it needs the lease; the clip has sound only when the hold was opened with `--listen`. `--audio-only --output room.wav` writes just the sound |
-| `port message play-audio <robot> --file hi.ogg --json` | Plays a clip of up to 60 seconds on the robot's speaker and returns once it starts; `seconds` says how long it plays. Under a `--camera` hold it goes through the held camera (other formats are converted to Ogg/Opus with ffmpeg). A second clip while one plays exits 12. `--text` speaks text through a speech endpoint, `--chirp` plays a short tone, and under a `--listen` hold `--listen 10 --output reply.wav` records what the camera hears until 10 s after the clip. Before 09:00 local time it refuses unless `--allow-quiet-hours` |
+| `port message play-audio <robot> --file hi.ogg --json` | Plays a clip of up to 60 seconds on the robot's speaker and returns once it starts; `seconds` says how long it plays. Under a `--camera` hold it goes through the held camera (other formats are converted to Ogg/Opus with ffmpeg). A second clip while one plays exits 12. `--text` speaks text through a speech endpoint, and under a `--listen` hold `--listen 10 --output reply.wav` records what the camera hears until 10 s after the clip. Before 09:00 local time it refuses unless `--allow-quiet-hours` |
 | `port group list --expand interfaces.attributes --json` | Your groups; each room's `spatial/geometry` attribute holds its shape and map frame. Follow `next_token` for more pages |
 
 A move: `velocity` in m/s (negative reverses), `omega` in rad/s (positive turns left), `duration` in whole seconds as milliseconds (1000 to 5000 on the S8). Distance is velocity times duration; the turn is omega times duration. The robot rejects a drive under 5 cm and a turn in place under 5 degrees. The pose is metres in the map's frame with heading 0 along +x, growing counter-clockwise.
 
-The session host sends a zero-motion keepalive while you think, so the robot stays under remote control between your commands. The host owns `seqNum`; send any value.
+Your first move after the hold, and your first move after a `go-to-point`, starts remote control; it can take a few seconds longer. While remote control is on, the session host sends a zero-motion keepalive while you think, so the robot stays under it between your commands. The host owns `seqNum`; send any value.
 
 Exit codes let a script branch without reading text:
 
@@ -88,7 +88,7 @@ with Robot("<robot endpoint id>") as robot:   # holds; leaving the block release
 - `move(velocity, omega, duration_ms)` sends one move and returns `MoveReply(pose, distance, turned)`. A failure raises its typed error: `NotCarriedOut` (with `.pose`, read after the stall), `SessionNotActive`, `Busy`, `HoldProblem`, `CameraUnavailable`.
 - `turn_by(degrees)` and `turn_to(heading)` turn in whole seconds with a scaled omega (73 degrees is omega 0.637 for 2000 ms) and correct until within 5 degrees. The robot refuses a turn that measures under 5 degrees, and it turns a little short, so a correction under 10 degrees that comes back refused counts as close enough.
 - `forward(metres)`, `drive_to(x, y, tolerance=0.10, leg=1.0)`: `drive_to` re-aims from the measured pose before a leg when driving on would miss the point by more than half the tolerance, raises `NotCarriedOut` on a stall and `NotArrived` when it runs out of moves.
-- `go_to(x, y)` sends the robot across the house by its own route and returns the arrival pose; see Crossing rooms below.
+- `go_to(x, y)` sends the robot across the house by its own route and returns the arrival pose, or `None` when the robot reports none; see Crossing rooms below.
 - `pose()` reads from the robot; `where()` is the newest pose a reply gave. `trail` is every pose seen.
 - `snapshot(path)`, `look_around(step_degrees, directory)`, `checkpoint(name, **data)`.
 - `rooms()` is the rooms of the robot's map (`id`, `name`, `shape`), chosen by the pose's frame; `scene(places)` adds the trail and the robot for `render_map.py`. Neither needs a hold.
@@ -97,7 +97,7 @@ with Robot("<robot endpoint id>") as robot:   # holds; leaving the block release
 
 ## Crossing rooms
 
-`go_to(x, y)` is the way to cross a room or the house: the robot plans its own route around furniture, so it needs no chain of legs. One call ends your session, sends the robot, waits for it to stop (up to 180 seconds), starts the session again and gives you the arrival pose. It does not clean. The point is in the pose's map frame, in metres; a point off the map is refused, and so is a frame that is not the pose's.
+`go_to(x, y)` is the way to cross a room or the house: the robot plans its own route around furniture, so it needs no chain of legs. One call ends remote control when it is on, sends the robot, waits for it to stop (up to 180 seconds) and gives you the arrival pose. Remote control stays off until your next move, which starts it again. An S8 reports no pose while it sits off its dock outside remote control, so `go_to` then returns `None`: the next move's reply carries the pose, and the next `go_to` keeps the frame of this one. It does not clean. The point is in the pose's map frame, in metres; a point off the map is refused, and so is a frame that is not the pose's.
 
 The robot stops a few centimetres short of the point (about 5 cm on the S8), faces the way it travelled, and may sit in a spot you cannot see. So use each for what it is good at:
 
@@ -154,7 +154,8 @@ python3 ~/robot/tricks/lib/render_map.py scene.json map.png --around 3.2,1.5 --r
 ## When things go wrong
 
 - **The hold you opened is gone** (`port session status` does not list it, or says `host-paused`): the session host stopped or your machine paused. Read the robot's state; if it is not docked, send it home with `port message robotic-vacuum-cleaner/return-to-dock <robot>`. Hold again before the next move.
-- **The release or the hold reports a provider timeout** (on start-session, end-session or return-to-dock): the host already sent the robot home up to three times, so the answer can take two minutes. Read the robot's state; if it is still not docked, wait a minute and send it home with `port message robotic-vacuum-cleaner/return-to-dock <robot>`. Do not start the next run until it is docked.
+- **A move reports a provider timeout on start-session**: the host already sent start-session up to three times. The hold stays open; send the move again.
+- **The release reports a provider timeout** (on end-session or return-to-dock): the host already sent the robot home up to three times, so the answer can take two minutes. Read the robot's state; if it is still not docked, wait a minute and send it home with `port message robotic-vacuum-cleaner/return-to-dock <robot>`. Do not start the next run until it is docked.
 - **A move keeps coming back not carried out:** something blocks that way. Look (`snapshot`) before you release, so the stall comes with a frame; back off (`forward(-0.2)`), turn and go around. When the map shows the way open, the block is something the map does not know (a bag, a box): let `go_to` plan around it for that leg. Record the trap.
 - **The pose looks wrong** (the robot was picked up, or the map changed): take a frame of a known view such as the dock, compare it with your reference photo, and re-teach places if the frame changed.
 - **A kept route fails** (a closed door, a moved chair): only the camera says why. Record the failure on the card and teach an alternative.

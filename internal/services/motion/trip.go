@@ -18,8 +18,8 @@ import (
 const frameKey = "relativeToGroupRouteId"
 
 // goToPoint runs one trip on the hold's goroutine. Nothing else sends while it
-// runs: queued moves wait behind it and the keepalive timer is not re-armed
-// until the session is back.
+// runs: queued moves wait behind it and the keepalive timer is not re-armed,
+// since the trip ends remote control and leaves it inactive.
 func (s *session) goToPoint(ctx context.Context, body map[string]any) (*api.MessageRequest, error) {
 	if s.svc.state == nil {
 		return nil, errors.New("motion: this session host cannot read the robot's state, so it cannot run a go-to-point trip")
@@ -34,56 +34,32 @@ func (s *session) goToPoint(ctx context.Context, body map[string]any) (*api.Mess
 	}
 	s.pendingMirror = false
 
-	// 1. End the session only (no return-to-dock); the robot refuses go-to-point under remote control.
-	end := api.INTERFACE_PORTOS_REMOTE_CONTROL_END_SESSION
-	reply, err := s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_REMOTE_CONTROL, end, map[string]any{})
-	if err == nil && portos.HasCode(reply, providerNotActive) {
-		s.fatal(holds.ReasonRemoteControlNotActive, "the robot is not in remote control; it is probably on its dock")
-	} else if err != nil && portos.IsUnauthorized(err) {
-		s.fatal(holds.ReasonAuthRejected, err.Error())
-	}
-	if err := replyError(end, reply, err); err != nil {
-		s.arm() // the session is as it was
+	// 1. End remote control (no return-to-dock) when it is, or may be, active: the robot refuses go-to-point under it.
+	if err := s.endRemote(ctx); err != nil {
+		s.arm() // remote control is as it was
 		return nil, err
 	}
-	s.mu.Lock()
-	s.down = true
-	s.mu.Unlock()
 
 	// 2. Send go-to-point. A refusal leaves the robot where it is.
-	reply, err = s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_GO_TO_POINT, body)
-	if err != nil || reply == nil || reply.Status != api.SUCCEEDED {
-		if restartErr := s.restartSession(); restartErr != nil {
-			return reply, restartErr
-		}
+	reply, err := s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_GO_TO_POINT, body)
+	if err != nil || reply == nil || reply.Status != api.MessageRequestStatusSUCCEEDED {
 		if err == nil && reply == nil {
 			err = errors.New("go-to-point: no reply")
 		}
 		return reply, err
 	}
 
-	// 3. Wait for the robot to leave GOING_TO_POINT.
+	// 3. Wait for the robot to leave GOING_TO_POINT. A robot still travelling is told to stop.
 	arrived, waitErr := s.awaitArrival(ctx)
 	if waitErr != nil {
-		if errors.Is(waitErr, errEnded) {
-			s.stopTrip() // a close is waiting: stop the robot, leave the session down, the close docks it
-			return nil, waitErr
-		}
-		if isTimeout(waitErr) || ctx.Err() != nil {
+		if errors.Is(waitErr, errEnded) || isTimeout(waitErr) || ctx.Err() != nil {
 			s.stopTrip()
-		}
-		if restartErr := s.restartSession(); restartErr != nil {
-			return nil, restartErr
 		}
 		return nil, waitErr
 	}
 
-	// 4. The hold is live again for the last metre, and the pose is the arrival pose.
-	if err := s.restartSession(); err != nil {
-		return nil, err
-	}
+	// 4. The reply carries the arrival pose, read once more when the arrival state carried none.
 	if arrived.Pose == nil {
-		// The S8 reports no pose outside remote control; with the session back it does.
 		arrived.Pose = s.readPose()
 	}
 	if arrived.Pose != nil {
@@ -95,30 +71,66 @@ func (s *session) goToPoint(ctx context.Context, body map[string]any) (*api.Mess
 	return s.arrivalReply(arrived), nil
 }
 
+// endRemote sends end-session when remote control is active or may be, and
+// marks it inactive once the robot confirms, or answers that it was not active.
+// Credentials Port OS rejects end the hold.
+func (s *session) endRemote(ctx context.Context) error {
+	s.mu.Lock()
+	remote := s.remote
+	s.mu.Unlock()
+	if remote == remoteInactive {
+		return nil
+	}
+	end := api.INTERFACE_PORTOS_REMOTE_CONTROL_END_SESSION
+	reply, err := s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_REMOTE_CONTROL, end, map[string]any{})
+	if err != nil && portos.IsUnauthorized(err) {
+		s.fatal(holds.ReasonAuthRejected, err.Error())
+	}
+	alreadyEnded := err == nil && portos.HasCode(reply, providerNotActive)
+	if endErr := replyError(end, reply, err); endErr != nil && !alreadyEnded {
+		return endErr
+	}
+	s.mu.Lock()
+	s.remote = remoteInactive
+	s.mu.Unlock()
+	return nil
+}
+
 // withFrame returns a copy of body whose frame is set: the caller's, else the
-// frame of the newest pose, else the one the robot reports now.
+// frame of the newest pose, else the newest trip's, else the one the robot
+// reports now. The frame is kept for the next trip.
 func (s *session) withFrame(ctx context.Context, body map[string]any) (map[string]any, error) {
 	out := make(map[string]any, len(body)+1)
 	for k, v := range body {
 		out[k] = v
 	}
-	if frame, _ := out[frameKey].(string); frame != "" {
-		return out, nil
+	frame, _ := out[frameKey].(string)
+	if frame == "" {
+		s.mu.Lock()
+		if s.pose != nil {
+			frame = s.pose.RelativeToGroupRouteId
+		}
+		if frame == "" {
+			frame = s.frame
+		}
+		s.mu.Unlock()
 	}
-	s.mu.Lock()
-	pose := s.pose
-	s.mu.Unlock()
-	if pose == nil {
+	if frame == "" {
 		state, err := s.svc.state.ReadState(ctx, s.endpoint)
 		if err != nil {
 			return nil, &holds.Error{Code: holds.CodeInvalidRequest, Message: "the go-to-point body names no " + frameKey + " and the robot's pose frame could not be read: " + err.Error()}
 		}
-		pose = state.Pose
+		if state.Pose != nil {
+			frame = state.Pose.RelativeToGroupRouteId
+		}
 	}
-	if pose == nil || pose.RelativeToGroupRouteId == "" {
+	if frame == "" {
 		return nil, &holds.Error{Code: holds.CodeInvalidRequest, Message: "the go-to-point body names no " + frameKey + " and the robot reports no pose to take it from; send the frame its pose uses"}
 	}
-	out[frameKey] = pose.RelativeToGroupRouteId
+	out[frameKey] = frame
+	s.mu.Lock()
+	s.frame = frame
+	s.mu.Unlock()
 	return out, nil
 }
 
@@ -189,31 +201,7 @@ func (s *session) stopTrip() {
 	_, _ = s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_STOP, map[string]any{})
 }
 
-// restartSession starts the remote-control session again after a trip, sending
-// start-session up to StartAttempts tries (startSession). When Port OS refuses,
-// or every try fails, the hold ends with a fatal reason, like any session failure.
-func (s *session) restartSession() error {
-	reply, sendErr := s.svc.startSession(context.Background(), s.endpoint, func(d time.Duration) error {
-		return s.sleep(context.Background(), d) // a close is waiting: it docks the robot
-	})
-	if err := replyError(api.INTERFACE_PORTOS_REMOTE_CONTROL_START_SESSION, reply, sendErr); err != nil {
-		detail := "the remote-control session could not be started after the go-to-point trip: " + err.Error()
-		reason := holds.ReasonEndpointError
-		if portos.IsUnauthorized(err) {
-			reason = holds.ReasonAuthRejected
-		}
-		s.fatal(reason, detail)
-		return &holds.Error{Code: CodeGoToPointSessionLost, Message: detail + "; the hold has ended"}
-	}
-	s.mu.Lock()
-	s.down = false
-	s.lastMoveAt = s.svc.clock.Now() // the trip is activity: the keepalive waits a full interval
-	s.mu.Unlock()
-	s.arm()
-	return nil
-}
-
-// readPose reads the pose once after the session is back, or nil when the robot reports none.
+// readPose reads the pose once after an arrival, or nil when the robot reports none (an S8 idle off its dock may not).
 func (s *session) readPose() *api.SpatialInterfacePoseAttribute {
 	ctx, cancel := context.WithTimeout(context.Background(), tripCleanupTimeout)
 	defer cancel()
@@ -240,7 +228,7 @@ func (s *session) arrivalReply(state portos.State) *api.MessageRequest {
 	now := s.svc.clock.Now()
 	return &api.MessageRequest{
 		Id:                  "host-" + uuid.NewString(),
-		Status:              api.SUCCEEDED,
+		Status:              api.MessageRequestStatusSUCCEEDED,
 		Deadline:            now,
 		SyncDeadlineSeconds: 1,
 		Results: []api.MessageRequestResult{{

@@ -15,15 +15,6 @@ import (
 	"github.com/portpowered/portos-cli/internal/exitcode"
 )
 
-// The chirp is a rising sine sweep, easy to find in a recording, so a bench can measure the
-// delay between sending a clip and the camera hearing it.
-const (
-	ChirpFromHz    = 500
-	ChirpToHz      = 4000
-	ChirpSeconds   = 0.5
-	chirpAmplitude = 0.5
-)
-
 // audioMimeTypes maps the file extensions play-audio sends to their MIME types.
 var audioMimeTypes = map[string]string{
 	".ogg":  "audio/ogg",
@@ -44,9 +35,6 @@ type playClip struct {
 // clip reads, speaks or generates the audio. Under a hold it is always Ogg/Opus.
 func (c *PlayAudioCommand) clip(ctx context.Context, params PlayAudioParams, held bool) (playClip, error) {
 	switch {
-	case params.Chirp:
-		data, err := chirpClip(ctx)
-		return playClip{data: data, mime: "audio/ogg"}, err
 	case params.Text != "":
 		data, mime, err := c.speak(ctx, params)
 		if err != nil || !held || mime == "audio/ogg" {
@@ -117,14 +105,6 @@ func generatedSpeech(response *api.MessageRequest) ([]byte, string, error) {
 		return decoded, mime, nil
 	}
 	return nil, "", errors.New("generate-speech replied with no audio-generated result")
-}
-
-// chirpClip renders the chirp as 48 kHz stereo Ogg/Opus with ffmpeg, with a little silence after
-// it so the encoder flushes the sweep's end.
-func chirpClip(ctx context.Context) ([]byte, error) {
-	sweep := float64(ChirpToHz-ChirpFromHz) / (2 * ChirpSeconds)
-	source := fmt.Sprintf("aevalsrc=%g*sin(2*PI*(%d*t+%g*t*t)):s=48000:d=%g", chirpAmplitude, ChirpFromHz, sweep, ChirpSeconds)
-	return renderOggOpus(ctx, "the chirp", []string{"-f", "lavfi", "-i", source, "-af", "apad=pad_dur=0.3"})
 }
 
 // bytesToOggOpus converts audio held in memory, such as generated speech, to Ogg/Opus.

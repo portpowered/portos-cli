@@ -67,6 +67,10 @@ GESTURES = {
 }
 # Degrees either side of the middle of the pan range that a patrol checks.
 PATROL_SPREAD = 90.0
+# A round of a repeating patrol that the camera refuses, as in the few seconds a shared Ring
+# session takes to open its next live view, waits this long and tries again, up to this many tries.
+PATROL_RETRY_SECONDS = 5.0
+PATROL_TRIES = 4
 
 
 class CameraError(Exception):
@@ -84,6 +88,11 @@ class HoldProblem(CameraError):
 
 class CameraUnavailable(CameraError):
     """The shared camera session ended under you, or the camera refused."""
+
+
+class PositionForgotten(ValueError):
+    """A turn to an absolute angle on an axis the camera counts from the session start. The camera
+    forgets its anchor when a shared Ring session opens its next live view: anchor() again."""
 
 
 _ERRORS = {EXIT_HOLD: HoldProblem, EXIT_CAMERA: CameraUnavailable}
@@ -130,7 +139,7 @@ def turns_to(current: Position, pan: Optional[float] = None, tilt: Optional[floa
         if target is None:
             continue
         if not known:
-            raise ValueError("%s is counted from the session start; turn to an end first (anchor())" % name)
+            raise PositionForgotten("%s is counted from the session start; turn to an end first (anchor())" % name)
         delta = min(max(target, 0.0), span) - value
         if abs(delta) < slack:
             continue
@@ -405,6 +414,41 @@ class Camera:
             frames.append({"name": name, "path": path, "pan": self.position.pan, "tilt": self.position.tilt})
         self.glide_to(pan=middle)
         return frames
+
+    def patrol_rounds(self, out: str, every: float, duration: float, tilt: Optional[float] = None,
+                      spread: float = PATROL_SPREAD, clock=time.monotonic, sleep=time.sleep) -> List[dict]:
+        """Patrols again every `every` seconds for `duration` seconds, each round's frames in
+        out/round-001 and so on, printing a checkpoint per round. Each round reads the position
+        afresh and anchors pan again when the camera forgot it: a shared Ring session opens a new
+        live view about every 12 minutes, and the camera turns back to its home view each time. A
+        round the camera refuses, or one where the camera forgets its anchor partway, waits and
+        tries again from a fresh anchor; a hold that ended stops the patrol.
+        Returns [{round, at, tries, frames}], at in seconds from the start."""
+        start = clock()
+        rounds = []
+        while True:
+            due = start + len(rounds) * every
+            if rounds and due - start >= duration:
+                return rounds
+            if due > clock():
+                sleep(due - clock())
+            number = len(rounds) + 1
+            folder = os.path.join(out, "round-%03d" % number)
+            for tries in range(1, PATROL_TRIES + 1):
+                try:
+                    self.position = None
+                    frames = self.patrol(folder, tilt, spread)
+                    break
+                except HoldProblem:
+                    raise
+                except (CameraError, PositionForgotten) as failure:
+                    if tries == PATROL_TRIES:
+                        raise
+                    print("patrol round %d refused (%s); trying again" % (number, failure), file=self.log, flush=True)
+                    sleep(PATROL_RETRY_SECONDS)
+            done = {"round": number, "at": round(clock() - start, 1), "tries": tries, "frames": frames}
+            self.checkpoint("patrol-round", **done)
+            rounds.append(done)
 
     def level(self, tilt: float) -> Position:
         """Comes back to a tilt you noted, such as eye level: runs to the bottom end, then glides up

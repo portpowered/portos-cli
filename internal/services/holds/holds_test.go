@@ -199,8 +199,15 @@ func TestAuthorizeEndedHold(t *testing.T) {
 func TestSecondHoldSameEndpoint(t *testing.T) {
 	f := newFixture(nil)
 	h, _ := f.svc.Open(context.Background(), "ep/AAAAAAAAAAAAAAAAAAAAAA", both, 0)
+	f.clock.Advance(3 * time.Minute)
 	_, err := f.svc.Open(context.Background(), "ep/AAAAAAAAAAAAAAAAAAAAAA", both, 0)
 	wantCode(t, err, holds.CodeHoldOwnedByOther)
+	// The refusal names the hold in the way, its idle time and dead-man end, and how to free it.
+	for _, want := range []string{"held by " + h.ID, "last command 3m0s ago", "ends it at 2026-11-10T12:10:00Z", "port session release " + h.ID} {
+		if !strings.Contains(err.Error(), want) {
+			t.Fatalf("error %q does not say %q", err, want)
+		}
+	}
 	if _, err := f.svc.Open(context.Background(), "ep/AAAAAAAAAAAAAAAAAAAAAQ", both, 0); err != nil {
 		t.Fatal(err)
 	}
@@ -225,6 +232,14 @@ func TestDeadManEndsHold(t *testing.T) {
 	g, _ := f.svc.Get(h.ID)
 	if g.State != holds.StateEnded || g.Ending == nil || g.Ending.Reason != holds.ReasonDeadMan {
 		t.Fatalf("hold at 15:00 = %+v", g)
+	}
+	// The next command under the lease learns that the dead-man ended the hold, and when.
+	_, err := f.svc.Authorize(h.Lease, "ep/AAAAAAAAAAAAAAAAAAAAAA", holds.KindMotion)
+	wantCode(t, err, holds.CodeHoldEnded)
+	for _, want := range []string{h.ID + " ended at 2026-11-10T12:15:00Z", "dead-man ended it after 10m0s", "port session hold"} {
+		if !strings.Contains(err.Error(), want) {
+			t.Fatalf("error %q does not say %q", err, want)
+		}
 	}
 }
 

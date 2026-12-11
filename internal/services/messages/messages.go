@@ -239,7 +239,7 @@ func (s *service) playingReply(endpoint string) *api.MessageRequest {
 	message := api.NewMediaPlayerInterfacePlaybackResultMessage(api.MediaPlayerInterfacePlaybackResultMessage{PlaybackState: api.PlaybackStatePlaying})
 	return &api.MessageRequest{
 		Id:                  "host-" + uuid.NewString(),
-		Status:              api.SUCCEEDED,
+		Status:              api.MessageRequestStatusSUCCEEDED,
 		Deadline:            s.clock.Now(),
 		SyncDeadlineSeconds: 1,
 		Results:             []api.MessageRequestResult{{TargetId: endpoint, Message: &message}},
@@ -255,7 +255,7 @@ func (s *service) snapshotReply(endpoint string, jpeg []byte, capturedAt time.Ti
 	})
 	return &api.MessageRequest{
 		Id:                  "host-" + uuid.NewString(),
-		Status:              api.SUCCEEDED,
+		Status:              api.MessageRequestStatusSUCCEEDED,
 		Deadline:            s.clock.Now(),
 		SyncDeadlineSeconds: 1,
 		Results:             []api.MessageRequestResult{{TargetId: endpoint, Message: &message}},
@@ -286,7 +286,7 @@ func Refusal(now time.Time, endpointID, code, message string) *api.MessageReques
 	}
 	return &api.MessageRequest{
 		Id:                  "host-" + uuid.NewString(),
-		Status:              api.FAILED,
+		Status:              api.MessageRequestStatusFAILED,
 		Deadline:            now,
 		SyncDeadlineSeconds: 1,
 		Results:             []api.MessageRequestResult{},

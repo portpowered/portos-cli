@@ -56,7 +56,7 @@ func newTestMessageCommand(response *api.MessageRequest, json bool) (*MessageCom
 }
 
 func succeeded() *api.MessageRequest {
-	return &api.MessageRequest{Id: "req-1", Status: api.SUCCEEDED}
+	return &api.MessageRequest{Id: "req-1", Status: api.MessageRequestStatusSUCCEEDED}
 }
 
 func TestSendWaitSetsSync(t *testing.T) {
@@ -110,7 +110,7 @@ func TestBodyMustBeJSONObject(t *testing.T) {
 
 func TestFailedRequestPrintsJSONThenReturnsTypedError(t *testing.T) {
 	code := "remote_control_move_not_carried_out"
-	failed := &api.MessageRequest{Id: "req-2", Status: api.FAILED, Errors: []api.MessageRequestError{{
+	failed := &api.MessageRequest{Id: "req-2", Status: api.MessageRequestStatusFAILED, Errors: []api.MessageRequestError{{
 		TargetId: "ep/1",
 		Error:    &api.Error{Message: "did not move", Details: &api.ErrorDetails{ProviderCode: &code}},
 	}}}

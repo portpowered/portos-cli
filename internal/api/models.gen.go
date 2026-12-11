@@ -91,6 +91,50 @@ const (
 	ApplePushEnvironmentProduction  ApplePushNotificationPluginEnvironment = "PRODUCTION"
 )
 
+// Defines values for AssistantSessionInterfaceEndSessionResponseMessageState.
+const (
+	AssistantSessionInterfaceEndSessionResponseMessageStateIDLE  AssistantSessionInterfaceEndSessionResponseMessageState = "IDLE"
+	AssistantSessionInterfaceEndSessionResponseMessageStateMUTED AssistantSessionInterfaceEndSessionResponseMessageState = "MUTED"
+)
+
+// Defines values for AssistantSessionInterfaceOriginAttributeValue.
+const (
+	AssistantSessionInterfaceOriginAttributeValueREMOTE AssistantSessionInterfaceOriginAttributeValue = "REMOTE"
+	AssistantSessionInterfaceOriginAttributeValueWAKE   AssistantSessionInterfaceOriginAttributeValue = "WAKE"
+)
+
+// Defines values for AssistantSessionInterfaceSessionEndedMessageOrigin.
+const (
+	AssistantSessionInterfaceSessionEndedMessageOriginREMOTE AssistantSessionInterfaceSessionEndedMessageOrigin = "REMOTE"
+	AssistantSessionInterfaceSessionEndedMessageOriginWAKE   AssistantSessionInterfaceSessionEndedMessageOrigin = "WAKE"
+)
+
+// Defines values for AssistantSessionInterfaceSessionEndedMessageReason.
+const (
+	AssistantSessionInterfaceSessionEndedMessageReasonCOMPLETED AssistantSessionInterfaceSessionEndedMessageReason = "COMPLETED"
+	AssistantSessionInterfaceSessionEndedMessageReasonERROR     AssistantSessionInterfaceSessionEndedMessageReason = "ERROR"
+	AssistantSessionInterfaceSessionEndedMessageReasonMUTED     AssistantSessionInterfaceSessionEndedMessageReason = "MUTED"
+	AssistantSessionInterfaceSessionEndedMessageReasonREMOTE    AssistantSessionInterfaceSessionEndedMessageReason = "REMOTE"
+	AssistantSessionInterfaceSessionEndedMessageReasonTIMEOUT   AssistantSessionInterfaceSessionEndedMessageReason = "TIMEOUT"
+	AssistantSessionInterfaceSessionEndedMessageReasonUSER      AssistantSessionInterfaceSessionEndedMessageReason = "USER"
+)
+
+// Defines values for AssistantSessionInterfaceStartSessionResponseMessageState.
+const (
+	AssistantSessionInterfaceStartSessionResponseMessageStateLISTENING AssistantSessionInterfaceStartSessionResponseMessageState = "LISTENING"
+	AssistantSessionInterfaceStartSessionResponseMessageStateSPEAKING  AssistantSessionInterfaceStartSessionResponseMessageState = "SPEAKING"
+	AssistantSessionInterfaceStartSessionResponseMessageStateTHINKING  AssistantSessionInterfaceStartSessionResponseMessageState = "THINKING"
+)
+
+// Defines values for AssistantSessionInterfaceStateAttributeValue.
+const (
+	AssistantSessionInterfaceStateAttributeValueIDLE      AssistantSessionInterfaceStateAttributeValue = "IDLE"
+	AssistantSessionInterfaceStateAttributeValueLISTENING AssistantSessionInterfaceStateAttributeValue = "LISTENING"
+	AssistantSessionInterfaceStateAttributeValueMUTED     AssistantSessionInterfaceStateAttributeValue = "MUTED"
+	AssistantSessionInterfaceStateAttributeValueSPEAKING  AssistantSessionInterfaceStateAttributeValue = "SPEAKING"
+	AssistantSessionInterfaceStateAttributeValueTHINKING  AssistantSessionInterfaceStateAttributeValue = "THINKING"
+)
+
 // Defines values for AttributeAutoUpdateFrequency.
 const (
 	DAILY    AttributeAutoUpdateFrequency = "DAILY"
@@ -120,6 +164,7 @@ const (
 
 // Defines values for AuthLinkCredentialRejectionType.
 const (
+	AuthLinkCredentialRejectionTypeAuthorizationAccessRevoked     AuthLinkCredentialRejectionType = "AUTHORIZATION_ACCESS_REVOKED"
 	AuthLinkCredentialRejectionTypeAuthorizationCredentialExpired AuthLinkCredentialRejectionType = "AUTHORIZATION_CREDENTIAL_EXPIRED"
 	AuthLinkCredentialRejectionTypeAuthorizationCredentialInvalid AuthLinkCredentialRejectionType = "AUTHORIZATION_CREDENTIAL_INVALID"
 )
@@ -397,8 +442,9 @@ const (
 
 // Defines values for DynamicClientMetadataGrantTypes.
 const (
-	DynamicClientMetadataGrantTypesAuthorizationCode DynamicClientMetadataGrantTypes = "authorization_code"
-	DynamicClientMetadataGrantTypesRefreshToken      DynamicClientMetadataGrantTypes = "refresh_token"
+	DynamicClientMetadataGrantTypesAuthorizationCode                     DynamicClientMetadataGrantTypes = "authorization_code"
+	DynamicClientMetadataGrantTypesRefreshToken                          DynamicClientMetadataGrantTypes = "refresh_token"
+	DynamicClientMetadataGrantTypesUrnIetfParamsOauthGrantTypeDeviceCode DynamicClientMetadataGrantTypes = "urn:ietf:params:oauth:grant-type:device_code"
 )
 
 // Defines values for DynamicClientMetadataResponseTypes.
@@ -551,6 +597,8 @@ const (
 const (
 	ErrorCodeAUTHLINKNOTDISCONNECTABLE        ErrorCode = "AUTH_LINK_NOT_DISCONNECTABLE"
 	ErrorCodeAUTHLINKNOTREADY                 ErrorCode = "AUTH_LINK_NOT_READY"
+	ErrorCodeAUTHORIZATIONACCESSREVOKED       ErrorCode = "AUTHORIZATION_ACCESS_REVOKED"
+	ErrorCodeAUTHORIZATIONACCOUNTMISMATCH     ErrorCode = "AUTHORIZATION_ACCOUNT_MISMATCH"
 	ErrorCodeAUTHORIZATIONCREDENTIALEXPIRED   ErrorCode = "AUTHORIZATION_CREDENTIAL_EXPIRED"
 	ErrorCodeAUTHORIZATIONCREDENTIALINVALID   ErrorCode = "AUTHORIZATION_CREDENTIAL_INVALID"
 	ErrorCodeBADREQUEST                       ErrorCode = "BAD_REQUEST"
@@ -700,6 +748,51 @@ const (
 	PersonOccurrenceDetected EventDetectionSensorInterfacePersonDetectedMessageValue = "DETECTED"
 )
 
+// Defines values for FacialExpressionInterfaceConfigurationSupportedExpressions.
+const (
+	FacialExpressionInterfaceConfigurationSupportedExpressionsANGRY     FacialExpressionInterfaceConfigurationSupportedExpressions = "ANGRY"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsCONFUSED  FacialExpressionInterfaceConfigurationSupportedExpressions = "CONFUSED"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsHAPPY     FacialExpressionInterfaceConfigurationSupportedExpressions = "HAPPY"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsLAUGHING  FacialExpressionInterfaceConfigurationSupportedExpressions = "LAUGHING"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsLOVE      FacialExpressionInterfaceConfigurationSupportedExpressions = "LOVE"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsNEUTRAL   FacialExpressionInterfaceConfigurationSupportedExpressions = "NEUTRAL"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsSAD       FacialExpressionInterfaceConfigurationSupportedExpressions = "SAD"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsSLEEPY    FacialExpressionInterfaceConfigurationSupportedExpressions = "SLEEPY"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsSURPRISED FacialExpressionInterfaceConfigurationSupportedExpressions = "SURPRISED"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsTHINKING  FacialExpressionInterfaceConfigurationSupportedExpressions = "THINKING"
+	FacialExpressionInterfaceConfigurationSupportedExpressionsWINK      FacialExpressionInterfaceConfigurationSupportedExpressions = "WINK"
+)
+
+// Defines values for FacialExpressionInterfaceExpressionAttributeValue.
+const (
+	FacialExpressionInterfaceExpressionAttributeValueANGRY     FacialExpressionInterfaceExpressionAttributeValue = "ANGRY"
+	FacialExpressionInterfaceExpressionAttributeValueCONFUSED  FacialExpressionInterfaceExpressionAttributeValue = "CONFUSED"
+	FacialExpressionInterfaceExpressionAttributeValueHAPPY     FacialExpressionInterfaceExpressionAttributeValue = "HAPPY"
+	FacialExpressionInterfaceExpressionAttributeValueLAUGHING  FacialExpressionInterfaceExpressionAttributeValue = "LAUGHING"
+	FacialExpressionInterfaceExpressionAttributeValueLOVE      FacialExpressionInterfaceExpressionAttributeValue = "LOVE"
+	FacialExpressionInterfaceExpressionAttributeValueNEUTRAL   FacialExpressionInterfaceExpressionAttributeValue = "NEUTRAL"
+	FacialExpressionInterfaceExpressionAttributeValueSAD       FacialExpressionInterfaceExpressionAttributeValue = "SAD"
+	FacialExpressionInterfaceExpressionAttributeValueSLEEPY    FacialExpressionInterfaceExpressionAttributeValue = "SLEEPY"
+	FacialExpressionInterfaceExpressionAttributeValueSURPRISED FacialExpressionInterfaceExpressionAttributeValue = "SURPRISED"
+	FacialExpressionInterfaceExpressionAttributeValueTHINKING  FacialExpressionInterfaceExpressionAttributeValue = "THINKING"
+	FacialExpressionInterfaceExpressionAttributeValueWINK      FacialExpressionInterfaceExpressionAttributeValue = "WINK"
+)
+
+// Defines values for FacialExpressionInterfaceShowExpressionMessageExpression.
+const (
+	ANGRY     FacialExpressionInterfaceShowExpressionMessageExpression = "ANGRY"
+	CONFUSED  FacialExpressionInterfaceShowExpressionMessageExpression = "CONFUSED"
+	HAPPY     FacialExpressionInterfaceShowExpressionMessageExpression = "HAPPY"
+	LAUGHING  FacialExpressionInterfaceShowExpressionMessageExpression = "LAUGHING"
+	LOVE      FacialExpressionInterfaceShowExpressionMessageExpression = "LOVE"
+	NEUTRAL   FacialExpressionInterfaceShowExpressionMessageExpression = "NEUTRAL"
+	SAD       FacialExpressionInterfaceShowExpressionMessageExpression = "SAD"
+	SLEEPY    FacialExpressionInterfaceShowExpressionMessageExpression = "SLEEPY"
+	SURPRISED FacialExpressionInterfaceShowExpressionMessageExpression = "SURPRISED"
+	THINKING  FacialExpressionInterfaceShowExpressionMessageExpression = "THINKING"
+	WINK      FacialExpressionInterfaceShowExpressionMessageExpression = "WINK"
+)
+
 // Defines values for FanMode.
 const (
 	FanModeAuto   FanMode = "AUTO"
@@ -831,167 +924,10 @@ const (
 	N10 GenerativeUiA2uiMessageVersion = "1.0"
 )
 
-// Defines values for GenerativeUiComponentColumnAlign.
-const (
-	GenerativeUiComponentColumnAlignCenter  GenerativeUiComponentColumnAlign = "center"
-	GenerativeUiComponentColumnAlignEnd     GenerativeUiComponentColumnAlign = "end"
-	GenerativeUiComponentColumnAlignStart   GenerativeUiComponentColumnAlign = "start"
-	GenerativeUiComponentColumnAlignStretch GenerativeUiComponentColumnAlign = "stretch"
-)
-
-// Defines values for GenerativeUiComponentColumnJustify.
-const (
-	GenerativeUiComponentColumnJustifyCenter       GenerativeUiComponentColumnJustify = "center"
-	GenerativeUiComponentColumnJustifyEnd          GenerativeUiComponentColumnJustify = "end"
-	GenerativeUiComponentColumnJustifySpaceAround  GenerativeUiComponentColumnJustify = "spaceAround"
-	GenerativeUiComponentColumnJustifySpaceBetween GenerativeUiComponentColumnJustify = "spaceBetween"
-	GenerativeUiComponentColumnJustifySpaceEvenly  GenerativeUiComponentColumnJustify = "spaceEvenly"
-	GenerativeUiComponentColumnJustifyStart        GenerativeUiComponentColumnJustify = "start"
-	GenerativeUiComponentColumnJustifyStretch      GenerativeUiComponentColumnJustify = "stretch"
-)
-
-// Defines values for GenerativeUiComponentDividerAxis.
-const (
-	GenerativeUiComponentDividerAxisHorizontal GenerativeUiComponentDividerAxis = "horizontal"
-	GenerativeUiComponentDividerAxisVertical   GenerativeUiComponentDividerAxis = "vertical"
-)
-
-// Defines values for GenerativeUiComponentImageFit.
-const (
-	GenerativeUiComponentImageFitContain   GenerativeUiComponentImageFit = "contain"
-	GenerativeUiComponentImageFitCover     GenerativeUiComponentImageFit = "cover"
-	GenerativeUiComponentImageFitFill      GenerativeUiComponentImageFit = "fill"
-	GenerativeUiComponentImageFitNone      GenerativeUiComponentImageFit = "none"
-	GenerativeUiComponentImageFitScaleDown GenerativeUiComponentImageFit = "scaleDown"
-)
-
-// Defines values for GenerativeUiComponentImageVariant.
-const (
-	Avatar        GenerativeUiComponentImageVariant = "avatar"
-	Header        GenerativeUiComponentImageVariant = "header"
-	Icon          GenerativeUiComponentImageVariant = "icon"
-	LargeFeature  GenerativeUiComponentImageVariant = "largeFeature"
-	MediumFeature GenerativeUiComponentImageVariant = "mediumFeature"
-	SmallFeature  GenerativeUiComponentImageVariant = "smallFeature"
-)
-
-// Defines values for GenerativeUiComponentListAlign.
-const (
-	GenerativeUiComponentListAlignCenter  GenerativeUiComponentListAlign = "center"
-	GenerativeUiComponentListAlignEnd     GenerativeUiComponentListAlign = "end"
-	GenerativeUiComponentListAlignStart   GenerativeUiComponentListAlign = "start"
-	GenerativeUiComponentListAlignStretch GenerativeUiComponentListAlign = "stretch"
-)
-
-// Defines values for GenerativeUiComponentListDirection.
-const (
-	GenerativeUiComponentListDirectionHorizontal GenerativeUiComponentListDirection = "horizontal"
-	GenerativeUiComponentListDirectionVertical   GenerativeUiComponentListDirection = "vertical"
-)
-
-// Defines values for GenerativeUiComponentRowAlign.
-const (
-	GenerativeUiComponentRowAlignCenter  GenerativeUiComponentRowAlign = "center"
-	GenerativeUiComponentRowAlignEnd     GenerativeUiComponentRowAlign = "end"
-	GenerativeUiComponentRowAlignStart   GenerativeUiComponentRowAlign = "start"
-	GenerativeUiComponentRowAlignStretch GenerativeUiComponentRowAlign = "stretch"
-)
-
-// Defines values for GenerativeUiComponentRowJustify.
-const (
-	Center       GenerativeUiComponentRowJustify = "center"
-	End          GenerativeUiComponentRowJustify = "end"
-	SpaceAround  GenerativeUiComponentRowJustify = "spaceAround"
-	SpaceBetween GenerativeUiComponentRowJustify = "spaceBetween"
-	SpaceEvenly  GenerativeUiComponentRowJustify = "spaceEvenly"
-	Start        GenerativeUiComponentRowJustify = "start"
-	Stretch      GenerativeUiComponentRowJustify = "stretch"
-)
-
-// Defines values for GenerativeUiComponentTextVariant.
-const (
-	Body    GenerativeUiComponentTextVariant = "body"
-	Caption GenerativeUiComponentTextVariant = "caption"
-)
-
-// Defines values for GenerativeUiComponentTimerMode.
-const (
-	COUNTDOWN GenerativeUiComponentTimerMode = "COUNTDOWN"
-	COUNTUP   GenerativeUiComponentTimerMode = "COUNT_UP"
-)
-
-// Defines values for GenerativeUiCreateSurfaceCatalogId.
-const (
-	Httpsa2uiOrgspecificationv10catalogsbasiccatalogJson   GenerativeUiCreateSurfaceCatalogId = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
-	HttpsportoperatingsystemComa2uicatalogstvv1catalogJson GenerativeUiCreateSurfaceCatalogId = "https://portoperatingsystem.com/a2ui/catalogs/tv/v1/catalog.json"
-)
-
 // Defines values for GenerativeUiDisplayViewingDistance.
 const (
-	TENFOOT GenerativeUiDisplayViewingDistance = "TEN_FOOT"
-)
-
-// Defines values for GenerativeUiIconName.
-const (
-	IconAccountCircle    GenerativeUiIconName = "accountCircle"
-	IconAdd              GenerativeUiIconName = "add"
-	IconArrowBack        GenerativeUiIconName = "arrowBack"
-	IconArrowForward     GenerativeUiIconName = "arrowForward"
-	IconAttachFile       GenerativeUiIconName = "attachFile"
-	IconCalendarToday    GenerativeUiIconName = "calendarToday"
-	IconCall             GenerativeUiIconName = "call"
-	IconCamera           GenerativeUiIconName = "camera"
-	IconCheck            GenerativeUiIconName = "check"
-	IconClose            GenerativeUiIconName = "close"
-	IconDelete           GenerativeUiIconName = "delete"
-	IconDownload         GenerativeUiIconName = "download"
-	IconEdit             GenerativeUiIconName = "edit"
-	IconError            GenerativeUiIconName = "error"
-	IconEvent            GenerativeUiIconName = "event"
-	IconFastForward      GenerativeUiIconName = "fastForward"
-	IconFavorite         GenerativeUiIconName = "favorite"
-	IconFavoriteOff      GenerativeUiIconName = "favoriteOff"
-	IconFolder           GenerativeUiIconName = "folder"
-	IconHelp             GenerativeUiIconName = "help"
-	IconHome             GenerativeUiIconName = "home"
-	IconInfo             GenerativeUiIconName = "info"
-	IconLocationOn       GenerativeUiIconName = "locationOn"
-	IconLock             GenerativeUiIconName = "lock"
-	IconLockOpen         GenerativeUiIconName = "lockOpen"
-	IconMail             GenerativeUiIconName = "mail"
-	IconMenu             GenerativeUiIconName = "menu"
-	IconMoreHoriz        GenerativeUiIconName = "moreHoriz"
-	IconMoreVert         GenerativeUiIconName = "moreVert"
-	IconNotifications    GenerativeUiIconName = "notifications"
-	IconNotificationsOff GenerativeUiIconName = "notificationsOff"
-	IconPause            GenerativeUiIconName = "pause"
-	IconPayment          GenerativeUiIconName = "payment"
-	IconPerson           GenerativeUiIconName = "person"
-	IconPhone            GenerativeUiIconName = "phone"
-	IconPhoto            GenerativeUiIconName = "photo"
-	IconPlay             GenerativeUiIconName = "play"
-	IconPrint            GenerativeUiIconName = "print"
-	IconRefresh          GenerativeUiIconName = "refresh"
-	IconRewind           GenerativeUiIconName = "rewind"
-	IconSearch           GenerativeUiIconName = "search"
-	IconSend             GenerativeUiIconName = "send"
-	IconSettings         GenerativeUiIconName = "settings"
-	IconShare            GenerativeUiIconName = "share"
-	IconShoppingCart     GenerativeUiIconName = "shoppingCart"
-	IconSkipNext         GenerativeUiIconName = "skipNext"
-	IconSkipPrevious     GenerativeUiIconName = "skipPrevious"
-	IconStar             GenerativeUiIconName = "star"
-	IconStarHalf         GenerativeUiIconName = "starHalf"
-	IconStarOff          GenerativeUiIconName = "starOff"
-	IconStop             GenerativeUiIconName = "stop"
-	IconUpload           GenerativeUiIconName = "upload"
-	IconVisibility       GenerativeUiIconName = "visibility"
-	IconVisibilityOff    GenerativeUiIconName = "visibilityOff"
-	IconVolumeDown       GenerativeUiIconName = "volumeDown"
-	IconVolumeMute       GenerativeUiIconName = "volumeMute"
-	IconVolumeOff        GenerativeUiIconName = "volumeOff"
-	IconVolumeUp         GenerativeUiIconName = "volumeUp"
-	IconWarning          GenerativeUiIconName = "warning"
+	ARMLENGTH GenerativeUiDisplayViewingDistance = "ARM_LENGTH"
+	TENFOOT   GenerativeUiDisplayViewingDistance = "TEN_FOOT"
 )
 
 // Defines values for GeoAccuracyUnit.
@@ -1310,11 +1246,11 @@ const (
 
 // Defines values for MessageRequestStatus.
 const (
-	FAILED             MessageRequestStatus = "FAILED"
-	INPROGRESS         MessageRequestStatus = "IN_PROGRESS"
-	PARTIALLYSUCCEEDED MessageRequestStatus = "PARTIALLY_SUCCEEDED"
-	QUEUED             MessageRequestStatus = "QUEUED"
-	SUCCEEDED          MessageRequestStatus = "SUCCEEDED"
+	MessageRequestStatusFAILED             MessageRequestStatus = "FAILED"
+	MessageRequestStatusINPROGRESS         MessageRequestStatus = "IN_PROGRESS"
+	MessageRequestStatusPARTIALLYSUCCEEDED MessageRequestStatus = "PARTIALLY_SUCCEEDED"
+	MessageRequestStatusQUEUED             MessageRequestStatus = "QUEUED"
+	MessageRequestStatusSUCCEEDED          MessageRequestStatus = "SUCCEEDED"
 )
 
 // Defines values for MessageSourceNodeConfigurationTriggerType.
@@ -1589,6 +1525,7 @@ const (
 
 // Defines values for PluginDispatchErrorType.
 const (
+	PluginDispatchErrorTypeAUTHORIZATIONACCESSREVOKED     PluginDispatchErrorType = "AUTHORIZATION_ACCESS_REVOKED"
 	PluginDispatchErrorTypeAUTHORIZATIONCREDENTIALEXPIRED PluginDispatchErrorType = "AUTHORIZATION_CREDENTIAL_EXPIRED"
 	PluginDispatchErrorTypeAUTHORIZATIONCREDENTIALINVALID PluginDispatchErrorType = "AUTHORIZATION_CREDENTIAL_INVALID"
 	PluginDispatchErrorTypeBRIDGEUNREACHABLE              PluginDispatchErrorType = "BRIDGE_UNREACHABLE"
@@ -1627,6 +1564,11 @@ const (
 	OAuthVariantStateManaged PluginMetadataOAuthOauthVariant = "STATE_MANAGED"
 )
 
+// Defines values for PluginOAuthCompletionResponseStatus.
+const (
+	PluginOAuthCompletionResponseStatusSUCCEEDED PluginOAuthCompletionResponseStatus = "SUCCEEDED"
+)
+
 // Defines values for PluginType.
 const (
 	APPLEPUSHNOTIFICATION PluginType = "APPLE_PUSH_NOTIFICATION"
@@ -1640,6 +1582,89 @@ const (
 const (
 	PowerStateOff PowerState = "OFF"
 	PowerStateOn  PowerState = "ON"
+)
+
+// Defines values for PrintJobState.
+const (
+	PrintJobStateABORTED    PrintJobState = "ABORTED"
+	PrintJobStateCANCELED   PrintJobState = "CANCELED"
+	PrintJobStateCOMPLETED  PrintJobState = "COMPLETED"
+	PrintJobStateHELD       PrintJobState = "HELD"
+	PrintJobStatePENDING    PrintJobState = "PENDING"
+	PrintJobStatePROCESSING PrintJobState = "PROCESSING"
+	PrintJobStateSTOPPED    PrintJobState = "STOPPED"
+)
+
+// Defines values for PrintableDocumentMimeType.
+const (
+	PrintableDocumentJpeg PrintableDocumentMimeType = "image/jpeg"
+	PrintableDocumentPdf  PrintableDocumentMimeType = "application/pdf"
+	PrintableDocumentPng  PrintableDocumentMimeType = "image/png"
+)
+
+// Defines values for PrinterInterfaceConfigurationSupportedColorModes.
+const (
+	PrinterInterfaceConfigurationSupportedColorModesCOLOR      PrinterInterfaceConfigurationSupportedColorModes = "COLOR"
+	PrinterInterfaceConfigurationSupportedColorModesMONOCHROME PrinterInterfaceConfigurationSupportedColorModes = "MONOCHROME"
+)
+
+// Defines values for PrinterInterfaceConfigurationSupportedDocumentTypes.
+const (
+	SupportedDocumentJpeg PrinterInterfaceConfigurationSupportedDocumentTypes = "image/jpeg"
+	SupportedDocumentPdf  PrinterInterfaceConfigurationSupportedDocumentTypes = "application/pdf"
+	SupportedDocumentPng  PrinterInterfaceConfigurationSupportedDocumentTypes = "image/png"
+)
+
+// Defines values for PrinterInterfaceConfigurationSupportedSides.
+const (
+	PrinterInterfaceConfigurationSupportedSidesONESIDED          PrinterInterfaceConfigurationSupportedSides = "ONE_SIDED"
+	PrinterInterfaceConfigurationSupportedSidesTWOSIDEDLONGEDGE  PrinterInterfaceConfigurationSupportedSides = "TWO_SIDED_LONG_EDGE"
+	PrinterInterfaceConfigurationSupportedSidesTWOSIDEDSHORTEDGE PrinterInterfaceConfigurationSupportedSides = "TWO_SIDED_SHORT_EDGE"
+)
+
+// Defines values for PrinterInterfacePrintDocumentMessageColorMode.
+const (
+	PrinterInterfacePrintDocumentMessageColorModeCOLOR      PrinterInterfacePrintDocumentMessageColorMode = "COLOR"
+	PrinterInterfacePrintDocumentMessageColorModeMONOCHROME PrinterInterfacePrintDocumentMessageColorMode = "MONOCHROME"
+)
+
+// Defines values for PrinterInterfacePrintDocumentMessageSides.
+const (
+	PrinterInterfacePrintDocumentMessageSidesONESIDED          PrinterInterfacePrintDocumentMessageSides = "ONE_SIDED"
+	PrinterInterfacePrintDocumentMessageSidesTWOSIDEDLONGEDGE  PrinterInterfacePrintDocumentMessageSides = "TWO_SIDED_LONG_EDGE"
+	PrinterInterfacePrintDocumentMessageSidesTWOSIDEDSHORTEDGE PrinterInterfacePrintDocumentMessageSides = "TWO_SIDED_SHORT_EDGE"
+)
+
+// Defines values for PrinterInterfacePrinterStateAttributeReasons.
+const (
+	PrinterInterfacePrinterStateAttributeReasonsCOVEROPEN         PrinterInterfacePrinterStateAttributeReasons = "COVER_OPEN"
+	PrinterInterfacePrinterStateAttributeReasonsMARKERSUPPLYEMPTY PrinterInterfacePrinterStateAttributeReasons = "MARKER_SUPPLY_EMPTY"
+	PrinterInterfacePrinterStateAttributeReasonsMARKERSUPPLYLOW   PrinterInterfacePrinterStateAttributeReasons = "MARKER_SUPPLY_LOW"
+	PrinterInterfacePrinterStateAttributeReasonsMARKERWASTEFULL   PrinterInterfacePrinterStateAttributeReasons = "MARKER_WASTE_FULL"
+	PrinterInterfacePrinterStateAttributeReasonsMEDIAEMPTY        PrinterInterfacePrinterStateAttributeReasons = "MEDIA_EMPTY"
+	PrinterInterfacePrinterStateAttributeReasonsMEDIAJAM          PrinterInterfacePrinterStateAttributeReasons = "MEDIA_JAM"
+	PrinterInterfacePrinterStateAttributeReasonsMEDIALOW          PrinterInterfacePrinterStateAttributeReasons = "MEDIA_LOW"
+	PrinterInterfacePrinterStateAttributeReasonsOFFLINE           PrinterInterfacePrinterStateAttributeReasons = "OFFLINE"
+	PrinterInterfacePrinterStateAttributeReasonsOTHER             PrinterInterfacePrinterStateAttributeReasons = "OTHER"
+	PrinterInterfacePrinterStateAttributeReasonsOUTPUTAREAFULL    PrinterInterfacePrinterStateAttributeReasons = "OUTPUT_AREA_FULL"
+	PrinterInterfacePrinterStateAttributeReasonsPAUSED            PrinterInterfacePrinterStateAttributeReasons = "PAUSED"
+)
+
+// Defines values for PrinterInterfacePrinterStateAttributeValue.
+const (
+	IDLE       PrinterInterfacePrinterStateAttributeValue = "IDLE"
+	PROCESSING PrinterInterfacePrinterStateAttributeValue = "PROCESSING"
+	STOPPED    PrinterInterfacePrinterStateAttributeValue = "STOPPED"
+)
+
+// Defines values for PrinterSupplyType.
+const (
+	PrinterSupplyTypeDRUM   PrinterSupplyType = "DRUM"
+	PrinterSupplyTypeINK    PrinterSupplyType = "INK"
+	PrinterSupplyTypeOTHER  PrinterSupplyType = "OTHER"
+	PrinterSupplyTypeRIBBON PrinterSupplyType = "RIBBON"
+	PrinterSupplyTypeTONER  PrinterSupplyType = "TONER"
+	PrinterSupplyTypeWASTE  PrinterSupplyType = "WASTE"
 )
 
 // Defines values for ProviderBatchAdmissionConstraintStatus.
@@ -1765,10 +1790,21 @@ const (
 	TRICKLE   RtcSessionInterfaceConfigurationIceMode = "TRICKLE"
 )
 
+// Defines values for RtcSessionInterfaceConfigurationOfferModes.
+const (
+	RtcSessionOfferModeCallerOffer   RtcSessionInterfaceConfigurationOfferModes = "CALLER_OFFER"
+	RtcSessionOfferModeEndpointOffer RtcSessionInterfaceConfigurationOfferModes = "ENDPOINT_OFFER"
+)
+
 // Defines values for RtcSessionInterfaceConfigurationSessionModes.
 const (
 	RtcSessionInterfaceConfigurationSessionModesSHARED     RtcSessionInterfaceConfigurationSessionModes = "SHARED"
 	RtcSessionInterfaceConfigurationSessionModesSINGLEPEER RtcSessionInterfaceConfigurationSessionModes = "SINGLE_PEER"
+)
+
+// Defines values for RtcSessionInterfaceInitiateSessionForAnswerMessageSessionMode.
+const (
+	RtcSessionForAnswerModeShared RtcSessionInterfaceInitiateSessionForAnswerMessageSessionMode = "SHARED"
 )
 
 // Defines values for RtcSessionInterfaceInitiateSessionWithOfferMessageSessionMode.
@@ -1794,6 +1830,35 @@ const (
 const (
 	RtcSessionSupportedStreamMediaKindAUDIO RtcSessionSupportedStreamMediaKind = "AUDIO"
 	RtcSessionSupportedStreamMediaKindVIDEO RtcSessionSupportedStreamMediaKind = "VIDEO"
+)
+
+// Defines values for RtcViewerInterfaceConfigurationIceMode.
+const (
+	RtcViewerIceModeFullOffer RtcViewerInterfaceConfigurationIceMode = "FULL_OFFER"
+)
+
+// Defines values for RtcViewerInterfaceConfigurationOfferModes.
+const (
+	RtcViewerOfferModeCallerOffer   RtcViewerInterfaceConfigurationOfferModes = "CALLER_OFFER"
+	RtcViewerOfferModeEndpointOffer RtcViewerInterfaceConfigurationOfferModes = "ENDPOINT_OFFER"
+)
+
+// Defines values for RtcViewerInterfaceViewingEndedMessageReason.
+const (
+	RtcViewerEndedConnectionLost   RtcViewerInterfaceViewingEndedMessageReason = "CONNECTION_LOST"
+	RtcViewerEndedMaxDuration      RtcViewerInterfaceViewingEndedMessageReason = "MAX_DURATION"
+	RtcViewerEndedNoAnswer         RtcViewerInterfaceViewingEndedMessageReason = "NO_ANSWER"
+	RtcViewerEndedReplaced         RtcViewerInterfaceViewingEndedMessageReason = "REPLACED"
+	RtcViewerEndedSessionEnded     RtcViewerInterfaceViewingEndedMessageReason = "SESSION_ENDED"
+	RtcViewerEndedStoppedByRequest RtcViewerInterfaceViewingEndedMessageReason = "STOPPED_BY_REQUEST"
+	RtcViewerEndedStoppedByUser    RtcViewerInterfaceViewingEndedMessageReason = "STOPPED_BY_USER"
+)
+
+// Defines values for RtcViewerInterfaceViewingStateAttributeState.
+const (
+	RtcViewerStateConnecting RtcViewerInterfaceViewingStateAttributeState = "CONNECTING"
+	RtcViewerStateIdle       RtcViewerInterfaceViewingStateAttributeState = "IDLE"
+	RtcViewerStatePlaying    RtcViewerInterfaceViewingStateAttributeState = "PLAYING"
 )
 
 // Defines values for SecurityAlertType.
@@ -2364,14 +2429,14 @@ const (
 
 // Defines values for WebsocketPluginAuthType.
 const (
-	WebsocketPluginAuthTypeApiKey           WebsocketPluginAuthType = "API_KEY"
-	WebsocketPluginAuthTypeApiKeyEndpoint   WebsocketPluginAuthType = "API_KEY_ENDPOINT"
-	WebsocketPluginAuthTypeCodeLink         WebsocketPluginAuthType = "CODE_LINK"
-	WebsocketPluginAuthTypeNone             WebsocketPluginAuthType = "NONE"
-	WebsocketPluginAuthTypeOauth2           WebsocketPluginAuthType = "OAUTH2"
-	WebsocketPluginAuthTypeQrCode           WebsocketPluginAuthType = "QR_CODE"
-	WebsocketPluginAuthTypeTwoFactor        WebsocketPluginAuthType = "TWO_FACTOR"
-	WebsocketPluginAuthTypeUsernamePassword WebsocketPluginAuthType = "USERNAME_PASSWORD"
+	ApiKey           WebsocketPluginAuthType = "API_KEY"
+	ApiKeyEndpoint   WebsocketPluginAuthType = "API_KEY_ENDPOINT"
+	CodeLink         WebsocketPluginAuthType = "CODE_LINK"
+	None             WebsocketPluginAuthType = "NONE"
+	Oauth2           WebsocketPluginAuthType = "OAUTH2"
+	QrCode           WebsocketPluginAuthType = "QR_CODE"
+	TwoFactor        WebsocketPluginAuthType = "TWO_FACTOR"
+	UsernamePassword WebsocketPluginAuthType = "USERNAME_PASSWORD"
 )
 
 // Defines values for WindowInterfaceLockStateAttributeValue.
@@ -2382,9 +2447,9 @@ const (
 
 // Defines values for WindowInterfaceWindowStateAttributeValue.
 const (
-	WindowInterfaceWindowStateAttributeValueCLOSED WindowInterfaceWindowStateAttributeValue = "CLOSED"
-	WindowInterfaceWindowStateAttributeValueOPEN   WindowInterfaceWindowStateAttributeValue = "OPEN"
-	WindowInterfaceWindowStateAttributeValueTILTED WindowInterfaceWindowStateAttributeValue = "TILTED"
+	CLOSED WindowInterfaceWindowStateAttributeValue = "CLOSED"
+	OPEN   WindowInterfaceWindowStateAttributeValue = "OPEN"
+	TILTED WindowInterfaceWindowStateAttributeValue = "TILTED"
 )
 
 // Defines values for ListAuthLinksParamsStatus.
@@ -2908,6 +2973,153 @@ type Artist struct {
 	Name string `json:"name"`
 }
 
+// AssistantSessionInterfaceConfiguration A device that runs a voice assistant on its own hardware, such as a smart display. It lets an agent start a conversation on it and follow its state.
+type AssistantSessionInterfaceConfiguration = map[string]interface{}
+
+// AssistantSessionInterfaceEndSessionMessage End a session at once, in any state. Ending a session that already ended succeeds. The device then sends session-ended with reason REMOTE.
+type AssistantSessionInterfaceEndSessionMessage struct {
+	SessionId string `json:"sessionId"`
+}
+
+// AssistantSessionInterfaceEndSessionMessageEnvelope The `end-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type AssistantSessionInterfaceEndSessionMessageEnvelope struct {
+	// Body End a session at once, in any state. Ending a session that already ended succeeds. The device then sends session-ended with reason REMOTE.
+	Body AssistantSessionInterfaceEndSessionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AssistantSessionInterfaceEndSessionMessageHeader `json:"header"`
+}
+
+// AssistantSessionInterfaceEndSessionMessageHeader Identifies this capability message.
+type AssistantSessionInterfaceEndSessionMessageHeader = MessageHeader
+
+// AssistantSessionInterfaceEndSessionResponseMessage The assistant's state after end-session, IDLE unless the microphone latch is set.
+type AssistantSessionInterfaceEndSessionResponseMessage struct {
+	State AssistantSessionInterfaceEndSessionResponseMessageState `json:"state"`
+}
+
+// AssistantSessionInterfaceEndSessionResponseMessageState defines model for AssistantSessionInterfaceEndSessionResponseMessage.State.
+type AssistantSessionInterfaceEndSessionResponseMessageState string
+
+// AssistantSessionInterfaceEndSessionResponseMessageEnvelope The `end-session-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AssistantSessionInterfaceEndSessionResponseMessageEnvelope struct {
+	// Body The assistant's state after end-session, IDLE unless the microphone latch is set.
+	Body AssistantSessionInterfaceEndSessionResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AssistantSessionInterfaceEndSessionResponseMessageHeader `json:"header"`
+}
+
+// AssistantSessionInterfaceEndSessionResponseMessageHeader Identifies this capability message.
+type AssistantSessionInterfaceEndSessionResponseMessageHeader = MessageHeader
+
+// AssistantSessionInterfaceOriginAttribute How the active session started. WAKE: someone in the room said the wake word or touched the device. REMOTE: an agent sent start-session. Not reported while no session is active.
+type AssistantSessionInterfaceOriginAttribute struct {
+	Value AssistantSessionInterfaceOriginAttributeValue `json:"value"`
+}
+
+// AssistantSessionInterfaceOriginAttributeValue defines model for AssistantSessionInterfaceOriginAttribute.Value.
+type AssistantSessionInterfaceOriginAttributeValue string
+
+// AssistantSessionInterfaceSessionEndedMessage A session ended; reason says why. COMPLETED means a listen:false session gave its reply, REMOTE means an agent sent end-session. Transcripts are never included.
+type AssistantSessionInterfaceSessionEndedMessage struct {
+	EndedAt   time.Time                                          `json:"endedAt"`
+	Origin    AssistantSessionInterfaceSessionEndedMessageOrigin `json:"origin"`
+	Reason    AssistantSessionInterfaceSessionEndedMessageReason `json:"reason"`
+	SessionId string                                             `json:"sessionId"`
+}
+
+// AssistantSessionInterfaceSessionEndedMessageOrigin defines model for AssistantSessionInterfaceSessionEndedMessage.Origin.
+type AssistantSessionInterfaceSessionEndedMessageOrigin string
+
+// AssistantSessionInterfaceSessionEndedMessageReason defines model for AssistantSessionInterfaceSessionEndedMessage.Reason.
+type AssistantSessionInterfaceSessionEndedMessageReason string
+
+// AssistantSessionInterfaceSessionEndedMessageEnvelope The `session-ended` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AssistantSessionInterfaceSessionEndedMessageEnvelope struct {
+	// Body A session ended; reason says why. COMPLETED means a listen:false session gave its reply, REMOTE means an agent sent end-session. Transcripts are never included.
+	Body AssistantSessionInterfaceSessionEndedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AssistantSessionInterfaceSessionEndedMessageHeader `json:"header"`
+}
+
+// AssistantSessionInterfaceSessionEndedMessageHeader Identifies this capability message.
+type AssistantSessionInterfaceSessionEndedMessageHeader = MessageHeader
+
+// AssistantSessionInterfaceSessionIdAttribute The id of the active session. Not reported while no session is active.
+type AssistantSessionInterfaceSessionIdAttribute struct {
+	Value string `json:"value"`
+}
+
+// AssistantSessionInterfaceStartSessionMessage Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.
+type AssistantSessionInterfaceStartSessionMessage struct {
+	// InitialText The user's first turn, answered as if spoken in the room.
+	InitialText *string `json:"initialText,omitempty"`
+
+	// Listen Whether the session keeps listening for follow-up turns. false ends the session after the first reply, with reason COMPLETED.
+	Listen *bool `json:"listen,omitempty"`
+
+	// Reason Why the agent starts the session, for the device's audit log. It is never spoken.
+	Reason string `json:"reason"`
+}
+
+// AssistantSessionInterfaceStartSessionMessageEnvelope The `start-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type AssistantSessionInterfaceStartSessionMessageEnvelope struct {
+	// Body Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.
+	Body AssistantSessionInterfaceStartSessionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AssistantSessionInterfaceStartSessionMessageHeader `json:"header"`
+}
+
+// AssistantSessionInterfaceStartSessionMessageHeader Identifies this capability message.
+type AssistantSessionInterfaceStartSessionMessageHeader = MessageHeader
+
+// AssistantSessionInterfaceStartSessionResponseMessage The session that start-session started and the state it is in.
+type AssistantSessionInterfaceStartSessionResponseMessage struct {
+	SessionId string                                                    `json:"sessionId"`
+	State     AssistantSessionInterfaceStartSessionResponseMessageState `json:"state"`
+}
+
+// AssistantSessionInterfaceStartSessionResponseMessageState defines model for AssistantSessionInterfaceStartSessionResponseMessage.State.
+type AssistantSessionInterfaceStartSessionResponseMessageState string
+
+// AssistantSessionInterfaceStartSessionResponseMessageEnvelope The `start-session-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AssistantSessionInterfaceStartSessionResponseMessageEnvelope struct {
+	// Body The session that start-session started and the state it is in.
+	Body AssistantSessionInterfaceStartSessionResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AssistantSessionInterfaceStartSessionResponseMessageHeader `json:"header"`
+}
+
+// AssistantSessionInterfaceStartSessionResponseMessageHeader Identifies this capability message.
+type AssistantSessionInterfaceStartSessionResponseMessageHeader = MessageHeader
+
+// AssistantSessionInterfaceStateAttribute What the device's assistant is doing. MUTED means the microphone privacy latch is set; it outranks every other state and no session can start.
+type AssistantSessionInterfaceStateAttribute struct {
+	Value AssistantSessionInterfaceStateAttributeValue `json:"value"`
+}
+
+// AssistantSessionInterfaceStateAttributeValue defines model for AssistantSessionInterfaceStateAttribute.Value.
+type AssistantSessionInterfaceStateAttributeValue string
+
 // AttributeAutoUpdateFrequency Declared frequency at which the serving route automatically updates this attribute.
 type AttributeAutoUpdateFrequency string
 
@@ -3024,7 +3236,7 @@ type AudioInputLimits struct {
 	MinSeconds *float32 `json:"minSeconds,omitempty"`
 }
 
-// AudioUriSourceType Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is continuous live audio and requires explicit route support. Neither value resolves a catalog provider identity.
+// AudioUriSourceType Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is continuous live audio and needs explicit route support.
 type AudioUriSourceType string
 
 // AuthLink defines model for AuthLink.
@@ -3082,7 +3294,7 @@ type AuthLinkClientCredentialSummary struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
-// AuthLinkCredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED or AUTHORIZATION_CREDENTIAL_INVALID for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
+// AuthLinkCredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
 type AuthLinkCredentialRejection struct {
 	// FirstSeenAt When the host first saw the rejection.
 	FirstSeenAt time.Time `json:"firstSeenAt"`
@@ -3090,11 +3302,11 @@ type AuthLinkCredentialRejection struct {
 	// Message The plugin's own message for the rejection, for example "The Roborock authorization was rejected; relink the account".
 	Message string `json:"message"`
 
-	// Type The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential.
+	// Type The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential. AUTHORIZATION_ACCESS_REVOKED: the provider still accepts the sign-in but no longer grants this connection access to the account's resources (for example, a Sonos account that shares no household with Port OS); the person grants access again in the provider's app, then relinks.
 	Type AuthLinkCredentialRejectionType `json:"type"`
 }
 
-// AuthLinkCredentialRejectionType The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential.
+// AuthLinkCredentialRejectionType The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential. AUTHORIZATION_ACCESS_REVOKED: the provider still accepts the sign-in but no longer grants this connection access to the account's resources (for example, a Sonos account that shares no household with Port OS); the person grants access again in the provider's app, then relinks.
 type AuthLinkCredentialRejectionType string
 
 // AuthLinkCredentials Write-only credential input. Supply exactly one credential kind; omitted material is retained on replacement.
@@ -3132,7 +3344,7 @@ type AuthLinkProviderConfiguration struct {
 
 // AuthLinkReadiness Whether an auth link has everything its authorization variant requires.
 type AuthLinkReadiness struct {
-	// CredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED or AUTHORIZATION_CREDENTIAL_INVALID for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
+	// CredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
 	CredentialRejection *AuthLinkCredentialRejection `json:"credentialRejection,omitempty"`
 
 	// MissingConfiguration Names of required provider configuration fields that are not set.
@@ -3141,7 +3353,7 @@ type AuthLinkReadiness struct {
 	// MissingSecretRoles Secret roles the variant requires that the link does not have.
 	MissingSecretRoles []AuthLinkSecretRole `json:"missingSecretRoles"`
 
-	// RepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED or AUTHORIZATION_CREDENTIAL_INVALID on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
+	// RepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
 	RepairReason *AuthLinkRepairReason  `json:"repairReason,omitempty"`
 	State        AuthLinkReadinessState `json:"state"`
 }
@@ -3149,7 +3361,7 @@ type AuthLinkReadiness struct {
 // AuthLinkReadinessState defines model for AuthLinkReadiness.State.
 type AuthLinkReadinessState string
 
-// AuthLinkRepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED or AUTHORIZATION_CREDENTIAL_INVALID on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
+// AuthLinkRepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
 type AuthLinkRepairReason string
 
 // AuthLinkSecret defines model for AuthLinkSecret.
@@ -3181,7 +3393,7 @@ type AuthorizationInterfaceAuthorizationEstablishedMessage struct {
 	// PluginAccessToken The access token of the authorization link representing the principal as understood by the plugin
 	PluginAccessToken *string `json:"pluginAccessToken,omitempty"`
 
-	// PortosAccessToken The access token of the authorization link representing the principala as understood by port OS
+	// PortosAccessToken The access token of the authorization link representing the principal as understood by Port OS
 	PortosAccessToken string `json:"portosAccessToken"`
 }
 
@@ -3284,7 +3496,7 @@ type AuthorizationRequirementsInterfaceAuthorizationStatusMessageEnvelope struct
 // AuthorizationRequirementsInterfaceAuthorizationStatusMessageHeader Identifies this capability message.
 type AuthorizationRequirementsInterfaceAuthorizationStatusMessageHeader = MessageHeader
 
-// AuthorizationRequirementsInterfaceConfiguration Configure saved encrypted endpoint authorization once in endpoint settings. Use this before camera snapshots or video when a pattern is missing. Agents use saved values automatically; never ask for a PIN in chat.
+// AuthorizationRequirementsInterfaceConfiguration Saved encrypted endpoint authorization, set once in endpoint settings and used automatically by agents. Never ask for a PIN or pattern in chat.
 type AuthorizationRequirementsInterfaceConfiguration struct {
 	Requirements []EndpointAuthorizationRequirement `json:"requirements"`
 }
@@ -3329,7 +3541,7 @@ type AuthorizationRequirementsInterfaceRemoveAuthorizationMessageEnvelope struct
 // AuthorizationRequirementsInterfaceRemoveAuthorizationMessageHeader Identifies this capability message.
 type AuthorizationRequirementsInterfaceRemoveAuthorizationMessageHeader = MessageHeader
 
-// AuthorizationRequirementsInterfaceSetAuthorizationMessage Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Roborock patterns use positions 1–9 in drawing order. Never include this message or its value in public history or diagnostics.
+// AuthorizationRequirementsInterfaceSetAuthorizationMessage Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Never include the value in chat, RTC payloads, history or diagnostics.
 type AuthorizationRequirementsInterfaceSetAuthorizationMessage struct {
 	RequirementId string  `json:"requirementId"`
 	Value         *string `json:"value,omitempty"`
@@ -3337,7 +3549,7 @@ type AuthorizationRequirementsInterfaceSetAuthorizationMessage struct {
 
 // AuthorizationRequirementsInterfaceSetAuthorizationMessageEnvelope The `set-authorization` message (version 1.0) of the `port1/systems/zero/capability-interfaces/authorization-requirements` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type AuthorizationRequirementsInterfaceSetAuthorizationMessageEnvelope struct {
-	// Body Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Roborock patterns use positions 1–9 in drawing order. Never include this message or its value in public history or diagnostics.
+	// Body Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Never include the value in chat, RTC payloads, history or diagnostics.
 	Body AuthorizationRequirementsInterfaceSetAuthorizationMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3553,7 +3765,7 @@ type BatteryInterfaceBatteryAttributeHealth string
 // BatteryInterfaceConfiguration Battery level and health reported by a connected device.
 type BatteryInterfaceConfiguration = map[string]interface{}
 
-// BinaryResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+// BinaryResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 type BinaryResponseFormat string
 
 // BrandingInformation Content provider branding information
@@ -3618,17 +3830,83 @@ type BrightnessInterfaceSetBrightnessMessageEnvelope struct {
 // BrightnessInterfaceSetBrightnessMessageHeader Identifies this capability message.
 type BrightnessInterfaceSetBrightnessMessageHeader = MessageHeader
 
+// Calendar A calendar available from a calendar provider.
+type Calendar struct {
+	CalendarId string `json:"calendarId"`
+	Title      string `json:"title"`
+}
+
 // CalendarEvent A calendar event
 type CalendarEvent struct {
 	AllDay      *bool   `json:"allDay,omitempty"`
+	CalendarId  *string `json:"calendarId,omitempty"`
 	Description *string `json:"description,omitempty"`
-	EventId     string  `json:"eventId"`
-	Location    *string `json:"location,omitempty"`
-	Title       *string `json:"title,omitempty"`
+
+	// EndDate Exclusive local end date of an all-day event.
+	EndDate  *openapi_types.Date `json:"endDate,omitempty"`
+	EndTime  *time.Time          `json:"endTime,omitempty"`
+	EventId  string              `json:"eventId"`
+	Location *string             `json:"location,omitempty"`
+
+	// StartDate Local start date of an all-day event.
+	StartDate *openapi_types.Date `json:"startDate,omitempty"`
+	StartTime *time.Time          `json:"startTime,omitempty"`
+	TimeZone  *string             `json:"timeZone,omitempty"`
+	Title     *string             `json:"title,omitempty"`
 }
 
+// CalendarProviderInterfaceListCalendarsMessage List available calendars.
+type CalendarProviderInterfaceListCalendarsMessage = map[string]interface{}
+
+// CalendarProviderInterfaceListCalendarsMessageEnvelope The `list-calendars` message (version 1.0) of the `port1/systems/zero/capability-interfaces/calendar-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type CalendarProviderInterfaceListCalendarsMessageEnvelope struct {
+	// Body List available calendars.
+	Body CalendarProviderInterfaceListCalendarsMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header CalendarProviderInterfaceListCalendarsMessageHeader `json:"header"`
+}
+
+// CalendarProviderInterfaceListCalendarsMessageHeader Identifies this capability message.
+type CalendarProviderInterfaceListCalendarsMessageHeader = MessageHeader
+
+// CalendarProviderInterfaceListCalendarsResponseMessage Available calendars.
+type CalendarProviderInterfaceListCalendarsResponseMessage struct {
+	Calendars []Calendar `json:"calendars"`
+}
+
+// CalendarProviderInterfaceListCalendarsResponseMessageEnvelope The `list-calendars-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/calendar-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type CalendarProviderInterfaceListCalendarsResponseMessageEnvelope struct {
+	// Body Available calendars.
+	Body CalendarProviderInterfaceListCalendarsResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header CalendarProviderInterfaceListCalendarsResponseMessageHeader `json:"header"`
+}
+
+// CalendarProviderInterfaceListCalendarsResponseMessageHeader Identifies this capability message.
+type CalendarProviderInterfaceListCalendarsResponseMessageHeader = MessageHeader
+
 // CalendarProviderInterfaceListEventsMessage Request to list events from a calendar provider
-type CalendarProviderInterfaceListEventsMessage = map[string]interface{}
+type CalendarProviderInterfaceListEventsMessage struct {
+	// CalendarId Calendar identifier returned by list-calendars.
+	CalendarId *string `json:"calendarId,omitempty"`
+
+	// EndDate Last local calendar date to include.
+	EndDate *openapi_types.Date `json:"endDate,omitempty"`
+
+	// StartDate First local calendar date to include. Supply both dates together.
+	StartDate *openapi_types.Date `json:"startDate,omitempty"`
+
+	// TimeZone IANA time zone used to interpret the date range.
+	TimeZone *string `json:"timeZone,omitempty"`
+}
 
 // CalendarProviderInterfaceListEventsMessageEnvelope The `list-events` message (version 1.0) of the `port1/systems/zero/capability-interfaces/calendar-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type CalendarProviderInterfaceListEventsMessageEnvelope struct {
@@ -3743,7 +4021,7 @@ type CameraInterfaceMotionDetectionEnabledAttribute struct {
 	Value bool `json:"value"`
 }
 
-// CameraInterfaceMovePtzMessage Start turning the camera left, right, up or down in an active camera session and keep it turning until stop-ptz, another move-ptz on the same axis, a step-ptz on that axis, or the end of the camera's range. With seconds the provider stops the camera after that time and answers once it has stopped. Without seconds the provider answers as soon as the camera turns, and stops it once it has had time to reach the end of its range. A pan move and a tilt move can run at the same time. The provider answers with a ptz-position message estimated from how long and how fast the camera turned. The session must belong to the same authorized caller and endpoint.
+// CameraInterfaceMovePtzMessage Start turning the camera left, right, up or down in an active camera session. It turns until stopped or at the end of its range, or after seconds when given. Answers with a ptz-position message.
 type CameraInterfaceMovePtzMessage struct {
 	Direction CameraInterfaceMovePtzMessageDirection `json:"direction"`
 
@@ -3762,7 +4040,7 @@ type CameraInterfaceMovePtzMessageDirection string
 
 // CameraInterfaceMovePtzMessageEnvelope The `move-ptz` message (version 1.0) of the `port1/systems/zero/capability-interfaces/camera` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type CameraInterfaceMovePtzMessageEnvelope struct {
-	// Body Start turning the camera left, right, up or down in an active camera session and keep it turning until stop-ptz, another move-ptz on the same axis, a step-ptz on that axis, or the end of the camera's range. With seconds the provider stops the camera after that time and answers once it has stopped. Without seconds the provider answers as soon as the camera turns, and stops it once it has had time to reach the end of its range. A pan move and a tilt move can run at the same time. The provider answers with a ptz-position message estimated from how long and how fast the camera turned. The session must belong to the same authorized caller and endpoint.
+	// Body Start turning the camera left, right, up or down in an active camera session. It turns until stopped or at the end of its range, or after seconds when given. Answers with a ptz-position message.
 	Body CameraInterfaceMovePtzMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3775,7 +4053,7 @@ type CameraInterfaceMovePtzMessageEnvelope struct {
 // CameraInterfaceMovePtzMessageHeader Identifies this capability message.
 type CameraInterfaceMovePtzMessageHeader = MessageHeader
 
-// CameraInterfacePtzPositionMessage Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps the provider has sent and how long and how fast the camera has turned in this camera session. Pan counts degrees to the right of panReference and tilt counts degrees up from tiltReference. A reference is the end of the range once the camera has been turned to that end in this session, and the session start before that.
+// CameraInterfacePtzPositionMessage Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps sent and the time and speed turned in this camera session.
 type CameraInterfacePtzPositionMessage struct {
 	// MovedDegrees How far this request turned the camera, in degrees, after stopping at the end of the range. It is 0 for a move-ptz without seconds, which answers as soon as the camera starts turning.
 	MovedDegrees float32 `json:"movedDegrees"`
@@ -3813,7 +4091,7 @@ type CameraInterfacePtzPositionMessageTiltReference string
 
 // CameraInterfacePtzPositionMessageEnvelope The `ptz-position` message (version 1.0) of the `port1/systems/zero/capability-interfaces/camera` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type CameraInterfacePtzPositionMessageEnvelope struct {
-	// Body Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps the provider has sent and how long and how fast the camera has turned in this camera session. Pan counts degrees to the right of panReference and tilt counts degrees up from tiltReference. A reference is the end of the range once the camera has been turned to that end in this session, and the session start before that.
+	// Body Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps sent and the time and speed turned in this camera session.
 	Body CameraInterfacePtzPositionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3874,7 +4152,7 @@ type CameraInterfaceStartStreamingMessageEnvelope struct {
 // CameraInterfaceStartStreamingMessageHeader Identifies this capability message.
 type CameraInterfaceStartStreamingMessageHeader = MessageHeader
 
-// CameraInterfaceStepPtzMessage Turn the camera left, right, up or down in an active camera session, by one provider-defined step or by about the given number of degrees. The provider rounds degrees to whole steps and stops at the end of the camera's range, so 360 turns the camera to that end. The provider answers with a ptz-position message saying where the camera now points. A step-ptz first stops a move-ptz turn on the same axis. This does not select an absolute position or provide zoom. The session must belong to the same authorized caller and endpoint.
+// CameraInterfaceStepPtzMessage Turn the camera left, right, up or down in an active camera session by one step or about the given degrees. Answers with a ptz-position message. It does not select an absolute position or zoom.
 type CameraInterfaceStepPtzMessage struct {
 	// Degrees About how far to turn, in degrees. Without it the camera turns one step. 360 turns the camera to the end of its range in that direction.
 	Degrees   *float32                               `json:"degrees,omitempty"`
@@ -3889,7 +4167,7 @@ type CameraInterfaceStepPtzMessageDirection string
 
 // CameraInterfaceStepPtzMessageEnvelope The `step-ptz` message (version 1.0) of the `port1/systems/zero/capability-interfaces/camera` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type CameraInterfaceStepPtzMessageEnvelope struct {
-	// Body Turn the camera left, right, up or down in an active camera session, by one provider-defined step or by about the given number of degrees. The provider rounds degrees to whole steps and stops at the end of the camera's range, so 360 turns the camera to that end. The provider answers with a ptz-position message saying where the camera now points. A step-ptz first stops a move-ptz turn on the same axis. This does not select an absolute position or provide zoom. The session must belong to the same authorized caller and endpoint.
+	// Body Turn the camera left, right, up or down in an active camera session by one step or about the given degrees. Answers with a ptz-position message. It does not select an absolute position or zoom.
 	Body CameraInterfaceStepPtzMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3902,7 +4180,7 @@ type CameraInterfaceStepPtzMessageEnvelope struct {
 // CameraInterfaceStepPtzMessageHeader Identifies this capability message.
 type CameraInterfaceStepPtzMessageHeader = MessageHeader
 
-// CameraInterfaceStopPtzMessage Stop a turn that move-ptz started in an active camera session. Stopping an axis that is not turning changes nothing. The provider answers with a ptz-position message saying where the camera stopped. The session must belong to the same authorized caller and endpoint.
+// CameraInterfaceStopPtzMessage Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position message saying where the camera stopped.
 type CameraInterfaceStopPtzMessage struct {
 	// Axis The axis to stop. Without it both axes stop.
 	Axis *CameraInterfaceStopPtzMessageAxis `json:"axis,omitempty"`
@@ -3916,7 +4194,7 @@ type CameraInterfaceStopPtzMessageAxis string
 
 // CameraInterfaceStopPtzMessageEnvelope The `stop-ptz` message (version 1.0) of the `port1/systems/zero/capability-interfaces/camera` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type CameraInterfaceStopPtzMessageEnvelope struct {
-	// Body Stop a turn that move-ptz started in an active camera session. Stopping an axis that is not turning changes nothing. The provider answers with a ptz-position message saying where the camera stopped. The session must belong to the same authorized caller and endpoint.
+	// Body Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position message saying where the camera stopped.
 	Body CameraInterfaceStopPtzMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4066,7 +4344,7 @@ type CleaningMode string
 
 // CleaningModeInterfaceCleaningModeAttribute Current cleaning type. CUSTOM when the robot uses a native mode with no equivalent value.
 type CleaningModeInterfaceCleaningModeAttribute struct {
-	// Value What a cleaning robot does: vacuum only, mop only, or vacuum and mop together. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
+	// Value What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.
 	Value CleaningType `json:"value"`
 }
 
@@ -4082,9 +4360,9 @@ type CleaningModeInterfaceConfiguration struct {
 	SupportedWaterFlows *[]WaterFlow `json:"supportedWaterFlows,omitempty"`
 }
 
-// CleaningModeInterfaceSetCleaningModeMessage Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep the current non-off value. Values outside the configured supported lists are rejected with 422 before dispatch.
+// CleaningModeInterfaceSetCleaningModeMessage Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep their current non-off value.
 type CleaningModeInterfaceSetCleaningModeMessage struct {
-	// Mode What a cleaning robot does: vacuum only, mop only, or vacuum and mop together. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
+	// Mode What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.
 	Mode CleaningType `json:"mode"`
 
 	// SuctionLevel Vacuum suction level, ordered from off to strongest. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
@@ -4096,7 +4374,7 @@ type CleaningModeInterfaceSetCleaningModeMessage struct {
 
 // CleaningModeInterfaceSetCleaningModeMessageEnvelope The `set-cleaning-mode` message (version 1.0) of the `port1/systems/zero/capability-interfaces/cleaning-mode` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type CleaningModeInterfaceSetCleaningModeMessageEnvelope struct {
-	// Body Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep the current non-off value. Values outside the configured supported lists are rejected with 422 before dispatch.
+	// Body Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep their current non-off value.
 	Body CleaningModeInterfaceSetCleaningModeMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4121,7 +4399,7 @@ type CleaningModeInterfaceWaterFlowAttribute struct {
 	Value WaterFlow `json:"value"`
 }
 
-// CleaningType What a cleaning robot does: vacuum only, mop only, or vacuum and mop together. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
+// CleaningType What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.
 type CleaningType string
 
 // ClientIdentity Identifies a plugin client by its type and unique identifier.
@@ -4205,15 +4483,14 @@ type ColorTemperatureInterfaceIncreaseColorTemperatureMessageEnvelope struct {
 // ColorTemperatureInterfaceIncreaseColorTemperatureMessageHeader Identifies this capability message.
 type ColorTemperatureInterfaceIncreaseColorTemperatureMessageHeader = MessageHeader
 
-// ColorTemperatureInterfaceRelativeColorTemperatureAttribute Observed white-temperature setting relative to the device's physical range. Zero is the warmest setting and 100 is the coolest. This does not establish an absolute Kelvin value or prove the white preset is currently emitting light.
+// ColorTemperatureInterfaceRelativeColorTemperatureAttribute White-temperature setting relative to the device's physical range, from 0 (warmest) to 100 (coolest). It is not an absolute Kelvin value.
 type ColorTemperatureInterfaceRelativeColorTemperatureAttribute struct {
 	Value float32 `json:"value"`
 }
 
 // ColorTemperatureInterfaceSetColorTemperatureMessage Set the color temperature of the light, in degrees Kelvin.
 type ColorTemperatureInterfaceSetColorTemperatureMessage struct {
-	// ColorTemperatureInKelvin The colorTemperatureInKelvin property represents the color temperature in degrees Kelvin of an endpoint, and is used by endpoints that support tunable white light. Valid values range from 1,000 to 10,000 absolute Kelvin.
-	// The color values roughly map to:  - warm white: 2000 - soft white: 2500 - white: 4000 - daylight white: 5500 - cool white: 7000
+	// ColorTemperatureInKelvin Color temperature in absolute degrees Kelvin, from 1,000 to 10,000, for lights that support tunable white.
 	ColorTemperatureInKelvin int `json:"colorTemperatureInKelvin"`
 }
 
@@ -4305,7 +4582,7 @@ type Contact struct {
 // ContactSensorInterfaceConfiguration defines model for ContactSensorInterfaceConfiguration.
 type ContactSensorInterfaceConfiguration = map[string]interface{}
 
-// ContactSensorInterfaceDetectionStateAttribute Whether the contact sensor detects an opening. DETECTED means the sensor reports open (contact broken, for example an open door, window or garage door). NOT_DETECTED means it reports closed (contact made). This follows Alexa.ContactSensor and the SmartThings and Tuya mappings.
+// ContactSensorInterfaceDetectionStateAttribute Whether the contact sensor detects an opening. DETECTED means open (contact broken, such as an open door or window); NOT_DETECTED means closed.
 type ContactSensorInterfaceDetectionStateAttribute struct {
 	Value ContactSensorInterfaceDetectionStateAttributeValue `json:"value"`
 }
@@ -4431,7 +4708,7 @@ type ContentSearchParameterType string
 // ControlRouteGroupsProviderConfiguration Configuration for native provider group management; no additional configuration is required.
 type ControlRouteGroupsProviderConfiguration = map[string]interface{}
 
-// ControlRouteGroupsProviderInterfaceCreateGroupMessage Create a provider group using the plugin's declared default group profile. Reply with control-route-groups-provider/group-routes-changed after reading back every affected group route from the provider. The reply includes any source groups whose membership also changed.
+// ControlRouteGroupsProviderInterfaceCreateGroupMessage Create a provider group using the plugin's default group profile. Reply with group-routes-changed after reading back every affected group route.
 type ControlRouteGroupsProviderInterfaceCreateGroupMessage struct {
 	// MemberPluginRouteIds Provider-native member route IDs within the authenticated provider account. An explicit empty array requests an empty group when the provider supports it.
 	MemberPluginRouteIds []string `json:"memberPluginRouteIds"`
@@ -4442,7 +4719,7 @@ type ControlRouteGroupsProviderInterfaceCreateGroupMessage struct {
 
 // ControlRouteGroupsProviderInterfaceCreateGroupMessageEnvelope The `create-group` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-route-groups-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type ControlRouteGroupsProviderInterfaceCreateGroupMessageEnvelope struct {
-	// Body Create a provider group using the plugin's declared default group profile. Reply with control-route-groups-provider/group-routes-changed after reading back every affected group route from the provider. The reply includes any source groups whose membership also changed.
+	// Body Create a provider group using the plugin's default group profile. Reply with group-routes-changed after reading back every affected group route.
 	Body ControlRouteGroupsProviderInterfaceCreateGroupMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4455,7 +4732,7 @@ type ControlRouteGroupsProviderInterfaceCreateGroupMessageEnvelope struct {
 // ControlRouteGroupsProviderInterfaceCreateGroupMessageHeader Identifies this capability message.
 type ControlRouteGroupsProviderInterfaceCreateGroupMessageHeader = MessageHeader
 
-// ControlRouteGroupsProviderInterfaceDeleteGroupMessage Delete a provider group. Reply with control-route-groups-provider/group-routes-changed after reading back the affected routes. A group already absent at the provider is reported in retiredPluginRouteIds and succeeds without recreating it.
+// ControlRouteGroupsProviderInterfaceDeleteGroupMessage Delete a provider group. Reply with group-routes-changed after reading back the affected routes; a group already absent counts as success.
 type ControlRouteGroupsProviderInterfaceDeleteGroupMessage struct {
 	// GroupRouteId Provider-native pluginRouteId of the group within the authenticated provider account, as reported in discovery. This is not a Port OS group-route ID.
 	GroupRouteId string `json:"groupRouteId"`
@@ -4463,7 +4740,7 @@ type ControlRouteGroupsProviderInterfaceDeleteGroupMessage struct {
 
 // ControlRouteGroupsProviderInterfaceDeleteGroupMessageEnvelope The `delete-group` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-route-groups-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type ControlRouteGroupsProviderInterfaceDeleteGroupMessageEnvelope struct {
-	// Body Delete a provider group. Reply with control-route-groups-provider/group-routes-changed after reading back the affected routes. A group already absent at the provider is reported in retiredPluginRouteIds and succeeds without recreating it.
+	// Body Delete a provider group. Reply with group-routes-changed after reading back the affected routes; a group already absent counts as success.
 	Body ControlRouteGroupsProviderInterfaceDeleteGroupMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4476,7 +4753,7 @@ type ControlRouteGroupsProviderInterfaceDeleteGroupMessageEnvelope struct {
 // ControlRouteGroupsProviderInterfaceDeleteGroupMessageHeader Identifies this capability message.
 type ControlRouteGroupsProviderInterfaceDeleteGroupMessageHeader = MessageHeader
 
-// ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage Confirmed provider state after a group create, delete, membership change or rename. Both arrays are explicit read-back data from the provider, scoped to the authenticated publisher's provider account. Include the full current state of every affected surviving group route, including source groups changed by exclusive membership. Report retired routes only in retiredPluginRouteIds. Unrelated group routes are unchanged; this is not a complete account listing.
+// ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage Provider read-back after a group create, delete, membership change or rename: the full state of every affected surviving group route, and the retired route IDs.
 type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage struct {
 	// GroupRoutes Full current provider state of every affected surviving group route.
 	GroupRoutes []GroupRoute `json:"groupRoutes"`
@@ -4487,7 +4764,7 @@ type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage struct {
 
 // ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageEnvelope The `group-routes-changed` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-route-groups-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageEnvelope struct {
-	// Body Confirmed provider state after a group create, delete, membership change or rename. Both arrays are explicit read-back data from the provider, scoped to the authenticated publisher's provider account. Include the full current state of every affected surviving group route, including source groups changed by exclusive membership. Report retired routes only in retiredPluginRouteIds. Unrelated group routes are unchanged; this is not a complete account listing.
+	// Body Provider read-back after a group create, delete, membership change or rename: the full state of every affected surviving group route, and the retired route IDs.
 	Body ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4500,7 +4777,7 @@ type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageEnvelope struct
 // ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageHeader Identifies this capability message.
 type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageHeader = MessageHeader
 
-// ControlRouteItem A control route item with associated plugin route and attributes. The optional error says why the route's attributes could not all be read now, as the plugin dispatch error a command would fail with. The report is still a partial report: attributes it carries are values, and every requested attribute it omits is answered with this error instead of PROVIDER_NO_STATE. Use it when the provider rejects the account credentials (type AUTHORIZATION_CREDENTIAL_EXPIRED) so an agent is told to relink the account. A failure that says nothing about the device itself must not be reported as reachability UNREACHABLE.
+// ControlRouteItem A control route item with its plugin route and attributes. The optional error says why not all attributes could be read, and answers every requested attribute the report omits.
 type ControlRouteItem struct {
 	AssociatedPluginRouteId string            `json:"associatedPluginRouteId"`
 	Attributes              []AttributeSchema `json:"attributes"`
@@ -4508,7 +4785,7 @@ type ControlRouteItem struct {
 	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
 	Error *PluginDispatchError `json:"error,omitempty"`
 
-	// UnavailableAttributes Exact attributes freshly found unavailable by a successful correlated native-group report-attributes read. Presence, including an empty list, is unsupported for endpoint, capability-query, proactive or uncorrelated reports. These identities carry no value or sample time; omission is not an unavailable acknowledgement. Upgrade consuming hosts before providers emit this field.
+	// UnavailableAttributes Attributes freshly found unavailable by a correlated native-group report-attributes read. Unsupported for other report kinds.
 	UnavailableAttributes *[]AttributeSelection `json:"unavailableAttributes,omitempty"`
 }
 
@@ -4519,12 +4796,12 @@ type ControlRouteReportItem struct {
 	Cookies                 *map[string]interface{} `json:"cookies,omitempty"`
 }
 
-// ControlRoutesProviderInterfaceAcknowledgedMessage Response to acknowledge a message was dispatched, it confirms that a message was dispatched, but not necessarily that it did anything.  Consider this to happen on any infrared based device (TV remotes), where no ack is feasible.
+// ControlRoutesProviderInterfaceAcknowledgedMessage Response acknowledging that a message was dispatched, not necessarily that it did anything (for example on infrared devices, where no ack is feasible).
 type ControlRoutesProviderInterfaceAcknowledgedMessage = map[string]interface{}
 
 // ControlRoutesProviderInterfaceAcknowledgedMessageEnvelope The `acknowledged` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-routes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type ControlRoutesProviderInterfaceAcknowledgedMessageEnvelope struct {
-	// Body Response to acknowledge a message was dispatched, it confirms that a message was dispatched, but not necessarily that it did anything.  Consider this to happen on any infrared based device (TV remotes), where no ack is feasible.
+	// Body Response acknowledging that a message was dispatched, not necessarily that it did anything (for example on infrared devices, where no ack is feasible).
 	Body ControlRoutesProviderInterfaceAcknowledgedMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4577,7 +4854,7 @@ type ControlRoutesProviderInterfaceBatchDispatchResultsMessageEnvelope struct {
 // ControlRoutesProviderInterfaceBatchDispatchResultsMessageHeader Identifies this capability message.
 type ControlRoutesProviderInterfaceBatchDispatchResultsMessageHeader = MessageHeader
 
-// ControlRoutesProviderInterfaceBatchMessageDispatchMessage Request to dispatch a batch of messages to a control route sent from port OS to the control routes provider
+// ControlRoutesProviderInterfaceBatchMessageDispatchMessage Request to dispatch a batch of messages to a control route sent from Port OS to the control routes provider
 type ControlRoutesProviderInterfaceBatchMessageDispatchMessage struct {
 	// Items Item IDs must be unique within this invocation. Only explicitly declared provider batch runtimes accept this message.
 	Items []BatchMessageItem `json:"items"`
@@ -4585,7 +4862,7 @@ type ControlRoutesProviderInterfaceBatchMessageDispatchMessage struct {
 
 // ControlRoutesProviderInterfaceBatchMessageDispatchMessageEnvelope The `batch-message-dispatch` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-routes-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type ControlRoutesProviderInterfaceBatchMessageDispatchMessageEnvelope struct {
-	// Body Request to dispatch a batch of messages to a control route sent from port OS to the control routes provider
+	// Body Request to dispatch a batch of messages to a control route sent from Port OS to the control routes provider
 	Body ControlRoutesProviderInterfaceBatchMessageDispatchMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4618,7 +4895,7 @@ type ControlRoutesProviderInterfaceDeferredResponseMessageEnvelope struct {
 // ControlRoutesProviderInterfaceDeferredResponseMessageHeader Identifies this capability message.
 type ControlRoutesProviderInterfaceDeferredResponseMessageHeader = MessageHeader
 
-// ControlRoutesProviderInterfaceErrorDispatchMessage Response to acknowledge a message was dispatched, it confirms that a message was dispatched, and that the result was not successful.
+// ControlRoutesProviderInterfaceErrorDispatchMessage Response acknowledging that a message was dispatched. It confirms that the message was dispatched and that the result was not successful.
 type ControlRoutesProviderInterfaceErrorDispatchMessage struct {
 	// Error An error from a dispatch operation
 	Error *DispatchError `json:"error,omitempty"`
@@ -4626,7 +4903,7 @@ type ControlRoutesProviderInterfaceErrorDispatchMessage struct {
 
 // ControlRoutesProviderInterfaceErrorDispatchMessageEnvelope The `error-dispatch` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-routes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type ControlRoutesProviderInterfaceErrorDispatchMessageEnvelope struct {
-	// Body Response to acknowledge a message was dispatched, it confirms that a message was dispatched, and that the result was not successful.
+	// Body Response acknowledging that a message was dispatched. It confirms that the message was dispatched and that the result was not successful.
 	Body ControlRoutesProviderInterfaceErrorDispatchMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4639,14 +4916,14 @@ type ControlRoutesProviderInterfaceErrorDispatchMessageEnvelope struct {
 // ControlRoutesProviderInterfaceErrorDispatchMessageHeader Identifies this capability message.
 type ControlRoutesProviderInterfaceErrorDispatchMessageHeader = MessageHeader
 
-// ControlRoutesProviderInterfaceReportAttributesMessage Request to report attributes of a control route sent from port OS to the control routes provider
+// ControlRoutesProviderInterfaceReportAttributesMessage Request to report attributes of a control route sent from Port OS to the control routes provider
 type ControlRoutesProviderInterfaceReportAttributesMessage struct {
 	Items []ControlRouteReportItem `json:"items"`
 }
 
 // ControlRoutesProviderInterfaceReportAttributesMessageEnvelope The `report-attributes` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-routes-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type ControlRoutesProviderInterfaceReportAttributesMessageEnvelope struct {
-	// Body Request to report attributes of a control route sent from port OS to the control routes provider
+	// Body Request to report attributes of a control route sent from Port OS to the control routes provider
 	Body ControlRoutesProviderInterfaceReportAttributesMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4659,12 +4936,12 @@ type ControlRoutesProviderInterfaceReportAttributesMessageEnvelope struct {
 // ControlRoutesProviderInterfaceReportAttributesMessageHeader Identifies this capability message.
 type ControlRoutesProviderInterfaceReportAttributesMessageHeader = MessageHeader
 
-// ControlRoutesProviderInterfaceSuccessfulDispatchMessage Response to acknowledge a message was successfully dispatched, it confirms that a message was dispatched, and that the result was successful.
+// ControlRoutesProviderInterfaceSuccessfulDispatchMessage Response acknowledging that a message was successfully dispatched. It confirms that the message was dispatched and that the result was successful.
 type ControlRoutesProviderInterfaceSuccessfulDispatchMessage = map[string]interface{}
 
 // ControlRoutesProviderInterfaceSuccessfulDispatchMessageEnvelope The `successful-dispatch` message (version 1.0) of the `port1/systems/zero/capability-interfaces/control-routes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type ControlRoutesProviderInterfaceSuccessfulDispatchMessageEnvelope struct {
-	// Body Response to acknowledge a message was successfully dispatched, it confirms that a message was dispatched, and that the result was successful.
+	// Body Response acknowledging that a message was successfully dispatched. It confirms that the message was dispatched and that the result was successful.
 	Body ControlRoutesProviderInterfaceSuccessfulDispatchMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -4682,7 +4959,7 @@ type CooktopInterfaceConfiguration = map[string]interface{}
 
 // CooktopInterfaceOperationalStateAttribute The current operational state of the cooktop.
 type CooktopInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -4755,7 +5032,7 @@ type CreateOAuthClientSecretRequest = map[string]interface{}
 
 // CreateTokenRequest Create a revocable credential or fully replace its writable label. Credential identity, scope, purpose and expiry are immutable after creation.
 type CreateTokenRequest struct {
-	// ExpiresIn Lifetime in seconds, default 3600. Website sign-in keys allow 1 to 2073600 seconds (24 days).
+	// ExpiresIn Lifetime in seconds, default 3600. Website sign-in keys allow 1 to 7776000 seconds (90 days).
 	ExpiresIn *int `json:"expires_in,omitempty"`
 
 	// Id Existing server-assigned token identifier for a label-only full replacement. On replacement only id and label may be supplied.
@@ -4856,6 +5133,9 @@ type DeviceAuthorizationRequest struct {
 	// ClientId The OAuth client identifier
 	ClientId string `json:"client_id"`
 
+	// Resource The protected resource the token is for (RFC 8707), such as this server's MCP endpoint. A device authorization with a resource redeems for the same resource-bound access token the authorization code grant mints. It must name a protected resource of this server, or the request fails with invalid_target.
+	Resource *string `json:"resource,omitempty"`
+
 	// Scope Space-separated list of scopes requested by the client
 	Scope *string `json:"scope,omitempty"`
 }
@@ -4890,7 +5170,7 @@ type DeviceInterface struct {
 	Name string `json:"name"`
 }
 
-// DeviceMessageRequestContext Metadata a device sends with a message pushed to POST /messages. Only `correlationToken` is accepted: a reply copies the token of the request it answers. The gateway-set `sequence` and `sentAt` of `DeviceMessageContext` are refused here.
+// DeviceMessageRequestContext Metadata a device sends with a message pushed to POST /messages. Only correlationToken is accepted; the gateway-set sequence and sentAt are refused.
 type DeviceMessageRequestContext struct {
 	// CorrelationToken The token of the request this message answers, copied unchanged. 1 to 128 URL-safe characters (letters, digits, `.`, `_`, `~`, `-`), the form the device gateway issues and accepts.
 	CorrelationToken *string `json:"correlationToken,omitempty"`
@@ -4901,7 +5181,7 @@ type DishwasherInterfaceConfiguration = map[string]interface{}
 
 // DishwasherInterfaceOperationalStateAttribute The current operational state of the dishwasher.
 type DishwasherInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -4960,11 +5240,13 @@ type DynamicClientMetadata struct {
 	// ClientUri Unverified descriptive URL; never fetched as evidence.
 	ClientUri *string `json:"client_uri,omitempty"`
 
-	// GrantTypes authorization_code, optionally with refresh_token, each at most once. Omitted, the server registers authorization_code and refresh_token and returns them.
+	// GrantTypes authorization_code, optionally with refresh_token, each at most once. Omitted, the server registers authorization_code and refresh_token and returns them. A list naming urn:ietf:params:oauth:grant-type:device_code registers a device client (RFC 8628) instead, which may add only refresh_token and cannot add authorization_code. Device authorization and the device_code token request each need a DPoP proof (RFC 9449), and the refresh token is bound to that key.
 	GrantTypes *[]DynamicClientMetadataGrantTypes `json:"grant_types,omitempty"`
 
-	// RedirectUris Exact callbacks must form either an entirely localhost/loopback set or an entirely remote HTTPS set. HTTP is allowed only for localhost or literal loopback IPs. Local and remote callbacks cannot be mixed; user information and fragments are forbidden.
-	RedirectUris  []string                              `json:"redirect_uris"`
+	// RedirectUris Required, with one to eight entries, for an authorization_code client. Exact callbacks must form either an entirely localhost/loopback set or an entirely remote HTTPS set. HTTP is allowed only for localhost or literal loopback IPs. Local and remote callbacks cannot be mixed; user information and fragments are forbidden. A device_code client lists none (omitted or empty) and gets an empty list back.
+	RedirectUris *[]string `json:"redirect_uris,omitempty"`
+
+	// ResponseTypes [code] for an authorization_code client (the default when omitted). A device_code client lists none (omitted or empty) and gets an empty list back.
 	ResponseTypes *[]DynamicClientMetadataResponseTypes `json:"response_types,omitempty"`
 
 	// Scope Space-separated OAuthScope values accepted by the deployment DCR allowed_scopes policy. Omission selects every DCR-allowed scope; the user's consent at authorization still decides what a token gets.
@@ -6065,6 +6347,51 @@ type ExtractorHoodInterfaceFanSpeedAttribute struct {
 	Value int `json:"value"`
 }
 
+// FacialExpressionInterfaceConfiguration The expressions this device's face can show. The host refuses an expression this list omits.
+type FacialExpressionInterfaceConfiguration struct {
+	// SupportedExpressions The expression values show-expression accepts on this device.
+	SupportedExpressions []FacialExpressionInterfaceConfigurationSupportedExpressions `json:"supportedExpressions"`
+}
+
+// FacialExpressionInterfaceConfigurationSupportedExpressions defines model for FacialExpressionInterfaceConfiguration.SupportedExpressions.
+type FacialExpressionInterfaceConfigurationSupportedExpressions string
+
+// FacialExpressionInterfaceExpressionAttribute The expression the device's face shows now.
+type FacialExpressionInterfaceExpressionAttribute struct {
+	// Value The expression on the face. NEUTRAL when none is being shown, for example once the last one's duration ended.
+	Value FacialExpressionInterfaceExpressionAttributeValue `json:"value"`
+}
+
+// FacialExpressionInterfaceExpressionAttributeValue The expression on the face. NEUTRAL when none is being shown, for example once the last one's duration ended.
+type FacialExpressionInterfaceExpressionAttributeValue string
+
+// FacialExpressionInterfaceShowExpressionMessage Show an expression on the device's animated face, such as HAPPY or THINKING. The device answers with the expression it now shows.
+type FacialExpressionInterfaceShowExpressionMessage struct {
+	// DurationMs How long to show it, in milliseconds, before the face returns to its normal state. Faces are brief: 4000 when omitted. NEUTRAL ends the current expression early.
+	DurationMs *int `json:"durationMs,omitempty"`
+
+	// Expression The expression to show. Values outside the route's supportedExpressions are refused.
+	Expression FacialExpressionInterfaceShowExpressionMessageExpression `json:"expression"`
+}
+
+// FacialExpressionInterfaceShowExpressionMessageExpression The expression to show. Values outside the route's supportedExpressions are refused.
+type FacialExpressionInterfaceShowExpressionMessageExpression string
+
+// FacialExpressionInterfaceShowExpressionMessageEnvelope The `show-expression` message (version 1.0) of the `port1/systems/zero/capability-interfaces/facial-expression` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type FacialExpressionInterfaceShowExpressionMessageEnvelope struct {
+	// Body Show an expression on the device's animated face, such as HAPPY or THINKING. The device answers with the expression it now shows.
+	Body FacialExpressionInterfaceShowExpressionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header FacialExpressionInterfaceShowExpressionMessageHeader `json:"header"`
+}
+
+// FacialExpressionInterfaceShowExpressionMessageHeader Identifies this capability message.
+type FacialExpressionInterfaceShowExpressionMessageHeader = MessageHeader
+
 // FanControlInterfaceConfiguration defines model for FanControlInterfaceConfiguration.
 type FanControlInterfaceConfiguration struct {
 	// SupportedFanModes Supported fan modes
@@ -6178,11 +6505,11 @@ type FilesystemProviderInterfaceDownloadFileMessage struct {
 	// FileId Provider identifier for the file.
 	FileId string `json:"fileId"`
 
-	// Variant Which rendition of the file to return. ORIGINAL is the full-size file. MEDIUM is a screen-sized JPEG of a photo, a few hundred KB, suited to displaying on a TV or phone. A provider that has no such rendition rejects MEDIUM instead of returning the original.
+	// Variant Which rendition to return. MEDIUM is a screen-sized JPEG of a photo; a provider without one rejects it instead of returning the original.
 	Variant *FilesystemProviderInterfaceDownloadFileMessageVariant `json:"variant,omitempty"`
 }
 
-// FilesystemProviderInterfaceDownloadFileMessageVariant Which rendition of the file to return. ORIGINAL is the full-size file. MEDIUM is a screen-sized JPEG of a photo, a few hundred KB, suited to displaying on a TV or phone. A provider that has no such rendition rejects MEDIUM instead of returning the original.
+// FilesystemProviderInterfaceDownloadFileMessageVariant Which rendition to return. MEDIUM is a screen-sized JPEG of a photo; a provider without one rejects it instead of returning the original.
 type FilesystemProviderInterfaceDownloadFileMessageVariant string
 
 // FilesystemProviderInterfaceDownloadFileMessageEnvelope The `download-file` message (version 1.0) of the `port1/systems/zero/capability-interfaces/filesystem-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
@@ -6277,9 +6604,9 @@ type FilesystemProviderInterfaceListAlbumsResponseMessageEnvelope struct {
 // FilesystemProviderInterfaceListAlbumsResponseMessageHeader Identifies this capability message.
 type FilesystemProviderInterfaceListAlbumsResponseMessageHeader = MessageHeader
 
-// FilesystemProviderInterfaceListFolderMessage Request to list files and folders from a filesystem provider. Photo libraries list newest first and accept createdAfter and createdBefore to list a date range, such as the photos taken last week; each item reports createdAt, size and mimeType.
+// FilesystemProviderInterfaceListFolderMessage List files and folders from a filesystem provider. Photo libraries list newest first; each item reports createdAt, size and mimeType.
 type FilesystemProviderInterfaceListFolderMessage struct {
-	// CreatedAfter Return only items created at or after this instant (inclusive). For photos, the date the photo was taken. Combine with createdBefore for a date range, for example the photos taken last week. Providers that cannot filter by date reject the request instead of ignoring this field.
+	// CreatedAfter Return only items created at or after this instant, for photos the date taken. Providers that cannot filter by date reject the request.
 	CreatedAfter *time.Time `json:"createdAfter,omitempty"`
 
 	// CreatedBefore Return only items created before this instant (exclusive). For photos, the date the photo was taken. Providers that cannot filter by date reject the request instead of ignoring this field.
@@ -6297,7 +6624,7 @@ type FilesystemProviderInterfaceListFolderMessage struct {
 
 // FilesystemProviderInterfaceListFolderMessageEnvelope The `list-folder` message (version 1.0) of the `port1/systems/zero/capability-interfaces/filesystem-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type FilesystemProviderInterfaceListFolderMessageEnvelope struct {
-	// Body Request to list files and folders from a filesystem provider. Photo libraries list newest first and accept createdAfter and createdBefore to list a date range, such as the photos taken last week; each item reports createdAt, size and mimeType.
+	// Body List files and folders from a filesystem provider. Photo libraries list newest first; each item reports createdAt, size and mimeType.
 	Body FilesystemProviderInterfaceListFolderMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -6924,9 +7251,9 @@ type GenerateTokenResponse struct {
 	TokenType string `json:"token_type"`
 }
 
-// GenerativeUiA2uiMessage One A2UI v1.0 server-to-client message: `version: "1.0"` and exactly one of `createSurface`, `updateComponents` or `updateDataModel`. `deleteSurface` is not accepted: `close-surface` removes the surface. Every message in one call targets the call's `surfaceId`.
+// GenerativeUiA2uiMessage One A2UI v1.0 server-to-client message: `version` and exactly one of `createSurface`, `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.
 type GenerativeUiA2uiMessage struct {
-	// CreateSurface Creates the surface. `catalogId` is the basic catalog, or the Port OS TV catalog when the surface uses `Timer`. `components` must define the component with id `root` unless a later `updateComponents` does.
+	// CreateSurface Creates the surface. `catalogId` is one of the catalogs the route lists in its `catalogIds` configuration. `components` must define `root`.
 	CreateSurface *GenerativeUiCreateSurface `json:"createSurface,omitempty"`
 
 	// UpdateComponents Adds or replaces components by id. A component whose id already exists is replaced whole.
@@ -6940,66 +7267,15 @@ type GenerativeUiA2uiMessage struct {
 // GenerativeUiA2uiMessageVersion defines model for GenerativeUiA2uiMessage.Version.
 type GenerativeUiA2uiMessageVersion string
 
-// GenerativeUiAccessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-type GenerativeUiAccessibility struct {
-	// Description An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Description *GenerativeUiDynamicString `json:"description,omitempty"`
-
-	// Label An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Label *GenerativeUiDynamicString `json:"label,omitempty"`
-
-	// Live A2UI live-region politeness. Accepted and ignored.
-	Live *string `json:"live,omitempty"`
-}
-
-// GenerativeUiComponent One A2UI component of a surface, in the flat A2UI v1.0 form: `id`, a `component` name and that component's properties. Containers name their children by id. Exactly the components listed here are supported; see `get-components` for the live list of one TV.
+// GenerativeUiComponent One A2UI component in the flat v1.0 form: `id`, a `component` the route lists in `supportedComponents`, and its properties. get-components returns each component's property schema.
 type GenerativeUiComponent struct {
-	union json.RawMessage
-}
-
-// GenerativeUiComponentCard A2UI `Card`. A rounded surface (`rounded-card` radius, `shadow-raised` elevation and the card padding) around exactly one child. To put several things in a card, make the child a `Row` or `Column` and reference that container's id.
-type GenerativeUiComponentCard struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-
-	// Child Id of the one child component.
-	Child     string `json:"child"`
+	// Component The component name, for example `Text` or `Column`.
 	Component string `json:"component"`
 
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
+	// Id The component's id, unique on the surface. The root component is `root`; containers name children by id.
+	Id                   string                 `json:"id"`
+	AdditionalProperties map[string]interface{} `json:"-"`
 }
-
-// GenerativeUiComponentColumn A2UI `Column`. Lays its children out top to bottom with gaps from the 4px spacing scale. A child's `weight` shares the free height. Children are referenced by id; they cannot be defined inline.
-type GenerativeUiComponentColumn struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-
-	// Align Alignment along the cross axis (horizontal).
-	Align *GenerativeUiComponentColumnAlign `json:"align,omitempty"`
-
-	// Children Ids of the child components, in order. A data-model template list is not supported.
-	Children  []string `json:"children"`
-	Component string   `json:"component"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Justify Arrangement along the main axis (vertical).
-	Justify *GenerativeUiComponentColumnJustify `json:"justify,omitempty"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentColumnAlign Alignment along the cross axis (horizontal).
-type GenerativeUiComponentColumnAlign string
-
-// GenerativeUiComponentColumnJustify Arrangement along the main axis (vertical).
-type GenerativeUiComponentColumnJustify string
 
 // GenerativeUiComponentDescriptor One component a TV can render, with the JSON Schema of the properties it accepts and how the TV renders it.
 type GenerativeUiComponentDescriptor struct {
@@ -7013,201 +7289,18 @@ type GenerativeUiComponentDescriptor struct {
 	Rendering string `json:"rendering"`
 }
 
-// GenerativeUiComponentDivider A2UI `Divider`. A thin line in the Port OS border color, horizontal by default.
-type GenerativeUiComponentDivider struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-
-	// Axis Orientation of the line.
-	Axis      *GenerativeUiComponentDividerAxis `json:"axis,omitempty"`
-	Component string                            `json:"component"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentDividerAxis Orientation of the line.
-type GenerativeUiComponentDividerAxis string
-
-// GenerativeUiComponentIcon A2UI `Icon`. Renders a vector icon at the Port OS `icon-md` size in the default text color. `name` is one of the A2UI basic-catalog icon names; a custom `svgPath` is not supported.
-type GenerativeUiComponentIcon struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-	Component     string                     `json:"component"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Name The icon name, one of the A2UI basic-catalog names the Android TV app draws. Any other name is refused with BAD_REQUEST.
-	Name GenerativeUiIconName `json:"name"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentImage A2UI `Image`. The TV fetches the image from `url` (https only; no inline data), at a fixed size per `variant`. It uses the card radius, shows the surface color while loading and a muted placeholder if the image fails, so a broken URL never leaves a hole.
-type GenerativeUiComponentImage struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-	Component     string                     `json:"component"`
-
-	// Description An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Description *GenerativeUiDynamicString `json:"description,omitempty"`
-
-	// Fit How the image is resized into its box.
-	Fit *GenerativeUiComponentImageFit `json:"fit,omitempty"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Url An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Url GenerativeUiDynamicString `json:"url"`
-
-	// Variant Image size and style. The TV gives each variant a fixed size.
-	Variant *GenerativeUiComponentImageVariant `json:"variant,omitempty"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentImageFit How the image is resized into its box.
-type GenerativeUiComponentImageFit string
-
-// GenerativeUiComponentImageVariant Image size and style. The TV gives each variant a fixed size.
-type GenerativeUiComponentImageVariant string
-
-// GenerativeUiComponentList A2UI `List`. On a TV it is a non-scrolling row or column: nothing can be focused or scrolled, so children that do not fit are clipped. Show few items; for more, split them across `Row` and `Column`, or replace the surface.
-type GenerativeUiComponentList struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-
-	// Align Alignment along the cross axis.
-	Align *GenerativeUiComponentListAlign `json:"align,omitempty"`
-
-	// Children Ids of the child components, in order. A data-model template list is not supported.
-	Children  []string `json:"children"`
-	Component string   `json:"component"`
-
-	// Direction Direction the children are laid out.
-	Direction *GenerativeUiComponentListDirection `json:"direction,omitempty"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentListAlign Alignment along the cross axis.
-type GenerativeUiComponentListAlign string
-
-// GenerativeUiComponentListDirection Direction the children are laid out.
-type GenerativeUiComponentListDirection string
-
-// GenerativeUiComponentRow A2UI `Row`. Lays its children out left to right with gaps from the 4px spacing scale. A child's `weight` shares the free space, so two children with `weight: 1` make equal left and right columns. Children are referenced by id; they cannot be defined inline.
-type GenerativeUiComponentRow struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-
-	// Align Alignment along the cross axis (vertical).
-	Align *GenerativeUiComponentRowAlign `json:"align,omitempty"`
-
-	// Children Ids of the child components, in order. A data-model template list is not supported.
-	Children  []string `json:"children"`
-	Component string   `json:"component"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Justify Arrangement along the main axis (horizontal).
-	Justify *GenerativeUiComponentRowJustify `json:"justify,omitempty"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentRowAlign Alignment along the cross axis (vertical).
-type GenerativeUiComponentRowAlign string
-
-// GenerativeUiComponentRowJustify Arrangement along the main axis (horizontal).
-type GenerativeUiComponentRowJustify string
-
-// GenerativeUiComponentText A2UI `Text`. Renders as Compose `Text` with the Port OS type scale: Markdown headings set the level: `#` headline, `##` page title, `###` section heading, `####` to `#####` subsection heading, `variant: body` (default) is body size and `variant: caption` is the smallest size, all in the default text color. Only simple Markdown is read (headings, emphasis); HTML, images and links are not.
-type GenerativeUiComponentText struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-	Component     string                     `json:"component"`
-
-	// Id Unique id in the surface. One component in the surface has the id `root`.
-	Id string `json:"id"`
-
-	// Text An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Text GenerativeUiDynamicString `json:"text"`
-
-	// Variant Base text style.
-	Variant *GenerativeUiComponentTextVariant `json:"variant,omitempty"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`. Only valid on a direct child of one.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentTextVariant Base text style.
-type GenerativeUiComponentTextVariant string
-
-// GenerativeUiComponentTimer Port OS `Timer`, a custom component in the catalog `https://portoperatingsystem.com/a2ui/catalogs/tv/v1/catalog.json` (it extends the A2UI basic catalog; use that catalog id in `createSurface` when a surface contains a `Timer`). The TV ticks it locally every second, so one message is enough for a cooking timer; do not send an update per second. A `COUNTDOWN` timer needs `endsAt` and shows the time left, then `doneText` when it passes. A `COUNT_UP` timer needs `startedAt` and shows the time elapsed. It renders as ticking text at the headline size, in the brand color once done. Use absolute UTC times, not durations.
-type GenerativeUiComponentTimer struct {
-	// Accessibility A2UI accessibility attributes. Accepted on every component and ignored by the TV renderer, which has no screen-reader surface in this version.
-	Accessibility *GenerativeUiAccessibility `json:"accessibility,omitempty"`
-	Component     string                     `json:"component"`
-
-	// DoneText An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	DoneText *GenerativeUiDynamicString `json:"doneText,omitempty"`
-
-	// EndsAt When a COUNTDOWN timer reaches zero, as an RFC 3339 UTC time. Required for COUNTDOWN.
-	EndsAt *time.Time `json:"endsAt,omitempty"`
-
-	// Id Unique id in the surface.
-	Id string `json:"id"`
-
-	// Label An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-	Label *GenerativeUiDynamicString `json:"label,omitempty"`
-
-	// Mode COUNTDOWN counts down to `endsAt`; COUNT_UP counts up from `startedAt`.
-	Mode GenerativeUiComponentTimerMode `json:"mode"`
-
-	// ShowEndTime Off by default. When true, a COUNTDOWN timer also shows the clock time it ends at (for example "Ends 7:00 PM") in the TV's time zone, for an alarm or a set time. Leave it off for a plain cooking timer.
-	ShowEndTime *bool `json:"showEndTime,omitempty"`
-
-	// StartedAt When a COUNT_UP timer started, as an RFC 3339 UTC time. Required for COUNT_UP.
-	StartedAt *time.Time `json:"startedAt,omitempty"`
-
-	// Weight Share of the free space in the parent `Row` or `Column`.
-	Weight *float32 `json:"weight,omitempty"`
-}
-
-// GenerativeUiComponentTimerMode COUNTDOWN counts down to `endsAt`; COUNT_UP counts up from `startedAt`.
-type GenerativeUiComponentTimerMode string
-
-// GenerativeUiCreateSurface Creates the surface. `catalogId` is the basic catalog, or the Port OS TV catalog when the surface uses `Timer`. `components` must define the component with id `root` unless a later `updateComponents` does.
+// GenerativeUiCreateSurface Creates the surface. `catalogId` is one of the catalogs the route lists in its `catalogIds` configuration. `components` must define `root`.
 type GenerativeUiCreateSurface struct {
-	CatalogId  GenerativeUiCreateSurfaceCatalogId `json:"catalogId"`
-	Components *[]GenerativeUiComponent           `json:"components,omitempty"`
+	// CatalogId The catalog the surface's components come from, one the route lists in its `catalogIds` configuration.
+	CatalogId  string                   `json:"catalogId"`
+	Components *[]GenerativeUiComponent `json:"components,omitempty"`
 
 	// DataModel The initial data model. Components read it with @path bindings, for example {"@path": "/pointer"}.
 	DataModel *map[string]interface{} `json:"dataModel,omitempty"`
 	SurfaceId string                  `json:"surfaceId"`
 }
 
-// GenerativeUiCreateSurfaceCatalogId defines model for GenerativeUiCreateSurface.CatalogId.
-type GenerativeUiCreateSurfaceCatalogId string
-
-// GenerativeUiDataBinding A data-model binding, `{"@path": "/pointer"}`: the value is read at a JSON Pointer in the surface's data model, for example `/timer/label`. The key `@path` is fixed by A2UI v1.0.
-type GenerativeUiDataBinding map[string]string
-
-// GenerativeUiDisplay The screen a surface is drawn on, so an agent designs for it. The layout size is `widthDp` by `heightDp` (960 by 540 on a 1080p TV): design for that size at ten-foot viewing distance, with large text and few items, and keep content inside `safeAreaInsetDp`.
+// GenerativeUiDisplay The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
 type GenerativeUiDisplay struct {
 	// Density Pixels per dp.
 	Density float32 `json:"density"`
@@ -7221,7 +7314,7 @@ type GenerativeUiDisplay struct {
 	// SafeAreaInsetDp The overscan margin, in dp, that the renderer keeps clear on every edge.
 	SafeAreaInsetDp int `json:"safeAreaInsetDp"`
 
-	// ViewingDistance How far the viewer sits. TEN_FOOT means a sofa, so text must be large and screens sparse.
+	// ViewingDistance How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show.
 	ViewingDistance GenerativeUiDisplayViewingDistance `json:"viewingDistance"`
 
 	// WidthDp Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV.
@@ -7231,23 +7324,10 @@ type GenerativeUiDisplay struct {
 	WidthPx int `json:"widthPx"`
 }
 
-// GenerativeUiDisplayViewingDistance How far the viewer sits. TEN_FOOT means a sofa, so text must be large and screens sparse.
+// GenerativeUiDisplayViewingDistance How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show.
 type GenerativeUiDisplayViewingDistance string
 
-// GenerativeUiDynamicString An A2UI string value: a literal string, or a data-model binding `{"@path": "/pointer"}` that reads the string at a JSON Pointer in the surface's data model. A2UI function calls (`formatString` and the others) are not supported on a TV; bind to a data-model value instead.
-type GenerativeUiDynamicString struct {
-	union json.RawMessage
-}
-
-// GenerativeUiDynamicString0 defines model for .
-type GenerativeUiDynamicString0 = string
-
-// GenerativeUiIconName The icon name, one of the A2UI basic-catalog names the Android TV app draws. Any other name is refused with BAD_REQUEST.
-type GenerativeUiIconName string
-
-// GenerativeUiInterfaceCloseSurfaceMessage Remove the surface and return the device to its home screen. Call it when the UI is no longer needed; a surface stays held until it is closed or replaced, even if the viewer leaves it with the remote.
-//
-// Completion: accepted means the gateway took the message, not that the surface is gone. It takes the next sequence of the surface, so it applies after every update accepted before it. Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device. Confirm with get-surface, which then reports no surface.
+// GenerativeUiInterfaceCloseSurfaceMessage Remove the surface and return the device to its home screen.
 type GenerativeUiInterfaceCloseSurfaceMessage struct {
 	// SurfaceId The surface to close.
 	SurfaceId string `json:"surfaceId"`
@@ -7255,9 +7335,7 @@ type GenerativeUiInterfaceCloseSurfaceMessage struct {
 
 // GenerativeUiInterfaceCloseSurfaceMessageEnvelope The `close-surface` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceCloseSurfaceMessageEnvelope struct {
-	// Body Remove the surface and return the device to its home screen. Call it when the UI is no longer needed; a surface stays held until it is closed or replaced, even if the viewer leaves it with the remote.
-	//
-	// Completion: accepted means the gateway took the message, not that the surface is gone. It takes the next sequence of the surface, so it applies after every update accepted before it. Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device. Confirm with get-surface, which then reports no surface.
+	// Body Remove the surface and return the device to its home screen.
 	Body GenerativeUiInterfaceCloseSurfaceMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7270,34 +7348,30 @@ type GenerativeUiInterfaceCloseSurfaceMessageEnvelope struct {
 // GenerativeUiInterfaceCloseSurfaceMessageHeader Identifies this capability message.
 type GenerativeUiInterfaceCloseSurfaceMessageHeader = MessageHeader
 
-// GenerativeUiInterfaceConfiguration What the device can render, from its own capability registration: the A2UI catalog version and ids, the payload size limit, the screen, and the component names. Call get-components for the full component schemas.
+// GenerativeUiInterfaceConfiguration What the device can render: A2UI catalog version and ids, payload size limit, screen and component names. Call get-components for the component schemas.
 type GenerativeUiInterfaceConfiguration struct {
-	// CatalogIds The A2UI catalogs the device renders, the basic catalog and the Port OS TV catalog (which adds Timer).
+	// CatalogIds The A2UI catalogs the device renders, for example the basic catalog, the Port OS TV catalog (which adds Timer) or the device's own catalog. createSurface names one of them.
 	CatalogIds []string `json:"catalogIds"`
 
 	// CatalogVersion The A2UI version the device renders. Always 1.0.
 	CatalogVersion string `json:"catalogVersion"`
 
-	// Display The screen a surface is drawn on, so an agent designs for it. The layout size is `widthDp` by `heightDp` (960 by 540 on a 1080p TV): design for that size at ten-foot viewing distance, with large text and few items, and keep content inside `safeAreaInsetDp`.
+	// Display The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
 	Display GenerativeUiDisplay `json:"display"`
 
-	// MaxPayloadBytes The most A2UI bytes one call may carry. A larger call is refused.
+	// MaxPayloadBytes The most bytes of compact JSON one call's `a2ui` may carry. Port OS refuses a larger call before sending it.
 	MaxPayloadBytes int `json:"maxPayloadBytes"`
 
 	// SupportedComponents Names of the components the device can render.
 	SupportedComponents []string `json:"supportedComponents"`
 }
 
-// GenerativeUiInterfaceGetComponentsMessage Call this first. It lists every component this device can render, with the JSON Schema of its properties and how it renders, plus the A2UI catalog ids, the payload size limit and the screen (`display`: 960 by 540 dp at ten-foot viewing distance on a 1080p TV, so design with large text and few items). The answer comes from the device's registration with Port OS, so it works while the device is asleep.
-//
-// Usage order for the interface: get-components, show-surface with the whole first UI, small update-surface calls, then close-surface. A device shows one surface at a time. Build only with the components returned here; interactive components (buttons, inputs), Video and AudioPlayer are not supported.
+// GenerativeUiInterfaceGetComponentsMessage List the components, catalog ids, payload limit and screen of this device. Call this first; it works while the device sleeps.
 type GenerativeUiInterfaceGetComponentsMessage = map[string]interface{}
 
 // GenerativeUiInterfaceGetComponentsMessageEnvelope The `get-components` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceGetComponentsMessageEnvelope struct {
-	// Body Call this first. It lists every component this device can render, with the JSON Schema of its properties and how it renders, plus the A2UI catalog ids, the payload size limit and the screen (`display`: 960 by 540 dp at ten-foot viewing distance on a 1080p TV, so design with large text and few items). The answer comes from the device's registration with Port OS, so it works while the device is asleep.
-	//
-	// Usage order for the interface: get-components, show-surface with the whole first UI, small update-surface calls, then close-surface. A device shows one surface at a time. Build only with the components returned here; interactive components (buttons, inputs), Video and AudioPlayer are not supported.
+	// Body List the components, catalog ids, payload limit and screen of this device. Call this first; it works while the device sleeps.
 	Body GenerativeUiInterfaceGetComponentsMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7312,14 +7386,14 @@ type GenerativeUiInterfaceGetComponentsMessageHeader = MessageHeader
 
 // GenerativeUiInterfaceGetComponentsResponseMessage The A2UI version and catalogs, the payload limit, the screen and every component the device can render, with property schemas and rendering notes.
 type GenerativeUiInterfaceGetComponentsResponseMessage struct {
-	// CatalogIds The catalog ids for `createSurface`. A surface that uses Timer must name the Port OS TV catalog.
+	// CatalogIds The catalog ids for `createSurface`. On Android TV, a surface that uses Timer names the Port OS TV catalog.
 	CatalogIds []string `json:"catalogIds"`
 
 	// CatalogVersion The A2UI version. Always 1.0.
 	CatalogVersion string                            `json:"catalogVersion"`
 	Components     []GenerativeUiComponentDescriptor `json:"components"`
 
-	// Display The screen a surface is drawn on, so an agent designs for it. The layout size is `widthDp` by `heightDp` (960 by 540 on a 1080p TV): design for that size at ten-foot viewing distance, with large text and few items, and keep content inside `safeAreaInsetDp`.
+	// Display The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
 	Display GenerativeUiDisplay `json:"display"`
 
 	// MaxPayloadBytes The most A2UI bytes one call may carry.
@@ -7341,9 +7415,7 @@ type GenerativeUiInterfaceGetComponentsResponseMessageEnvelope struct {
 // GenerativeUiInterfaceGetComponentsResponseMessageHeader Identifies this capability message.
 type GenerativeUiInterfaceGetComponentsResponseMessageHeader = MessageHeader
 
-// GenerativeUiInterfaceGetSurfaceMessage Read back what the device is showing: the surface's components and data model, the last applied sequence, whether the surface is visible, and the screen. Use it to see the result of your updates or before editing a UI you did not just create. This is a synchronous call: the reply (get-surface-response) comes from the device. If the device is not connected Port OS wakes it first, and if it does not answer within the reply window the call fails with a timeout.
-//
-// `surfaceId` is optional; without it the surface the device shows is returned. When the device holds no surface, `surfaceId` in the reply is null and `components` is empty. `visible` is false when the viewer left the surface with the remote; it stays held until closed or replaced.
+// GenerativeUiInterfaceGetSurfaceMessage Read back the surface on screen: components, data model, last applied sequence, visibility and screen. The reply comes from the device.
 type GenerativeUiInterfaceGetSurfaceMessage struct {
 	// SurfaceId The surface to read. Omit for the surface on screen.
 	SurfaceId *string `json:"surfaceId,omitempty"`
@@ -7351,9 +7423,7 @@ type GenerativeUiInterfaceGetSurfaceMessage struct {
 
 // GenerativeUiInterfaceGetSurfaceMessageEnvelope The `get-surface` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceGetSurfaceMessageEnvelope struct {
-	// Body Read back what the device is showing: the surface's components and data model, the last applied sequence, whether the surface is visible, and the screen. Use it to see the result of your updates or before editing a UI you did not just create. This is a synchronous call: the reply (get-surface-response) comes from the device. If the device is not connected Port OS wakes it first, and if it does not answer within the reply window the call fails with a timeout.
-	//
-	// `surfaceId` is optional; without it the surface the device shows is returned. When the device holds no surface, `surfaceId` in the reply is null and `components` is empty. `visible` is false when the viewer left the surface with the remote; it stays held until closed or replaced.
+	// Body Read back the surface on screen: components, data model, last applied sequence, visibility and screen. The reply comes from the device.
 	Body GenerativeUiInterfaceGetSurfaceMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7366,7 +7436,7 @@ type GenerativeUiInterfaceGetSurfaceMessageEnvelope struct {
 // GenerativeUiInterfaceGetSurfaceMessageHeader Identifies this capability message.
 type GenerativeUiInterfaceGetSurfaceMessageHeader = MessageHeader
 
-// GenerativeUiInterfaceGetSurfaceResponseMessage The surface the device holds: its flat A2UI components, data model, last applied sequence, visibility, the screen it is drawn on and the TV's time zone, so an agent that reads the surface knows how it fits.
+// GenerativeUiInterfaceGetSurfaceResponseMessage The surface the device holds: components, data model, last applied sequence, visibility, the screen and the device's time zone.
 type GenerativeUiInterfaceGetSurfaceResponseMessage struct {
 	// Components The components of the surface in the flat A2UI form.
 	Components []GenerativeUiComponent `json:"components"`
@@ -7374,7 +7444,7 @@ type GenerativeUiInterfaceGetSurfaceResponseMessage struct {
 	// DataModel The surface's data model.
 	DataModel *map[string]interface{} `json:"dataModel,omitempty"`
 
-	// Display The screen a surface is drawn on, so an agent designs for it. The layout size is `widthDp` by `heightDp` (960 by 540 on a 1080p TV): design for that size at ten-foot viewing distance, with large text and few items, and keep content inside `safeAreaInsetDp`.
+	// Display The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own).
 	Display GenerativeUiDisplay `json:"display"`
 
 	// Sequence The last applied sequence of the surface (0 when none).
@@ -7383,7 +7453,7 @@ type GenerativeUiInterfaceGetSurfaceResponseMessage struct {
 	// SurfaceId The surface id, or null when the device holds no surface.
 	SurfaceId *string `json:"surfaceId"`
 
-	// TimeZone The TV's IANA time zone, for example `America/Los_Angeles`. Convert a set time the person asks for ("at 7 pm") to the UTC `endsAt` of a `Timer` with it. Absent when the TV app predates it.
+	// TimeZone The device's IANA time zone, for example `America/Los_Angeles`. Convert a set time the person asks for ("at 7 pm") to the UTC `endsAt` of a `Timer` with it. Absent when the device app predates it.
 	TimeZone *string `json:"timeZone,omitempty"`
 
 	// Visible False when the viewer left the surface; it stays held until closed or replaced.
@@ -7392,7 +7462,7 @@ type GenerativeUiInterfaceGetSurfaceResponseMessage struct {
 
 // GenerativeUiInterfaceGetSurfaceResponseMessageEnvelope The `get-surface-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceGetSurfaceResponseMessageEnvelope struct {
-	// Body The surface the device holds: its flat A2UI components, data model, last applied sequence, visibility, the screen it is drawn on and the TV's time zone, so an agent that reads the surface knows how it fits.
+	// Body The surface the device holds: components, data model, last applied sequence, visibility, the screen and the device's time zone.
 	Body GenerativeUiInterfaceGetSurfaceResponseMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7405,28 +7475,7 @@ type GenerativeUiInterfaceGetSurfaceResponseMessageEnvelope struct {
 // GenerativeUiInterfaceGetSurfaceResponseMessageHeader Identifies this capability message.
 type GenerativeUiInterfaceGetSurfaceResponseMessageHeader = MessageHeader
 
-// GenerativeUiInterfaceShowSurfaceMessage Show a UI on the device's screen and bring the Port OS app to the foreground. It replaces any surface already on screen (a device shows one surface at a time) and starts a new sequence for the surface at 1.
-//
-// How to use this interface: call get-components first to learn the components and the screen (960 by 540 dp on a TV, ten-foot viewing distance: use large text and few items). Send show-surface with the whole first UI, then small update-surface calls to change it in place, then close-surface. Confirm what is on screen with get-surface.
-//
-// Shape: `surfaceId` names the surface; `a2ui` is a list of A2UI v1.0 server-to-client messages for that surface. Include a `createSurface` message and a component with the id `root`. Components are a flat list; containers name their children by id. Every message must target `surfaceId` and use only supported components and properties, otherwise the call is refused with BAD_REQUEST naming the component or property. Minimal example:
-//
-// ```json
-// {"surfaceId": "hello", "a2ui": [
-//
-//	{"version": "1.0", "createSurface": {"surfaceId": "hello", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
-//	  "components": [
-//	    {"id": "root", "component": "Column", "children": ["title", "body"]},
-//	    {"id": "title", "component": "Text", "text": "# Dinner at 7"},
-//	    {"id": "body", "component": "Text", "text": "Pasta is almost ready."}]}}]}
-//
-// ```
-//
-// Completion: accepted means the message reached the device gateway, not that it is on screen. Messages to one surface apply in the order Port OS accepted them; two calls made concurrently may apply in either order, so wait for each call to return before the next if order matters. No ordering across surfaces or with other interfaces (for example play-media). An update to a surface that is no longer held is dropped by the device. One call carries at most the device's `maxPayloadBytes` (512 KiB) of A2UI. Images are URLs the device fetches, never inline data. If the device is not connected, Port OS wakes it and the surface appears when it connects; if it never connects, the queued message expires after 60 seconds.
-//
-// The properties each component accepts are in the [A2UI component reference](https://a2ui.org/reference/components/); get-components lists the ones this device renders.
-//
-// Not supported: Button, TextField, CheckBox, Slider, DateTimeInput, MultipleChoice, Tabs and Modal (a surface has no interactivity), Video and AudioPlayer, A2UI function calls, and template child lists. Playing media (play-media) or launching an app opens that app over the surface; call show-surface again to bring it back.
+// GenerativeUiInterfaceShowSurfaceMessage Show a UI on the device's screen, replacing any surface already shown, and bring the Port OS app forward. Call get-components first.
 type GenerativeUiInterfaceShowSurfaceMessage struct {
 	// A2ui A2UI v1.0 messages that create the surface, starting with `createSurface`.
 	A2ui []GenerativeUiA2uiMessage `json:"a2ui"`
@@ -7437,26 +7486,7 @@ type GenerativeUiInterfaceShowSurfaceMessage struct {
 
 // GenerativeUiInterfaceShowSurfaceMessageEnvelope The `show-surface` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceShowSurfaceMessageEnvelope struct {
-	// Body Show a UI on the device's screen and bring the Port OS app to the foreground. It replaces any surface already on screen (a device shows one surface at a time) and starts a new sequence for the surface at 1.
-	//
-	// How to use this interface: call get-components first to learn the components and the screen (960 by 540 dp on a TV, ten-foot viewing distance: use large text and few items). Send show-surface with the whole first UI, then small update-surface calls to change it in place, then close-surface. Confirm what is on screen with get-surface.
-	//
-	// Shape: `surfaceId` names the surface; `a2ui` is a list of A2UI v1.0 server-to-client messages for that surface. Include a `createSurface` message and a component with the id `root`. Components are a flat list; containers name their children by id. Every message must target `surfaceId` and use only supported components and properties, otherwise the call is refused with BAD_REQUEST naming the component or property. Minimal example:
-	//
-	// ```json
-	// {"surfaceId": "hello", "a2ui": [
-	//   {"version": "1.0", "createSurface": {"surfaceId": "hello", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
-	//     "components": [
-	//       {"id": "root", "component": "Column", "children": ["title", "body"]},
-	//       {"id": "title", "component": "Text", "text": "# Dinner at 7"},
-	//       {"id": "body", "component": "Text", "text": "Pasta is almost ready."}]}}]}
-	// ```
-	//
-	// Completion: accepted means the message reached the device gateway, not that it is on screen. Messages to one surface apply in the order Port OS accepted them; two calls made concurrently may apply in either order, so wait for each call to return before the next if order matters. No ordering across surfaces or with other interfaces (for example play-media). An update to a surface that is no longer held is dropped by the device. One call carries at most the device's `maxPayloadBytes` (512 KiB) of A2UI. Images are URLs the device fetches, never inline data. If the device is not connected, Port OS wakes it and the surface appears when it connects; if it never connects, the queued message expires after 60 seconds.
-	//
-	// The properties each component accepts are in the [A2UI component reference](https://a2ui.org/reference/components/); get-components lists the ones this device renders.
-	//
-	// Not supported: Button, TextField, CheckBox, Slider, DateTimeInput, MultipleChoice, Tabs and Modal (a surface has no interactivity), Video and AudioPlayer, A2UI function calls, and template child lists. Playing media (play-media) or launching an app opens that app over the surface; call show-surface again to bring it back.
+	// Body Show a UI on the device's screen, replacing any surface already shown, and bring the Port OS app forward. Call get-components first.
 	Body GenerativeUiInterfaceShowSurfaceMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7469,21 +7499,7 @@ type GenerativeUiInterfaceShowSurfaceMessageEnvelope struct {
 // GenerativeUiInterfaceShowSurfaceMessageHeader Identifies this capability message.
 type GenerativeUiInterfaceShowSurfaceMessageHeader = MessageHeader
 
-// GenerativeUiInterfaceUpdateSurfaceMessage Change the surface that is on screen, in place. Send many small updates rather than one large one; the target is under 300 ms from the call to the frame on screen while the device is connected.
-//
-// Shape: `surfaceId` is the surface shown by show-surface; `a2ui` is a list of A2UI v1.0 `updateComponents` (add or replace components by id, replacing a component whole) and `updateDataModel` (set a value at a JSON Pointer path; a null value deletes it) messages. To remove a component, replace its parent without it. A Timer ticks on the device, so one message starts it; do not update it every second. Example, changing one line of text:
-//
-// ```json
-// {"surfaceId": "hello", "a2ui": [
-//
-//	{"version": "1.0", "updateComponents": {"surfaceId": "hello",
-//	  "components": [{"id": "body", "component": "Text", "text": "Dinner is ready."}]}}]}
-//
-// ```
-//
-// Completion: accepted means the gateway took the message, not that it is on screen. Each accepted show-surface, update-surface or close-surface gets the next sequence for its surface and the device applies them in that order, with no gaps and no duplicates, across reconnects. Two calls made concurrently may apply in either order. No ordering across surfaces or with other interfaces (for example play-media). get-surface returns the last applied sequence, so you can tell whether your latest update is on screen.
-//
-// Refused with BAD_REQUEST when a message targets another surface or uses an unsupported component or property (the error names it). Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device; send show-surface instead. If the surface log grows past 1 MiB the call is refused and you must send a fresh show-surface. One call carries at most the device's `maxPayloadBytes` of A2UI; images are URLs, never inline data. See show-surface for the full usage order and for what is not supported.
+// GenerativeUiInterfaceUpdateSurfaceMessage Change the surface on screen in place, adding or replacing components by id or setting data-model values. Send small updates.
 type GenerativeUiInterfaceUpdateSurfaceMessage struct {
 	// A2ui A2UI v1.0 `updateComponents` and `updateDataModel` messages for the surface.
 	A2ui []GenerativeUiA2uiMessage `json:"a2ui"`
@@ -7494,19 +7510,7 @@ type GenerativeUiInterfaceUpdateSurfaceMessage struct {
 
 // GenerativeUiInterfaceUpdateSurfaceMessageEnvelope The `update-surface` message (version 1.0) of the `port1/systems/zero/capability-interfaces/generative-ui` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type GenerativeUiInterfaceUpdateSurfaceMessageEnvelope struct {
-	// Body Change the surface that is on screen, in place. Send many small updates rather than one large one; the target is under 300 ms from the call to the frame on screen while the device is connected.
-	//
-	// Shape: `surfaceId` is the surface shown by show-surface; `a2ui` is a list of A2UI v1.0 `updateComponents` (add or replace components by id, replacing a component whole) and `updateDataModel` (set a value at a JSON Pointer path; a null value deletes it) messages. To remove a component, replace its parent without it. A Timer ticks on the device, so one message starts it; do not update it every second. Example, changing one line of text:
-	//
-	// ```json
-	// {"surfaceId": "hello", "a2ui": [
-	//   {"version": "1.0", "updateComponents": {"surfaceId": "hello",
-	//     "components": [{"id": "body", "component": "Text", "text": "Dinner is ready."}]}}]}
-	// ```
-	//
-	// Completion: accepted means the gateway took the message, not that it is on screen. Each accepted show-surface, update-surface or close-surface gets the next sequence for its surface and the device applies them in that order, with no gaps and no duplicates, across reconnects. Two calls made concurrently may apply in either order. No ordering across surfaces or with other interfaces (for example play-media). get-surface returns the last applied sequence, so you can tell whether your latest update is on screen.
-	//
-	// Refused with BAD_REQUEST when a message targets another surface or uses an unsupported component or property (the error names it). Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device; send show-surface instead. If the surface log grows past 1 MiB the call is refused and you must send a fresh show-surface. One call carries at most the device's `maxPayloadBytes` of A2UI; images are URLs, never inline data. See show-surface for the full usage order and for what is not supported.
+	// Body Change the surface on screen in place, adding or replacing components by id or setting data-model values. Send small updates.
 	Body GenerativeUiInterfaceUpdateSurfaceMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -7568,7 +7572,7 @@ type GetAccessControlRulesResponse struct {
 	Results           []AccessControlRule `json:"results"`
 }
 
-// GroupRoute A provider-reported group route (for example a vacuum map or room, a lighting room or a speaker group) as carried by discovery. It is shared by the route-discovery report message and `SynchronizationRequest.groupRoutes` so both decode to the same model.
+// GroupRoute A provider-reported group route (for example a vacuum map or room, a lighting room or a speaker group) as carried by discovery.
 type GroupRoute struct {
 	Interfaces []RouteInterface `json:"interfaces"`
 
@@ -7581,7 +7585,7 @@ type GroupRoute struct {
 	// OntologicalTypes Actual classifications of the native group route, constrained by its selected plugin profile for V2 discovery.
 	OntologicalTypes []string `json:"ontologicalTypes"`
 
-	// PluginCustomMetadata Private plugin metadata (native map, segment or cloud room addressing) returned to the plugin on dispatch; never exposed as application data. A route declaring the canonical SPATIAL geometry capability can carry a valid SpatialInterfaceGeometryAttribute in geometry. Only that canonical geometry's observedAt is observation time rather than a meaningful group-etag contribution; it is still stored. Geometry shape, frame, native context and all other metadata remain meaningful.
+	// PluginCustomMetadata Private plugin metadata returned to the plugin on dispatch, never exposed as application data. A SPATIAL route can carry its geometry attribute here.
 	PluginCustomMetadata *map[string]interface{} `json:"pluginCustomMetadata,omitempty"`
 
 	// PluginProfileId Stable group-route profile ID selected from the registered V2 plugin declaration.
@@ -7780,7 +7784,7 @@ type ImageGenerationInterfaceGenerateImageMessage struct {
 	// Resolution Output resolution tier of a generated image. STANDARD is about 1 megapixel (a 1K tier), HIGH is about 2K and ULTRA is about 4K. A model lists the tiers it supports in the model catalog.
 	Resolution *ImageResolution `json:"resolution,omitempty"`
 
-	// ResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
 }
 
@@ -7801,7 +7805,7 @@ type ImageGenerationInterfaceGenerateImageMessageHeader = MessageHeader
 
 // ImageGenerationInterfaceImageGeneratedMessage The image produced by generate-image, as a short-lived URL or inline base64 according to the responseFormat of the request
 type ImageGenerationInterfaceImageGeneratedMessage struct {
-	// Image One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// Image One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	Image MediaContent `json:"image"`
 }
 
@@ -7960,7 +7964,7 @@ type LaundryDryerInterfaceConfiguration = map[string]interface{}
 
 // LaundryDryerInterfaceOperationalStateAttribute The current operational state of the dryer.
 type LaundryDryerInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -7969,7 +7973,7 @@ type LaundryWasherInterfaceConfiguration = map[string]interface{}
 
 // LaundryWasherInterfaceOperationalStateAttribute The current operational state of the washer.
 type LaundryWasherInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -7990,14 +7994,7 @@ type LightSensorInterfaceConfiguration = map[string]interface{}
 
 // LightSensorInterfaceIlluminanceAttribute The light level the sensor measures, in lux.
 type LightSensorInterfaceIlluminanceAttribute struct {
-	// Value The illuminance value is a number between 1 and 65533. This attribute SHALL indicate the illuminance in Lux (symbol lx) as follows:
-	//   • MeasuredValue = 10,000 x log10(illuminance) + 1,
-	//     where 1 lx <= illuminance <= 3.576 Mlx, corresponding to a MeasuredValue in the range 1 to 0xFFFE.
-	//     The MeasuredValue attribute can take the following values:
-	//   • 0 indicates a value of illuminance that is too low to be measured,
-	//   • MinMeasuredValue <= MeasuredValue <= MaxMeasuredValue under normal circumstances,
-	//   • null indicates that the illuminance measurement is invalid.
-	//     The MeasuredValue attribute is updated continuously as new measurements are made
+	// Value Illuminance as the Matter MeasuredValue, 10000 x log10(lux) + 1. 0 means too low to measure; null means the measurement is invalid.
 	Value float32 `json:"value"`
 }
 
@@ -8124,14 +8121,14 @@ type MediaClipObservation struct {
 	// ErrorCode Allowlisted Sonos clip error identifier. Omit unrecognized codes and vendor error text rather than exposing arbitrary payloads.
 	ErrorCode *MediaClipErrorCode `json:"errorCode,omitempty"`
 
-	// Provenance Assurance of passive Sonos telemetry. Header authentication, exact issued-command correlation and ordering do not authenticate the event body. This is never proof of audible delivery or authority for automatic controls.
+	// Provenance Assurance of passive Sonos telemetry. The body is not authenticated, so it is never proof of audible delivery.
 	Provenance MediaClipProvenance `json:"provenance"`
 
 	// Status Vendor-reported physical clip lifecycle. SCHEDULED is command acceptance and is excluded. Unknown values and silence do not imply DONE.
 	Status MediaClipState `json:"status"`
 }
 
-// MediaClipProvenance Assurance of passive Sonos telemetry. Header authentication, exact issued-command correlation and ordering do not authenticate the event body. This is never proof of audible delivery or authority for automatic controls.
+// MediaClipProvenance Assurance of passive Sonos telemetry. The body is not authenticated, so it is never proof of audible delivery.
 type MediaClipProvenance struct {
 	// Assurance Signed headers were verified against configured application credentials; the body remains unsigned.
 	Assurance MediaClipProvenanceAssurance `json:"assurance"`
@@ -8155,7 +8152,7 @@ type MediaClipProvenancePayloadIntegrity bool
 // MediaClipState Vendor-reported physical clip lifecycle. SCHEDULED is command acceptance and is excluded. Unknown values and silence do not imply DONE.
 type MediaClipState string
 
-// MediaContent One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+// MediaContent One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 type MediaContent struct {
 	// ByteLength Size of the decoded bytes. Always present on host responses.
 	ByteLength *int `json:"byteLength,omitempty"`
@@ -8199,7 +8196,7 @@ type MediaCurrentContent struct {
 	// MediaId Provider media identifier for the selected content.
 	MediaId *string `json:"mediaId,omitempty"`
 
-	// NativeIdentity Observed Sonos music-service coordinates for the current item, scoped to the reporting route and authorized connection. This identity is not a portable catalog ID, playable URL or authorization to play content. Preserve opaque values exactly; do not decode or log them.
+	// NativeIdentity Observed Sonos music-service coordinates for the current item. Not a portable catalog ID or playable URL; keep the opaque values exactly as reported.
 	NativeIdentity *MediaSonosNativeIdentity `json:"nativeIdentity,omitempty"`
 
 	// PositionSeconds Observed playback position in seconds; not a command acknowledgement.
@@ -8209,10 +8206,10 @@ type MediaCurrentContent struct {
 	Title *string `json:"title,omitempty"`
 }
 
-// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 type MediaId = string
 
-// MediaPlayerInterfaceAddImagesMessage Add base64 encoded images to the slideshow that show-images started, keeping its title, secondsPerImage and loop. The endpoint refuses the images when no slideshow shows or when the slideshow would pass 30 images. A position past the end appends the images. An endpoint that answers with playback-result returns once the images were added, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.
+// MediaPlayerInterfaceAddImagesMessage Add base64 images to the slideshow started by show-images, keeping its settings. Refused when no slideshow shows or it would pass 30 images.
 type MediaPlayerInterfaceAddImagesMessage struct {
 	// Images The images to add, in the order they show.
 	Images []PlayableImage `json:"images"`
@@ -8223,7 +8220,7 @@ type MediaPlayerInterfaceAddImagesMessage struct {
 
 // MediaPlayerInterfaceAddImagesMessageEnvelope The `add-images` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfaceAddImagesMessageEnvelope struct {
-	// Body Add base64 encoded images to the slideshow that show-images started, keeping its title, secondsPerImage and loop. The endpoint refuses the images when no slideshow shows or when the slideshow would pass 30 images. A position past the end appends the images. An endpoint that answers with playback-result returns once the images were added, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.
+	// Body Add base64 images to the slideshow started by show-images, keeping its settings. Refused when no slideshow shows or it would pass 30 images.
 	Body MediaPlayerInterfaceAddImagesMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8253,7 +8250,7 @@ type MediaPlayerInterfaceAudioMessage struct {
 	// RawBytes Audio raw bytes
 	RawBytes *[]byte `json:"-"`
 
-	// SequenceId Number of audio channels
+	// SequenceId Sequence ID for this audio stream
 	SequenceId *int `json:"sequenceId,omitempty"`
 
 	// StreamId Audio stream ID
@@ -8311,7 +8308,7 @@ type MediaPlayerInterfaceAudioStreamMessageEnvelope struct {
 // MediaPlayerInterfaceAudioStreamMessageHeader Identifies this capability message.
 type MediaPlayerInterfaceAudioStreamMessageHeader = MessageHeader
 
-// MediaPlayerInterfaceClipStatusAttribute Latest admitted vendor observation for the latest physical-player clip attempt. This is separate from ordinary group playback. Missing, expired or revoked observations are unavailable, never inferred completion. Command acceptance alone supplies no value; physical clips do not support pause or resume.
+// MediaPlayerInterfaceClipStatusAttribute Latest vendor observation for the latest clip attempt on the physical player, separate from group playback. Unavailable when missing or expired; completion is never inferred.
 type MediaPlayerInterfaceClipStatusAttribute struct {
 	// Value Bounded passive telemetry for an exactly correlated physical-player command. This observation cannot authorize controls, retry playback or establish audible delivery.
 	Value MediaClipObservation `json:"value"`
@@ -8319,7 +8316,7 @@ type MediaPlayerInterfaceClipStatusAttribute struct {
 
 // MediaPlayerInterfaceConfiguration Advertise only implemented media controls.
 type MediaPlayerInterfaceConfiguration struct {
-	// AudioPlaybackMode CLIP means finite immediate play-audio playback, which may interrupt or duck current content. QUEUE means finite controllable play-audio playback that replaces the current playback session. Neither mode appends to an existing queue, resolves a provider track, or establishes a live stream.
+	// AudioPlaybackMode How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current content; QUEUE is controllable finite playback that replaces the current session.
 	AudioPlaybackMode *MediaPlayerInterfaceConfigurationAudioPlaybackMode `json:"audioPlaybackMode,omitempty"`
 
 	// DefaultAudioProvider Default service for an audio search. Must be in supportedAudioProviders.
@@ -8346,7 +8343,7 @@ type MediaPlayerInterfaceConfiguration struct {
 	// SupportedAudioProviders Search-and-play audio services, not active subscriptions.
 	SupportedAudioProviders *[]MediaProvider `json:"supportedAudioProviders,omitempty"`
 
-	// SupportedFormats Command-specific formats; FILE/LIVE_STREAM can differ. See supportedMediaResources (catalog), supportedAudioMimeTypes (play-audio), supportedVideoMimeTypes (play-video) and supportedImageMimeTypes (show-images).
+	// SupportedFormats Formats the route accepts per command. FILE and LIVE_STREAM can differ; see supportedMediaResources and the per-command MIME type lists.
 	SupportedFormats *[]MediaPlayerInterfaceConfigurationSupportedFormats `json:"supportedFormats,omitempty"`
 
 	// SupportedImageMimeTypes Image MIME types accepted by show-images and add-images. Advertise those messages only when the endpoint has a screen that shows them.
@@ -8360,7 +8357,7 @@ type MediaPlayerInterfaceConfiguration struct {
 	SupportedPlaybackSpeeds *[]float32       `json:"supportedPlaybackSpeeds,omitempty"`
 	SupportedPlaybackStates *[]PlaybackState `json:"supportedPlaybackStates,omitempty"`
 
-	// SupportedURISourceTypes Exact source kinds accepted by play-uri on this route. With URI support, omission admits FILE only; an empty list admits none. LIVE_STREAM must be explicitly listed. This does not resolve provider catalog identities.
+	// SupportedURISourceTypes Source kinds play-uri accepts on this route. Omitted admits FILE only; an empty list admits none. LIVE_STREAM must be listed explicitly.
 	SupportedURISourceTypes *[]AudioUriSourceType `json:"supportedURISourceTypes,omitempty"`
 
 	// SupportedVideoMimeTypes Video MIME types accepted by play-video. Advertise play-video only when the endpoint has a screen that plays them.
@@ -8373,7 +8370,7 @@ type MediaPlayerInterfaceConfiguration struct {
 	SupportsPlayURI *bool `json:"supportsPlayURI,omitempty"`
 }
 
-// MediaPlayerInterfaceConfigurationAudioPlaybackMode CLIP means finite immediate play-audio playback, which may interrupt or duck current content. QUEUE means finite controllable play-audio playback that replaces the current playback session. Neither mode appends to an existing queue, resolves a provider track, or establishes a live stream.
+// MediaPlayerInterfaceConfigurationAudioPlaybackMode How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current content; QUEUE is controllable finite playback that replaces the current session.
 type MediaPlayerInterfaceConfigurationAudioPlaybackMode string
 
 // MediaPlayerInterfaceConfigurationDefaultQuality Default quality setting for media playback
@@ -8434,17 +8431,17 @@ type MediaPlayerInterfaceNowPlayingAttribute struct {
 	// AppId Device-native identifier of the app that holds the session, such as an Android package name (com.google.android.youtube.tv). Opaque; compare for equality only.
 	AppId *string `json:"appId,omitempty"`
 
-	// ContextMediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// ContextMediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	ContextMediaId *MediaId `json:"contextMediaId,omitempty"`
 
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId *MediaId `json:"mediaId,omitempty"`
 	Name    *string  `json:"name,omitempty"`
 
-	// PositionMs Provider-observed position within the current media item in milliseconds. Omitted when unknown. Compare fresh observations with media identity and playback state; a track transition does not prove continuity.
+	// PositionMs Provider-observed position within the current media item, in milliseconds. Omitted when unknown.
 	PositionMs *int `json:"positionMs,omitempty"`
 
-	// Provider Media service that holds the active session, when the route can name it (a TV reports the app that owns its media session, for example YouTube or Spotify). Omitted when the app is not a known service; use appId then.
+	// Provider Media service holding the active session, when the route can name it. Omitted when the app is not a known service; use appId then.
 	Provider *MediaProvider `json:"provider,omitempty"`
 
 	// QueueLength Number of items in the session's queue, such as the images of a show-images slideshow. Omitted when the session has no queue the route can read.
@@ -8472,9 +8469,9 @@ type MediaPlayerInterfacePauseMessageEnvelope struct {
 // MediaPlayerInterfacePauseMessageHeader Identifies this capability message.
 type MediaPlayerInterfacePauseMessageHeader = MessageHeader
 
-// MediaPlayerInterfacePlayAudioMessage Play an audio object on the endpoint, given as base64 `data` with its `mimeType` or as the Port OS media `url` of audio the host already holds (for example `audio.url` from speech-audio-generation/generate-speech, passed as is). Requires audio output support; RTSP or SDP alone does not establish playback support. An endpoint that answers with playback-result returns once the audio plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered.
+// MediaPlayerInterfacePlayAudioMessage Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url of audio the host already holds. Requires audio output support.
 type MediaPlayerInterfacePlayAudioMessage struct {
-	// Audio An audio object to play on an endpoint with audio output. Carries exactly one of `data` (base64 audio with its `mimeType`) or `url` (a Port OS media URL). Pass the `audio.url` that `speech-audio-generation/generate-speech` returns, or any other short-lived Port OS media URL (such as a snapshot's), straight to `url`; there is no need to copy the audio between tool calls. The host resolves `url` to bytes before it reaches the endpoint's plugin. It accepts only a URL this Port OS host issued that has not expired, and never fetches any other address; any other `url` is rejected with a 400 naming `audio.url`.
+	// Audio Audio to play on an endpoint with audio output: either base64 `data` with `mimeType`, or a `url` that this Port OS host issued and has not expired, such as `audio.url` from generate-speech.
 	Audio PlayableAudio `json:"audio"`
 
 	// Title Optional name an endpoint may show as now-playing name; endpoints without a display ignore it.
@@ -8483,7 +8480,7 @@ type MediaPlayerInterfacePlayAudioMessage struct {
 
 // MediaPlayerInterfacePlayAudioMessageEnvelope The `play-audio` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfacePlayAudioMessageEnvelope struct {
-	// Body Play an audio object on the endpoint, given as base64 `data` with its `mimeType` or as the Port OS media `url` of audio the host already holds (for example `audio.url` from speech-audio-generation/generate-speech, passed as is). Requires audio output support; RTSP or SDP alone does not establish playback support. An endpoint that answers with playback-result returns once the audio plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered.
+	// Body Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url of audio the host already holds. Requires audio output support.
 	Body MediaPlayerInterfacePlayAudioMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8496,15 +8493,15 @@ type MediaPlayerInterfacePlayAudioMessageEnvelope struct {
 // MediaPlayerInterfacePlayAudioMessageHeader Identifies this capability message.
 type MediaPlayerInterfacePlayAudioMessageHeader = MessageHeader
 
-// MediaPlayerInterfacePlayMediaMessage Play a media item by its media ID. A SUCCEEDED result means the command was delivered, not that the app is playing it (an app can stop on a profile picker or sign-in screen). Confirm with endpoint_query expand media-player and forceDeviceAttributeQuery true, or with snapshot/get-snapshot and responseFormat BASE64 when the endpoint declares snapshot.
+// MediaPlayerInterfacePlayMediaMessage Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the app is playing it; confirm with a fresh read of the media-player state.
 type MediaPlayerInterfacePlayMediaMessage struct {
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId MediaId `json:"mediaId"`
 }
 
 // MediaPlayerInterfacePlayMediaMessageEnvelope The `play-media` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfacePlayMediaMessageEnvelope struct {
-	// Body Play a media item by its media ID. A SUCCEEDED result means the command was delivered, not that the app is playing it (an app can stop on a profile picker or sign-in screen). Confirm with endpoint_query expand media-player and forceDeviceAttributeQuery true, or with snapshot/get-snapshot and responseFormat BASE64 when the endpoint declares snapshot.
+	// Body Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the app is playing it; confirm with a fresh read of the media-player state.
 	Body MediaPlayerInterfacePlayMediaMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8565,7 +8562,7 @@ type MediaPlayerInterfacePlayUriMessageEnvelope struct {
 // MediaPlayerInterfacePlayUriMessageHeader Identifies this capability message.
 type MediaPlayerInterfacePlayUriMessageHeader = MessageHeader
 
-// MediaPlayerInterfacePlayVideoMessage Play a base64 encoded video on the endpoint's screen, replacing what the endpoint's own player plays and repeating it while loop is true. Requires a supportedVideoMimeTypes entry for the video's mimeType. An endpoint that answers with playback-result returns once the video plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered. A pause while the endpoint still fetches the file starts the video paused at its beginning.
+// MediaPlayerInterfacePlayVideoMessage Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires a supportedVideoMimeTypes entry for the video's mimeType.
 type MediaPlayerInterfacePlayVideoMessage struct {
 	// Loop Repeat the video until it is paused or stopped. False plays it once.
 	Loop *bool `json:"loop,omitempty"`
@@ -8579,7 +8576,7 @@ type MediaPlayerInterfacePlayVideoMessage struct {
 
 // MediaPlayerInterfacePlayVideoMessageEnvelope The `play-video` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfacePlayVideoMessageEnvelope struct {
-	// Body Play a base64 encoded video on the endpoint's screen, replacing what the endpoint's own player plays and repeating it while loop is true. Requires a supportedVideoMimeTypes entry for the video's mimeType. An endpoint that answers with playback-result returns once the video plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered. A pause while the endpoint still fetches the file starts the video paused at its beginning.
+	// Body Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires a supportedVideoMimeTypes entry for the video's mimeType.
 	Body MediaPlayerInterfacePlayVideoMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8592,7 +8589,7 @@ type MediaPlayerInterfacePlayVideoMessageEnvelope struct {
 // MediaPlayerInterfacePlayVideoMessageHeader Identifies this capability message.
 type MediaPlayerInterfacePlayVideoMessageHeader = MessageHeader
 
-// MediaPlayerInterfacePlaybackResultMessage The state of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect on the endpoint. It is the reply of an endpoint that answers those commands once they acted.
+// MediaPlayerInterfacePlaybackResultMessage State of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect, for endpoints that reply to those commands.
 type MediaPlayerInterfacePlaybackResultMessage struct {
 	// Loop Whether the slideshow or video starts over after its last item.
 	Loop *bool `json:"loop,omitempty"`
@@ -8615,7 +8612,7 @@ type MediaPlayerInterfacePlaybackResultMessage struct {
 
 // MediaPlayerInterfacePlaybackResultMessageEnvelope The `playback-result` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfacePlaybackResultMessageEnvelope struct {
-	// Body The state of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect on the endpoint. It is the reply of an endpoint that answers those commands once they acted.
+	// Body State of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect, for endpoints that reply to those commands.
 	Body MediaPlayerInterfacePlaybackResultMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8658,7 +8655,7 @@ type MediaPlayerInterfacePreviousMessageEnvelope struct {
 // MediaPlayerInterfacePreviousMessageHeader Identifies this capability message.
 type MediaPlayerInterfacePreviousMessageHeader = MessageHeader
 
-// MediaPlayerInterfaceRemoveImagesMessage Remove images from the slideshow that show-images started, by their 1-based positions in it, as now-playing queuePosition counts them. The endpoint refuses the request when no slideshow shows or a position is past its end; removing every image stops the slideshow. An endpoint that answers with playback-result returns once the images were removed, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.
+// MediaPlayerInterfaceRemoveImagesMessage Remove images from the show-images slideshow by their 1-based positions. Refused when no slideshow shows or a position is past its end; removing every image stops it.
 type MediaPlayerInterfaceRemoveImagesMessage struct {
 	// Positions The 1-based positions of the images to remove, all counted before any is removed.
 	Positions []int `json:"positions"`
@@ -8666,7 +8663,7 @@ type MediaPlayerInterfaceRemoveImagesMessage struct {
 
 // MediaPlayerInterfaceRemoveImagesMessageEnvelope The `remove-images` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfaceRemoveImagesMessageEnvelope struct {
-	// Body Remove images from the slideshow that show-images started, by their 1-based positions in it, as now-playing queuePosition counts them. The endpoint refuses the request when no slideshow shows or a position is past its end; removing every image stops the slideshow. An endpoint that answers with playback-result returns once the images were removed, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.
+	// Body Remove images from the show-images slideshow by their 1-based positions. Refused when no slideshow shows or a position is past its end; removing every image stops it.
 	Body MediaPlayerInterfaceRemoveImagesMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8751,7 +8748,7 @@ type MediaPlayerInterfaceSeekMessageEnvelope struct {
 // MediaPlayerInterfaceSeekMessageHeader Identifies this capability message.
 type MediaPlayerInterfaceSeekMessageHeader = MessageHeader
 
-// MediaPlayerInterfaceShowImagesMessage Show base64 encoded images as a slideshow on the endpoint's screen, replacing what the endpoint's own player plays. Each image shows for secondsPerImage, in order; next and previous move between images and pause holds the current one. Without loop the slideshow stops paused on the last image; with loop it starts over. Requires a supportedImageMimeTypes entry for every image's mimeType. An endpoint that answers with playback-result returns once the slideshow shows, with the resulting state (name, queuePosition, queueLength, secondsPerImage, loop); otherwise a SUCCEEDED result means the command was delivered.
+// MediaPlayerInterfaceShowImagesMessage Show base64 images as a slideshow on the endpoint's screen, replacing what its own player plays. Requires a supportedImageMimeTypes entry for every image's mimeType.
 type MediaPlayerInterfaceShowImagesMessage struct {
 	// Images The images in the order they show.
 	Images []PlayableImage `json:"images"`
@@ -8768,7 +8765,7 @@ type MediaPlayerInterfaceShowImagesMessage struct {
 
 // MediaPlayerInterfaceShowImagesMessageEnvelope The `show-images` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfaceShowImagesMessageEnvelope struct {
-	// Body Show base64 encoded images as a slideshow on the endpoint's screen, replacing what the endpoint's own player plays. Each image shows for secondsPerImage, in order; next and previous move between images and pause holds the current one. Without loop the slideshow stops paused on the last image; with loop it starts over. Requires a supportedImageMimeTypes entry for every image's mimeType. An endpoint that answers with playback-result returns once the slideshow shows, with the resulting state (name, queuePosition, queueLength, secondsPerImage, loop); otherwise a SUCCEEDED result means the command was delivered.
+	// Body Show base64 images as a slideshow on the endpoint's screen, replacing what its own player plays. Requires a supportedImageMimeTypes entry for every image's mimeType.
 	Body MediaPlayerInterfaceShowImagesMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -8859,12 +8856,12 @@ type MediaPlayerInterfaceStopMessageEnvelope struct {
 // MediaPlayerInterfaceStopMessageHeader Identifies this capability message.
 type MediaPlayerInterfaceStopMessageHeader = MessageHeader
 
-// MediaPlayerInterfaceTransferPlaybackMessage Move the current playback session of the destination route's connected provider account to this one destination, preserving playing or paused state and media context. Select an advertised destination route. This affects that account's current session; it does not copy media, restart playback, transfer between providers or accounts, or fan out to group members. Read fresh source and destination state before and after dispatch to verify the move. An unavailable target requires an explicit choice of another destination.
+// MediaPlayerInterfaceTransferPlaybackMessage Move the destination route's current playback session, with its playing or paused state and media context, to this destination. Does not copy media or cross providers or accounts.
 type MediaPlayerInterfaceTransferPlaybackMessage = map[string]interface{}
 
 // MediaPlayerInterfaceTransferPlaybackMessageEnvelope The `transfer-playback` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-player` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaPlayerInterfaceTransferPlaybackMessageEnvelope struct {
-	// Body Move the current playback session of the destination route's connected provider account to this one destination, preserving playing or paused state and media context. Select an advertised destination route. This affects that account's current session; it does not copy media, restart playback, transfer between providers or accounts, or fan out to group members. Read fresh source and destination state before and after dispatch to verify the move. An unavailable target requires an explicit choice of another destination.
+	// Body Move the destination route's current playback session, with its playing or paused state and media context, to this destination. Does not copy media or cross providers or accounts.
 	Body MediaPlayerInterfaceTransferPlaybackMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -9004,7 +9001,7 @@ type MediaPlaylistInterfacePlaylistContentsMessage struct {
 	Episodes  []PodcastEpisode `json:"episodes"`
 	NextToken *string          `json:"nextToken,omitempty"`
 
-	// PlaylistId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// PlaylistId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	PlaylistId MediaId `json:"playlistId"`
 	Tracks     []Track `json:"tracks"`
 }
@@ -9167,9 +9164,9 @@ type MediaPlaylistInterfaceUnfollowPlaylistMessageHeader = MessageHeader
 // MediaProvider Media service identifier. A provider enum value does not imply that every endpoint supports that service; use the endpoint's advertised provider lists.
 type MediaProvider string
 
-// MediaQueueInterfaceAddToQueueMessage Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests can add duplicates. Inspect the queue after acceptance or an uncertain result; never retry automatically. This does not edit a saved playlist.
+// MediaQueueInterfaceAddToQueueMessage Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates.
 type MediaQueueInterfaceAddToQueueMessage struct {
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId MediaId `json:"mediaId"`
 
 	// QueueVersion Opaque revision from get-queue, required when the route declares requiresQueueVersion. A conflict requires a fresh read, not automatic replay.
@@ -9178,7 +9175,7 @@ type MediaQueueInterfaceAddToQueueMessage struct {
 
 // MediaQueueInterfaceAddToQueueMessageEnvelope The `add-to-queue` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-queue` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaQueueInterfaceAddToQueueMessageEnvelope struct {
-	// Body Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests can add duplicates. Inspect the queue after acceptance or an uncertain result; never retry automatically. This does not edit a saved playlist.
+	// Body Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates.
 	Body MediaQueueInterfaceAddToQueueMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -9221,7 +9218,7 @@ type MediaQueueInterfaceGetQueueMessageEnvelope struct {
 // MediaQueueInterfaceGetQueueMessageHeader Identifies this capability message.
 type MediaQueueInterfaceGetQueueMessageHeader = MessageHeader
 
-// MediaQueueInterfacePlayQueueMessage Start an ordered audio selection on the addressed playback route. May interrupt existing playback. This starts a playback sequence, not a saved playlist, and does not promise to clear provider-managed queued items. Acceptance does not prove playback. Do not automatically retry an uncertain result.
+// MediaQueueInterfacePlayQueueMessage Start an ordered audio selection on the addressed playback route, possibly interrupting playback. It is a playback sequence, not a saved playlist; acceptance does not prove playback.
 type MediaQueueInterfacePlayQueueMessage struct {
 	// MediaIds Exact playable media IDs in playback order. Repeated IDs intentionally repeat an item.
 	MediaIds []MediaId `json:"mediaIds"`
@@ -9229,7 +9226,7 @@ type MediaQueueInterfacePlayQueueMessage struct {
 
 // MediaQueueInterfacePlayQueueMessageEnvelope The `play-queue` message (version 1.0) of the `port1/systems/zero/capability-interfaces/media-queue` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type MediaQueueInterfacePlayQueueMessageEnvelope struct {
-	// Body Start an ordered audio selection on the addressed playback route. May interrupt existing playback. This starts a playback sequence, not a saved playlist, and does not promise to clear provider-managed queued items. Acceptance does not prove playback. Do not automatically retry an uncertain result.
+	// Body Start an ordered audio selection on the addressed playback route, possibly interrupting playback. It is a playback sequence, not a saved playlist; acceptance does not prove playback.
 	Body MediaQueueInterfacePlayQueueMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -9247,7 +9244,7 @@ type MediaQueueInterfaceQueueContentsMessage struct {
 	// Complete True only when these items describe the whole upcoming queue. False means the provider supplies a bounded window without a continuation cursor; do not treat omitted items as absent.
 	Complete bool `json:"complete"`
 
-	// CurrentMediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// CurrentMediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	CurrentMediaId *MediaId `json:"currentMediaId,omitempty"`
 
 	// MediaIds Upcoming media IDs in provider playback order. The currently playing item is separate.
@@ -9332,7 +9329,7 @@ type MediaSearchInterfaceAudioMediaResultsMessageHeader = MessageHeader
 type MediaSearchInterfaceGetMediaMessage struct {
 	MaxResults *int `json:"maxResults,omitempty"`
 
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId MediaId `json:"mediaId"`
 
 	// NextToken Opaque continuation for the same resource.
@@ -9358,7 +9355,7 @@ type MediaSearchInterfaceGetMediaMessageHeader = MessageHeader
 type MediaSearchInterfaceMediaDetailsMessage struct {
 	Episodes *[]PodcastEpisode `json:"episodes,omitempty"`
 
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId   MediaId `json:"mediaId"`
 	Name      *string `json:"name,omitempty"`
 	NextToken *string `json:"nextToken,omitempty"`
@@ -9400,10 +9397,10 @@ type MediaSearchInterfaceSearchMediaMessage struct {
 	// Query Freeform query string
 	Query string `json:"query"`
 
-	// Type Resource kind in lower case: track, album, artist, playlist, show or episode, when advertised. Defaults to track. The configuration's supportedSearchTypes lists the same kinds in upper case (TRACK means send track).
+	// Type Resource kind in lower case (track, album, artist, playlist, show or episode), when advertised. Defaults to track. supportedSearchTypes lists the same kinds in upper case.
 	Type *string `json:"type,omitempty"`
 
-	// Year Search by year, can only be used when searching albums, years, and tracks. You can pass a range like 1990-2000
+	// Year Search by year. It can only be used when searching albums, artists and tracks. You can pass a range such as 1990-2000.
 	Year *string `json:"year,omitempty"`
 }
 
@@ -9422,7 +9419,7 @@ type MediaSearchInterfaceSearchMediaMessageEnvelope struct {
 // MediaSearchInterfaceSearchMediaMessageHeader Identifies this capability message.
 type MediaSearchInterfaceSearchMediaMessageHeader = MessageHeader
 
-// MediaSonosNativeIdentity Observed Sonos music-service coordinates for the current item, scoped to the reporting route and authorized connection. This identity is not a portable catalog ID, playable URL or authorization to play content. Preserve opaque values exactly; do not decode or log them.
+// MediaSonosNativeIdentity Observed Sonos music-service coordinates for the current item. Not a portable catalog ID or playable URL; keep the opaque values exactly as reported.
 type MediaSonosNativeIdentity struct {
 	// AccountId Exact Sonos music-service account coordinate, when present. This is not a credential and must not authorize subsequent playback by itself.
 	AccountId *string `json:"accountId,omitempty"`
@@ -9656,7 +9653,7 @@ type MicrowaveOvenInterfaceConfiguration = map[string]interface{}
 
 // MicrowaveOvenInterfaceOperationalStateAttribute The current operational state of the microwave oven.
 type MicrowaveOvenInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -9704,7 +9701,7 @@ type ModelCatalogInterfaceQueryModelsMessageEnvelope struct {
 // ModelCatalogInterfaceQueryModelsMessageHeader Identifies this capability message.
 type ModelCatalogInterfaceQueryModelsMessageHeader = MessageHeader
 
-// ModelDescriptor One model offered for one capability interface, with the configuration it supports and how to prompt it. Exactly the section that matches the capability interface is present (`speech`, `speechToSpeech`, `image` or `music`).
+// ModelDescriptor One model offered for one capability interface, with its supported configuration and prompting guidance. Only the section matching the interface is present.
 type ModelDescriptor struct {
 	// CapabilityInterface Canonical name of the capability interface the model serves, for example port1/systems/zero/capability-interfaces/speech-audio-generation.
 	CapabilityInterface string `json:"capabilityInterface"`
@@ -9802,7 +9799,7 @@ type ModelSpeechConfiguration struct {
 	// DefaultVoice The voice the vendor uses when `voice` is omitted, when the vendor documents one.
 	DefaultVoice *string `json:"defaultVoice,omitempty"`
 
-	// SoundTags Emotion or sound tags the model documents, written exactly as they appear inline in the text, for example [whispering] or <laugh>. The list is documented examples, not a filter; the model may understand more.
+	// SoundTags Emotion or sound tags the model documents, written as they appear inline in the text, such as [whispering]. Documented examples, not a filter.
 	SoundTags *[]string `json:"soundTags,omitempty"`
 
 	// SupportsStyleInstructions True when `styleInstructions` steers the delivery.
@@ -9878,7 +9875,7 @@ type MusicGenerationInterfaceGenerateMusicMessage struct {
 	// Prompt Describes the music: mood, instrumentation, tempo and, for models without a lyrics field, the lyrics. Required unless the model takes lyrics and they are given.
 	Prompt *string `json:"prompt,omitempty"`
 
-	// ResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
 
 	// VocalGender Preferred gender of the singing voice for generated music.
@@ -9902,7 +9899,7 @@ type MusicGenerationInterfaceGenerateMusicMessageHeader = MessageHeader
 
 // MusicGenerationInterfaceMusicGeneratedMessage The music produced by generate-music, as a short-lived URL or inline base64 according to the responseFormat of the request
 type MusicGenerationInterfaceMusicGeneratedMessage struct {
-	// Audio One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// Audio One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	Audio MediaContent `json:"audio"`
 
 	// Lyrics The lyrics of the track when the model returns them
@@ -9950,7 +9947,153 @@ type NewOAuthClient struct {
 	ClientSecret *string `json:"clientSecret,omitempty"`
 }
 
-// NotificationCapabilityInterfaceConfiguration Configuration schema for the notification capability interface. This interface handles push notification infrastructure: scheduling (notification-schedule), triggering (notification-trigger), and delivery (notification) of notifications to users.
+// NoteFolder A folder available from a notes provider.
+type NoteFolder struct {
+	FolderId       string  `json:"folderId"`
+	ParentFolderId *string `json:"parentFolderId,omitempty"`
+	Title          string  `json:"title"`
+}
+
+// NoteSummary Identifying information for a note.
+type NoteSummary struct {
+	FolderId *string `json:"folderId,omitempty"`
+	NoteId   string  `json:"noteId"`
+	Snippet  *string `json:"snippet,omitempty"`
+	Title    *string `json:"title,omitempty"`
+}
+
+// NotesProviderInterfaceGetNoteMessage Read the body of an individual note.
+type NotesProviderInterfaceGetNoteMessage struct {
+	// NoteId Note identifier from list-notes.
+	NoteId string `json:"noteId"`
+}
+
+// NotesProviderInterfaceGetNoteMessageEnvelope The `get-note` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceGetNoteMessageEnvelope struct {
+	// Body Read the body of an individual note.
+	Body NotesProviderInterfaceGetNoteMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceGetNoteMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceGetNoteMessageHeader Identifies this capability message.
+type NotesProviderInterfaceGetNoteMessageHeader = MessageHeader
+
+// NotesProviderInterfaceGetNoteResponseMessage A note and its plain-text body.
+type NotesProviderInterfaceGetNoteResponseMessage struct {
+	Body string `json:"body"`
+
+	// Note Identifying information for a note.
+	Note NoteSummary `json:"note"`
+}
+
+// NotesProviderInterfaceGetNoteResponseMessageEnvelope The `get-note-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceGetNoteResponseMessageEnvelope struct {
+	// Body A note and its plain-text body.
+	Body NotesProviderInterfaceGetNoteResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceGetNoteResponseMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceGetNoteResponseMessageHeader Identifies this capability message.
+type NotesProviderInterfaceGetNoteResponseMessageHeader = MessageHeader
+
+// NotesProviderInterfaceListNoteFoldersMessage List note folders.
+type NotesProviderInterfaceListNoteFoldersMessage struct {
+	// Cursor Opaque next-page cursor.
+	Cursor *string `json:"cursor,omitempty"`
+}
+
+// NotesProviderInterfaceListNoteFoldersMessageEnvelope The `list-note-folders` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceListNoteFoldersMessageEnvelope struct {
+	// Body List note folders.
+	Body NotesProviderInterfaceListNoteFoldersMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceListNoteFoldersMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceListNoteFoldersMessageHeader Identifies this capability message.
+type NotesProviderInterfaceListNoteFoldersMessageHeader = MessageHeader
+
+// NotesProviderInterfaceListNoteFoldersResponseMessage List note folders.
+type NotesProviderInterfaceListNoteFoldersResponseMessage struct {
+	Folders    []NoteFolder `json:"folders"`
+	NextCursor *string      `json:"nextCursor,omitempty"`
+}
+
+// NotesProviderInterfaceListNoteFoldersResponseMessageEnvelope The `list-note-folders-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceListNoteFoldersResponseMessageEnvelope struct {
+	// Body List note folders.
+	Body NotesProviderInterfaceListNoteFoldersResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceListNoteFoldersResponseMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceListNoteFoldersResponseMessageHeader Identifies this capability message.
+type NotesProviderInterfaceListNoteFoldersResponseMessageHeader = MessageHeader
+
+// NotesProviderInterfaceListNotesMessage List note summaries.
+type NotesProviderInterfaceListNotesMessage struct {
+	// Cursor Opaque next-page cursor.
+	Cursor *string `json:"cursor,omitempty"`
+
+	// FolderId Select a folder returned by list-note-folders.
+	FolderId *string `json:"folderId,omitempty"`
+}
+
+// NotesProviderInterfaceListNotesMessageEnvelope The `list-notes` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceListNotesMessageEnvelope struct {
+	// Body List note summaries.
+	Body NotesProviderInterfaceListNotesMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceListNotesMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceListNotesMessageHeader Identifies this capability message.
+type NotesProviderInterfaceListNotesMessageHeader = MessageHeader
+
+// NotesProviderInterfaceListNotesResponseMessage List note summaries.
+type NotesProviderInterfaceListNotesResponseMessage struct {
+	NextCursor *string       `json:"nextCursor,omitempty"`
+	Notes      []NoteSummary `json:"notes"`
+}
+
+// NotesProviderInterfaceListNotesResponseMessageEnvelope The `list-notes-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/notes-provider` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type NotesProviderInterfaceListNotesResponseMessageEnvelope struct {
+	// Body List note summaries.
+	Body NotesProviderInterfaceListNotesResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header NotesProviderInterfaceListNotesResponseMessageHeader `json:"header"`
+}
+
+// NotesProviderInterfaceListNotesResponseMessageHeader Identifies this capability message.
+type NotesProviderInterfaceListNotesResponseMessageHeader = MessageHeader
+
+// NotificationCapabilityInterfaceConfiguration Limits and defaults for the notification capability interface, which schedules, triggers and delivers notifications to users.
 type NotificationCapabilityInterfaceConfiguration struct {
 	// DefaultPriority Default priority for notifications
 	DefaultPriority NotificationCapabilityInterfaceConfigurationDefaultPriority `json:"defaultPriority"`
@@ -10208,8 +10351,14 @@ type OAuthAuthorizationServerMetadata struct {
 	AuthorizationResponseIssParameterSupported *bool                                                            `json:"authorization_response_iss_parameter_supported,omitempty"`
 	ClientIdMetadataDocumentSupported          *bool                                                            `json:"client_id_metadata_document_supported,omitempty"`
 	CodeChallengeMethodsSupported              *[]OAuthAuthorizationServerMetadataCodeChallengeMethodsSupported `json:"code_challenge_methods_supported,omitempty"`
-	Issuer                                     string                                                           `json:"issuer"`
-	JwksUri                                    *string                                                          `json:"jwks_uri,omitempty"`
+
+	// DeviceAuthorizationEndpoint The RFC 8628 device authorization endpoint.
+	DeviceAuthorizationEndpoint string `json:"device_authorization_endpoint"`
+
+	// DpopSigningAlgValuesSupported JWS algorithms a DPoP proof may be signed with (RFC 9449 section 5.1).
+	DpopSigningAlgValuesSupported []string `json:"dpop_signing_alg_values_supported"`
+	Issuer                        string   `json:"issuer"`
+	JwksUri                       *string  `json:"jwks_uri,omitempty"`
 
 	// RegistrationEndpoint Advertised when new anonymous registration is enabled; omitted when disabled.
 	RegistrationEndpoint              *string   `json:"registration_endpoint,omitempty"`
@@ -10455,7 +10604,7 @@ type OauthTokenSecret struct {
 	Type string `json:"type"`
 }
 
-// OperationalState Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+// OperationalState Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 type OperationalState string
 
 // OvenInterfaceConfiguration defines model for OvenInterfaceConfiguration.
@@ -10468,7 +10617,7 @@ type OvenInterfaceModeAttribute struct {
 
 // OvenInterfaceOperationalStateAttribute The current operational state of the oven.
 type OvenInterfaceOperationalStateAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -10756,11 +10905,11 @@ type PetFeederInterfaceTriggerFeedMessage struct {
 	// FeedAmount Amount of food to dispense, in unit. A feeder may accept less than 100; it refuses a larger amount rather than dispensing less.
 	FeedAmount *int `json:"feedAmount,omitempty"`
 
-	// Unit Unit of feedAmount. PORTIONS are the feeder's own measured servings. The route configuration supportedUnits lists the units this feeder measures; any other unit is refused before dispatch. Omitted means PORTIONS.
+	// Unit Unit of feedAmount. PORTIONS are the feeder's own servings and the default. Units outside the route's supportedUnits are refused.
 	Unit *PetFeederInterfaceTriggerFeedMessageUnit `json:"unit,omitempty"`
 }
 
-// PetFeederInterfaceTriggerFeedMessageUnit Unit of feedAmount. PORTIONS are the feeder's own measured servings. The route configuration supportedUnits lists the units this feeder measures; any other unit is refused before dispatch. Omitted means PORTIONS.
+// PetFeederInterfaceTriggerFeedMessageUnit Unit of feedAmount. PORTIONS are the feeder's own servings and the default. Units outside the route's supportedUnits are refused.
 type PetFeederInterfaceTriggerFeedMessageUnit string
 
 // PetFeederInterfaceTriggerFeedMessageEnvelope The `trigger-feed` message (version 1.0) of the `port1/systems/zero/capability-interfaces/pet-feeder` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
@@ -10797,7 +10946,7 @@ type PhotoAlbum struct {
 	PhotoCount *int    `json:"photoCount,omitempty"`
 }
 
-// PlayableAudio An audio object to play on an endpoint with audio output. Carries exactly one of `data` (base64 audio with its `mimeType`) or `url` (a Port OS media URL). Pass the `audio.url` that `speech-audio-generation/generate-speech` returns, or any other short-lived Port OS media URL (such as a snapshot's), straight to `url`; there is no need to copy the audio between tool calls. The host resolves `url` to bytes before it reaches the endpoint's plugin. It accepts only a URL this Port OS host issued that has not expired, and never fetches any other address; any other `url` is rejected with a 400 naming `audio.url`.
+// PlayableAudio Audio to play on an endpoint with audio output: either base64 `data` with `mimeType`, or a `url` that this Port OS host issued and has not expired, such as `audio.url` from generate-speech.
 type PlayableAudio struct {
 	// Data Base64 encoded audio, at most 10 MiB decoded. Send with `mimeType`, and never with `url`.
 	Data []byte `json:"data,omitempty"`
@@ -10855,6 +11004,27 @@ type Playlist struct {
 // Plugin defines model for Plugin.
 type Plugin struct {
 	union json.RawMessage
+}
+
+// PluginAuthCodeExchangeRequest defines model for PluginAuthCodeExchangeRequest.
+type PluginAuthCodeExchangeRequest struct {
+	// AuthLinkId Optional existing auth link to renew. It must belong to the requester, reference this plugin, and permit auth-link-write; renewal preserves its endpoint and route identities.
+	AuthLinkId *string `json:"authLinkId,omitempty"`
+
+	// AuthorizationVariantId Authorization variant being established. Optional when the plugin has one variant; a renewal keeps the link's stored variant and rejects a different one.
+	AuthorizationVariantId *string `json:"authorizationVariantId,omitempty"`
+
+	// PluginAuthenticationData The data to exchange the code with. This is opaque data that is bespoke to the plugin and the plugin's authentication flow.
+	PluginAuthenticationData map[string]interface{} `json:"pluginAuthenticationData"`
+
+	// PluginId The ID of the plugin for which we are attempting to exchange the code for an access token for.
+	PluginId string `json:"pluginId"`
+
+	// PrincipalId The authenticated Port OS principal, addressed as ~self.
+	PrincipalId string `json:"principalId"`
+
+	// RegionalizationId Regionalization being established. Optional only when the chosen variant allows exactly one; a renewal keeps the link's stored regionalization and rejects a different one. Changing region or variant requires connecting a new link.
+	RegionalizationId *string `json:"regionalizationId,omitempty"`
 }
 
 // PluginAuthorization defines model for PluginAuthorization.
@@ -11096,6 +11266,24 @@ type PluginMetadataOAuth struct {
 // PluginMetadataOAuthOauthVariant OAuth flow variant. DIRECT performs the PKCE token exchange client-side. BACKEND_PROXY sends the authorization code to the backend exchange. STATE_MANAGED uses POST /plugin-oauth-authorizations followed by POST /plugin-oauth-authorization-completions. The server owns state, provider configuration and credential installation; the client never exchanges tokens or supplies client credentials. This variant is advertised only when the configured state-managed host flow is ready.
 type PluginMetadataOAuthOauthVariant string
 
+// PluginOAuthCompletionResponse defines model for PluginOAuthCompletionResponse.
+type PluginOAuthCompletionResponse struct {
+	// AuthLinkId Canonical ID of the committed connection, including a newly created connection.
+	AuthLinkId AuthLinkId `json:"authLinkId"`
+
+	// Etag Strong stored version of this request resource.
+	Etag string `json:"etag"`
+
+	// Id Server-assigned immutable authorization request resource ID.
+	Id string `json:"id"`
+
+	// Status This request completed its operation. A code link or MFA challenge still requires the user to finish provider authorization.
+	Status PluginOAuthCompletionResponseStatus `json:"status"`
+}
+
+// PluginOAuthCompletionResponseStatus This request completed its operation. A code link or MFA challenge still requires the user to finish provider authorization.
+type PluginOAuthCompletionResponseStatus string
+
 // PluginOAuthConnectionInput Service authorization settings. An omitted write-only clientSecret preserves the existing credential on replacement.
 type PluginOAuthConnectionInput struct {
 	// ClientId Provider OAuth client identifier.
@@ -11152,9 +11340,12 @@ type PluginTokenResult struct {
 	CustomMetadata map[string]interface{} `json:"customMetadata,omitempty"`
 
 	// ExpiresIn Seconds until the access token expires.
-	ExpiresIn    int    `json:"expires_in"`
-	RefreshToken string `json:"refresh_token,omitempty"`
-	TokenType    string `json:"token_type"`
+	ExpiresIn int `json:"expires_in"`
+
+	// ProviderAccount Stable key of the provider account that signed in (for example the provider's own user or customer id). The host stores it on the auth link and refuses a later sign-in onto that link for a different account. Omit it when the provider's sign-in data holds no stable account id.
+	ProviderAccount string `json:"providerAccount,omitempty"`
+	RefreshToken    string `json:"refresh_token,omitempty"`
+	TokenType       string `json:"token_type"`
 }
 
 // PluginType defines model for PluginType.
@@ -11165,7 +11356,7 @@ type PluginsList = []Plugin
 
 // PodcastEpisode Provider-qualified podcast episode with selection metadata.
 type PodcastEpisode struct {
-	// Id Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// Id Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	Id   MediaId `json:"id"`
 	Name string  `json:"name"`
 
@@ -11175,17 +11366,20 @@ type PodcastEpisode struct {
 	// ReleaseDatePrecision Provider date precision.
 	ReleaseDatePrecision *string `json:"releaseDatePrecision,omitempty"`
 
-	// ShowId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// ShowId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	ShowId *MediaId `json:"showId,omitempty"`
 }
 
 // PodcastShow Provider-qualified podcast series; read episodes before playback.
 type PodcastShow struct {
-	// Id Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// Id Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	Id        MediaId `json:"id"`
 	Name      string  `json:"name"`
 	Publisher *string `json:"publisher,omitempty"`
 }
+
+// PortosIdentifier A Portos identifier is a unique identifier for a resource.
+type PortosIdentifier = string
 
 // PowerInterfaceConfiguration defines model for PowerInterfaceConfiguration.
 type PowerInterfaceConfiguration = map[string]interface{}
@@ -11315,8 +11509,14 @@ type PressureSensorInterfaceMeasuredValueAttribute struct {
 
 // Principal defines model for Principal.
 type Principal struct {
+	// Anonymous Whether the principal is an anonymous guest created by the anonymous token grant. A guest whose session is not refreshed for 30 days is erased by the anonymous retention job.
+	Anonymous *bool `json:"anonymous,omitempty"`
+
 	// AppleEmail The Apple email associated with the principal
 	AppleEmail *string `json:"appleEmail,omitempty"`
+
+	// CreatedAt When the principal was created. Absent for a principal created before Port OS recorded creation times whose identifier carries no timestamp.
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
 
 	// Etag Opaque strong version of the principal resource.
 	Etag string `json:"etag"`
@@ -11349,6 +11549,258 @@ type PrincipalInput struct {
 // PrincipalsList defines model for PrincipalsList.
 type PrincipalsList = []Principal
 
+// PrintJob A print job and how far it has got.
+type PrintJob struct {
+	// JobId The printer's id for a print job, as print-document returned it.
+	JobId PrintJobId `json:"jobId"`
+
+	// PagesCompleted Pages printed so far, when the printer reports it.
+	PagesCompleted *int `json:"pagesCompleted,omitempty"`
+
+	// State PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed, COMPLETED printed.
+	State PrintJobState `json:"state"`
+}
+
+// PrintJobState PENDING is queued, HELD awaits release, PROCESSING is printing, STOPPED waits for the printer (printer-state gives why), CANCELED was cancelled, ABORTED failed, COMPLETED printed.
+type PrintJobState string
+
+// PrintJobId The printer's id for a print job, as print-document returned it.
+type PrintJobId = string
+
+// PrintableDocument A document to print: base64 `data` with `mimeType`, or an unexpired `url` this Port OS host issued, such as `image.url` from generate-image. See supportedDocumentTypes for accepted types.
+type PrintableDocument struct {
+	// Data Base64 encoded document, at most 10 MiB decoded. Send with `mimeType`, and never with `url`.
+	Data []byte `json:"data,omitempty"`
+
+	// MimeType The MIME type of `data`. Omit it with `url`; the hosted media states its own type.
+	MimeType PrintableDocumentMimeType `json:"mimeType,omitempty"`
+
+	// Url A Port OS image URL, valid until its `expiresAt`, such as `image.url` from `image-generation/generate-image`. The image behind it must be at most 10 MiB. Send it without `data` and `mimeType`.
+	Url   *string `json:"url,omitempty"`
+	union json.RawMessage
+}
+
+// PrintableDocumentMimeType The MIME type of `data`. Omit it with `url`; the hosted media states its own type.
+type PrintableDocumentMimeType string
+
+// PrintableDocument0 defines model for .
+type PrintableDocument0 = interface{}
+
+// PrintableDocument1 defines model for .
+type PrintableDocument1 = interface{}
+
+// PrinterInterfaceCancelJobMessage Cancel a print job that has not finished. Pages already printed stay printed.
+type PrinterInterfaceCancelJobMessage struct {
+	// JobId The printer's id for a print job, as print-document returned it.
+	JobId PrintJobId `json:"jobId"`
+}
+
+// PrinterInterfaceCancelJobMessageEnvelope The `cancel-job` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfaceCancelJobMessageEnvelope struct {
+	// Body Cancel a print job that has not finished. Pages already printed stay printed.
+	Body PrinterInterfaceCancelJobMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfaceCancelJobMessageHeader `json:"header"`
+}
+
+// PrinterInterfaceCancelJobMessageHeader Identifies this capability message.
+type PrinterInterfaceCancelJobMessageHeader = MessageHeader
+
+// PrinterInterfaceCancelJobResponseMessage The print job after the cancel request; it reads CANCELED once the printer has stopped it.
+type PrinterInterfaceCancelJobResponseMessage struct {
+	// Job A print job and how far it has got.
+	Job PrintJob `json:"job"`
+}
+
+// PrinterInterfaceCancelJobResponseMessageEnvelope The `cancel-job-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfaceCancelJobResponseMessageEnvelope struct {
+	// Body The print job after the cancel request; it reads CANCELED once the printer has stopped it.
+	Body PrinterInterfaceCancelJobResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfaceCancelJobResponseMessageHeader `json:"header"`
+}
+
+// PrinterInterfaceCancelJobResponseMessageHeader Identifies this capability message.
+type PrinterInterfaceCancelJobResponseMessageHeader = MessageHeader
+
+// PrinterInterfaceConfiguration What this printer accepts. The host refuses sides, colorMode or media values these lists omit; the device refuses a document type outside supportedDocumentTypes.
+type PrinterInterfaceConfiguration struct {
+	// SupportedColorModes The colorMode values this printer accepts. A monochrome printer lists only MONOCHROME.
+	SupportedColorModes *[]PrinterInterfaceConfigurationSupportedColorModes `json:"supportedColorModes,omitempty"`
+
+	// SupportedDocumentTypes The document MIME types this printer prints, such as image/jpeg and image/png.
+	SupportedDocumentTypes *[]PrinterInterfaceConfigurationSupportedDocumentTypes `json:"supportedDocumentTypes,omitempty"`
+
+	// SupportedMedia The paper sizes loaded or selectable on this printer, as PWG 5101.1 self-describing media names such as iso_a4_210x297mm or na_letter_8.5x11in.
+	SupportedMedia *[]string `json:"supportedMedia,omitempty"`
+
+	// SupportedSides The sides values this printer accepts. A printer without duplex lists only ONE_SIDED.
+	SupportedSides *[]PrinterInterfaceConfigurationSupportedSides `json:"supportedSides,omitempty"`
+}
+
+// PrinterInterfaceConfigurationSupportedColorModes defines model for PrinterInterfaceConfiguration.SupportedColorModes.
+type PrinterInterfaceConfigurationSupportedColorModes string
+
+// PrinterInterfaceConfigurationSupportedDocumentTypes defines model for PrinterInterfaceConfiguration.SupportedDocumentTypes.
+type PrinterInterfaceConfigurationSupportedDocumentTypes string
+
+// PrinterInterfaceConfigurationSupportedSides defines model for PrinterInterfaceConfiguration.SupportedSides.
+type PrinterInterfaceConfigurationSupportedSides string
+
+// PrinterInterfaceGetJobMessage Read a print job, for example to confirm that it completed.
+type PrinterInterfaceGetJobMessage struct {
+	// JobId The printer's id for a print job, as print-document returned it.
+	JobId PrintJobId `json:"jobId"`
+}
+
+// PrinterInterfaceGetJobMessageEnvelope The `get-job` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfaceGetJobMessageEnvelope struct {
+	// Body Read a print job, for example to confirm that it completed.
+	Body PrinterInterfaceGetJobMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfaceGetJobMessageHeader `json:"header"`
+}
+
+// PrinterInterfaceGetJobMessageHeader Identifies this capability message.
+type PrinterInterfaceGetJobMessageHeader = MessageHeader
+
+// PrinterInterfaceGetJobResponseMessage The print job as the printer reports it now.
+type PrinterInterfaceGetJobResponseMessage struct {
+	// Job A print job and how far it has got.
+	Job PrintJob `json:"job"`
+}
+
+// PrinterInterfaceGetJobResponseMessageEnvelope The `get-job-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfaceGetJobResponseMessageEnvelope struct {
+	// Body The print job as the printer reports it now.
+	Body PrinterInterfaceGetJobResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfaceGetJobResponseMessageHeader `json:"header"`
+}
+
+// PrinterInterfaceGetJobResponseMessageHeader Identifies this capability message.
+type PrinterInterfaceGetJobResponseMessageHeader = MessageHeader
+
+// PrinterInterfacePrintDocumentMessage Print a document, such as an image, and answer with the new job. Never retried: after a timeout without a job it may already be printing, so ask the person before printing again.
+type PrinterInterfacePrintDocumentMessage struct {
+	// ColorMode Color or monochrome. Values outside the route's supportedColorModes are refused. The default is the printer's.
+	ColorMode *PrinterInterfacePrintDocumentMessageColorMode `json:"colorMode,omitempty"`
+
+	// Copies Number of copies. The default is 1.
+	Copies *int `json:"copies,omitempty"`
+
+	// Document A document to print: base64 `data` with `mimeType`, or an unexpired `url` this Port OS host issued, such as `image.url` from generate-image. See supportedDocumentTypes for accepted types.
+	Document PrintableDocument `json:"document"`
+
+	// Media Paper size as a PWG 5101.1 media name, such as iso_a4_210x297mm. Values outside the route's supportedMedia are refused. The default is the printer's.
+	Media *string `json:"media,omitempty"`
+
+	// Sides One or two sided. Values outside the route's supportedSides are refused. The default is the printer's.
+	Sides *PrinterInterfacePrintDocumentMessageSides `json:"sides,omitempty"`
+
+	// Title The job name shown in the printer queue. The default is the device's own.
+	Title *string `json:"title,omitempty"`
+}
+
+// PrinterInterfacePrintDocumentMessageColorMode Color or monochrome. Values outside the route's supportedColorModes are refused. The default is the printer's.
+type PrinterInterfacePrintDocumentMessageColorMode string
+
+// PrinterInterfacePrintDocumentMessageSides One or two sided. Values outside the route's supportedSides are refused. The default is the printer's.
+type PrinterInterfacePrintDocumentMessageSides string
+
+// PrinterInterfacePrintDocumentMessageEnvelope The `print-document` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfacePrintDocumentMessageEnvelope struct {
+	// Body Print a document, such as an image, and answer with the new job. Never retried: after a timeout without a job it may already be printing, so ask the person before printing again.
+	Body PrinterInterfacePrintDocumentMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfacePrintDocumentMessageHeader `json:"header"`
+}
+
+// PrinterInterfacePrintDocumentMessageHeader Identifies this capability message.
+type PrinterInterfacePrintDocumentMessageHeader = MessageHeader
+
+// PrinterInterfacePrintDocumentResponseMessage The job the printer created for the document.
+type PrinterInterfacePrintDocumentResponseMessage struct {
+	// Job A print job and how far it has got.
+	Job PrintJob `json:"job"`
+}
+
+// PrinterInterfacePrintDocumentResponseMessageEnvelope The `print-document-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/printer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type PrinterInterfacePrintDocumentResponseMessageEnvelope struct {
+	// Body The job the printer created for the document.
+	Body PrinterInterfacePrintDocumentResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header PrinterInterfacePrintDocumentResponseMessageHeader `json:"header"`
+}
+
+// PrinterInterfacePrintDocumentResponseMessageHeader Identifies this capability message.
+type PrinterInterfacePrintDocumentResponseMessageHeader = MessageHeader
+
+// PrinterInterfacePrinterStateAttribute Whether the printer is ready, printing or stopped, and why it needs attention, such as an empty paper tray or a paper jam.
+type PrinterInterfacePrinterStateAttribute struct {
+	// AcceptingJobs Whether the printer takes new jobs now. A paused queue or an offline printer is false; print-document is then refused.
+	AcceptingJobs bool `json:"acceptingJobs"`
+
+	// Reasons Conditions that need attention. Empty when nothing does.
+	Reasons []PrinterInterfacePrinterStateAttributeReasons `json:"reasons"`
+
+	// Value IDLE is ready for a job, PROCESSING is printing, STOPPED cannot print until someone acts on the reasons.
+	Value PrinterInterfacePrinterStateAttributeValue `json:"value"`
+}
+
+// PrinterInterfacePrinterStateAttributeReasons defines model for PrinterInterfacePrinterStateAttribute.Reasons.
+type PrinterInterfacePrinterStateAttributeReasons string
+
+// PrinterInterfacePrinterStateAttributeValue IDLE is ready for a job, PROCESSING is printing, STOPPED cannot print until someone acts on the reasons.
+type PrinterInterfacePrinterStateAttributeValue string
+
+// PrinterInterfaceSuppliesAttribute The ink, toner and other supplies the printer reports, with their remaining level.
+type PrinterInterfaceSuppliesAttribute struct {
+	Items []PrinterSupply `json:"items"`
+}
+
+// PrinterSupply One ink, toner or other supply in a printer.
+type PrinterSupply struct {
+	// Color The colorant as an RGB hex value in the form #RRGGBB. Absent for a supply without a color.
+	Color *string `json:"color,omitempty"`
+
+	// LevelPercent Remaining level in percent (for WASTE, how full it is). Absent when the printer does not report a level.
+	LevelPercent *int `json:"levelPercent,omitempty"`
+
+	// Name The supply's name as the printer reports it, such as Black Toner.
+	Name string `json:"name"`
+
+	// Type What kind of supply it is. WASTE is a waste ink or toner container, which fills up rather than runs out.
+	Type PrinterSupplyType `json:"type"`
+}
+
+// PrinterSupplyType What kind of supply it is. WASTE is a waste ink or toner container, which fills up rather than runs out.
+type PrinterSupplyType string
+
 // ProviderBatchAdmissionConstraint Admits ACKNOWLEDGED or PENDING progress entries. Neither state carries a reply or error; both leave the item's final outcome unconfirmed.
 type ProviderBatchAdmissionConstraint struct {
 	Status *ProviderBatchAdmissionConstraintStatus `json:"status,omitempty"`
@@ -11370,21 +11822,21 @@ type ProviderBatchHeader struct {
 	Version   string `json:"version"`
 }
 
-// ProviderBatchItemResult One outcome entry correlated to the request's itemId. ACKNOWLEDGED and PENDING record progress without a terminal reply; REPLIED carries a reply and REJECTED carries a definite item error. Missing entries remain unresolved.
+// ProviderBatchItemResult One outcome entry correlated to the request's itemId. Missing entries remain unresolved.
 type ProviderBatchItemResult struct {
 	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
 	Error  *PluginDispatchError `json:"error,omitempty"`
 	ItemId string               `json:"itemId"`
 
-	// Reply Correlated capability reply for one batch item. The header selects the reply schema; admission validates its body against the declared capability. The correlated message determines the reported operation outcome.
+	// Reply Correlated capability reply for one batch item. The header selects the reply schema and the body is validated against it.
 	Reply *ProviderBatchReply `json:"reply,omitempty"`
 
-	// Status ACKNOWLEDGED accepts delivery only; PENDING awaits a correlated reply; REPLIED carries that reply; REJECTED carries a definite item failure. Missing results and pending items remain uncertain until timeout.
+	// Status ACKNOWLEDGED accepts delivery only; PENDING awaits a reply; REPLIED carries it; REJECTED carries a definite failure. Missing or pending items are uncertain until timeout.
 	Status ProviderBatchItemStatus `json:"status"`
 	union  json.RawMessage
 }
 
-// ProviderBatchItemStatus ACKNOWLEDGED accepts delivery only; PENDING awaits a correlated reply; REPLIED carries that reply; REJECTED carries a definite item failure. Missing results and pending items remain uncertain until timeout.
+// ProviderBatchItemStatus ACKNOWLEDGED accepts delivery only; PENDING awaits a reply; REPLIED carries it; REJECTED carries a definite failure. Missing or pending items are uncertain until timeout.
 type ProviderBatchItemStatus string
 
 // ProviderBatchRejectionConstraint Requires a definite per-item error for REJECTED and excludes a reply. The other items retain their independently reported outcomes.
@@ -11395,7 +11847,7 @@ type ProviderBatchRejectionConstraint struct {
 // ProviderBatchRejectionConstraintStatus defines model for ProviderBatchRejectionConstraint.Status.
 type ProviderBatchRejectionConstraintStatus string
 
-// ProviderBatchReply Correlated capability reply for one batch item. The header selects the reply schema; admission validates its body against the declared capability. The correlated message determines the reported operation outcome.
+// ProviderBatchReply Correlated capability reply for one batch item. The header selects the reply schema and the body is validated against it.
 type ProviderBatchReply struct {
 	Body map[string]interface{} `json:"body"`
 
@@ -11418,7 +11870,7 @@ type ProviderBatchTarget struct {
 	Id          string                     `json:"id"`
 }
 
-// ProviderDiscoveredRoute Provider input before host synchronization assigns persisted route identity and ownership. Canonical provider facts reuse Route property definitions. The Go projection is separate from the persisted Route read model. Host identity fields may be omitted or empty and never establish authenticated publisher or installation authority. Nonempty id and associatedEndpointId may select an existing authorized route during scoped rediscovery; newly created routes and endpoints receive host-assigned IDs.
+// ProviderDiscoveredRoute Provider input before host synchronization assigns route identity and ownership. Host identity fields may be omitted; a nonempty id or associatedEndpointId selects an existing route.
 type ProviderDiscoveredRoute struct {
 	// AssociatedAuthLinkId Provider report routing identity, separate from writable customer intent.
 	AssociatedAuthLinkId string `json:"associatedAuthLinkId,omitempty"`
@@ -11441,6 +11893,9 @@ type ProviderDiscoveredRoute struct {
 
 	// Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
 	Interfaces Interfaces `json:"interfaces"`
+
+	// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+	MacAddresses *MacAddresses `json:"macAddresses,omitempty"`
 
 	// Manufacturer The manufacturer of the route as a human readable string or a localizable asset.
 	Manufacturer *Manufacturer `json:"manufacturer,omitempty"`
@@ -11501,7 +11956,7 @@ type PumpConfigurationAndControlInterfacePumpModeAttributeValue string
 
 // PumpConfigurationAndControlInterfacePumpStatusAttribute The current status of the pump.
 type PumpConfigurationAndControlInterfacePumpStatusAttribute struct {
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -11566,7 +12021,7 @@ type PushMessageReceipt struct {
 
 // PushMessageRequest A message a connected device pushes to Port OS, such as a state report or the reply to a request. The device's Port OS access token names its auth link; `target` names the route of that link the message is about.
 type PushMessageRequest struct {
-	// Context Metadata a device sends with a message pushed to POST /messages. Only `correlationToken` is accepted: a reply copies the token of the request it answers. The gateway-set `sequence` and `sentAt` of `DeviceMessageContext` are refused here.
+	// Context Metadata a device sends with a message pushed to POST /messages. Only correlationToken is accepted; the gateway-set sequence and sentAt are refused.
 	Context *DeviceMessageRequestContext `json:"context,omitempty"`
 
 	// Header Names the message type the device pushes.
@@ -11636,7 +12091,7 @@ type Recording struct {
 	// DurationSeconds Recording duration in seconds.
 	DurationSeconds *float32 `json:"durationSeconds,omitempty"`
 
-	// MediaId Exact provider resource identity. The canonical form is portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id, with no URI version. Spotify emits audio track, playlist, album, artist, show and episode identities. The prior authority remains readable. YouTube and YouTube Music share provider youtube, with video/video and video/channel resource kinds. Copy an ID returned by search or library discovery; do not send a search phrase as an ID. See https://portoperatingsystem.com/docs/media.
+	// MediaId Exact provider resource identity, portos-media://portoperatingsystem.com/provider/media-type/resource-kind/resource-id. Copy it from search or library discovery; never send a search phrase.
 	MediaId *MediaId `json:"mediaId,omitempty"`
 
 	// RecordingId Provider identifier of the recording.
@@ -12111,7 +12566,7 @@ type RemindersProviderInterfaceUpdateReminderResponseMessageHeader = MessageHead
 
 // RemoteControlInterfaceConfiguration Movement bounds the device accepts in move messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.
 type RemoteControlInterfaceConfiguration struct {
-	// DurationIncrement Granularity of move durations in milliseconds. The device runs moves only in whole multiples of this, so duration must be a multiple of it between minDuration and maxDuration; any other duration is rejected with value-out-of-range.
+	// DurationIncrement Granularity of move durations in milliseconds. A move duration must be a whole multiple of it.
 	DurationIncrement *int `json:"durationIncrement,omitempty"`
 
 	// MaxDuration Longest accepted move duration in milliseconds.
@@ -12133,12 +12588,12 @@ type RemoteControlInterfaceConfiguration struct {
 	MinVelocity *float32 `json:"minVelocity,omitempty"`
 }
 
-// RemoteControlInterfaceEndSessionMessage Leave remote control and return the device to normal operation. Send it when you have finished driving. It succeeds once the robot has left remote control and accepts normal commands. A robot vacuum stays where it stopped and does not return to its dock on its own: send robotic-vacuum-cleaner/return-to-dock after end-session has SUCCEEDED to send it home.
+// RemoteControlInterfaceEndSessionMessage Leave remote control and return the device to normal operation. A robot vacuum stays where it stopped and does not dock on its own.
 type RemoteControlInterfaceEndSessionMessage = map[string]interface{}
 
 // RemoteControlInterfaceEndSessionMessageEnvelope The `end-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceEndSessionMessageEnvelope struct {
-	// Body Leave remote control and return the device to normal operation. Send it when you have finished driving. It succeeds once the robot has left remote control and accepts normal commands. A robot vacuum stays where it stopped and does not return to its dock on its own: send robotic-vacuum-cleaner/return-to-dock after end-session has SUCCEEDED to send it home.
+	// Body Leave remote control and return the device to normal operation. A robot vacuum stays where it stopped and does not dock on its own.
 	Body RemoteControlInterfaceEndSessionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12151,7 +12606,7 @@ type RemoteControlInterfaceEndSessionMessageEnvelope struct {
 // RemoteControlInterfaceEndSessionMessageHeader Identifies this capability message.
 type RemoteControlInterfaceEndSessionMessageHeader = MessageHeader
 
-// RemoteControlInterfaceMoveMessage Drive at a forward speed and turning rate. Send start-session first (it drives a docked device off its dock), and send this with waitForResult true: SUCCEEDED means the device has finished the motion, and the reply carries the resulting pose (same shape as spatial/pose), distanceMetres (straight-line displacement) and turnedDegrees (signed, positive is left; for a left turn it runs from -90 to 270 degrees and for a right turn from -270 to 90, so a 181 degree left turn reads +181, not -179), so no separate pose read is needed. A move is judged on what it asked for: a move with velocity must cover at least 5 cm, whatever it turned, and a turn in place (velocity 0) must turn at least 5 degrees. A move that is partly blocked still succeeds with the measured values; a move that did not do what it asked (a forward move that only turned or barely moved, or a turn that did not turn, because of an obstacle, a wall, its dock, or a camera request just before) fails with remote_control_move_not_carried_out, and the error message gives the measured distance, turn and pose, so change direction or resend. Duration must be a multiple of durationIncrement in the route's remote-control configuration, between minDuration and maxDuration; other values are rejected with value-out-of-range. Turn angle is omega x duration in seconds, so 90 degrees (pi/2 rad) is omega 0.785 for 2000 ms and 180 degrees (pi rad) is omega 0.785 for 4000 ms (positive turns left); distance is velocity x duration, so 0.2 m/s for 5000 ms covers about 1 m. The device drops remote control after about 30 s without a move, and the next move re-enters it first (a few seconds longer), so you do not need to send start-session again after a pause. Only a device back on its dock fails with remote_control_not_active: send start-session, which drives it off. Send one move at a time and wait for its result: a move (or start-session) that arrives while another is still running on the same device fails at once with remote_control_move_in_progress, and is never queued or allowed to preempt the running one (REST responseType SYNC or MCP waitForResult true; never fire-and-forget moves). Bounds are in the route's remote-control configuration.
+// RemoteControlInterfaceMoveMessage Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.
 type RemoteControlInterfaceMoveMessage struct {
 	// Duration How long to hold this velocity and omega, in milliseconds. A multiple of durationIncrement between minDuration and maxDuration in the route's remote-control configuration.
 	Duration int `json:"duration"`
@@ -12168,7 +12623,7 @@ type RemoteControlInterfaceMoveMessage struct {
 
 // RemoteControlInterfaceMoveMessageEnvelope The `move` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceMoveMessageEnvelope struct {
-	// Body Drive at a forward speed and turning rate. Send start-session first (it drives a docked device off its dock), and send this with waitForResult true: SUCCEEDED means the device has finished the motion, and the reply carries the resulting pose (same shape as spatial/pose), distanceMetres (straight-line displacement) and turnedDegrees (signed, positive is left; for a left turn it runs from -90 to 270 degrees and for a right turn from -270 to 90, so a 181 degree left turn reads +181, not -179), so no separate pose read is needed. A move is judged on what it asked for: a move with velocity must cover at least 5 cm, whatever it turned, and a turn in place (velocity 0) must turn at least 5 degrees. A move that is partly blocked still succeeds with the measured values; a move that did not do what it asked (a forward move that only turned or barely moved, or a turn that did not turn, because of an obstacle, a wall, its dock, or a camera request just before) fails with remote_control_move_not_carried_out, and the error message gives the measured distance, turn and pose, so change direction or resend. Duration must be a multiple of durationIncrement in the route's remote-control configuration, between minDuration and maxDuration; other values are rejected with value-out-of-range. Turn angle is omega x duration in seconds, so 90 degrees (pi/2 rad) is omega 0.785 for 2000 ms and 180 degrees (pi rad) is omega 0.785 for 4000 ms (positive turns left); distance is velocity x duration, so 0.2 m/s for 5000 ms covers about 1 m. The device drops remote control after about 30 s without a move, and the next move re-enters it first (a few seconds longer), so you do not need to send start-session again after a pause. Only a device back on its dock fails with remote_control_not_active: send start-session, which drives it off. Send one move at a time and wait for its result: a move (or start-session) that arrives while another is still running on the same device fails at once with remote_control_move_in_progress, and is never queued or allowed to preempt the running one (REST responseType SYNC or MCP waitForResult true; never fire-and-forget moves). Bounds are in the route's remote-control configuration.
+	// Body Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.
 	Body RemoteControlInterfaceMoveMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12181,21 +12636,21 @@ type RemoteControlInterfaceMoveMessageEnvelope struct {
 // RemoteControlInterfaceMoveMessageHeader Identifies this capability message.
 type RemoteControlInterfaceMoveMessageHeader = MessageHeader
 
-// RemoteControlInterfaceMoveResponseMessage The outcome of a move that was carried out, wholly or partly, measured from the device's pose before and after it. pose is where the device is now (the spatial/pose attribute, heading included), so no separate pose read is needed. distanceMetres is the straight-line displacement and turnedDegrees the signed heading change in the direction the move commanded (positive is left, counter-clockwise). A move that did not do what it asked is not a response; it fails with remote_control_move_not_carried_out.
+// RemoteControlInterfaceMoveResponseMessage Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.
 type RemoteControlInterfaceMoveResponseMessage struct {
 	// DistanceMetres Straight-line distance in metres between the pose before the move and the pose after it. It is displacement, not path length, so a move that drives out and back reads near zero.
 	DistanceMetres float32 `json:"distanceMetres"`
 
-	// Pose Live position of a located device (for example a robot vacuum) on a map. Unlike position, which labels a group, pose is where the device is now. point is a GeoJSON Point whose coordinates are [x, y] in metres in the frame named by relativeToGroupRouteId; heading and the other fields sit beside point, not inside it. The spatial/geometry attribute of the room groups (group_query over MCP, or GET /endpoint-groups with expand=interfaces.attributes over REST) carries the same relativeToGroupRouteId value, and the pose and the room shapes share one frame and unit, so they overlay with no conversion. containedInRoomGroupId names the room the device is in with the same group id group_query returns, so match it to a group directly. A docked device is at its charger, so its point is the charger position and it reports no heading. A device whose location is not known reports no pose.
+	// Pose Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted when unknown.
 	Pose SpatialInterfacePoseAttribute `json:"pose"`
 
-	// TurnedDegrees Signed heading change in degrees, normalised in the direction the move commanded. A move with omega above 0 (a left turn) reports it in (-90, 270], a move with omega below 0 (a right turn) in [-270, 90), and a move with omega 0 in (-180, 180]. The largest turn a move can command is about 229 degrees, so a 4000 ms turn at omega 0.785 (about 181 degrees left) reads +181, not -179. Positive is a left (counter-clockwise) turn, negative a right turn.
+	// TurnedDegrees Signed heading change in degrees in the direction the move commanded. Positive is a left (counter-clockwise) turn, negative a right turn.
 	TurnedDegrees float32 `json:"turnedDegrees"`
 }
 
 // RemoteControlInterfaceMoveResponseMessageEnvelope The `move-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceMoveResponseMessageEnvelope struct {
-	// Body The outcome of a move that was carried out, wholly or partly, measured from the device's pose before and after it. pose is where the device is now (the spatial/pose attribute, heading included), so no separate pose read is needed. distanceMetres is the straight-line displacement and turnedDegrees the signed heading change in the direction the move commanded (positive is left, counter-clockwise). A move that did not do what it asked is not a response; it fails with remote_control_move_not_carried_out.
+	// Body Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.
 	Body RemoteControlInterfaceMoveResponseMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12208,7 +12663,7 @@ type RemoteControlInterfaceMoveResponseMessageEnvelope struct {
 // RemoteControlInterfaceMoveResponseMessageHeader Identifies this capability message.
 type RemoteControlInterfaceMoveResponseMessageHeader = MessageHeader
 
-// RemoteControlInterfaceSessionAttribute Whether the device is under remote control. ACTIVE means it accepts move messages now. INACTIVE means it does not accept a move right now. A session turns INACTIVE by itself after about 30 s without a move and the device stays where it is; that is not a failure, because the next move re-enters remote control first (a few seconds longer). Only a device on its dock needs start-session, which drives it off the dock. Read it with forceDeviceAttributeQuery for a current answer. ACTIVE does not prove the last move was carried out.
+// RemoteControlInterfaceSessionAttribute Whether the device is under remote control. ACTIVE means it accepts move messages now. A session turns INACTIVE after about 30 s without a move; the next move re-enters it.
 type RemoteControlInterfaceSessionAttribute struct {
 	// Value ACTIVE when the device is under remote control and accepts move messages now; INACTIVE when it does not.
 	Value RemoteControlInterfaceSessionAttributeValue `json:"value"`
@@ -12217,12 +12672,12 @@ type RemoteControlInterfaceSessionAttribute struct {
 // RemoteControlInterfaceSessionAttributeValue ACTIVE when the device is under remote control and accepts move messages now; INACTIVE when it does not.
 type RemoteControlInterfaceSessionAttributeValue string
 
-// RemoteControlInterfaceStartSessionMessage Put the device into remote control so it accepts move messages, and return once it does and is standing still (this can take up to 30 s; send with waitForResult true). A device that is still moving when the wait ends, for example still leaving its dock, fails with remote_control_not_started; read spatial/pose and send start-session again. Send it before the first move; the move sequence number then starts at 1. A docked device drives itself off its dock first and ends facing away from it, so turning 180 degrees faces the dock again. Read spatial/pose with forceDeviceAttributeQuery for its starting position and heading. The device drops remote control after about 30 s without a move, but the next move re-enters it first (a few seconds longer), so you do not need start-session again after a pause. Only a device back on its dock needs start-session again, because that is what drives it off the dock.
+// RemoteControlInterfaceStartSessionMessage Put the device into remote control so it accepts move messages, driving a docked device off its dock. Returns once the device is under remote control and standing still.
 type RemoteControlInterfaceStartSessionMessage = map[string]interface{}
 
 // RemoteControlInterfaceStartSessionMessageEnvelope The `start-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceStartSessionMessageEnvelope struct {
-	// Body Put the device into remote control so it accepts move messages, and return once it does and is standing still (this can take up to 30 s; send with waitForResult true). A device that is still moving when the wait ends, for example still leaving its dock, fails with remote_control_not_started; read spatial/pose and send start-session again. Send it before the first move; the move sequence number then starts at 1. A docked device drives itself off its dock first and ends facing away from it, so turning 180 degrees faces the dock again. Read spatial/pose with forceDeviceAttributeQuery for its starting position and heading. The device drops remote control after about 30 s without a move, but the next move re-enters it first (a few seconds longer), so you do not need start-session again after a pause. Only a device back on its dock needs start-session again, because that is what drives it off the dock.
+	// Body Put the device into remote control so it accepts move messages, driving a docked device off its dock. Returns once the device is under remote control and standing still.
 	Body RemoteControlInterfaceStartSessionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12235,12 +12690,12 @@ type RemoteControlInterfaceStartSessionMessageEnvelope struct {
 // RemoteControlInterfaceStartSessionMessageHeader Identifies this capability message.
 type RemoteControlInterfaceStartSessionMessageHeader = MessageHeader
 
-// RemoteControlInterfaceStopSessionMessage Halt the device's motion but stay in remote control, so more moves can follow (the device still drops remote control after about 30 s without a move, and the next move re-enters it). Unlike end-session, which leaves remote control and lets the device go back to normal operation.
+// RemoteControlInterfaceStopSessionMessage Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.
 type RemoteControlInterfaceStopSessionMessage = map[string]interface{}
 
 // RemoteControlInterfaceStopSessionMessageEnvelope The `stop-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceStopSessionMessageEnvelope struct {
-	// Body Halt the device's motion but stay in remote control, so more moves can follow (the device still drops remote control after about 30 s without a move, and the next move re-enters it). Unlike end-session, which leaves remote control and lets the device go back to normal operation.
+	// Body Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.
 	Body RemoteControlInterfaceStopSessionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12302,7 +12757,7 @@ type RevokeTokenRequest struct {
 	Token    string `json:"token"`
 }
 
-// RoboticVacuumCleanerInterfaceCleanRoomMessage Clean one or more rooms, in the requested order. Each entry is a canonical endpoint group the robot can control through a CAN_CONTROL relationship. More than one room requires the configuration to declare supportsMultiRoomCleaning; otherwise the request is rejected with MULTI_ROOM_UNSUPPORTED.
+// RoboticVacuumCleanerInterfaceCleanRoomMessage Clean one or more rooms in the requested order. Each entry is an endpoint group the robot can control. More than one room needs supportsMultiRoomCleaning in the configuration.
 type RoboticVacuumCleanerInterfaceCleanRoomMessage struct {
 	// GroupIds Endpoint group IDs of the rooms to clean, in cleaning order
 	GroupIds []string `json:"groupIds"`
@@ -12313,7 +12768,7 @@ type RoboticVacuumCleanerInterfaceCleanRoomMessage struct {
 
 // RoboticVacuumCleanerInterfaceCleanRoomMessageEnvelope The `clean-room` message (version 1.0) of the `port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RoboticVacuumCleanerInterfaceCleanRoomMessageEnvelope struct {
-	// Body Clean one or more rooms, in the requested order. Each entry is a canonical endpoint group the robot can control through a CAN_CONTROL relationship. More than one room requires the configuration to declare supportsMultiRoomCleaning; otherwise the request is rejected with MULTI_ROOM_UNSUPPORTED.
+	// Body Clean one or more rooms in the requested order. Each entry is an endpoint group the robot can control. More than one room needs supportsMultiRoomCleaning in the configuration.
 	Body RoboticVacuumCleanerInterfaceCleanRoomMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12347,7 +12802,7 @@ type RoboticVacuumCleanerInterfaceConfiguration struct {
 	SupportsScheduling *bool `json:"supportsScheduling,omitempty"`
 }
 
-// RoboticVacuumCleanerInterfaceGoToPointMessage Drive the robot to a map point by its own path planning, without cleaning. The request returns once the robot has started travelling; read arrival from the operational state, which reads GOING_TO_POINT while travelling and leaves it when the robot stops at the point. The point is a GeoJSON Point whose coordinates are [x, y] in metres, x to the right and y up. The robot stays at the point and does not return to the dock. The robot must not be under remote control: end the remote-control session first. The point must lie inside the map and in the frame the robot's pose reports.
+// RoboticVacuumCleanerInterfaceGoToPointMessage Drive the robot to a map point by its own path planning, without cleaning. Returns once travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote control.
 type RoboticVacuumCleanerInterfaceGoToPointMessage struct {
 	// Point GeoJSON-like point
 	Point SpatialPoint `json:"point"`
@@ -12358,7 +12813,7 @@ type RoboticVacuumCleanerInterfaceGoToPointMessage struct {
 
 // RoboticVacuumCleanerInterfaceGoToPointMessageEnvelope The `go-to-point` message (version 1.0) of the `port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RoboticVacuumCleanerInterfaceGoToPointMessageEnvelope struct {
-	// Body Drive the robot to a map point by its own path planning, without cleaning. The request returns once the robot has started travelling; read arrival from the operational state, which reads GOING_TO_POINT while travelling and leaves it when the robot stops at the point. The point is a GeoJSON Point whose coordinates are [x, y] in metres, x to the right and y up. The robot stays at the point and does not return to the dock. The robot must not be under remote control: end the remote-control session first. The point must lie inside the map and in the frame the robot's pose reports.
+	// Body Drive the robot to a map point by its own path planning, without cleaning. Returns once travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote control.
 	Body RoboticVacuumCleanerInterfaceGoToPointMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12371,15 +12826,15 @@ type RoboticVacuumCleanerInterfaceGoToPointMessageEnvelope struct {
 // RoboticVacuumCleanerInterfaceGoToPointMessageHeader Identifies this capability message.
 type RoboticVacuumCleanerInterfaceGoToPointMessageHeader = MessageHeader
 
-// RoboticVacuumCleanerInterfaceOperationalStateAttribute The vacuum's current operational state, such as cleaning, docked or returning to its dock. While the robot is under remote control it may report no operational state; read remote-control/session instead.
+// RoboticVacuumCleanerInterfaceOperationalStateAttribute The vacuum's current operational state, such as cleaning, docked or returning to its dock. It may be absent while the robot is under remote control.
 type RoboticVacuumCleanerInterfaceOperationalStateAttribute struct {
-	// ErrorReason Plain-language reason the vacuum reports while value is ERROR, for example Robot trapped or Main brush jammed. Omitted when the vacuum reports no error or the device gives no reason. Show it to the customer; the vacuum usually needs a person to clear the cause before it can dock or clean.
+	// ErrorReason Plain-language reason the vacuum reports while value is ERROR, for example Robot trapped. Omitted when there is none.
 	ErrorReason *string `json:"errorReason,omitempty"`
 
 	// ProviderErrorCode The vendor's numeric error code behind errorReason, present whenever the vacuum reports a nonzero error code, including codes without a Port OS wording.
 	ProviderErrorCode *int `json:"providerErrorCode,omitempty"`
 
-	// Value Operational state of a device. RETURNING_TO_DOCK means a robot is driving back to its dock; CHARGING means it is on the dock drawing charge; DOCKED means it is on the dock and not charging (reported only on dock evidence, never for a robot that is merely idle); DOCK_MAINTENANCE means it is on the dock while the dock services it (emptying the dust bin, washing or drying the mop), and it does not start cleaning until that finishes; GOING_TO_POINT means a robot is driving to a requested map point by its own path planning, without cleaning.
+	// Value Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
 	Value OperationalState `json:"value"`
 }
 
@@ -12505,6 +12960,9 @@ type Route struct {
 	// Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
 	Interfaces []RouteInterface `json:"interfaces"`
 
+	// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+	MacAddresses *[]string `json:"macAddresses,omitempty"`
+
 	// Manufacturer The manufacturer of the route as a human readable string or a localizable asset.
 	Manufacturer *TypeValue `json:"manufacturer,omitempty"`
 
@@ -12625,7 +13083,7 @@ type RouteDiscoveryInterfaceRouteDiscoveryReportMessageEnvelope struct {
 // RouteDiscoveryInterfaceRouteDiscoveryReportMessageHeader Identifies this capability message.
 type RouteDiscoveryInterfaceRouteDiscoveryReportMessageHeader = MessageHeader
 
-// RouteDiscoveryInterfaceSetGroupRouteNameMessage Rename a provider group route. Reply with control-route-groups-provider/group-routes-changed after reading back its full current state. If the provider changes the native route identity, report the previous identity as retired and the replacement in groupRoutes.
+// RouteDiscoveryInterfaceSetGroupRouteNameMessage Rename a provider group route. Reply with group-routes-changed after reading back its current state, reporting a changed native identity as retired.
 type RouteDiscoveryInterfaceSetGroupRouteNameMessage struct {
 	// GroupRouteId Provider-native pluginRouteId of the group within the authenticated provider account.
 	GroupRouteId string `json:"groupRouteId"`
@@ -12636,7 +13094,7 @@ type RouteDiscoveryInterfaceSetGroupRouteNameMessage struct {
 
 // RouteDiscoveryInterfaceSetGroupRouteNameMessageEnvelope The `set-group-route-name` message (version 1.0) of the `port1/systems/zero/capability-interfaces/route-discovery` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RouteDiscoveryInterfaceSetGroupRouteNameMessageEnvelope struct {
-	// Body Rename a provider group route. Reply with control-route-groups-provider/group-routes-changed after reading back its full current state. If the provider changes the native route identity, report the previous identity as retired and the replacement in groupRoutes.
+	// Body Rename a provider group route. Reply with group-routes-changed after reading back its current state, reporting a changed native identity as retired.
 	Body RouteDiscoveryInterfaceSetGroupRouteNameMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12740,6 +13198,15 @@ type RtcIceServer_Urls struct {
 	union json.RawMessage
 }
 
+// RtcNegotiatedDataChannel A data channel both peers create out of band: ordered, negotiated, with this label and SCTP stream id.
+type RtcNegotiatedDataChannel struct {
+	// Id The SCTP stream id both peers use.
+	Id int `json:"id"`
+
+	// Label The channel's label; send-viewing-data names it.
+	Label string `json:"label"`
+}
+
 // RtcOffer An RTC session offer
 type RtcOffer struct {
 	Format *RtcOfferFormat `json:"format,omitempty"`
@@ -12786,6 +13253,30 @@ type RtcSessionInterfaceAnswerGeneratedForSessionMessageEnvelope struct {
 // RtcSessionInterfaceAnswerGeneratedForSessionMessageHeader Identifies this capability message.
 type RtcSessionInterfaceAnswerGeneratedForSessionMessageHeader = MessageHeader
 
+// RtcSessionInterfaceCompleteSessionWithAnswerMessage Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP answer. The media starts flowing once the viewer connects.
+type RtcSessionInterfaceCompleteSessionWithAnswerMessage struct {
+	// Answer An RTC session answer
+	Answer RtcAnswer `json:"answer"`
+
+	// SessionId The sessionId initiate-session-for-answer used.
+	SessionId string `json:"sessionId"`
+}
+
+// RtcSessionInterfaceCompleteSessionWithAnswerMessageEnvelope The `complete-session-with-answer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcSessionInterfaceCompleteSessionWithAnswerMessageEnvelope struct {
+	// Body Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP answer. The media starts flowing once the viewer connects.
+	Body RtcSessionInterfaceCompleteSessionWithAnswerMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcSessionInterfaceCompleteSessionWithAnswerMessageHeader `json:"header"`
+}
+
+// RtcSessionInterfaceCompleteSessionWithAnswerMessageHeader Identifies this capability message.
+type RtcSessionInterfaceCompleteSessionWithAnswerMessageHeader = MessageHeader
+
 // RtcSessionInterfaceConfiguration defines model for RtcSessionInterfaceConfiguration.
 type RtcSessionInterfaceConfiguration struct {
 	// DataChannels Data channels the browser creates after media transceivers, using the standard RTCDataChannelInit options. Omitted means no data channels.
@@ -12794,7 +13285,7 @@ type RtcSessionInterfaceConfiguration struct {
 	// IceMode Whether the endpoint expects a full offer up front or supports trickle ICE.
 	IceMode *RtcSessionInterfaceConfigurationIceMode `json:"iceMode,omitempty"`
 
-	// IceServers Optional public STUN configuration passed to the browser's standard RTCIceServer interface. Omitted or empty means no ICE servers. Gathering starts only when a caller deliberately initiates a session. TURN and credentials are excluded.
+	// IceServers Optional public STUN servers for the browser's RTCIceServer interface. Omitted or empty means none. TURN and credentials are excluded.
 	IceServers *[]RtcIceServer `json:"iceServers,omitempty"`
 
 	// MaxSharedSubscribers Most subscribers a SHARED session holds at once. Present only when sessionModes lists SHARED.
@@ -12802,6 +13293,9 @@ type RtcSessionInterfaceConfiguration struct {
 
 	// MessageAuthorizationRequirements Per-message authorization requirements for RTC session messages.
 	MessageAuthorizationRequirements *[]RtcSessionMessageAuthorizationRequirement `json:"messageAuthorizationRequirements,omitempty"`
+
+	// OfferModes Who makes the offer: CALLER_OFFER (initiate-session-with-offer) or ENDPOINT_OFFER (initiate-session-for-answer, SHARED only). Omitted means CALLER_OFFER only.
+	OfferModes *[]RtcSessionInterfaceConfigurationOfferModes `json:"offerModes,omitempty"`
 
 	// SessionModes Session modes the endpoint accepts in initiate-session-with-offer. Omitted means SINGLE_PEER only. SHARED attaches the caller as one subscriber of a live session that several callers share.
 	SessionModes *[]RtcSessionInterfaceConfigurationSessionModes `json:"sessionModes,omitempty"`
@@ -12812,6 +13306,9 @@ type RtcSessionInterfaceConfiguration struct {
 
 // RtcSessionInterfaceConfigurationIceMode Whether the endpoint expects a full offer up front or supports trickle ICE.
 type RtcSessionInterfaceConfigurationIceMode string
+
+// RtcSessionInterfaceConfigurationOfferModes defines model for RtcSessionInterfaceConfiguration.OfferModes.
+type RtcSessionInterfaceConfigurationOfferModes string
 
 // RtcSessionInterfaceConfigurationSessionModes defines model for RtcSessionInterfaceConfiguration.SessionModes.
 type RtcSessionInterfaceConfigurationSessionModes string
@@ -12836,6 +13333,44 @@ type RtcSessionInterfaceDisconnectSessionMessageEnvelope struct {
 // RtcSessionInterfaceDisconnectSessionMessageHeader Identifies this capability message.
 type RtcSessionInterfaceDisconnectSessionMessageHeader = MessageHeader
 
+// RtcSessionInterfaceInitiateSessionForAnswerMessage Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's answer with
+// complete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.
+type RtcSessionInterfaceInitiateSessionForAnswerMessage struct {
+	// SessionDomain The logical RTC session domain requested by the caller.
+	SessionDomain string `json:"sessionDomain"`
+
+	// SessionDuration Attachment length in seconds. Defaults to the shared session's remaining lifetime.
+	SessionDuration *int `json:"sessionDuration,omitempty"`
+
+	// SessionId The caller's id for this attachment; complete-session-with-answer and disconnect-session name it.
+	SessionId string `json:"sessionId"`
+
+	// SessionMode Only SHARED: the subscriber joins the endpoint's shared session.
+	SessionMode RtcSessionInterfaceInitiateSessionForAnswerMessageSessionMode `json:"sessionMode"`
+
+	// Streams Ids from the route's supportedStreams that the subscriber receives. Omitted means every stream the endpoint sends.
+	Streams *[]string `json:"streams,omitempty"`
+}
+
+// RtcSessionInterfaceInitiateSessionForAnswerMessageSessionMode Only SHARED: the subscriber joins the endpoint's shared session.
+type RtcSessionInterfaceInitiateSessionForAnswerMessageSessionMode string
+
+// RtcSessionInterfaceInitiateSessionForAnswerMessageEnvelope The `initiate-session-for-answer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcSessionInterfaceInitiateSessionForAnswerMessageEnvelope struct {
+	// Body Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's answer with
+	// complete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.
+	Body RtcSessionInterfaceInitiateSessionForAnswerMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcSessionInterfaceInitiateSessionForAnswerMessageHeader `json:"header"`
+}
+
+// RtcSessionInterfaceInitiateSessionForAnswerMessageHeader Identifies this capability message.
+type RtcSessionInterfaceInitiateSessionForAnswerMessageHeader = MessageHeader
+
 // RtcSessionInterfaceInitiateSessionWithOfferMessage Initiates an RTC session between a client and an endpoint with a standard RTC SDP offer.
 // The offer must contain all ICE candidates for the session to be established.
 type RtcSessionInterfaceInitiateSessionWithOfferMessage struct {
@@ -12849,15 +13384,15 @@ type RtcSessionInterfaceInitiateSessionWithOfferMessage struct {
 	// SessionDomain The logical RTC session domain requested by the caller.
 	SessionDomain string `json:"sessionDomain"`
 
-	// SessionDuration The duration of the session in seconds. If not provided, the default is 60 seconds for SINGLE_PEER and the shared session's remaining lifetime for SHARED. If provided, the session will be terminated after the duration has elapsed; a SHARED subscriber never outlives its shared session. To reestablish the session, the client must initiate a new session with a new offer.
+	// SessionDuration Session length in seconds, after which the session ends. Defaults to 60 for SINGLE_PEER, or the shared session's remaining lifetime for SHARED.
 	SessionDuration *int   `json:"sessionDuration,omitempty"`
 	SessionId       string `json:"sessionId"`
 
-	// SessionMode SINGLE_PEER (the default) connects the caller's peer straight to the endpoint. SHARED attaches the caller as one subscriber of the endpoint's shared session, opening it when none is live; the route must list SHARED in its sessionModes. A SHARED subscriber keeps its session hold (GET /message-requests/{id}/hold) open while attached.
+	// SessionMode SINGLE_PEER (default) connects the caller to the endpoint. SHARED joins its shared session (the route must list SHARED in sessionModes); keep the request's hold open while attached.
 	SessionMode *RtcSessionInterfaceInitiateSessionWithOfferMessageSessionMode `json:"sessionMode,omitempty"`
 }
 
-// RtcSessionInterfaceInitiateSessionWithOfferMessageSessionMode SINGLE_PEER (the default) connects the caller's peer straight to the endpoint. SHARED attaches the caller as one subscriber of the endpoint's shared session, opening it when none is live; the route must list SHARED in its sessionModes. A SHARED subscriber keeps its session hold (GET /message-requests/{id}/hold) open while attached.
+// RtcSessionInterfaceInitiateSessionWithOfferMessageSessionMode SINGLE_PEER (default) connects the caller to the endpoint. SHARED joins its shared session (the route must list SHARED in sessionModes); keep the request's hold open while attached.
 type RtcSessionInterfaceInitiateSessionWithOfferMessageSessionMode string
 
 // RtcSessionInterfaceInitiateSessionWithOfferMessageEnvelope The `initiate-session-with-offer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
@@ -12876,6 +13411,59 @@ type RtcSessionInterfaceInitiateSessionWithOfferMessageEnvelope struct {
 // RtcSessionInterfaceInitiateSessionWithOfferMessageHeader Identifies this capability message.
 type RtcSessionInterfaceInitiateSessionWithOfferMessageHeader = MessageHeader
 
+// RtcSessionInterfaceOfferGeneratedForSessionMessage The endpoint's offer for a subscriber that answers: a full SDP offer with every ICE candidate, and the lease the viewer holds while it plays.
+type RtcSessionInterfaceOfferGeneratedForSessionMessage struct {
+	// AnswerDeadline The answer must arrive by this time; afterwards the subscriber is closed and complete-session-with-answer fails with not found.
+	AnswerDeadline time.Time `json:"answerDeadline"`
+
+	// Offer An RTC session offer
+	Offer RtcOffer `json:"offer"`
+
+	// SessionExpiresAt When the attachment ends at the latest.
+	SessionExpiresAt *time.Time `json:"sessionExpiresAt,omitempty"`
+	SessionId        string     `json:"sessionId"`
+
+	// SessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+	SessionLease RtcSessionLease `json:"sessionLease"`
+}
+
+// RtcSessionInterfaceOfferGeneratedForSessionMessageEnvelope The `offer-generated-for-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcSessionInterfaceOfferGeneratedForSessionMessageEnvelope struct {
+	// Body The endpoint's offer for a subscriber that answers: a full SDP offer with every ICE candidate, and the lease the viewer holds while it plays.
+	Body RtcSessionInterfaceOfferGeneratedForSessionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcSessionInterfaceOfferGeneratedForSessionMessageHeader `json:"header"`
+}
+
+// RtcSessionInterfaceOfferGeneratedForSessionMessageHeader Identifies this capability message.
+type RtcSessionInterfaceOfferGeneratedForSessionMessageHeader = MessageHeader
+
+// RtcSessionInterfaceSessionAnswerAcceptedMessage The endpoint applied the viewer's answer; the viewer connects next.
+type RtcSessionInterfaceSessionAnswerAcceptedMessage struct {
+	// SessionExpiresAt When the attachment ends at the latest.
+	SessionExpiresAt *time.Time `json:"sessionExpiresAt,omitempty"`
+	SessionId        string     `json:"sessionId"`
+}
+
+// RtcSessionInterfaceSessionAnswerAcceptedMessageEnvelope The `session-answer-accepted` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcSessionInterfaceSessionAnswerAcceptedMessageEnvelope struct {
+	// Body The endpoint applied the viewer's answer; the viewer connects next.
+	Body RtcSessionInterfaceSessionAnswerAcceptedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcSessionInterfaceSessionAnswerAcceptedMessageHeader `json:"header"`
+}
+
+// RtcSessionInterfaceSessionAnswerAcceptedMessageHeader Identifies this capability message.
+type RtcSessionInterfaceSessionAnswerAcceptedMessageHeader = MessageHeader
+
 // RtcSessionInterfaceSessionDisconnectedMessage Reports that a real-time communication session has disconnected.
 type RtcSessionInterfaceSessionDisconnectedMessage = map[string]interface{}
 
@@ -12893,6 +13481,12 @@ type RtcSessionInterfaceSessionDisconnectedMessageEnvelope struct {
 
 // RtcSessionInterfaceSessionDisconnectedMessageHeader Identifies this capability message.
 type RtcSessionInterfaceSessionDisconnectedMessageHeader = MessageHeader
+
+// RtcSessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+type RtcSessionLease struct {
+	// MessageRequest The message request that attached the subscriber. Its holder opens GET /message-requests/{id}/hold and keeps it open while it plays; closing the hold detaches the subscriber.
+	MessageRequest string `json:"messageRequest"`
+}
 
 // RtcSessionMessageAuthorizationRequirement Authorization requirements for a specific RTC session message.
 type RtcSessionMessageAuthorizationRequirement struct {
@@ -12931,6 +13525,270 @@ type RtcSessionSupportedStreamMediaKind string
 
 // RtcStunUrl Public, credential-free STUN URI using the RFC 7064 stun:host[:port] form. This version supports DNS names and IPv4 hosts, with ports 1 through 65535. IPv6 literals, secure STUN, TURN, paths, queries and fragments are not supported by this configuration subset.
 type RtcStunUrl = string
+
+// RtcViewerInterfaceCompleteViewingWithAnswerMessage Completes a view that view-session-for-answer offered, with the peer's SDP answer carrying every ICE candidate. Answered with viewing-answer-accepted.
+type RtcViewerInterfaceCompleteViewingWithAnswerMessage struct {
+	// Answer An RTC session answer
+	Answer RtcAnswer `json:"answer"`
+
+	// ViewId The viewId view-session-for-answer used.
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceCompleteViewingWithAnswerMessageEnvelope The `complete-viewing-with-answer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceCompleteViewingWithAnswerMessageEnvelope struct {
+	// Body Completes a view that view-session-for-answer offered, with the peer's SDP answer carrying every ICE candidate. Answered with viewing-answer-accepted.
+	Body RtcViewerInterfaceCompleteViewingWithAnswerMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceCompleteViewingWithAnswerMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceCompleteViewingWithAnswerMessageHeader Identifies this capability message.
+type RtcViewerInterfaceCompleteViewingWithAnswerMessageHeader = MessageHeader
+
+// RtcViewerInterfaceConfiguration What this device's viewer plays: a live WebRTC session, such as a camera's shared session shown on a TV, that it answers or, with ENDPOINT_OFFER, offers.
+type RtcViewerInterfaceConfiguration struct {
+	// IceMode FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates.
+	IceMode RtcViewerInterfaceConfigurationIceMode `json:"iceMode"`
+
+	// MaxVideoHeight Tallest video the viewer decodes, in pixels.
+	MaxVideoHeight *int `json:"maxVideoHeight,omitempty"`
+
+	// MaxVideoWidth Widest video the viewer decodes, in pixels.
+	MaxVideoWidth *int `json:"maxVideoWidth,omitempty"`
+
+	// OfferModes Who makes the offer: CALLER_OFFER (view-session-with-offer) or ENDPOINT_OFFER (view-session-for-answer, with data channels). Omitted means CALLER_OFFER only.
+	OfferModes *[]RtcViewerInterfaceConfigurationOfferModes `json:"offerModes,omitempty"`
+
+	// SupportedStreams Streams the viewer can receive. Directions describe the device, so a viewer lists RECVONLY streams.
+	SupportedStreams []RtcSessionSupportedStream `json:"supportedStreams"`
+}
+
+// RtcViewerInterfaceConfigurationIceMode FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates.
+type RtcViewerInterfaceConfigurationIceMode string
+
+// RtcViewerInterfaceConfigurationOfferModes defines model for RtcViewerInterfaceConfiguration.OfferModes.
+type RtcViewerInterfaceConfigurationOfferModes string
+
+// RtcViewerInterfaceSendViewingDataMessage Sends text on a data channel that view-session-for-answer opened, as one message. Dropped when the view or the channel is not open.
+type RtcViewerInterfaceSendViewingDataMessage struct {
+	// Channel The label of one of the view's dataChannels.
+	Channel string `json:"channel"`
+
+	// Data The text to send.
+	Data   string `json:"data"`
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceSendViewingDataMessageEnvelope The `send-viewing-data` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceSendViewingDataMessageEnvelope struct {
+	// Body Sends text on a data channel that view-session-for-answer opened, as one message. Dropped when the view or the channel is not open.
+	Body RtcViewerInterfaceSendViewingDataMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceSendViewingDataMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceSendViewingDataMessageHeader Identifies this capability message.
+type RtcViewerInterfaceSendViewingDataMessageHeader = MessageHeader
+
+// RtcViewerInterfaceStopViewingMessage Stops the view with this viewId and releases its session. Stopping a view that is not playing succeeds.
+type RtcViewerInterfaceStopViewingMessage struct {
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceStopViewingMessageEnvelope The `stop-viewing` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceStopViewingMessageEnvelope struct {
+	// Body Stops the view with this viewId and releases its session. Stopping a view that is not playing succeeds.
+	Body RtcViewerInterfaceStopViewingMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceStopViewingMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceStopViewingMessageHeader Identifies this capability message.
+type RtcViewerInterfaceStopViewingMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewSessionForAnswerMessage Asks the viewer for a full SDP offer that receives video and audio, answered with viewing-offer-generated. Send the
+// peer's answer with complete-viewing-with-answer. Needs ENDPOINT_OFFER in offerModes.
+type RtcViewerInterfaceViewSessionForAnswerMessage struct {
+	// DataChannels Data channels the offer opens, each negotiated out of band (ordered, negotiated with this id).
+	DataChannels *[]RtcNegotiatedDataChannel `json:"dataChannels,omitempty"`
+
+	// MaxDuration Longest the view plays, in seconds.
+	MaxDuration *int `json:"maxDuration,omitempty"`
+
+	// Title Shown over the video for a few seconds when it starts.
+	Title *string `json:"title,omitempty"`
+
+	// ViewId The caller's id for this view; complete-viewing-with-answer, send-viewing-data and stop-viewing name it.
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewSessionForAnswerMessageEnvelope The `view-session-for-answer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewSessionForAnswerMessageEnvelope struct {
+	// Body Asks the viewer for a full SDP offer that receives video and audio, answered with viewing-offer-generated. Send the
+	// peer's answer with complete-viewing-with-answer. Needs ENDPOINT_OFFER in offerModes.
+	Body RtcViewerInterfaceViewSessionForAnswerMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewSessionForAnswerMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewSessionForAnswerMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewSessionForAnswerMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewSessionWithOfferMessage Plays a live WebRTC session full screen from a full SDP offer and answers with viewing-answer-generated. The offer sets
+// directions; a new view replaces the playing one. See the screens skill.
+type RtcViewerInterfaceViewSessionWithOfferMessage struct {
+	// MaxDuration Longest the view plays, in seconds.
+	MaxDuration *int `json:"maxDuration,omitempty"`
+
+	// Offer An RTC session offer
+	Offer RtcOffer `json:"offer"`
+
+	// SessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+	SessionLease *RtcSessionLease `json:"sessionLease,omitempty"`
+
+	// Title Shown over the video for a few seconds when it starts, such as the camera's name.
+	Title *string `json:"title,omitempty"`
+
+	// ViewId The caller's id for this view; stop-viewing and viewing-ended name it.
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewSessionWithOfferMessageEnvelope The `view-session-with-offer` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewSessionWithOfferMessageEnvelope struct {
+	// Body Plays a live WebRTC session full screen from a full SDP offer and answers with viewing-answer-generated. The offer sets
+	// directions; a new view replaces the playing one. See the screens skill.
+	Body RtcViewerInterfaceViewSessionWithOfferMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewSessionWithOfferMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewSessionWithOfferMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewSessionWithOfferMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewingAnswerAcceptedMessage The viewer applied the answer; it connects next and plays full screen.
+type RtcViewerInterfaceViewingAnswerAcceptedMessage struct {
+	ViewId string `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewingAnswerAcceptedMessageEnvelope The `viewing-answer-accepted` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewingAnswerAcceptedMessageEnvelope struct {
+	// Body The viewer applied the answer; it connects next and plays full screen.
+	Body RtcViewerInterfaceViewingAnswerAcceptedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewingAnswerAcceptedMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewingAnswerAcceptedMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewingAnswerAcceptedMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewingAnswerGeneratedMessage The device's answer to the offer, with every ICE candidate. Send it to the session's endpoint with rtc-session complete-session-with-answer.
+type RtcViewerInterfaceViewingAnswerGeneratedMessage struct {
+	// Answer An RTC session answer
+	Answer RtcAnswer `json:"answer"`
+	ViewId string    `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewingAnswerGeneratedMessageEnvelope The `viewing-answer-generated` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewingAnswerGeneratedMessageEnvelope struct {
+	// Body The device's answer to the offer, with every ICE candidate. Send it to the session's endpoint with rtc-session complete-session-with-answer.
+	Body RtcViewerInterfaceViewingAnswerGeneratedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewingAnswerGeneratedMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewingAnswerGeneratedMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewingAnswerGeneratedMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewingEndedMessage A view that answered or offered has ended, and why.
+type RtcViewerInterfaceViewingEndedMessage struct {
+	// Reason STOPPED_BY_USER (back or home), STOPPED_BY_REQUEST (stop-viewing), SESSION_ENDED, CONNECTION_LOST, MAX_DURATION, REPLACED by a newer view, or NO_ANSWER (no answer in time).
+	Reason RtcViewerInterfaceViewingEndedMessageReason `json:"reason"`
+	ViewId string                                      `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewingEndedMessageReason STOPPED_BY_USER (back or home), STOPPED_BY_REQUEST (stop-viewing), SESSION_ENDED, CONNECTION_LOST, MAX_DURATION, REPLACED by a newer view, or NO_ANSWER (no answer in time).
+type RtcViewerInterfaceViewingEndedMessageReason string
+
+// RtcViewerInterfaceViewingEndedMessageEnvelope The `viewing-ended` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewingEndedMessageEnvelope struct {
+	// Body A view that answered or offered has ended, and why.
+	Body RtcViewerInterfaceViewingEndedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewingEndedMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewingEndedMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewingEndedMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewingOfferGeneratedMessage The viewer's full SDP offer with every ICE candidate. Answer it with complete-viewing-with-answer before answerDeadline.
+type RtcViewerInterfaceViewingOfferGeneratedMessage struct {
+	// AnswerDeadline The answer must arrive by this time; afterwards the view ends with NO_ANSWER.
+	AnswerDeadline time.Time `json:"answerDeadline"`
+
+	// Offer An RTC session offer
+	Offer  RtcOffer `json:"offer"`
+	ViewId string   `json:"viewId"`
+}
+
+// RtcViewerInterfaceViewingOfferGeneratedMessageEnvelope The `viewing-offer-generated` message (version 1.0) of the `port1/systems/zero/capability-interfaces/rtc-viewer` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type RtcViewerInterfaceViewingOfferGeneratedMessageEnvelope struct {
+	// Body The viewer's full SDP offer with every ICE candidate. Answer it with complete-viewing-with-answer before answerDeadline.
+	Body RtcViewerInterfaceViewingOfferGeneratedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RtcViewerInterfaceViewingOfferGeneratedMessageHeader `json:"header"`
+}
+
+// RtcViewerInterfaceViewingOfferGeneratedMessageHeader Identifies this capability message.
+type RtcViewerInterfaceViewingOfferGeneratedMessageHeader = MessageHeader
+
+// RtcViewerInterfaceViewingStateAttribute Whether the viewer is playing a session now.
+type RtcViewerInterfaceViewingStateAttribute struct {
+	// State IDLE: nothing plays. CONNECTING: answered, waiting for media. PLAYING: media is on screen.
+	State RtcViewerInterfaceViewingStateAttributeState `json:"state"`
+
+	// ViewId The view in progress; absent when IDLE.
+	ViewId *string `json:"viewId,omitempty"`
+}
+
+// RtcViewerInterfaceViewingStateAttributeState IDLE: nothing plays. CONNECTING: answered, waiting for media. PLAYING: media is on screen.
+type RtcViewerInterfaceViewingStateAttributeState string
 
 // RtspSessionInterfaceConfiguration Establish and close an RTSP stream session independently of RTC offer/answer negotiation.
 type RtspSessionInterfaceConfiguration = map[string]interface{}
@@ -13070,7 +13928,7 @@ type SceneInterfaceAvailableScenesAttribute struct {
 // SceneInterfaceConfiguration defines model for SceneInterfaceConfiguration.
 type SceneInterfaceConfiguration = map[string]interface{}
 
-// SceneInterfaceCreateSceneMessage Save the current lighting state of the selected room or group as a new named scene. This snapshots the member states without activating or changing them. To save a new lighting arrangement, first set the member lights to the desired state, then send this message. A correlated scene-created response identifies the saved scene; activate that scene on the same target to recall it later. Providers may impose a shorter name limit. An uncertain response does not prove that creation failed; inspect available-scenes before considering another create.
+// SceneInterfaceCreateSceneMessage Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.
 type SceneInterfaceCreateSceneMessage struct {
 	// Name Name for the new scene, containing at least one non-whitespace character
 	Name string `json:"name"`
@@ -13078,7 +13936,7 @@ type SceneInterfaceCreateSceneMessage struct {
 
 // SceneInterfaceCreateSceneMessageEnvelope The `create-scene` message (version 1.0) of the `port1/systems/zero/capability-interfaces/scene` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SceneInterfaceCreateSceneMessageEnvelope struct {
-	// Body Save the current lighting state of the selected room or group as a new named scene. This snapshots the member states without activating or changing them. To save a new lighting arrangement, first set the member lights to the desired state, then send this message. A correlated scene-created response identifies the saved scene; activate that scene on the same target to recall it later. Providers may impose a shorter name limit. An uncertain response does not prove that creation failed; inspect available-scenes before considering another create.
+	// Body Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.
 	Body SceneInterfaceCreateSceneMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13224,12 +14082,12 @@ type SecurityAuthorizationType struct {
 // SecurityAuthorizationTypeType defines model for SecurityAuthorizationType.Type.
 type SecurityAuthorizationTypeType string
 
-// SecurityPanelInterfaceArmMessage Arms the security panel. The body takes no fields: send an empty object ({}). Unknown fields are rejected. The simulator arms to ARMED_AWAY; read the resulting arm-state attribute for the current mode.
+// SecurityPanelInterfaceArmMessage Arms the security panel. Send an empty object; unknown fields are rejected. Read the arm-state attribute for the resulting mode.
 type SecurityPanelInterfaceArmMessage = map[string]interface{}
 
 // SecurityPanelInterfaceArmMessageEnvelope The `arm` message (version 1.0) of the `port1/systems/zero/capability-interfaces/security-panel` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SecurityPanelInterfaceArmMessageEnvelope struct {
-	// Body Arms the security panel. The body takes no fields: send an empty object ({}). Unknown fields are rejected. The simulator arms to ARMED_AWAY; read the resulting arm-state attribute for the current mode.
+	// Body Arms the security panel. Send an empty object; unknown fields are rejected. Read the arm-state attribute for the resulting mode.
 	Body SecurityPanelInterfaceArmMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13396,7 +14254,7 @@ type SecurityPinInterfaceDeletePinMessageEnvelope struct {
 // SecurityPinInterfaceDeletePinMessageHeader Identifies this capability message.
 type SecurityPinInterfaceDeletePinMessageHeader = MessageHeader
 
-// SecurityPinInterfacePinOperationResultMessage Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the requested ID. FAILED requires a safe code; other statuses forbid code. Never include credentials or raw vendor errors.
+// SecurityPinInterfacePinOperationResultMessage Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion; FAILED carries a safe code. Never includes credentials or raw vendor errors.
 type SecurityPinInterfacePinOperationResultMessage struct {
 	// Code Stable safe structured failure code. Never raw vendor text, credentials or response bodies.
 	Code               *string                                                         `json:"code,omitempty"`
@@ -13414,7 +14272,7 @@ type SecurityPinInterfacePinOperationResultMessageProvisioningStatus string
 
 // SecurityPinInterfacePinOperationResultMessageEnvelope The `pin-operation-result` message (version 1.0) of the `port1/systems/zero/capability-interfaces/security-pin` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type SecurityPinInterfacePinOperationResultMessageEnvelope struct {
-	// Body Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the requested ID. FAILED requires a safe code; other statuses forbid code. Never include credentials or raw vendor errors.
+	// Body Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion; FAILED carries a safe code. Never includes credentials or raw vendor errors.
 	Body SecurityPinInterfacePinOperationResultMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13472,14 +14330,14 @@ type SecurityPinInterfacePinSupportAttribute struct {
 // SecurityPinInterfacePinSupportAttributeSupportedKinds defines model for SecurityPinInterfacePinSupportAttribute.SupportedKinds.
 type SecurityPinInterfacePinSupportAttributeSupportedKinds string
 
-// SecurityPinInterfaceQueryOperationMessage Retrieve an endpoint-scoped PIN operation result by its original correlation token. Enforce caller and endpoint ownership. Return pin-operation-result, preserving the original operation correlation token in its payload and using this query's correlation token in the response header.
+// SecurityPinInterfaceQueryOperationMessage Retrieve the result of a PIN operation by its original correlation token. Replies with pin-operation-result; only the owning caller and endpoint can read it.
 type SecurityPinInterfaceQueryOperationMessage struct {
 	CorrelationToken string `json:"correlationToken"`
 }
 
 // SecurityPinInterfaceQueryOperationMessageEnvelope The `query-operation` message (version 1.0) of the `port1/systems/zero/capability-interfaces/security-pin` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SecurityPinInterfaceQueryOperationMessageEnvelope struct {
-	// Body Retrieve an endpoint-scoped PIN operation result by its original correlation token. Enforce caller and endpoint ownership. Return pin-operation-result, preserving the original operation correlation token in its payload and using this query's correlation token in the response header.
+	// Body Retrieve the result of a PIN operation by its original correlation token. Replies with pin-operation-result; only the owning caller and endpoint can read it.
 	Body SecurityPinInterfaceQueryOperationMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13492,7 +14350,7 @@ type SecurityPinInterfaceQueryOperationMessageEnvelope struct {
 // SecurityPinInterfaceQueryOperationMessageHeader Identifies this capability message.
 type SecurityPinInterfaceQueryOperationMessageHeader = MessageHeader
 
-// SecurityPinInterfaceQueryPinsMessage Query a bounded endpoint-scoped PIN record page. Requires message-send permission. Continuations bind caller, endpoint and page size; return pin-records-report with the request correlation token in its header.
+// SecurityPinInterfaceQueryPinsMessage Query a bounded page of the endpoint's PIN records. Requires message-send permission. Replies with pin-records-report.
 type SecurityPinInterfaceQueryPinsMessage struct {
 	MaxResults *int    `json:"maxResults,omitempty"`
 	NextToken  *string `json:"nextToken,omitempty"`
@@ -13500,7 +14358,7 @@ type SecurityPinInterfaceQueryPinsMessage struct {
 
 // SecurityPinInterfaceQueryPinsMessageEnvelope The `query-pins` message (version 1.0) of the `port1/systems/zero/capability-interfaces/security-pin` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SecurityPinInterfaceQueryPinsMessageEnvelope struct {
-	// Body Query a bounded endpoint-scoped PIN record page. Requires message-send permission. Continuations bind caller, endpoint and page size; return pin-records-report with the request correlation token in its header.
+	// Body Query a bounded page of the endpoint's PIN records. Requires message-send permission. Replies with pin-records-report.
 	Body SecurityPinInterfaceQueryPinsMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13705,15 +14563,15 @@ type SmokeCoAlarmInterfaceConfiguration = map[string]interface{}
 // SnapshotInterfaceConfiguration defines model for SnapshotInterfaceConfiguration.
 type SnapshotInterfaceConfiguration = map[string]interface{}
 
-// SnapshotInterfaceGetSnapshotMessage Request a still image from the camera or screen. responseFormat chooses how the image comes back: URL (default) is a short-lived Port OS link that an agent without a browser cannot view, BASE64 is the image bytes inline. Pass responseFormat BASE64 to see the image. Over MCP the image arrives as a separate image content block in the tool result, not inside the structured body, so look at the result's content blocks.
+// SnapshotInterfaceGetSnapshotMessage Request a still image from the camera or screen. responseFormat chooses a short-lived URL (default) or inline BASE64 bytes.
 type SnapshotInterfaceGetSnapshotMessage struct {
-	// ResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
 }
 
 // SnapshotInterfaceGetSnapshotMessageEnvelope The `get-snapshot` message (version 1.0) of the `port1/systems/zero/capability-interfaces/snapshot` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SnapshotInterfaceGetSnapshotMessageEnvelope struct {
-	// Body Request a still image from the camera or screen. responseFormat chooses how the image comes back: URL (default) is a short-lived Port OS link that an agent without a browser cannot view, BASE64 is the image bytes inline. Pass responseFormat BASE64 to see the image. Over MCP the image arrives as a separate image content block in the tool result, not inside the structured body, so look at the result's content blocks.
+	// Body Request a still image from the camera or screen. responseFormat chooses a short-lived URL (default) or inline BASE64 bytes.
 	Body SnapshotInterfaceGetSnapshotMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13728,7 +14586,7 @@ type SnapshotInterfaceGetSnapshotMessageHeader = MessageHeader
 
 // SnapshotInterfaceGetSnapshotResponseMessage A camera still image, as a short-lived URL or inline base64 according to the request's responseFormat, with the time it was captured
 type SnapshotInterfaceGetSnapshotResponseMessage struct {
-	// Image One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// Image One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	Image        MediaContent `json:"image"`
 	TimeOfSample time.Time    `json:"timeOfSample"`
 }
@@ -13789,16 +14647,16 @@ type SpatialInterfaceActiveAttribute struct {
 	Value bool `json:"value"`
 }
 
-// SpatialInterfaceConfiguration Descriptive spatial declaration of a group route (home, floor/map, room or zone) or of a located endpoint (role DEVICE, which reports its pose). The spatial interface declares no control messages; cleaning is sent to the robot endpoint.
+// SpatialInterfaceConfiguration Descriptive spatial declaration of a group route (home, floor/map, room or zone) or of a located endpoint (role DEVICE). It declares no control messages.
 type SpatialInterfaceConfiguration struct {
 	// CoordinateSystem Coordinate system of a provider frame. Declared only where the provider's units and axes are proven.
 	CoordinateSystem *SpatialCoordinateSystem `json:"coordinateSystem,omitempty"`
 
-	// Role Home, floor/map, room, zone or located device. Zones may overlap; no containment is implied. DEVICE declares a located thing rather than an area; it is declared on an endpoint route and reports where it is with the pose attribute.
+	// Role Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing, declared on an endpoint route, that reports its pose.
 	Role SpatialRole `json:"role"`
 }
 
-// SpatialInterfaceGeometryAttribute Observed area of the group route in the coordinate system of its reference frame. Room shapes are a MultiPolygon: polygons are separate parts, later rings of a polygon are holes (furniture, obstacles, unmapped floor). Islands and holes under 0.05 square metres are map noise and are dropped. The shape is cached from the last map read: observedAt says when, and a FRESH report only means the cache was returned now, so re-read the device state for a newer map.
+// SpatialInterfaceGeometryAttribute Observed area of the group route as a MultiPolygon in its reference frame; later rings of a polygon are holes. Cached from the last map read; observedAt says when.
 type SpatialInterfaceGeometryAttribute struct {
 	// ObservedAt When the provider observed this geometry
 	ObservedAt time.Time `json:"observedAt"`
@@ -13806,22 +14664,22 @@ type SpatialInterfaceGeometryAttribute struct {
 	// RelativeToGroupId Reserved: the host does not fill it today, so it is omitted. Use relativeToGroupRouteId to compare a pose's frame with this geometry.
 	RelativeToGroupId *string `json:"relativeToGroupId,omitempty"`
 
-	// RelativeToGroupRouteId Provider group route whose coordinate system the coordinates use. A device pose (spatial/pose) with the same relativeToGroupRouteId value uses this frame, so match on it to find the room the device is in.
+	// RelativeToGroupRouteId Provider group route whose coordinate system the coordinates use. A pose with the same value shares this frame.
 	RelativeToGroupRouteId *string `json:"relativeToGroupRouteId,omitempty"`
 
 	// Shape Area covered by a group route, as a polygon or multi-polygon
 	Shape SpatialShape `json:"shape"`
 }
 
-// SpatialInterfacePoseAttribute Live position of a located device (for example a robot vacuum) on a map. Unlike position, which labels a group, pose is where the device is now. point is a GeoJSON Point whose coordinates are [x, y] in metres in the frame named by relativeToGroupRouteId; heading and the other fields sit beside point, not inside it. The spatial/geometry attribute of the room groups (group_query over MCP, or GET /endpoint-groups with expand=interfaces.attributes over REST) carries the same relativeToGroupRouteId value, and the pose and the room shapes share one frame and unit, so they overlay with no conversion. containedInRoomGroupId names the room the device is in with the same group id group_query returns, so match it to a group directly. A docked device is at its charger, so its point is the charger position and it reports no heading. A device whose location is not known reports no pose.
+// SpatialInterfacePoseAttribute Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted when unknown.
 type SpatialInterfacePoseAttribute struct {
-	// ContainedInRoomGroupId Canonical id of the room group that contains point on the device's map, the same group id that group_query and GET /endpoint-groups return for that room (for example me/g/abc), so compare it with those ids with no other lookup. Omitted when the point is in no mapped room, the room could not be read, or the room has no group the caller can read (an unknown room, or a group that is disabled).
+	// ContainedInRoomGroupId Id of the room group that contains point, the same id group_query returns. Omitted when the point is in no mapped room or the caller cannot read the room group.
 	ContainedInRoomGroupId *string `json:"containedInRoomGroupId,omitempty"`
 
-	// ContainedInRoomGroupRouteId Provider to host only: the provider's own route id of the room that contains point. The host replaces it with containedInRoomGroupId before the pose reaches any caller, so a caller never receives this field and must not look for it.
+	// ContainedInRoomGroupRouteId Provider to host only: the provider's route id of the containing room. The host replaces it with containedInRoomGroupId, so callers never receive it.
 	ContainedInRoomGroupRouteId *string `json:"containedInRoomGroupRouteId,omitempty"`
 
-	// Heading Direction the device faces in degrees, from 0 to 360 (a provider reports 0 up to but not including 360). 0 points along the frame's positive x axis and the angle grows counter-clockwise when the y axis points up (the convention of the coordinate system the point uses). Omitted when the provider has no current heading, such as for a docked device at its charger.
+	// Heading Direction the device faces in degrees from 0 to 360. 0 is the frame's positive x axis and the angle grows counter-clockwise. Omitted when unknown, such as when docked.
 	Heading *float32 `json:"heading,omitempty"`
 
 	// ObservedAt When the provider observed this pose
@@ -13830,7 +14688,7 @@ type SpatialInterfacePoseAttribute struct {
 	// Point GeoJSON-like point
 	Point SpatialPoint `json:"point"`
 
-	// RelativeToGroupRouteId Provider group route (the plugin's own route id of the active map or floor group) whose coordinate system the point uses. Geometry on groups from group_query carries the same value, so equal values share one frame and point can be located in that geometry. A pose and a geometry with different values use different frames and must not be compared.
+	// RelativeToGroupRouteId Provider group route whose coordinate system the point uses. Poses and geometries with equal values share a frame; different values must not be compared.
 	RelativeToGroupRouteId string `json:"relativeToGroupRouteId"`
 }
 
@@ -13880,7 +14738,7 @@ type SpatialPolygon struct {
 // SpatialPolygonType defines model for SpatialPolygon.Type.
 type SpatialPolygonType string
 
-// SpatialRole Home, floor/map, room, zone or located device. Zones may overlap; no containment is implied. DEVICE declares a located thing rather than an area; it is declared on an endpoint route and reports where it is with the pose attribute.
+// SpatialRole Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing, declared on an endpoint route, that reports its pose.
 type SpatialRole string
 
 // SpatialShape Area covered by a group route, as a polygon or multi-polygon
@@ -13961,15 +14819,15 @@ type SpeakerInterfaceVolumeAttribute struct {
 	Value float32 `json:"value"`
 }
 
-// SpeechAudioGenerationInterfaceAudioGeneratedMessage The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat. To play it, pass the URL form of audio unchanged as audio.url of media-player/play-audio; do not copy base64 between calls
+// SpeechAudioGenerationInterfaceAudioGeneratedMessage The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat.
 type SpeechAudioGenerationInterfaceAudioGeneratedMessage struct {
-	// Audio One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// Audio One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	Audio MediaContent `json:"audio"`
 }
 
 // SpeechAudioGenerationInterfaceAudioGeneratedMessageEnvelope The `audio-generated` message (version 1.0) of the `port1/systems/zero/capability-interfaces/speech-audio-generation` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type SpeechAudioGenerationInterfaceAudioGeneratedMessageEnvelope struct {
-	// Body The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat. To play it, pass the URL form of audio unchanged as audio.url of media-player/play-audio; do not copy base64 between calls
+	// Body The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat.
 	Body SpeechAudioGenerationInterfaceAudioGeneratedMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13985,12 +14843,12 @@ type SpeechAudioGenerationInterfaceAudioGeneratedMessageHeader = MessageHeader
 // SpeechAudioGenerationInterfaceConfiguration defines model for SpeechAudioGenerationInterfaceConfiguration.
 type SpeechAudioGenerationInterfaceConfiguration = map[string]interface{}
 
-// SpeechAudioGenerationInterfaceGenerateSpeechMessage Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url; send that URL as audio.url of media-player/play-audio to speak it on a speaker or camera, without copying the audio.
+// SpeechAudioGenerationInterfaceGenerateSpeechMessage Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.
 type SpeechAudioGenerationInterfaceGenerateSpeechMessage struct {
 	// Model Model identifier from the model catalog (query-models). An unknown model is rejected.
 	Model string `json:"model"`
 
-	// ResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
 
 	// StyleInstructions Delivery direction separate from the spoken text, for models whose catalog entry supports it
@@ -14005,7 +14863,7 @@ type SpeechAudioGenerationInterfaceGenerateSpeechMessage struct {
 
 // SpeechAudioGenerationInterfaceGenerateSpeechMessageEnvelope The `generate-speech` message (version 1.0) of the `port1/systems/zero/capability-interfaces/speech-audio-generation` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SpeechAudioGenerationInterfaceGenerateSpeechMessageEnvelope struct {
-	// Body Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url; send that URL as audio.url of media-player/play-audio to speak it on a speaker or camera, without copying the audio.
+	// Body Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.
 	Body SpeechAudioGenerationInterfaceGenerateSpeechMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -14061,18 +14919,18 @@ type SpeechSynthesizerInterfaceSpeakMessageHeader = MessageHeader
 // SpeechToSpeechInterfaceConfiguration defines model for SpeechToSpeechInterfaceConfiguration.
 type SpeechToSpeechInterfaceConfiguration = map[string]interface{}
 
-// SpeechToSpeechInterfaceConvertSpeechMessage Converts the voice in input audio to another voice, keeping the words and delivery. Both audio inputs carry base64 data, at most 5.5 MiB decoded each so that two of them fit the 16 MiB request body, and inputAudio at most 60 seconds; url inputs are rejected (a URL input would need host rules for caller-supplied addresses and is a follow-up).
+// SpeechToSpeechInterfaceConvertSpeechMessage Convert the voice in input audio to another voice, keeping the words and delivery. Inputs carry base64 data (url inputs are rejected); inputAudio is at most 60 seconds.
 type SpeechToSpeechInterfaceConvertSpeechMessage struct {
-	// InputAudio One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// InputAudio One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	InputAudio MediaContent `json:"inputAudio"`
 
 	// Model Model identifier from the model catalog (query-models). An unknown model is rejected.
 	Model string `json:"model"`
 
-	// ResponseFormat How a request wants binary media (audio or image) returned. URL returns a short-lived signed URL hosted by Port OS (at most 10 minutes), never the vendor's own link. BASE64 returns the bytes inline as base64 and fails with a typed error above 10 MiB, in which case use URL.
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
 	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
 
-	// SpeakerReference One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// SpeakerReference One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	SpeakerReference *MediaContent `json:"speakerReference,omitempty"`
 
 	// Voice A preset target voice from the model catalog entry, used when no speakerReference is given
@@ -14081,7 +14939,7 @@ type SpeechToSpeechInterfaceConvertSpeechMessage struct {
 
 // SpeechToSpeechInterfaceConvertSpeechMessageEnvelope The `convert-speech` message (version 1.0) of the `port1/systems/zero/capability-interfaces/speech-to-speech` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SpeechToSpeechInterfaceConvertSpeechMessageEnvelope struct {
-	// Body Converts the voice in input audio to another voice, keeping the words and delivery. Both audio inputs carry base64 data, at most 5.5 MiB decoded each so that two of them fit the 16 MiB request body, and inputAudio at most 60 seconds; url inputs are rejected (a URL input would need host rules for caller-supplied addresses and is a follow-up).
+	// Body Convert the voice in input audio to another voice, keeping the words and delivery. Inputs carry base64 data (url inputs are rejected); inputAudio is at most 60 seconds.
 	Body SpeechToSpeechInterfaceConvertSpeechMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -14096,7 +14954,7 @@ type SpeechToSpeechInterfaceConvertSpeechMessageHeader = MessageHeader
 
 // SpeechToSpeechInterfaceSpeechConvertedMessage The converted speech produced by convert-speech, as a short-lived URL or inline base64 according to the responseFormat of the request
 type SpeechToSpeechInterfaceSpeechConvertedMessage struct {
-	// Audio One binary media result (audio, image or video). Exactly one of `data` (base64, inline) or `url` (a short-lived Port OS URL with its `expiresAt`) is present; the host rejects a result that carries both or neither. A plugin may return the vendor's fetchable `url` without `expiresAt`; the host always fetches it, republishes or inlines the bytes as the caller's `responseFormat` asks, and fills `byteLength`, so callers never see a vendor URL.
+	// Audio One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
 	Audio MediaContent `json:"audio"`
 }
 
@@ -14604,7 +15462,7 @@ type TokenListItem struct {
 // TokenPurpose API keys authenticate automation. WEBSITE_LOGIN keys grant full account website sign-in and explicit OAuth consent, cannot have restricted scopes, and must be created through an existing account sign-in. Keys expire and can be revoked; OAuth connections approved with a website key are revoked separately.
 type TokenPurpose string
 
-// TouchInputInterfaceTapMessage Tap the device screen once, as a finger would. x and y are fractions of the screen as seen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right, so a point found in a snapshot image of any size maps straight onto the screen.
+// TouchInputInterfaceTapMessage Tap the device screen once, as a finger would. x and y are fractions of the screen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right.
 type TouchInputInterfaceTapMessage struct {
 	// X Horizontal position as a fraction of the screen width in the device's snapshot, from 0 (left edge) to 1 (right edge).
 	X float32 `json:"x"`
@@ -14615,7 +15473,7 @@ type TouchInputInterfaceTapMessage struct {
 
 // TouchInputInterfaceTapMessageEnvelope The `tap` message (version 1.0) of the `port1/systems/zero/capability-interfaces/touch-input` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type TouchInputInterfaceTapMessageEnvelope struct {
-	// Body Tap the device screen once, as a finger would. x and y are fractions of the screen as seen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right, so a point found in a snapshot image of any size maps straight onto the screen.
+	// Body Tap the device screen once, as a finger would. x and y are fractions of the screen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right.
 	Body TouchInputInterfaceTapMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -14968,7 +15826,7 @@ type WaterHeaterInterfaceTemperatureSetpointAttribute struct {
 // WaterLeakSensorInterfaceConfiguration Configuration for a water-leak sensor. Readings require an explicit provider observation.
 type WaterLeakSensorInterfaceConfiguration = map[string]interface{}
 
-// WaterLeakSensorInterfaceDetectionStateAttribute The sensor's reported water-leak alarm state. DETECTED means its leak alarm is active; NOT_DETECTED means the provider explicitly reports the alarm reset. Missing, invalid, stale or unreachable readings do not establish the current alarm state or that an area is dry.
+// WaterLeakSensorInterfaceDetectionStateAttribute The sensor's water-leak alarm state. DETECTED means the alarm is active. Missing, stale or unreachable readings do not show that an area is dry.
 type WaterLeakSensorInterfaceDetectionStateAttribute struct {
 	Value WaterLeakSensorInterfaceDetectionStateAttributeValue `json:"value"`
 }
@@ -15206,6 +16064,9 @@ type WindowInterfaceWindowStateAttributeValue string
 // AssociatedPluginRouteId The stable plugin-owned route identifier associated with this Port OS route. For synchronized plugin capability contracts and fixture parity checks, use this field to match a route from enumeration back to the discovery payload.
 type AssociatedPluginRouteId = string
 
+// AuthLinkId defines model for authLinkId.
+type AuthLinkId = string
+
 // Configuration Configuration schema for calendar provider capability interface
 type Configuration = map[string]interface{}
 
@@ -15229,6 +16090,9 @@ type Description = TypeValue
 
 // Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
 type Interfaces = []RouteInterface
+
+// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+type MacAddresses = []string
 
 // Manufacturer defines model for manufacturer.
 type Manufacturer = TypeValue
@@ -15683,6 +16547,14 @@ type SendMessageParams struct {
 
 // ListOAuthClientsParams defines parameters for ListOAuthClients.
 type ListOAuthClientsParams struct {
+	// Owner Filter the results by the owner of the resource.
+	//
+	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
+	// to make that scope explicit.
+	//
+	// Another owner can be selected only for resources the caller can read.
+	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
+
 	// NextToken Opaque token for the next page of results.
 	//
 	// Pass the continuation token returned by the previous response, unchanged.
@@ -15761,6 +16633,12 @@ type BeginOAuthAuthorizationParamsResponseType string
 // BeginOAuthAuthorizationParamsCodeChallengeMethod defines parameters for BeginOAuthAuthorization.
 type BeginOAuthAuthorizationParamsCodeChallengeMethod string
 
+// UpsertPluginAuthCodeExchangeParams defines parameters for UpsertPluginAuthCodeExchange.
+type UpsertPluginAuthCodeExchangeParams struct {
+	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
 // ListPluginsParams defines parameters for ListPlugins.
 type ListPluginsParams struct {
 	// Expand Space-delimited unique projection tokens. metadata expands the public provider declaration; oauth.clientSecret requests the protected OAuth credential projection under its existing authorization rules. Omit this parameter for the default catalog representation.
@@ -15790,7 +16668,7 @@ type UpsertPluginParams struct {
 
 // ListPrincipalsParams defines parameters for ListPrincipals.
 type ListPrincipalsParams struct {
-	// Owner Owner whose principals to list. Defaults to the authenticated caller when ID is not supplied. A different owner requires principal-read permission for each returned principal.
+	// Owner Owner whose principals to list. Defaults to the authenticated caller when ID is not supplied. A different owner requires principal-read permission for each returned principal. `~any` selects every customer owner and requires principal-read on `port1/principals/*/principals/*`.
 	Owner *string `form:"owner,omitempty" json:"owner,omitempty"`
 
 	// Id Exact principal identifier to retrieve. The result is included only when the caller has principal-read permission.
@@ -16207,6 +17085,9 @@ type CompleteOAuthConsentJSONRequestBody = OAuthAuthorizeConsentRequest
 // RegisterDynamicOAuthClientJSONRequestBody defines body for RegisterDynamicOAuthClient for application/json ContentType.
 type RegisterDynamicOAuthClientJSONRequestBody = DynamicClientMetadata
 
+// UpsertPluginAuthCodeExchangeJSONRequestBody defines body for UpsertPluginAuthCodeExchange for application/json ContentType.
+type UpsertPluginAuthCodeExchangeJSONRequestBody = PluginAuthCodeExchangeRequest
+
 // UpsertPluginJSONRequestBody defines body for UpsertPlugin for application/json ContentType.
 type UpsertPluginJSONRequestBody = UpsertPluginRequest
 
@@ -16357,6 +17238,85 @@ func (a CustomPluginSecret) MarshalJSON() ([]byte, error) {
 	object["type"], err = json.Marshal(a.Type)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for GenerativeUiComponent. Returns the specified
+// element and whether it was found
+func (a GenerativeUiComponent) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for GenerativeUiComponent
+func (a *GenerativeUiComponent) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for GenerativeUiComponent to handle AdditionalProperties
+func (a *GenerativeUiComponent) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["component"]; found {
+		err = json.Unmarshal(raw, &a.Component)
+		if err != nil {
+			return fmt.Errorf("error reading 'component': %w", err)
+		}
+		delete(object, "component")
+	}
+
+	if raw, found := object["id"]; found {
+		err = json.Unmarshal(raw, &a.Id)
+		if err != nil {
+			return fmt.Errorf("error reading 'id': %w", err)
+		}
+		delete(object, "id")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for GenerativeUiComponent to handle AdditionalProperties
+func (a GenerativeUiComponent) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["component"], err = json.Marshal(a.Component)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'component': %w", err)
+	}
+
+	object["id"], err = json.Marshal(a.Id)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'id': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
@@ -16997,312 +17957,6 @@ func (t *EndpointGroupsManageOperation) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsGenerativeUiComponentText returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentText
-func (t GenerativeUiComponent) AsGenerativeUiComponentText() (GenerativeUiComponentText, error) {
-	var body GenerativeUiComponentText
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentText overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentText
-func (t *GenerativeUiComponent) FromGenerativeUiComponentText(v GenerativeUiComponentText) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentText performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentText
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentText(v GenerativeUiComponentText) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentImage returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentImage
-func (t GenerativeUiComponent) AsGenerativeUiComponentImage() (GenerativeUiComponentImage, error) {
-	var body GenerativeUiComponentImage
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentImage overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentImage
-func (t *GenerativeUiComponent) FromGenerativeUiComponentImage(v GenerativeUiComponentImage) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentImage performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentImage
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentImage(v GenerativeUiComponentImage) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentIcon returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentIcon
-func (t GenerativeUiComponent) AsGenerativeUiComponentIcon() (GenerativeUiComponentIcon, error) {
-	var body GenerativeUiComponentIcon
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentIcon overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentIcon
-func (t *GenerativeUiComponent) FromGenerativeUiComponentIcon(v GenerativeUiComponentIcon) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentIcon performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentIcon
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentIcon(v GenerativeUiComponentIcon) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentRow returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentRow
-func (t GenerativeUiComponent) AsGenerativeUiComponentRow() (GenerativeUiComponentRow, error) {
-	var body GenerativeUiComponentRow
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentRow overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentRow
-func (t *GenerativeUiComponent) FromGenerativeUiComponentRow(v GenerativeUiComponentRow) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentRow performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentRow
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentRow(v GenerativeUiComponentRow) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentColumn returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentColumn
-func (t GenerativeUiComponent) AsGenerativeUiComponentColumn() (GenerativeUiComponentColumn, error) {
-	var body GenerativeUiComponentColumn
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentColumn overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentColumn
-func (t *GenerativeUiComponent) FromGenerativeUiComponentColumn(v GenerativeUiComponentColumn) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentColumn performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentColumn
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentColumn(v GenerativeUiComponentColumn) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentList returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentList
-func (t GenerativeUiComponent) AsGenerativeUiComponentList() (GenerativeUiComponentList, error) {
-	var body GenerativeUiComponentList
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentList overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentList
-func (t *GenerativeUiComponent) FromGenerativeUiComponentList(v GenerativeUiComponentList) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentList performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentList
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentList(v GenerativeUiComponentList) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentCard returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentCard
-func (t GenerativeUiComponent) AsGenerativeUiComponentCard() (GenerativeUiComponentCard, error) {
-	var body GenerativeUiComponentCard
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentCard overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentCard
-func (t *GenerativeUiComponent) FromGenerativeUiComponentCard(v GenerativeUiComponentCard) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentCard performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentCard
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentCard(v GenerativeUiComponentCard) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentDivider returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentDivider
-func (t GenerativeUiComponent) AsGenerativeUiComponentDivider() (GenerativeUiComponentDivider, error) {
-	var body GenerativeUiComponentDivider
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentDivider overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentDivider
-func (t *GenerativeUiComponent) FromGenerativeUiComponentDivider(v GenerativeUiComponentDivider) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentDivider performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentDivider
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentDivider(v GenerativeUiComponentDivider) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiComponentTimer returns the union data inside the GenerativeUiComponent as a GenerativeUiComponentTimer
-func (t GenerativeUiComponent) AsGenerativeUiComponentTimer() (GenerativeUiComponentTimer, error) {
-	var body GenerativeUiComponentTimer
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiComponentTimer overwrites any union data inside the GenerativeUiComponent as the provided GenerativeUiComponentTimer
-func (t *GenerativeUiComponent) FromGenerativeUiComponentTimer(v GenerativeUiComponentTimer) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiComponentTimer performs a merge with any union data inside the GenerativeUiComponent, using the provided GenerativeUiComponentTimer
-func (t *GenerativeUiComponent) MergeGenerativeUiComponentTimer(v GenerativeUiComponentTimer) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GenerativeUiComponent) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GenerativeUiComponent) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGenerativeUiDynamicString0 returns the union data inside the GenerativeUiDynamicString as a GenerativeUiDynamicString0
-func (t GenerativeUiDynamicString) AsGenerativeUiDynamicString0() (GenerativeUiDynamicString0, error) {
-	var body GenerativeUiDynamicString0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiDynamicString0 overwrites any union data inside the GenerativeUiDynamicString as the provided GenerativeUiDynamicString0
-func (t *GenerativeUiDynamicString) FromGenerativeUiDynamicString0(v GenerativeUiDynamicString0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiDynamicString0 performs a merge with any union data inside the GenerativeUiDynamicString, using the provided GenerativeUiDynamicString0
-func (t *GenerativeUiDynamicString) MergeGenerativeUiDynamicString0(v GenerativeUiDynamicString0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGenerativeUiDataBinding returns the union data inside the GenerativeUiDynamicString as a GenerativeUiDataBinding
-func (t GenerativeUiDynamicString) AsGenerativeUiDataBinding() (GenerativeUiDataBinding, error) {
-	var body GenerativeUiDataBinding
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGenerativeUiDataBinding overwrites any union data inside the GenerativeUiDynamicString as the provided GenerativeUiDataBinding
-func (t *GenerativeUiDynamicString) FromGenerativeUiDataBinding(v GenerativeUiDataBinding) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGenerativeUiDataBinding performs a merge with any union data inside the GenerativeUiDynamicString, using the provided GenerativeUiDataBinding
-func (t *GenerativeUiDynamicString) MergeGenerativeUiDataBinding(v GenerativeUiDataBinding) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GenerativeUiDynamicString) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GenerativeUiDynamicString) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsPlayableAudio0 returns the union data inside the PlayableAudio as a PlayableAudio0
 func (t PlayableAudio) AsPlayableAudio0() (PlayableAudio0, error) {
 	var body PlayableAudio0
@@ -17844,6 +18498,139 @@ func (t *PluginInput) UnmarshalJSON(b []byte) error {
 		err = json.Unmarshal(raw, &t.Type)
 		if err != nil {
 			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsPrintableDocument0 returns the union data inside the PrintableDocument as a PrintableDocument0
+func (t PrintableDocument) AsPrintableDocument0() (PrintableDocument0, error) {
+	var body PrintableDocument0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPrintableDocument0 overwrites any union data inside the PrintableDocument as the provided PrintableDocument0
+func (t *PrintableDocument) FromPrintableDocument0(v PrintableDocument0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePrintableDocument0 performs a merge with any union data inside the PrintableDocument, using the provided PrintableDocument0
+func (t *PrintableDocument) MergePrintableDocument0(v PrintableDocument0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPrintableDocument1 returns the union data inside the PrintableDocument as a PrintableDocument1
+func (t PrintableDocument) AsPrintableDocument1() (PrintableDocument1, error) {
+	var body PrintableDocument1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPrintableDocument1 overwrites any union data inside the PrintableDocument as the provided PrintableDocument1
+func (t *PrintableDocument) FromPrintableDocument1(v PrintableDocument1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePrintableDocument1 performs a merge with any union data inside the PrintableDocument, using the provided PrintableDocument1
+func (t *PrintableDocument) MergePrintableDocument1(v PrintableDocument1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PrintableDocument) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	{
+		raw, marshalErr := json.Marshal(t.Data)
+		if marshalErr != nil {
+			return nil, fmt.Errorf("error marshaling 'data': %w", marshalErr)
+		}
+		// Optional scalar fields whose pointers were explicitly skipped use their zero value as absence.
+		if string(raw) != "null" && string(raw) != "\"\"" && string(raw) != "0" && string(raw) != "false" {
+			object["data"] = raw
+		}
+	}
+
+	{
+		raw, marshalErr := json.Marshal(t.MimeType)
+		if marshalErr != nil {
+			return nil, fmt.Errorf("error marshaling 'mimeType': %w", marshalErr)
+		}
+		// Optional scalar fields whose pointers were explicitly skipped use their zero value as absence.
+		if string(raw) != "null" && string(raw) != "\"\"" && string(raw) != "0" && string(raw) != "false" {
+			object["mimeType"] = raw
+		}
+	}
+
+	if t.Url != nil {
+		object["url"], err = json.Marshal(t.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
+		}
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *PrintableDocument) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["data"]; found {
+		err = json.Unmarshal(raw, &t.Data)
+		if err != nil {
+			return fmt.Errorf("error reading 'data': %w", err)
+		}
+	}
+
+	if raw, found := object["mimeType"]; found {
+		err = json.Unmarshal(raw, &t.MimeType)
+		if err != nil {
+			return fmt.Errorf("error reading 'mimeType': %w", err)
+		}
+	}
+
+	if raw, found := object["url"]; found {
+		err = json.Unmarshal(raw, &t.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
 		}
 	}
 

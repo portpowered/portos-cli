@@ -18,6 +18,7 @@ type Router struct {
 	AuthCommand         *AuthCommand
 	AuthSetTokenCommand *AuthSetTokenCommand
 	AuthLoginCommand    *AuthLoginCommand
+	AuthTokenCommand    *AuthTokenCommand
 
 	StatusCommand *StatusCommand
 
@@ -32,6 +33,8 @@ type Router struct {
 	MessageCommand         *MessageCommand
 	SnapshotCommand        *SnapshotCommand
 	RecordCommand          *RecordCommand
+	BridgeCommand          *BridgeCommand
+	AvatarCommand          *AvatarCommand
 	PlayAudioCliCommand    *PlayAudioCliCommand
 	MoveCliCommand         *MoveCliCommand
 	ListCommandsCliCommand *ListCommandsCliCommand
@@ -47,6 +50,10 @@ type Router struct {
 	EstablishCheckCommand  *EstablishCheckCommand
 	EstablishListCommand   *EstablishListCommand
 
+	PrincipalsGroupCommand  *PrincipalsGroupCommand
+	PrincipalsListCommand   *PrincipalsListCommand
+	PrincipalsDeleteCommand *PrincipalsDeleteCommand
+
 	SessionGroupCommand   *SessionGroupCommand
 	SessionHoldCommand    *SessionHoldCommand
 	SessionStatusCommand  *SessionStatusCommand
@@ -54,83 +61,6 @@ type Router struct {
 
 	ServeCommand *ServeCommand
 	HostCommand  *HostCommand
-}
-
-// NewRootCommand constructs a RootCommand with the given dependencies.
-func NewRouter(
-	loggerRef *logging.LoggerRef,
-	flags *flags.GlobalFlags,
-	rootCommand *RootCommand,
-	initCommand *InitCommand,
-	statusCommand *StatusCommand,
-	authCommand *AuthCommand,
-	authSetTokenCommand *AuthSetTokenCommand,
-	authLoginCommand *AuthLoginCommand,
-	endpointCommand *EndpointCommand,
-	endpointListCommand *EndpointListCommand,
-	endpointShowCommand *EndpointShowCommand,
-	endpointAttributeCommand *EndpointAttributeCommand,
-	groupCommand *GroupCommand,
-	groupListCommand *GroupListCommand,
-	messageCommand *MessageCommand,
-	snapshotCommand *SnapshotCommand,
-	recordCommand *RecordCommand,
-	playAudioCliCommand *PlayAudioCliCommand,
-	moveCliCommand *MoveCliCommand,
-	listCommandsCliCommand *ListCommandsCliCommand,
-	rulesCliCommand *RulesCommand,
-	listRulesCommand *ListRulesCommand,
-	createRuleCommand *CreateRuleCommand,
-	deleteRuleCommand *DeleteRuleCommand,
-	establishGroupCommand *EstablishGroupCommand,
-	establishGrantCommand *EstablishGrantCommand,
-	establishRevokeCommand *EstablishRevokeCommand,
-	establishCheckCommand *EstablishCheckCommand,
-	establishListCommand *EstablishListCommand,
-	sessionGroupCommand *SessionGroupCommand,
-	sessionHoldCommand *SessionHoldCommand,
-	sessionStatusCommand *SessionStatusCommand,
-	sessionReleaseCommand *SessionReleaseCommand,
-	serveCommand *ServeCommand,
-	hostCommand *HostCommand,
-) *Router {
-	return &Router{
-		LoggerRef:                loggerRef,
-		Flags:                    flags,
-		RootCommand:              rootCommand,
-		InitCommand:              initCommand,
-		StatusCommand:            statusCommand,
-		AuthCommand:              authCommand,
-		AuthSetTokenCommand:      authSetTokenCommand,
-		AuthLoginCommand:         authLoginCommand,
-		EndpointCommand:          endpointCommand,
-		EndpointListCommand:      endpointListCommand,
-		EndpointShowCommand:      endpointShowCommand,
-		EndpointAttributeCommand: endpointAttributeCommand,
-		GroupCommand:             groupCommand,
-		GroupListCommand:         groupListCommand,
-		MessageCommand:           messageCommand,
-		SnapshotCommand:          snapshotCommand,
-		RecordCommand:            recordCommand,
-		PlayAudioCliCommand:      playAudioCliCommand,
-		MoveCliCommand:           moveCliCommand,
-		ListCommandsCliCommand:   listCommandsCliCommand,
-		RulesCliCommand:          rulesCliCommand,
-		ListRulesCommand:         listRulesCommand,
-		CreateRuleCommand:        createRuleCommand,
-		DeleteRuleCommand:        deleteRuleCommand,
-		EstablishGroupCommand:    establishGroupCommand,
-		EstablishGrantCommand:    establishGrantCommand,
-		EstablishRevokeCommand:   establishRevokeCommand,
-		EstablishCheckCommand:    establishCheckCommand,
-		EstablishListCommand:     establishListCommand,
-		SessionGroupCommand:      sessionGroupCommand,
-		SessionHoldCommand:       sessionHoldCommand,
-		SessionStatusCommand:     sessionStatusCommand,
-		SessionReleaseCommand:    sessionReleaseCommand,
-		ServeCommand:             serveCommand,
-		HostCommand:              hostCommand,
-	}
 }
 
 // Defines the overall routing structure of commands as part of the CLI application.
@@ -145,6 +75,7 @@ func (c Router) BuildRoot() *cobra.Command {
 	authGroup := NewPath("auth", c.AuthCommand.Generate())
 	authGroup.AddCommand(NewPath("set-token", c.AuthSetTokenCommand.Generate()))
 	authGroup.AddCommand(NewPath("login", c.AuthLoginCommand.Generate()))
+	authGroup.AddCommand(NewPath("token", c.AuthTokenCommand.Generate()))
 	root.AddCommand(authGroup)
 
 	endpointGroup := NewPath("endpoint", c.EndpointCommand.Generate())
@@ -160,6 +91,8 @@ func (c Router) BuildRoot() *cobra.Command {
 	msgGroup := NewPath("message", c.MessageCommand.Generate())
 	msgGroup.AddCommand(NewPath("snapshot <endpoint-id> [output-path]", c.SnapshotCommand.Generate()))
 	msgGroup.AddCommand(NewPath("record <endpoint-id>", c.RecordCommand.Generate()))
+	msgGroup.AddCommand(NewPath("bridge <camera-id>", c.BridgeCommand.Generate()))
+	msgGroup.AddCommand(NewPath("avatar <tv-endpoint-id>", c.AvatarCommand.Generate()))
 	msgGroup.AddCommand(NewPath("play-audio <endpoint-id>", c.PlayAudioCliCommand.Generate()))
 	msgGroup.AddCommand(NewPath("move <endpoint-id> <instructions...>", c.MoveCliCommand.Generate()))
 	msgGroup.AddCommand(NewPath("go-to-point <endpoint-id> <x> <y>", c.MoveCliCommand.GenerateGoToPoint()))
@@ -186,6 +119,11 @@ func (c Router) BuildRoot() *cobra.Command {
 	establishGroup.AddCommand(NewPath("list", c.EstablishListCommand.Generate()))
 	rulesGroup.AddCommand(establishGroup)
 	root.AddCommand(rulesGroup)
+
+	principalsGroup := NewPath("principals", c.PrincipalsGroupCommand.Generate())
+	principalsGroup.AddCommand(NewPath("list", c.PrincipalsListCommand.Generate()))
+	principalsGroup.AddCommand(NewPath("delete", c.PrincipalsDeleteCommand.Generate()))
+	root.AddCommand(principalsGroup)
 
 	cmd := root.CreateCommand()
 	cmd.PersistentFlags().BoolVarP(&c.Flags.OutputInJson, "json", "j", false, "Output in JSON format")

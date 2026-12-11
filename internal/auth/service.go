@@ -330,6 +330,12 @@ func extractSubjectFromJWT(tokenString string) (string, error) {
 	return sub, nil
 }
 
+// TokenExpiry returns an access token's exp claim, read without verifying the token. GetAccessToken
+// decides whether to refresh by the same claim.
+func TokenExpiry(token string) (time.Time, error) {
+	return extractExpiryFromJWT(token)
+}
+
 // extractExpiryFromJWT extracts the expiry time from a JWT token without validating it
 // Returns the expiry time and any error encountered
 func extractExpiryFromJWT(tokenString string) (time.Time, error) {

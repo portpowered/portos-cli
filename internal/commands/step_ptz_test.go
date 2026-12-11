@@ -78,7 +78,7 @@ func TestStepPTZRejectsAnUnknownDirectionWithoutSending(t *testing.T) {
 
 func TestStepPTZPassesTheHostsRefusalToTheExitCode(t *testing.T) {
 	cameraUnavailable := holds.CodeCameraUnavailable
-	refusal := &api.MessageRequest{Id: "host-1", Status: api.FAILED, Errors: []api.MessageRequestError{{
+	refusal := &api.MessageRequest{Id: "host-1", Status: api.MessageRequestStatusFAILED, Errors: []api.MessageRequestError{{
 		Code: api.REJECTED, TargetId: "ep/1",
 		Error: &api.Error{Code: api.ErrorCodeSERVICEUNAVAILABLE, Family: api.ErrorFamilySERVICEUNAVAILABLE, Message: "the held camera stopped",
 			Details: &api.ErrorDetails{ProviderCode: &cameraUnavailable}},
@@ -93,7 +93,7 @@ func TestStepPTZPassesTheHostsRefusalToTheExitCode(t *testing.T) {
 // ptzPositionReply is a host reply carrying the provider's ptz-position answer.
 func ptzPositionReply(position map[string]any) *api.MessageRequest {
 	name := api.INTERFACE_PORTOS_CAMERA_PTZ_POSITION
-	return &api.MessageRequest{Id: "req", Status: api.SUCCEEDED, Results: []api.MessageRequestResult{{TargetId: "ep/1", Message: &api.CapabilityResponseMessage{
+	return &api.MessageRequest{Id: "req", Status: api.MessageRequestStatusSUCCEEDED, Results: []api.MessageRequestResult{{TargetId: "ep/1", Message: &api.CapabilityResponseMessage{
 		Header: &api.MessageHeader{Namespace: api.INTERFACE_PORTOS_CAMERA, Name: name, Version: "1.0"}, Body: position,
 	}}}}
 }

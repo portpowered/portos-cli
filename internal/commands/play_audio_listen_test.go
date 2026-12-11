@@ -50,7 +50,7 @@ func TestPlayAudioChecksItsFlags(t *testing.T) {
 	ogg := writeFile(t, "hi.ogg", []byte("OggS"))
 	for name, params := range map[string]PlayAudioParams{
 		"no audio":             {EndpointID: "ep/1"},
-		"two sources":          {EndpointID: "ep/1", FilePath: ogg, Chirp: true},
+		"two sources":          {EndpointID: "ep/1", FilePath: ogg, Text: "hi", SpeechEndpoint: "ep/tts", SpeechModel: "tts-1"},
 		"text without a model": {EndpointID: "ep/1", Text: "hi", SpeechEndpoint: "ep/tts"},
 		"voice without text":   {EndpointID: "ep/1", FilePath: ogg, Voice: "alloy"},
 		"listen without out":   {EndpointID: "ep/1", FilePath: ogg, Listen: time.Second},
@@ -87,7 +87,7 @@ func TestPlayAudioStaysQuietBeforeNine(t *testing.T) {
 }
 
 func audioGenerated(data []byte, mime string) *api.MessageRequest {
-	return &api.MessageRequest{Id: "tts", Status: api.SUCCEEDED, Results: []api.MessageRequestResult{{
+	return &api.MessageRequest{Id: "tts", Status: api.MessageRequestStatusSUCCEEDED, Results: []api.MessageRequestResult{{
 		RouteId: "route-1", TargetId: "ep/tts",
 		Message: &api.CapabilityResponseMessage{
 			Header: &api.MessageHeader{Namespace: api.INTERFACE_PORTOS_SPEECH_AUDIO_GENERATION, Name: api.INTERFACE_PORTOS_SPEECH_AUDIO_GENERATION_AUDIO_GENERATED, Version: "1.0"},
@@ -165,23 +165,6 @@ func TestPlayAudioListensForTheReply(t *testing.T) {
 	written, err := os.ReadFile(out)
 	if err != nil || string(written) != string(clip) {
 		t.Fatalf("the output is not the captured Ogg: %v", err)
-	}
-}
-
-func TestPlayAudioChirpIsARisingTone(t *testing.T) {
-	needFFmpeg(t)
-	data, err := chirpClip(t.Context())
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, length, err := parseOggOpus(data)
-	if err != nil || length < 700*time.Millisecond || length > 900*time.Millisecond {
-		t.Fatalf("the chirp lasts %v (%v), want the 0.5 s sweep plus 0.3 s of silence", length, err)
-	}
-	path := writeFile(t, "chirp.ogg", data)
-	mean, peak := audioLevels(t.Context(), path)
-	if mean == nil || peak == nil || *peak < -12 {
-		t.Fatalf("chirp levels mean=%v peak=%v, want a loud tone", mean, peak)
 	}
 }
 

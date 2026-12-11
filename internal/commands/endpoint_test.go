@@ -310,14 +310,14 @@ func TestStateFromAttributes_OmitsAbsentValuesAndPreservesEmptyObjects(t *testin
 	}
 }
 func TestMessageHumanReceiptRetainsOperationAndObservedStatus(t *testing.T) {
-	for _, status := range []api.MessageRequestStatus{api.QUEUED, api.INPROGRESS, api.SUCCEEDED, api.PARTIALLYSUCCEEDED, api.FAILED} {
+	for _, status := range []api.MessageRequestStatus{api.MessageRequestStatusQUEUED, api.MessageRequestStatusINPROGRESS, api.MessageRequestStatusSUCCEEDED, api.MessageRequestStatusPARTIALLYSUCCEEDED, api.MessageRequestStatusFAILED} {
 		t.Run(string(status), func(t *testing.T) {
 			formatter := &mockFormatter{}
 			command := &MessageCommand{formatter: formatter}
 			response := &api.MessageRequest{Id: "durable-request", Status: status,
 				Results: []api.MessageRequestResult{}, Errors: []api.MessageRequestError{}}
 			err := command.printResult(RunParams{Command: "power/turn-on", EndpointID: "ep/typed-alias"}, response)
-			if status == api.FAILED || status == api.PARTIALLYSUCCEEDED {
+			if status == api.MessageRequestStatusFAILED || status == api.MessageRequestStatusPARTIALLYSUCCEEDED {
 				require.ErrorContains(t, err, "inspect its results and errors")
 			} else {
 				require.NoError(t, err)
@@ -331,7 +331,7 @@ func TestMessageHumanReceiptRetainsOperationAndObservedStatus(t *testing.T) {
 func TestMessageJSONOutputRetainsExactCanonicalReceiptAndPartialOutcomes(t *testing.T) {
 	formatter := &mockFormatter{json: true}
 	command := &MessageCommand{formatter: formatter}
-	response := &api.MessageRequest{Id: "durable-request", Status: api.PARTIALLYSUCCEEDED, Deadline: time.Now(), SyncDeadlineSeconds: 30,
+	response := &api.MessageRequest{Id: "durable-request", Status: api.MessageRequestStatusPARTIALLYSUCCEEDED, Deadline: time.Now(), SyncDeadlineSeconds: 30,
 		Results: []api.MessageRequestResult{{TargetId: "accepted-target", RouteId: "accepted-route"}},
 		Errors:  []api.MessageRequestError{{TargetId: "uncertain-target", Code: api.TIMEDOUT}}}
 	err := command.printResult(RunParams{Command: "turn-on", EndpointID: "ep/typed-alias"}, response)

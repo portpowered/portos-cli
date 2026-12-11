@@ -24,6 +24,9 @@ type Client interface {
 	// RulesFor returns a rules client that targets baseURL instead of the configured API base URL.
 	RulesFor(baseURL string) RulesClient
 
+	// PrincipalsFor returns a principals client that targets baseURL instead of the configured API base URL.
+	PrincipalsFor(baseURL string) PrincipalsClient
+
 	// WebSocket returns the WebSocket API client
 	WebSocket() WebSocketClient
 
@@ -98,6 +101,14 @@ type RulesClient interface {
 
 	// Evaluate evaluates an operation for a requester against the stored rules
 	Evaluate(ctx context.Context, request *api.EvaluateAccessControlRuleRequest) (*api.EvaluateAccessControlRuleResponse, error)
+}
+
+// PrincipalsClient reads and erases principals.
+type PrincipalsClient interface {
+	// List returns one page of GET /principals.
+	List(ctx context.Context, params *api.ListPrincipalsParams) (*api.EnumeratePrincipalsResponse, error)
+	// Delete erases the principal id at version etag, with everything it owns (DELETE /principals/{key}).
+	Delete(ctx context.Context, id, etag string) error
 }
 
 // WebSocketClient defines the interface for WebSocket operations.

@@ -233,6 +233,41 @@ var Commands = map[string]CommandDoc{
 			},
 		},
 	},
+	"port.auth.token": {
+		ID: "port.auth.token",
+		Path: []string{
+			"port",
+			"auth",
+			"token",
+		},
+		Summary:            "Print the current access token",
+		Description:        "Print the signed-in CLI's access token, and nothing else, to stdout, so tools and SDK tests can\nauthenticate as you without their own login. The CLI refreshes the stored token first when it is\nnear expiry, the same way every API call does, and saves the result. PORTOS_ACCESS_TOKEN, when set,\nis printed as it is. With --json the output is {access_token, token_type, expires_at, api_base_url}.\n\nThe token is a secret: it acts as you until it expires. Pass it to the process that needs it;\nnever paste it into chats, logs or files.",
+		Category:           "authentication",
+		CanonicalReference: "api/cli/commands.yaml",
+		Arguments:          []ArgumentDoc{},
+		Flags: []FlagDoc{
+			{
+				Name:        "refresh",
+				Shorthand:   "",
+				Type:        "bool",
+				Default:     "false",
+				Required:    false,
+				Description: "Refresh the token even when it is not near expiry.",
+			},
+		},
+		Examples: []ExampleDoc{
+			{
+				Description: "Give a tool or an SDK test your token without printing it.",
+				Invocation:  "PORTOS_ACCESS_TOKEN=\"$(port auth token)\" ./run-tests",
+				Output:      "",
+			},
+			{
+				Description: "Print the token with its type, expiry and API base URL.",
+				Invocation:  "port auth token --json",
+				Output:      "",
+			},
+		},
+	},
 	"port.endpoint": {
 		ID: "port.endpoint",
 		Path: []string{
@@ -536,7 +571,7 @@ var Commands = map[string]CommandDoc{
 			"go-to-point",
 		},
 		Summary:            "Send a robot vacuum to a map point by its own path planning",
-		Description:        "Send a robot vacuum to a point on its map, in metres, without cleaning. Under a motion hold (the lease from session hold) it is one operation - the host ends the remote-control session, sends go-to-point, waits for the robot to arrive, starts the session again so the hold is live for the last metre, and prints the arrival pose; the robot stops near the point, not always on it. A trip gives up after 180 seconds, stops the robot and exits 10. Port OS refusals (invalid_value for another frame, value_out_of_range for a point off the map, map_not_active, go_to_point_not_started) keep their code. Without a hold the message goes to Port OS as is, which replies once the robot has started travelling; the robot must not be under remote control and --frame is required. A move sent while a trip is under way waits for the trip to finish.",
+		Description:        "Send a robot vacuum to a point on its map, in metres, without cleaning. Under a motion hold (the lease from session hold) it is one operation - the host ends remote control when it is on, sends go-to-point, waits for the robot to arrive and prints the arrival pose, and the next move starts remote control again; the robot stops near the point, not always on it. A trip gives up after 180 seconds, stops the robot and exits 10. Port OS refusals (invalid_value for another frame, value_out_of_range for a point off the map, map_not_active, go_to_point_not_started) keep their code. Without a hold the message goes to Port OS as is, which replies once the robot has started travelling; the robot must not be under remote control and --frame is required. A move sent while a trip is under way waits for the trip to finish.",
 		Category:           "messages",
 		CanonicalReference: "api/cli/commands.yaml",
 		Arguments: []ArgumentDoc{
@@ -566,7 +601,7 @@ var Commands = map[string]CommandDoc{
 				Type:        "string",
 				Default:     "",
 				Required:    false,
-				Description: "The relativeToGroupRouteId the robot's pose reports, for example the one in session hold output. Optional under a hold, which reads it from the pose; required without one.",
+				Description: "The relativeToGroupRouteId the robot's pose reports, for example the one in session hold output. Optional under a hold, which takes it from the newest pose or trip; required without one.",
 			},
 		},
 		Examples: []ExampleDoc{
@@ -718,7 +753,7 @@ var Commands = map[string]CommandDoc{
 			"play-audio",
 		},
 		Summary:            "Play audio on an endpoint, and record what it hears back",
-		Description:        "Play audio on an endpoint's speaker - a file (--file), speech generated from text (--text, spoken by --speech-model on --speech-endpoint, an endpoint with speech-audio-generation), or a 0.5 second rising chirp from 500 to 4000 Hz (--chirp) that a recording can be aligned on. Under a camera hold (session hold --camera, with the lease) the clip goes through the held camera session - the CLI converts it to Ogg/Opus with ffmpeg when it is not Ogg already, and the reply comes once it starts. Otherwise it is the media-player/play-audio message and Port OS converts the audio. Clips are at most 60 seconds on a robot; a second clip while one plays is refused as busy (exit 12). A shared camera hold plays only when it was opened with --talk; without it play-audio is refused as shared_hold_no_talkback (exit 12). With --listen N under a hold opened with --listen, it records the camera's microphone from the moment the clip is sent until N seconds after the clip ends, writes it to --output, and reports when the clip started and ended, when the recording started and ended, when the first audio arrived and the recording's mean and peak level in dBFS. Before 09:00 local time it refuses (exit 2) so a script left running overnight stays quiet; --allow-quiet-hours plays anyway. With --json the result gives the clip's length in seconds when it is Ogg/Opus.",
+		Description:        "Play audio on an endpoint's speaker - a file (--file) or speech generated from text (--text, spoken by --speech-model on --speech-endpoint, an endpoint with speech-audio-generation). Under a camera hold (session hold --camera, with the lease) the clip goes through the held camera session - the CLI converts it to Ogg/Opus with ffmpeg when it is not Ogg already, and the reply comes once it starts. Otherwise it is the media-player/play-audio message and Port OS converts the audio. Clips are at most 60 seconds on a robot; a second clip while one plays is refused as busy (exit 12). A shared camera hold plays only when it was opened with --talk; without it play-audio is refused as shared_hold_no_talkback (exit 12). With --listen N under a hold opened with --listen, it records the camera's microphone from the moment the clip is sent until N seconds after the clip ends, writes it to --output, and reports when the clip started and ended, when the recording started and ended, when the first audio arrived and the recording's mean and peak level in dBFS. Before 09:00 local time it refuses (exit 2) so a script left running overnight stays quiet; --allow-quiet-hours plays anyway. With --json the result gives the clip's length in seconds when it is Ogg/Opus.",
 		Category:           "messages",
 		CanonicalReference: "api/cli/commands.yaml",
 		Arguments: []ArgumentDoc{
@@ -771,14 +806,6 @@ var Commands = map[string]CommandDoc{
 				Description: "Speech model for --text (see query-models on the speech endpoint).",
 			},
 			{
-				Name:        "chirp",
-				Shorthand:   "",
-				Type:        "bool",
-				Default:     "false",
-				Required:    false,
-				Description: "Play a 0.5 s rising tone (500 to 4000 Hz) that a recording can be aligned on.",
-			},
-			{
 				Name:        "title",
 				Shorthand:   "",
 				Type:        "string",
@@ -820,11 +847,6 @@ var Commands = map[string]CommandDoc{
 			{
 				Description: "Ask an Echo next to a listening Ring camera a question and record the answer.",
 				Invocation:  "port message play-audio ep/a1b2c3d4 --text \"Alexa, what time is it?\" --speech-endpoint ep/e5f6a7b8 --speech-model tts-1 --listen 10 --output ./reply.wav --lease <lease>",
-				Output:      "",
-			},
-			{
-				Description: "Play a chirp and record three seconds after it, to measure the speaker-to-microphone delay.",
-				Invocation:  "port message play-audio ep/a1b2c3d4 --chirp --listen 3 --output ./chirp.ogg --lease <lease>",
 				Output:      "",
 			},
 		},
@@ -980,7 +1002,7 @@ var Commands = map[string]CommandDoc{
 			"snapshot",
 		},
 		Summary:            "Capture snapshots from endpoints",
-		Description:        "Attempt to take a snapshot image from an endpoint.",
+		Description:        "Attempt to take a snapshot image from an endpoint. Under a camera hold, a snapshot sent while a play-audio clip plays waits until the clip has finished, because one taken mid-clip garbles what the camera's speaker says.",
 		Category:           "messages",
 		CanonicalReference: "api/cli/commands.yaml",
 		Arguments: []ArgumentDoc{
@@ -1109,6 +1131,94 @@ var Commands = map[string]CommandDoc{
 			{
 				Description: "Stop the pan and leave a tilt running.",
 				Invocation:  "port message stop-ptz ep/a1b2c3d4 --axis PAN --lease \"$PORTOS_LEASE\"",
+				Output:      "",
+			},
+		},
+	},
+	"port.principals": {
+		ID: "port.principals",
+		Path: []string{
+			"port",
+			"principals",
+		},
+		Summary:            "Read and erase principals (operators)",
+		Description:        "Read the principals of every customer of an environment, and erase an account, with an operator token whose rules include principal-read on port1/principals/*/principals/* (and principal-delete to erase).",
+		Category:           "principals",
+		CanonicalReference: "api/cli/commands.yaml",
+		Arguments:          []ArgumentDoc{},
+		Flags:              []FlagDoc{},
+		Examples: []ExampleDoc{
+			{
+				Description: "Show principals subcommands.",
+				Invocation:  "port principals --help",
+				Output:      "",
+			},
+		},
+	},
+	"port.principals.delete": {
+		ID: "port.principals.delete",
+		Path: []string{
+			"port",
+			"principals",
+			"delete",
+		},
+		Summary:            "Erase a customer account and everything it owns",
+		Description:        "Read the principal (GET /principals?owner=~any&id=) for its version, then erase it with DELETE /principals/{key} (If-Match and a fresh Idempotency-Key). The erase removes the principal, every principal it owns and every row they own in one transaction, and cannot be undone. An id that names no customer principal (already erased, or system-owned) is an error before any delete. Needs principal-read and principal-delete on port1/principals/*/principals/*.",
+		Category:           "principals",
+		CanonicalReference: "api/cli/commands.yaml",
+		Arguments:          []ArgumentDoc{},
+		Flags: []FlagDoc{
+			{
+				Name:        "environment",
+				Shorthand:   "",
+				Type:        "string",
+				Default:     "",
+				Required:    true,
+				Description: "Name of an entry in the CLI config environments map (name to apiUrl, with optional authUrl and operationsAudience); its apiUrl is used for this invocation. A missing or unknown name is an error before any request.",
+			},
+			{
+				Name:        "id",
+				Shorthand:   "",
+				Type:        "string",
+				Default:     "",
+				Required:    true,
+				Description: "Principal id to erase, port1/principals/<key>.",
+			},
+		},
+		Examples: []ExampleDoc{
+			{
+				Description: "Erase a customer who asked for their account to be deleted.",
+				Invocation:  "port principals delete --environment pilot --id port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+				Output:      "",
+			},
+		},
+	},
+	"port.principals.list": {
+		ID: "port.principals.list",
+		Path: []string{
+			"port",
+			"principals",
+			"list",
+		},
+		Summary:            "List every customer principal",
+		Description:        "Page through GET /principals?owner=~any and print every customer principal with its Google and Apple emails in full and its creation time, then a summary counting principals, accounts (self-owned principals), anonymous accounts (guests), accounts with an email, distinct emails and principals owned by another principal. System-owned principals (system zero, operators) are not listed.",
+		Category:           "principals",
+		CanonicalReference: "api/cli/commands.yaml",
+		Arguments:          []ArgumentDoc{},
+		Flags: []FlagDoc{
+			{
+				Name:        "environment",
+				Shorthand:   "",
+				Type:        "string",
+				Default:     "",
+				Required:    true,
+				Description: "Name of an entry in the CLI config environments map (name to apiUrl, with optional authUrl and operationsAudience); its apiUrl is used for this invocation. A missing or unknown name is an error before any request.",
+			},
+		},
+		Examples: []ExampleDoc{
+			{
+				Description: "Count the pilot's registered people as JSON.",
+				Invocation:  "port principals list --environment pilot --json",
 				Output:      "",
 			},
 		},
@@ -1665,7 +1775,7 @@ var Commands = map[string]CommandDoc{
 				Type:        "bool",
 				Default:     "false",
 				Required:    false,
-				Description: "With --camera, attach to the endpoint's shared session, so a call and this hold watch the one camera. Without --talk the hold sends no talkback (play-audio is refused as shared_hold_no_talkback, exit 12); snapshots, record, step-ptz, move-ptz and stop-ptz work under the lease, and the hold ends as session_expired when the session's time runs out (about an hour from the first attach) or as session_closed when the session closes for every viewer before then (a Ring camera ends its live view after about 12 minutes); hold the camera again to keep looking.",
+				Description: "With --camera, attach to the endpoint's shared session, so a call and this hold watch the one camera. Without --talk the hold sends no talkback (play-audio is refused as shared_hold_no_talkback, exit 12); snapshots, record, step-ptz, move-ptz and stop-ptz work under the lease, and the hold ends as session_expired when the session's time runs out (about an hour from the first attach) or as session_closed when the session closes for every viewer before then; hold the camera again to keep looking. A Ring camera ends its live view about every 12 minutes, and the shared session opens the next one by itself, so the hold stays open through a freeze of a few seconds, a pan or tilt in that freeze is refused (send it again in a few seconds), and the camera turns back to its home view.",
 			},
 			{
 				Name:        "listen",

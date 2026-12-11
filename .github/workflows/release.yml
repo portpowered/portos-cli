@@ -37,3 +37,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
+
+  # Publishes @portpowered/cli and its per-platform packages from the release's own binaries.
+  # npm trusted publishing: the registry trusts this workflow through OIDC, so there is no token.
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Update npm
+        # Trusted publishing needs npm 11.5.1 or later.
+        run: npm install -g npm@latest
+      - name: Download release binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --dir "$RUNNER_TEMP/dist"
+      - name: Stage packages
+        run: node npm/release.mjs stage "$GITHUB_REF_NAME" "$RUNNER_TEMP/dist" "$RUNNER_TEMP/npm"
+      - name: Publish packages
+        run: node npm/release.mjs publish "$RUNNER_TEMP/npm" --provenance

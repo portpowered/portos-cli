@@ -29,13 +29,20 @@ type fakeStream struct {
 	expires time.Time
 	ended   string
 	steps   []map[string]any
+	// recording, when set, makes Record signal started and wait for release or the stream's end.
+	recording *heldRecording
+}
+
+type heldRecording struct {
+	started chan struct{}
+	release chan struct{}
 }
 
 func (f *fakeStream) PTZ(_ context.Context, _ string, body map[string]any) (*api.MessageRequest, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.steps = append(f.steps, body)
-	return &api.MessageRequest{Id: fmt.Sprintf("step-%d", f.id), Status: api.SUCCEEDED}, nil
+	return &api.MessageRequest{Id: fmt.Sprintf("step-%d", f.id), Status: api.MessageRequestStatusSUCCEEDED}, nil
 }
 func (f *fakeStream) ExpiresAt() time.Time { return f.expires }
 func (f *fakeStream) EndReason() string {
@@ -57,6 +64,14 @@ func (f *fakeStream) Play(_ context.Context, ogg []byte) (time.Duration, error) 
 	return time.Second, nil
 }
 func (f *fakeStream) Record(_ context.Context, d time.Duration) (Clip, error) {
+	if r := f.recording; r != nil {
+		close(r.started)
+		select {
+		case <-r.release:
+		case <-f.done:
+			return Clip{}, errors.New("the held camera stopped during the recording")
+		}
+	}
 	if f.record != nil {
 		return Clip{}, f.record
 	}
@@ -188,6 +203,76 @@ func TestRenewalSwapsStreamsBeforeTheSessionEnds(t *testing.T) {
 	case call := <-lost:
 		t.Fatalf("renewal reported a lost camera: %+v", call)
 	case <-time.After(50 * time.Millisecond):
+	}
+}
+
+func TestARecordingRunningAtARenewalFinishesOnTheOldStream(t *testing.T) {
+	opener, fake, svc, lost := newTestService(t)
+	if err := svc.Open(t.Context(), "hold-1", "ep"); err != nil {
+		t.Fatal(err)
+	}
+	old := opener.stream(0)
+	old.recording = &heldRecording{started: make(chan struct{}), release: make(chan struct{})}
+	type result struct {
+		clip Clip
+		err  error
+	}
+	done := make(chan result, 1)
+	go func() {
+		clip, err := svc.Record(t.Context(), "hold-1", 10*time.Minute)
+		done <- result{clip, err}
+	}()
+	<-old.recording.started
+	fake.Advance(Lifetime - renewBefore)
+	if len(opener.streams) != 2 {
+		t.Fatalf("opened %d streams, want a renewal", len(opener.streams))
+	}
+	if old.isClosed() {
+		t.Fatal("the renewal closed the stream a recording was running on")
+	}
+	if frame, err := svc.Snapshot(t.Context(), "hold-1"); err != nil || frame.JPEG[2] != 2 {
+		t.Fatalf("Snapshot after renewal = %v, %v; want the new stream", frame.JPEG, err)
+	}
+	close(old.recording.release)
+	got := <-done
+	if got.err != nil || got.clip.Path != "clip-1-10m0s" {
+		t.Fatalf("Record = %+v, %v; want the clip from the old stream", got.clip, got.err)
+	}
+	if !old.isClosed() {
+		t.Fatal("the old stream stayed open after its last recording ended")
+	}
+	if opener.stream(1).isClosed() {
+		t.Fatal("the new stream closed")
+	}
+	select {
+	case call := <-lost:
+		t.Fatalf("renewal reported a lost camera: %+v", call)
+	case <-time.After(50 * time.Millisecond):
+	}
+}
+
+func TestReleasingAHoldClosesAStreamStillRetiring(t *testing.T) {
+	opener, fake, svc, _ := newTestService(t)
+	if err := svc.Open(t.Context(), "hold-1", "ep"); err != nil {
+		t.Fatal(err)
+	}
+	old := opener.stream(0)
+	old.recording = &heldRecording{started: make(chan struct{}), release: make(chan struct{})}
+	done := make(chan error, 1)
+	go func() {
+		_, err := svc.Record(t.Context(), "hold-1", time.Minute)
+		done <- err
+	}()
+	<-old.recording.started
+	fake.Advance(Lifetime - renewBefore)
+	if err := svc.Close(t.Context(), "hold-1", holds.Ending{}); err != nil {
+		t.Fatal(err)
+	}
+	if !old.isClosed() || !opener.stream(1).isClosed() {
+		t.Fatal("releasing the hold left a stream open")
+	}
+	if err := <-done; !IsUnavailable(err) {
+		t.Fatalf("Record after release = %v, want camera_unavailable", err)
 	}
 }
 

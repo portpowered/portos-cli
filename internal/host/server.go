@@ -24,10 +24,11 @@ const StateEnded = "ended"
 // timeouts for up to motion.CloseBudget).
 const releaseTimeout = 150 * time.Second
 
-// openTimeout bounds how long POST /holds waits for the sessions to open. It
-// covers motion.OpenBudget (130 s: start-session tried up to three times while
-// the provider times out) and the camera's open after it, so keep them in step.
-const openTimeout = 180 * time.Second
+// openTimeout bounds how long POST /holds waits for the sessions to open. A
+// motion session sends nothing to the robot when it opens (remote control starts
+// with the first move), so this covers the camera's open, the same minute the
+// camera gives a renewal to open its replacement stream.
+const openTimeout = 60 * time.Second
 
 // LeaseHeader carries the hold lease on POST /message-requests.
 const LeaseHeader = "Portos-Lease"
@@ -279,9 +280,9 @@ func mountHolds(mux *http.ServeMux, holds HoldService, g *gate) {
 			writeError(w, http.StatusBadRequest, CodeInvalidRequest, "a hold needs endpointId, kinds and a non-negative deadManSeconds")
 			return
 		}
-		// Opening a session outlives the caller: once start-session is sent the
-		// robot is in remote control, so the open must run to its end on a
-		// context the caller's interrupt cannot cancel.
+		// Opening a session outlives the caller: a camera stream that opened must
+		// be closed again, so the open runs to its end on a context the caller's
+		// interrupt cannot cancel, and a caller that left gets its hold released.
 		openCtx, cancelOpen := context.WithTimeout(context.WithoutCancel(r.Context()), openTimeout)
 		defer cancelOpen()
 		opened, err := holds.Open(openCtx, req)

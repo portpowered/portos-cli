@@ -52,7 +52,7 @@ type stubMessages struct{ lease string }
 
 func (s *stubMessages) Dispatch(_ context.Context, lease string, _ *api.CreateMessageRequest) (*api.MessageRequest, error) {
 	s.lease = lease
-	return &api.MessageRequest{Id: "r1", Status: api.SUCCEEDED}, nil
+	return &api.MessageRequest{Id: "r1", Status: api.MessageRequestStatusSUCCEEDED}, nil
 }
 
 func runInProcess(t *testing.T, services host.Services) string {

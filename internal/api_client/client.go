@@ -121,6 +121,16 @@ func (c *ClientImpl) Rules() RulesClient {
 // RulesFor returns a rules client bound to baseURL for this invocation. The configured API base URL
 // is never read, so an operator command can target a named environment without touching config.
 func (c *ClientImpl) RulesFor(baseURL string) RulesClient {
+	return &RulesClientImpl{client: c.scopedTo(baseURL)}
+}
+
+// PrincipalsFor returns a principals client bound to baseURL for this invocation, like RulesFor.
+func (c *ClientImpl) PrincipalsFor(baseURL string) PrincipalsClient {
+	return &PrincipalsClientImpl{client: c.scopedTo(baseURL)}
+}
+
+// scopedTo returns a client that sends to baseURL with this client's HTTP client and credentials.
+func (c *ClientImpl) scopedTo(baseURL string) *ClientImpl {
 	scoped := &ClientImpl{
 		configProvider: c.configProvider,
 		httpClient:     c.httpClient,
@@ -129,8 +139,7 @@ func (c *ClientImpl) RulesFor(baseURL string) RulesClient {
 		baseURL:        strings.TrimSuffix(baseURL, "/"),
 	}
 	scoped.initOnce.Do(func() {})
-	scoped.rules = &RulesClientImpl{client: scoped}
-	return scoped.rules
+	return scoped
 }
 
 // WebSocket returns the WebSocket API client

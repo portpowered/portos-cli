@@ -1,0 +1,20 @@
+{
+  "name": "@portpowered/cli",
+  "version": "0.0.0",
+  "description": "port, the Port OS command line interface",
+  "license": "Apache-2.0",
+  "homepage": "https://portoperatingsystem.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portpowered/portos-cli.git"
+  },
+  "keywords": ["portos", "port", "cli", "smart-home", "iot"],
+  "bin": {
+    "port": "bin/port.js"
+  },
+  "files": ["bin"],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {}
+}

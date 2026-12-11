@@ -19,9 +19,10 @@ func (c *SessionGroupCommand) Generate() *cobra.Command {
 		Short: "Hold an endpoint through the local session host",
 		Long: `Hold an endpoint through the local session host.
 
-A hold keeps a robot's remote-control session open between commands, so an
-agent can send move after move without a start-session and end-session each
-time. The hold prints a lease; pass it as --lease or PORTOS_LEASE.`,
+A hold owns a robot's remote-control session between commands: the first move
+starts it, the host keeps it alive while the agent thinks, and the release ends
+it, so an agent can send move after move without a start-session and
+end-session each time. The hold prints a lease; pass it as --lease or PORTOS_LEASE.`,
 	}
 }
 

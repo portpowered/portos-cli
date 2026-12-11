@@ -49,6 +49,9 @@ const (
 	// INTERFACE_PORTOS_APPLICATION_LAUNCHER represents the port1/systems/zero/capability-interfaces/application-launcher namespace
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER = "port1/systems/zero/capability-interfaces/application-launcher"
 
+	// INTERFACE_PORTOS_ASSISTANT_SESSION represents the port1/systems/zero/capability-interfaces/assistant-session namespace
+	INTERFACE_PORTOS_ASSISTANT_SESSION = "port1/systems/zero/capability-interfaces/assistant-session"
+
 	// INTERFACE_PORTOS_AUTHORIZATION represents the port1/systems/zero/capability-interfaces/authorization namespace
 	INTERFACE_PORTOS_AUTHORIZATION = "port1/systems/zero/capability-interfaces/authorization"
 
@@ -133,6 +136,9 @@ const (
 	// INTERFACE_PORTOS_EXTRACTOR_HOOD represents the port1/systems/zero/capability-interfaces/extractor-hood namespace
 	INTERFACE_PORTOS_EXTRACTOR_HOOD = "port1/systems/zero/capability-interfaces/extractor-hood"
 
+	// INTERFACE_PORTOS_FACIAL_EXPRESSION represents the port1/systems/zero/capability-interfaces/facial-expression namespace
+	INTERFACE_PORTOS_FACIAL_EXPRESSION = "port1/systems/zero/capability-interfaces/facial-expression"
+
 	// INTERFACE_PORTOS_FAN_CONTROL represents the port1/systems/zero/capability-interfaces/fan-control namespace
 	INTERFACE_PORTOS_FAN_CONTROL = "port1/systems/zero/capability-interfaces/fan-control"
 
@@ -211,6 +217,9 @@ const (
 	// INTERFACE_PORTOS_NITROGEN_DIOXIDE_CONCENTRATION_SENSOR represents the port1/systems/zero/capability-interfaces/nitrogen-dioxide-concentration-sensor namespace
 	INTERFACE_PORTOS_NITROGEN_DIOXIDE_CONCENTRATION_SENSOR = "port1/systems/zero/capability-interfaces/nitrogen-dioxide-concentration-sensor"
 
+	// INTERFACE_PORTOS_NOTES_PROVIDER represents the port1/systems/zero/capability-interfaces/notes-provider namespace
+	INTERFACE_PORTOS_NOTES_PROVIDER = "port1/systems/zero/capability-interfaces/notes-provider"
+
 	// INTERFACE_PORTOS_NOTIFICATION represents the port1/systems/zero/capability-interfaces/notification namespace
 	INTERFACE_PORTOS_NOTIFICATION = "port1/systems/zero/capability-interfaces/notification"
 
@@ -244,6 +253,9 @@ const (
 	// INTERFACE_PORTOS_PRESSURE_SENSOR represents the port1/systems/zero/capability-interfaces/pressure-sensor namespace
 	INTERFACE_PORTOS_PRESSURE_SENSOR = "port1/systems/zero/capability-interfaces/pressure-sensor"
 
+	// INTERFACE_PORTOS_PRINTER represents the port1/systems/zero/capability-interfaces/printer namespace
+	INTERFACE_PORTOS_PRINTER = "port1/systems/zero/capability-interfaces/printer"
+
 	// INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL represents the port1/systems/zero/capability-interfaces/pump-configuration-and-control namespace
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL = "port1/systems/zero/capability-interfaces/pump-configuration-and-control"
 
@@ -267,6 +279,9 @@ const (
 
 	// INTERFACE_PORTOS_RTC_SESSION represents the port1/systems/zero/capability-interfaces/rtc-session namespace
 	INTERFACE_PORTOS_RTC_SESSION = "port1/systems/zero/capability-interfaces/rtc-session"
+
+	// INTERFACE_PORTOS_RTC_VIEWER represents the port1/systems/zero/capability-interfaces/rtc-viewer namespace
+	INTERFACE_PORTOS_RTC_VIEWER = "port1/systems/zero/capability-interfaces/rtc-viewer"
 
 	// INTERFACE_PORTOS_RTSP_SESSION represents the port1/systems/zero/capability-interfaces/rtsp-session namespace
 	INTERFACE_PORTOS_RTSP_SESSION = "port1/systems/zero/capability-interfaces/rtsp-session"
@@ -346,6 +361,11 @@ const (
 	INTERFACE_PORTOS_ALARM_TEST_ALARM                                   = "test-alarm"
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_LAUNCH_APPLICATION            = "launch-application"
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_STOP_APPLICATION              = "stop-application"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION                      = "end-session"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_RESPONSE             = "end-session-response"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_SESSION_ENDED                    = "session-ended"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION                    = "start-session"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_RESPONSE           = "start-session-response"
 	INTERFACE_PORTOS_AUTHORIZATION_AUTHORIZATION_ESTABLISHED            = "authorization-established"
 	INTERFACE_PORTOS_AUTHORIZATION_AUTHORIZATION_UPDATE_REPORT          = "authorization-update-report"
 	INTERFACE_PORTOS_AUTHORIZATION_REFRESH_TOKENS                       = "refresh-tokens"
@@ -358,6 +378,8 @@ const (
 	INTERFACE_PORTOS_BARRIER_CONTROL_OPEN                               = "open"
 	INTERFACE_PORTOS_BRIGHTNESS_ADJUST_BRIGHTNESS                       = "adjust-brightness"
 	INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS                          = "set-brightness"
+	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS                   = "list-calendars"
+	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE          = "list-calendars-response"
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_EVENTS                      = "list-events"
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_EVENTS_RESPONSE             = "list-events-response"
 	INTERFACE_PORTOS_CAMERA_EVENT_IMAGE_RESPONSE                        = "event-image-response"
@@ -400,6 +422,7 @@ const (
 	INTERFACE_PORTOS_EQUALIZER_SET_BANDS                                = "set-bands"
 	INTERFACE_PORTOS_EQUALIZER_SET_MODE                                 = "set-mode"
 	INTERFACE_PORTOS_EVENT_DETECTION_SENSOR_PERSON_DETECTED             = "person-detected"
+	INTERFACE_PORTOS_FACIAL_EXPRESSION_SHOW_EXPRESSION                  = "show-expression"
 	INTERFACE_PORTOS_FAN_CONTROL_SET_MODE                               = "set-mode"
 	INTERFACE_PORTOS_FAN_CONTROL_SET_SPEED                              = "set-speed"
 	INTERFACE_PORTOS_FILESYSTEM_PROVIDER_DELETE_FILE                    = "delete-file"
@@ -487,6 +510,12 @@ const (
 	INTERFACE_PORTOS_MOTION_SENSOR_MOTION_DETECTED                      = "motion-detected"
 	INTERFACE_PORTOS_MUSIC_GENERATION_GENERATE_MUSIC                    = "generate-music"
 	INTERFACE_PORTOS_MUSIC_GENERATION_MUSIC_GENERATED                   = "music-generated"
+	INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE                            = "get-note"
+	INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_RESPONSE                   = "get-note-response"
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS                   = "list-note-folders"
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_RESPONSE          = "list-note-folders-response"
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES                          = "list-notes"
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_RESPONSE                 = "list-notes-response"
 	INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION                          = "notification"
 	INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION_SCHEDULE                 = "notification-schedule"
 	INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION_TRIGGER                  = "notification-trigger"
@@ -502,6 +531,12 @@ const (
 	INTERFACE_PORTOS_POWER_TURN_ON                                      = "turn-on"
 	INTERFACE_PORTOS_POWER_LEVEL_ADJUST_POWER_LEVEL                     = "adjust-power-level"
 	INTERFACE_PORTOS_POWER_LEVEL_SET_POWER_LEVEL                        = "set-power-level"
+	INTERFACE_PORTOS_PRINTER_CANCEL_JOB                                 = "cancel-job"
+	INTERFACE_PORTOS_PRINTER_CANCEL_JOB_RESPONSE                        = "cancel-job-response"
+	INTERFACE_PORTOS_PRINTER_GET_JOB                                    = "get-job"
+	INTERFACE_PORTOS_PRINTER_GET_JOB_RESPONSE                           = "get-job-response"
+	INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT                             = "print-document"
+	INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_RESPONSE                    = "print-document-response"
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_SET_MODE            = "set-mode"
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_SET_SPEED           = "set-speed"
 	INTERFACE_PORTOS_RECORDINGS_DELETE_RECORDING                        = "delete-recording"
@@ -536,9 +571,22 @@ const (
 	INTERFACE_PORTOS_ROUTE_DISCOVERY_ROUTE_DISCOVERY_REPORT             = "route-discovery-report"
 	INTERFACE_PORTOS_ROUTE_DISCOVERY_SET_GROUP_ROUTE_NAME               = "set-group-route-name"
 	INTERFACE_PORTOS_RTC_SESSION_ANSWER_GENERATED_FOR_SESSION           = "answer-generated-for-session"
+	INTERFACE_PORTOS_RTC_SESSION_COMPLETE_SESSION_WITH_ANSWER           = "complete-session-with-answer"
 	INTERFACE_PORTOS_RTC_SESSION_DISCONNECT_SESSION                     = "disconnect-session"
+	INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_FOR_ANSWER            = "initiate-session-for-answer"
 	INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_WITH_OFFER            = "initiate-session-with-offer"
+	INTERFACE_PORTOS_RTC_SESSION_OFFER_GENERATED_FOR_SESSION            = "offer-generated-for-session"
+	INTERFACE_PORTOS_RTC_SESSION_SESSION_ANSWER_ACCEPTED                = "session-answer-accepted"
 	INTERFACE_PORTOS_RTC_SESSION_SESSION_DISCONNECTED                   = "session-disconnected"
+	INTERFACE_PORTOS_RTC_VIEWER_COMPLETE_VIEWING_WITH_ANSWER            = "complete-viewing-with-answer"
+	INTERFACE_PORTOS_RTC_VIEWER_SEND_VIEWING_DATA                       = "send-viewing-data"
+	INTERFACE_PORTOS_RTC_VIEWER_STOP_VIEWING                            = "stop-viewing"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_FOR_ANSWER                 = "view-session-for-answer"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_WITH_OFFER                 = "view-session-with-offer"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_ACCEPTED                 = "viewing-answer-accepted"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_GENERATED                = "viewing-answer-generated"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ENDED                           = "viewing-ended"
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_OFFER_GENERATED                 = "viewing-offer-generated"
 	INTERFACE_PORTOS_RTSP_SESSION_START_SESSION                         = "start-session"
 	INTERFACE_PORTOS_RTSP_SESSION_START_SESSION_RESPONSE                = "start-session-response"
 	INTERFACE_PORTOS_RTSP_SESSION_STOP_SESSION                          = "stop-session"
@@ -597,6 +645,16 @@ const (
 
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_STOP_APPLICATION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/application-launcher/stop-application"
 
+	INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/end-session"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/end-session-response"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_SESSION_ENDED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/session-ended"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/start-session"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/start-session-response"
+
 	INTERFACE_PORTOS_AUTHORIZATION_AUTHORIZATION_ESTABLISHED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/authorization/authorization-established"
 
 	INTERFACE_PORTOS_AUTHORIZATION_AUTHORIZATION_UPDATE_REPORT_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/authorization/authorization-update-report"
@@ -620,6 +678,10 @@ const (
 	INTERFACE_PORTOS_BRIGHTNESS_ADJUST_BRIGHTNESS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/brightness/adjust-brightness"
 
 	INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/brightness/set-brightness"
+
+	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/calendar-provider/list-calendars"
+
+	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/calendar-provider/list-calendars-response"
 
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_EVENTS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/calendar-provider/list-events"
 
@@ -704,6 +766,8 @@ const (
 	INTERFACE_PORTOS_EQUALIZER_SET_MODE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/equalizer/set-mode"
 
 	INTERFACE_PORTOS_EVENT_DETECTION_SENSOR_PERSON_DETECTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/event-detection-sensor/person-detected"
+
+	INTERFACE_PORTOS_FACIAL_EXPRESSION_SHOW_EXPRESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/facial-expression/show-expression"
 
 	INTERFACE_PORTOS_FAN_CONTROL_SET_MODE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/fan-control/set-mode"
 
@@ -879,6 +943,18 @@ const (
 
 	INTERFACE_PORTOS_MUSIC_GENERATION_MUSIC_GENERATED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/music-generation/music-generated"
 
+	INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/get-note"
+
+	INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/get-note-response"
+
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/list-note-folders"
+
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/list-note-folders-response"
+
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/list-notes"
+
+	INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notes-provider/list-notes-response"
+
 	INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notification/notification"
 
 	INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION_SCHEDULE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/notification/notification-schedule"
@@ -908,6 +984,18 @@ const (
 	INTERFACE_PORTOS_POWER_LEVEL_ADJUST_POWER_LEVEL_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/power-level/adjust-power-level"
 
 	INTERFACE_PORTOS_POWER_LEVEL_SET_POWER_LEVEL_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/power-level/set-power-level"
+
+	INTERFACE_PORTOS_PRINTER_CANCEL_JOB_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/cancel-job"
+
+	INTERFACE_PORTOS_PRINTER_CANCEL_JOB_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/cancel-job-response"
+
+	INTERFACE_PORTOS_PRINTER_GET_JOB_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/get-job"
+
+	INTERFACE_PORTOS_PRINTER_GET_JOB_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/get-job-response"
+
+	INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/print-document"
+
+	INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/printer/print-document-response"
 
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_SET_MODE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/pump-configuration-and-control/set-mode"
 
@@ -977,11 +1065,37 @@ const (
 
 	INTERFACE_PORTOS_RTC_SESSION_ANSWER_GENERATED_FOR_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/answer-generated-for-session"
 
+	INTERFACE_PORTOS_RTC_SESSION_COMPLETE_SESSION_WITH_ANSWER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/complete-session-with-answer"
+
 	INTERFACE_PORTOS_RTC_SESSION_DISCONNECT_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/disconnect-session"
+
+	INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_FOR_ANSWER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/initiate-session-for-answer"
 
 	INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_WITH_OFFER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/initiate-session-with-offer"
 
+	INTERFACE_PORTOS_RTC_SESSION_OFFER_GENERATED_FOR_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/offer-generated-for-session"
+
+	INTERFACE_PORTOS_RTC_SESSION_SESSION_ANSWER_ACCEPTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/session-answer-accepted"
+
 	INTERFACE_PORTOS_RTC_SESSION_SESSION_DISCONNECTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-session/session-disconnected"
+
+	INTERFACE_PORTOS_RTC_VIEWER_COMPLETE_VIEWING_WITH_ANSWER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/complete-viewing-with-answer"
+
+	INTERFACE_PORTOS_RTC_VIEWER_SEND_VIEWING_DATA_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/send-viewing-data"
+
+	INTERFACE_PORTOS_RTC_VIEWER_STOP_VIEWING_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/stop-viewing"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_FOR_ANSWER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/view-session-for-answer"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_WITH_OFFER_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/view-session-with-offer"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_ACCEPTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-answer-accepted"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_GENERATED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-answer-generated"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ENDED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-ended"
+
+	INTERFACE_PORTOS_RTC_VIEWER_VIEWING_OFFER_GENERATED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-offer-generated"
 
 	INTERFACE_PORTOS_RTSP_SESSION_START_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/rtsp-session/start-session"
 
@@ -1155,6 +1269,76 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		NamespaceConst:  "INTERFACE_PORTOS_APPLICATION_LAUNCHER",
 	},
 
+	"port1/systems/zero/capability-interfaces/assistant-session/end-session": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "end-session",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "End a session at once, in any state. Ending a session that already ended succeeds. The device then sends session-ended with reason REMOTE.",
+		FuncName:        "AssistantSessionInterfaceEndSession",
+		PayloadTypeName: "AssistantSessionInterfaceEndSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/end-session-response": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "end-session-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The assistant's state after end-session, IDLE unless the microphone latch is set.",
+		FuncName:        "AssistantSessionInterfaceEndSessionResponse",
+		PayloadTypeName: "AssistantSessionInterfaceEndSessionResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/session-ended": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_SESSION_ENDED",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "session-ended",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "A session ended; reason says why. COMPLETED means a listen:false session gave its reply, REMOTE means an agent sent end-session. Transcripts are never included.",
+		FuncName:        "AssistantSessionInterfaceSessionEnded",
+		PayloadTypeName: "AssistantSessionInterfaceSessionEndedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/start-session": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "start-session",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.",
+		FuncName:        "AssistantSessionInterfaceStartSession",
+		PayloadTypeName: "AssistantSessionInterfaceStartSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/start-session-response": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "start-session-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The session that start-session started and the state it is in.",
+		FuncName:        "AssistantSessionInterfaceStartSessionResponse",
+		PayloadTypeName: "AssistantSessionInterfaceStartSessionResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+	},
+
 	"port1/systems/zero/capability-interfaces/authorization/authorization-established": {
 		ConstName:       "INTERFACE_PORTOS_AUTHORIZATION_AUTHORIZATION_ESTABLISHED",
 		Namespace:       "port1/systems/zero/capability-interfaces/authorization",
@@ -1247,7 +1431,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Roborock patterns use positions 1–9 in drawing order. Never include this message or its value in public history or diagnostics.",
+		Description:     "Set or replace an encrypted endpoint authorization value. Requires endpoint settings permission. Never include the value in chat, RTC payloads, history or diagnostics.",
 		FuncName:        "AuthorizationRequirementsInterfaceSetAuthorization",
 		PayloadTypeName: "AuthorizationRequirementsInterfaceSetAuthorizationMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_AUTHORIZATION_REQUIREMENTS",
@@ -1323,6 +1507,34 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		NamespaceConst:  "INTERFACE_PORTOS_BRIGHTNESS",
 	},
 
+	"port1/systems/zero/capability-interfaces/calendar-provider/list-calendars": {
+		ConstName:       "INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS",
+		Namespace:       "port1/systems/zero/capability-interfaces/calendar-provider",
+		Name:            "list-calendars",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "CalendarProviderInterfaceListCalendarsMessage",
+		Description:     "List available calendars.",
+		FuncName:        "CalendarProviderInterfaceListCalendars",
+		PayloadTypeName: "CalendarProviderInterfaceListCalendarsMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_CALENDAR_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/calendar-provider/list-calendars-response": {
+		ConstName:       "INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/calendar-provider",
+		Name:            "list-calendars-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "CalendarProviderInterfaceListCalendarsResponseMessage",
+		Description:     "Available calendars.",
+		FuncName:        "CalendarProviderInterfaceListCalendarsResponse",
+		PayloadTypeName: "CalendarProviderInterfaceListCalendarsResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_CALENDAR_PROVIDER",
+	},
+
 	"port1/systems/zero/capability-interfaces/calendar-provider/list-events": {
 		ConstName:       "INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_EVENTS",
 		Namespace:       "port1/systems/zero/capability-interfaces/calendar-provider",
@@ -1387,7 +1599,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "CameraInterfaceMovePtzMessage",
-		Description:     "Start turning the camera left, right, up or down in an active camera session and keep it turning until stop-ptz, another move-ptz on the same axis, a step-ptz on that axis, or the end of the camera's range. With seconds the provider stops the camera after that time and answers once it has stopped. Without seconds the provider answers as soon as the camera turns, and stops it once it has had time to reach the end of its range. A pan move and a tilt move can run at the same time. The provider answers with a ptz-position message estimated from how long and how fast the camera turned. The session must belong to the same authorized caller and endpoint.",
+		Description:     "Start turning the camera left, right, up or down in an active camera session. It turns until stopped or at the end of its range, or after seconds when given. Answers with a ptz-position message.",
 		FuncName:        "CameraInterfaceMovePtz",
 		PayloadTypeName: "CameraInterfaceMovePtzMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CAMERA",
@@ -1401,7 +1613,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "CameraInterfacePtzPositionMessage",
-		Description:     "Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps the provider has sent and how long and how fast the camera has turned in this camera session. Pan counts degrees to the right of panReference and tilt counts degrees up from tiltReference. A reference is the end of the range once the camera has been turned to that end in this session, and the session start before that.",
+		Description:     "Where a pan-tilt camera points after a step-ptz, move-ptz or stop-ptz request, estimated from the steps sent and the time and speed turned in this camera session.",
 		FuncName:        "CameraInterfacePtzPosition",
 		PayloadTypeName: "CameraInterfacePtzPositionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CAMERA",
@@ -1443,7 +1655,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "CameraInterfaceStepPtzMessage",
-		Description:     "Turn the camera left, right, up or down in an active camera session, by one provider-defined step or by about the given number of degrees. The provider rounds degrees to whole steps and stops at the end of the camera's range, so 360 turns the camera to that end. The provider answers with a ptz-position message saying where the camera now points. A step-ptz first stops a move-ptz turn on the same axis. This does not select an absolute position or provide zoom. The session must belong to the same authorized caller and endpoint.",
+		Description:     "Turn the camera left, right, up or down in an active camera session by one step or about the given degrees. Answers with a ptz-position message. It does not select an absolute position or zoom.",
 		FuncName:        "CameraInterfaceStepPtz",
 		PayloadTypeName: "CameraInterfaceStepPtzMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CAMERA",
@@ -1457,7 +1669,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "CameraInterfaceStopPtzMessage",
-		Description:     "Stop a turn that move-ptz started in an active camera session. Stopping an axis that is not turning changes nothing. The provider answers with a ptz-position message saying where the camera stopped. The session must belong to the same authorized caller and endpoint.",
+		Description:     "Stop a turn that move-ptz started in an active camera session. Answers with a ptz-position message saying where the camera stopped.",
 		FuncName:        "CameraInterfaceStopPtz",
 		PayloadTypeName: "CameraInterfaceStopPtzMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CAMERA",
@@ -1513,7 +1725,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep the current non-off value. Values outside the configured supported lists are rejected with 422 before dispatch.",
+		Description:     "Set whether the robot vacuums, mops or does both, optionally with a suction level and water flow. Omitted levels keep their current non-off value.",
 		FuncName:        "CleaningModeInterfaceSetCleaningMode",
 		PayloadTypeName: "CleaningModeInterfaceSetCleaningModeMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CLEANING_MODE",
@@ -1653,7 +1865,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Create a provider group using the plugin's declared default group profile. Reply with control-route-groups-provider/group-routes-changed after reading back every affected group route from the provider. The reply includes any source groups whose membership also changed.",
+		Description:     "Create a provider group using the plugin's default group profile. Reply with group-routes-changed after reading back every affected group route.",
 		FuncName:        "ControlRouteGroupsProviderInterfaceCreateGroup",
 		PayloadTypeName: "ControlRouteGroupsProviderInterfaceCreateGroupMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTE_GROUPS_PROVIDER",
@@ -1667,7 +1879,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Delete a provider group. Reply with control-route-groups-provider/group-routes-changed after reading back the affected routes. A group already absent at the provider is reported in retiredPluginRouteIds and succeeds without recreating it.",
+		Description:     "Delete a provider group. Reply with group-routes-changed after reading back the affected routes; a group already absent counts as success.",
 		FuncName:        "ControlRouteGroupsProviderInterfaceDeleteGroup",
 		PayloadTypeName: "ControlRouteGroupsProviderInterfaceDeleteGroupMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTE_GROUPS_PROVIDER",
@@ -1681,7 +1893,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "Confirmed provider state after a group create, delete, membership change or rename. Both arrays are explicit read-back data from the provider, scoped to the authenticated publisher's provider account. Include the full current state of every affected surviving group route, including source groups changed by exclusive membership. Report retired routes only in retiredPluginRouteIds. Unrelated group routes are unchanged; this is not a complete account listing.",
+		Description:     "Provider read-back after a group create, delete, membership change or rename: the full state of every affected surviving group route, and the retired route IDs.",
 		FuncName:        "ControlRouteGroupsProviderInterfaceGroupRoutesChanged",
 		PayloadTypeName: "ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTE_GROUPS_PROVIDER",
@@ -1695,7 +1907,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "Response to acknowledge a message was dispatched, it confirms that a message was dispatched, but not necessarily that it did anything.  Consider this to happen on any infrared based device (TV remotes), where no ack is feasible.",
+		Description:     "Response acknowledging that a message was dispatched, not necessarily that it did anything (for example on infrared devices, where no ack is feasible).",
 		FuncName:        "ControlRoutesProviderInterfaceAcknowledged",
 		PayloadTypeName: "ControlRoutesProviderInterfaceAcknowledgedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTES_PROVIDER",
@@ -1737,7 +1949,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Request to dispatch a batch of messages to a control route sent from port OS to the control routes provider",
+		Description:     "Request to dispatch a batch of messages to a control route sent from Port OS to the control routes provider",
 		FuncName:        "ControlRoutesProviderInterfaceBatchMessageDispatch",
 		PayloadTypeName: "ControlRoutesProviderInterfaceBatchMessageDispatchMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTES_PROVIDER",
@@ -1765,7 +1977,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "Response to acknowledge a message was dispatched, it confirms that a message was dispatched, and that the result was not successful.",
+		Description:     "Response acknowledging that a message was dispatched. It confirms that the message was dispatched and that the result was not successful.",
 		FuncName:        "ControlRoutesProviderInterfaceErrorDispatch",
 		PayloadTypeName: "ControlRoutesProviderInterfaceErrorDispatchMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTES_PROVIDER",
@@ -1779,7 +1991,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Request to report attributes of a control route sent from port OS to the control routes provider",
+		Description:     "Request to report attributes of a control route sent from Port OS to the control routes provider",
 		FuncName:        "ControlRoutesProviderInterfaceReportAttributes",
 		PayloadTypeName: "ControlRoutesProviderInterfaceReportAttributesMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTES_PROVIDER",
@@ -1793,7 +2005,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "Response to acknowledge a message was successfully dispatched, it confirms that a message was dispatched, and that the result was successful.",
+		Description:     "Response acknowledging that a message was successfully dispatched. It confirms that the message was dispatched and that the result was successful.",
 		FuncName:        "ControlRoutesProviderInterfaceSuccessfulDispatch",
 		PayloadTypeName: "ControlRoutesProviderInterfaceSuccessfulDispatchMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTROL_ROUTES_PROVIDER",
@@ -1909,6 +2121,20 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "EventDetectionSensorInterfacePersonDetected",
 		PayloadTypeName: "EventDetectionSensorInterfacePersonDetectedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_EVENT_DETECTION_SENSOR",
+	},
+
+	"port1/systems/zero/capability-interfaces/facial-expression/show-expression": {
+		ConstName:       "INTERFACE_PORTOS_FACIAL_EXPRESSION_SHOW_EXPRESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/facial-expression",
+		Name:            "show-expression",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "FacialExpressionInterfaceShowExpressionMessage",
+		Description:     "Show an expression on the device's animated face, such as HAPPY or THINKING. The device answers with the expression it now shows.",
+		FuncName:        "FacialExpressionInterfaceShowExpression",
+		PayloadTypeName: "FacialExpressionInterfaceShowExpressionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_FACIAL_EXPRESSION",
 	},
 
 	"port1/systems/zero/capability-interfaces/fan-control/set-mode": {
@@ -2031,7 +2257,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Request to list files and folders from a filesystem provider. Photo libraries list newest first and accept createdAfter and createdBefore to list a date range, such as the photos taken last week; each item reports createdAt, size and mimeType.",
+		Description:     "List files and folders from a filesystem provider. Photo libraries list newest first; each item reports createdAt, size and mimeType.",
 		FuncName:        "FilesystemProviderInterfaceListFolder",
 		PayloadTypeName: "FilesystemProviderInterfaceListFolderMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_FILESYSTEM_PROVIDER",
@@ -2255,7 +2481,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Remove the surface and return the device to its home screen. Call it when the UI is no longer needed; a surface stays held until it is closed or replaced, even if the viewer leaves it with the remote.\n\nCompletion: accepted means the gateway took the message, not that the surface is gone. It takes the next sequence of the surface, so it applies after every update accepted before it. Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device. Confirm with get-surface, which then reports no surface.\n",
+		Description:     "Remove the surface and return the device to its home screen.",
 		FuncName:        "GenerativeUiInterfaceCloseSurface",
 		PayloadTypeName: "GenerativeUiInterfaceCloseSurfaceMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2269,7 +2495,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Call this first. It lists every component this device can render, with the JSON Schema of its properties and how it renders, plus the A2UI catalog ids, the payload size limit and the screen (`display`: 960 by 540 dp at ten-foot viewing distance on a 1080p TV, so design with large text and few items). The answer comes from the device's registration with Port OS, so it works while the device is asleep.\n\nUsage order for the interface: get-components, show-surface with the whole first UI, small update-surface calls, then close-surface. A device shows one surface at a time. Build only with the components returned here; interactive components (buttons, inputs), Video and AudioPlayer are not supported.\n",
+		Description:     "List the components, catalog ids, payload limit and screen of this device. Call this first; it works while the device sleeps.",
 		FuncName:        "GenerativeUiInterfaceGetComponents",
 		PayloadTypeName: "GenerativeUiInterfaceGetComponentsMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2297,7 +2523,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Read back what the device is showing: the surface's components and data model, the last applied sequence, whether the surface is visible, and the screen. Use it to see the result of your updates or before editing a UI you did not just create. This is a synchronous call: the reply (get-surface-response) comes from the device. If the device is not connected Port OS wakes it first, and if it does not answer within the reply window the call fails with a timeout.\n\n`surfaceId` is optional; without it the surface the device shows is returned. When the device holds no surface, `surfaceId` in the reply is null and `components` is empty. `visible` is false when the viewer left the surface with the remote; it stays held until closed or replaced.\n",
+		Description:     "Read back the surface on screen: components, data model, last applied sequence, visibility and screen. The reply comes from the device.",
 		FuncName:        "GenerativeUiInterfaceGetSurface",
 		PayloadTypeName: "GenerativeUiInterfaceGetSurfaceMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2311,7 +2537,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "The surface the device holds: its flat A2UI components, data model, last applied sequence, visibility, the screen it is drawn on and the TV's time zone, so an agent that reads the surface knows how it fits.",
+		Description:     "The surface the device holds: components, data model, last applied sequence, visibility, the screen and the device's time zone.",
 		FuncName:        "GenerativeUiInterfaceGetSurfaceResponse",
 		PayloadTypeName: "GenerativeUiInterfaceGetSurfaceResponseMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2325,7 +2551,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Show a UI on the device's screen and bring the Port OS app to the foreground. It replaces any surface already on screen (a device shows one surface at a time) and starts a new sequence for the surface at 1.\n\nHow to use this interface: call get-components first to learn the components and the screen (960 by 540 dp on a TV, ten-foot viewing distance: use large text and few items). Send show-surface with the whole first UI, then small update-surface calls to change it in place, then close-surface. Confirm what is on screen with get-surface.\n\nShape: `surfaceId` names the surface; `a2ui` is a list of A2UI v1.0 server-to-client messages for that surface. Include a `createSurface` message and a component with the id `root`. Components are a flat list; containers name their children by id. Every message must target `surfaceId` and use only supported components and properties, otherwise the call is refused with BAD_REQUEST naming the component or property. Minimal example:\n\n```json\n{\"surfaceId\": \"hello\", \"a2ui\": [\n  {\"version\": \"1.0\", \"createSurface\": {\"surfaceId\": \"hello\", \"catalogId\": \"https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json\",\n    \"components\": [\n      {\"id\": \"root\", \"component\": \"Column\", \"children\": [\"title\", \"body\"]},\n      {\"id\": \"title\", \"component\": \"Text\", \"text\": \"# Dinner at 7\"},\n      {\"id\": \"body\", \"component\": \"Text\", \"text\": \"Pasta is almost ready.\"}]}}]}\n```\n\nCompletion: accepted means the message reached the device gateway, not that it is on screen. Messages to one surface apply in the order Port OS accepted them; two calls made concurrently may apply in either order, so wait for each call to return before the next if order matters. No ordering across surfaces or with other interfaces (for example play-media). An update to a surface that is no longer held is dropped by the device. One call carries at most the device's `maxPayloadBytes` (512 KiB) of A2UI. Images are URLs the device fetches, never inline data. If the device is not connected, Port OS wakes it and the surface appears when it connects; if it never connects, the queued message expires after 60 seconds.\n\nThe properties each component accepts are in the [A2UI component reference](https://a2ui.org/reference/components/); get-components lists the ones this device renders.\n\nNot supported: Button, TextField, CheckBox, Slider, DateTimeInput, MultipleChoice, Tabs and Modal (a surface has no interactivity), Video and AudioPlayer, A2UI function calls, and template child lists. Playing media (play-media) or launching an app opens that app over the surface; call show-surface again to bring it back.\n",
+		Description:     "Show a UI on the device's screen, replacing any surface already shown, and bring the Port OS app forward. Call get-components first.",
 		FuncName:        "GenerativeUiInterfaceShowSurface",
 		PayloadTypeName: "GenerativeUiInterfaceShowSurfaceMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2339,7 +2565,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Change the surface that is on screen, in place. Send many small updates rather than one large one; the target is under 300 ms from the call to the frame on screen while the device is connected.\n\nShape: `surfaceId` is the surface shown by show-surface; `a2ui` is a list of A2UI v1.0 `updateComponents` (add or replace components by id, replacing a component whole) and `updateDataModel` (set a value at a JSON Pointer path; a null value deletes it) messages. To remove a component, replace its parent without it. A Timer ticks on the device, so one message starts it; do not update it every second. Example, changing one line of text:\n\n```json\n{\"surfaceId\": \"hello\", \"a2ui\": [\n  {\"version\": \"1.0\", \"updateComponents\": {\"surfaceId\": \"hello\",\n    \"components\": [{\"id\": \"body\", \"component\": \"Text\", \"text\": \"Dinner is ready.\"}]}}]}\n```\n\nCompletion: accepted means the gateway took the message, not that it is on screen. Each accepted show-surface, update-surface or close-surface gets the next sequence for its surface and the device applies them in that order, with no gaps and no duplicates, across reconnects. Two calls made concurrently may apply in either order. No ordering across surfaces or with other interfaces (for example play-media). get-surface returns the last applied sequence, so you can tell whether your latest update is on screen.\n\nRefused with BAD_REQUEST when a message targets another surface or uses an unsupported component or property (the error names it). Refused with a conflict when `surfaceId` is not the surface Port OS holds for the device; send show-surface instead. If the surface log grows past 1 MiB the call is refused and you must send a fresh show-surface. One call carries at most the device's `maxPayloadBytes` of A2UI; images are URLs, never inline data. See show-surface for the full usage order and for what is not supported.\n",
+		Description:     "Change the surface on screen in place, adding or replacing components by id or setting data-model values. Send small updates.",
 		FuncName:        "GenerativeUiInterfaceUpdateSurface",
 		PayloadTypeName: "GenerativeUiInterfaceUpdateSurfaceMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_GENERATIVE_UI",
@@ -2465,7 +2691,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "MediaPlayerInterfaceAddImagesMessage",
-		Description:     "Add base64 encoded images to the slideshow that show-images started, keeping its title, secondsPerImage and loop. The endpoint refuses the images when no slideshow shows or when the slideshow would pass 30 images. A position past the end appends the images. An endpoint that answers with playback-result returns once the images were added, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.",
+		Description:     "Add base64 images to the slideshow started by show-images, keeping its settings. Refused when no slideshow shows or it would pass 30 images.",
 		FuncName:        "MediaPlayerInterfaceAddImages",
 		PayloadTypeName: "MediaPlayerInterfaceAddImagesMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2563,7 +2789,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "MediaPlayerInterfacePlayAudioMessage",
-		Description:     "Play an audio object on the endpoint, given as base64 `data` with its `mimeType` or as the Port OS media `url` of audio the host already holds (for example `audio.url` from speech-audio-generation/generate-speech, passed as is). Requires audio output support; RTSP or SDP alone does not establish playback support. An endpoint that answers with playback-result returns once the audio plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered.",
+		Description:     "Play audio on the endpoint, given as base64 data with its mimeType or as the Port OS media url of audio the host already holds. Requires audio output support.",
 		FuncName:        "MediaPlayerInterfacePlayAudio",
 		PayloadTypeName: "MediaPlayerInterfacePlayAudioMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2577,7 +2803,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Play a media item by its media ID. A SUCCEEDED result means the command was delivered, not that the app is playing it (an app can stop on a profile picker or sign-in screen). Confirm with endpoint_query expand media-player and forceDeviceAttributeQuery true, or with snapshot/get-snapshot and responseFormat BASE64 when the endpoint declares snapshot.",
+		Description:     "Play a media item by its media ID. SUCCEEDED means the command was delivered, not that the app is playing it; confirm with a fresh read of the media-player state.",
 		FuncName:        "MediaPlayerInterfacePlayMedia",
 		PayloadTypeName: "MediaPlayerInterfacePlayMediaMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2605,7 +2831,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "MediaPlayerInterfacePlayVideoMessage",
-		Description:     "Play a base64 encoded video on the endpoint's screen, replacing what the endpoint's own player plays and repeating it while loop is true. Requires a supportedVideoMimeTypes entry for the video's mimeType. An endpoint that answers with playback-result returns once the video plays, with the resulting state; otherwise a SUCCEEDED result means the command was delivered. A pause while the endpoint still fetches the file starts the video paused at its beginning.",
+		Description:     "Play a base64 video on the endpoint's screen, replacing what its own player plays. Requires a supportedVideoMimeTypes entry for the video's mimeType.",
 		FuncName:        "MediaPlayerInterfacePlayVideo",
 		PayloadTypeName: "MediaPlayerInterfacePlayVideoMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2619,7 +2845,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "MediaPlayerInterfacePlaybackResultMessage",
-		Description:     "The state of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect on the endpoint. It is the reply of an endpoint that answers those commands once they acted.",
+		Description:     "State of the endpoint's own player right after play-video, play-audio, show-images, add-images or remove-images took effect, for endpoints that reply to those commands.",
 		FuncName:        "MediaPlayerInterfacePlaybackResult",
 		PayloadTypeName: "MediaPlayerInterfacePlaybackResultMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2647,7 +2873,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "MediaPlayerInterfaceRemoveImagesMessage",
-		Description:     "Remove images from the slideshow that show-images started, by their 1-based positions in it, as now-playing queuePosition counts them. The endpoint refuses the request when no slideshow shows or a position is past its end; removing every image stops the slideshow. An endpoint that answers with playback-result returns once the images were removed, with the resulting state (queueLength, queuePosition); otherwise a SUCCEEDED result means the command was delivered.",
+		Description:     "Remove images from the show-images slideshow by their 1-based positions. Refused when no slideshow shows or a position is past its end; removing every image stops it.",
 		FuncName:        "MediaPlayerInterfaceRemoveImages",
 		PayloadTypeName: "MediaPlayerInterfaceRemoveImagesMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2703,7 +2929,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "MediaPlayerInterfaceShowImagesMessage",
-		Description:     "Show base64 encoded images as a slideshow on the endpoint's screen, replacing what the endpoint's own player plays. Each image shows for secondsPerImage, in order; next and previous move between images and pause holds the current one. Without loop the slideshow stops paused on the last image; with loop it starts over. Requires a supportedImageMimeTypes entry for every image's mimeType. An endpoint that answers with playback-result returns once the slideshow shows, with the resulting state (name, queuePosition, queueLength, secondsPerImage, loop); otherwise a SUCCEEDED result means the command was delivered.",
+		Description:     "Show base64 images as a slideshow on the endpoint's screen, replacing what its own player plays. Requires a supportedImageMimeTypes entry for every image's mimeType.",
 		FuncName:        "MediaPlayerInterfaceShowImages",
 		PayloadTypeName: "MediaPlayerInterfaceShowImagesMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2773,7 +2999,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Move the current playback session of the destination route's connected provider account to this one destination, preserving playing or paused state and media context. Select an advertised destination route. This affects that account's current session; it does not copy media, restart playback, transfer between providers or accounts, or fan out to group members. Read fresh source and destination state before and after dispatch to verify the move. An unavailable target requires an explicit choice of another destination.",
+		Description:     "Move the destination route's current playback session, with its playing or paused state and media context, to this destination. Does not copy media or cross providers or accounts.",
 		FuncName:        "MediaPlayerInterfaceTransferPlayback",
 		PayloadTypeName: "MediaPlayerInterfaceTransferPlaybackMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -2955,7 +3181,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests can add duplicates. Inspect the queue after acceptance or an uncertain result; never retry automatically. This does not edit a saved playlist.",
+		Description:     "Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates.",
 		FuncName:        "MediaQueueInterfaceAddToQueue",
 		PayloadTypeName: "MediaQueueInterfaceAddToQueueMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_QUEUE",
@@ -2983,7 +3209,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Start an ordered audio selection on the addressed playback route. May interrupt existing playback. This starts a playback sequence, not a saved playlist, and does not promise to clear provider-managed queued items. Acceptance does not prove playback. Do not automatically retry an uncertain result.",
+		Description:     "Start an ordered audio selection on the addressed playback route, possibly interrupting playback. It is a playback sequence, not a saved playlist; acceptance does not prove playback.",
 		FuncName:        "MediaQueueInterfacePlayQueue",
 		PayloadTypeName: "MediaQueueInterfacePlayQueueMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_QUEUE",
@@ -3127,6 +3353,90 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "MusicGenerationInterfaceMusicGenerated",
 		PayloadTypeName: "MusicGenerationInterfaceMusicGeneratedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MUSIC_GENERATION",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/get-note": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "get-note",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "NotesProviderInterfaceGetNoteMessage",
+		Description:     "Read the body of an individual note.",
+		FuncName:        "NotesProviderInterfaceGetNote",
+		PayloadTypeName: "NotesProviderInterfaceGetNoteMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/get-note-response": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "get-note-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "NotesProviderInterfaceGetNoteResponseMessage",
+		Description:     "A note and its plain-text body.",
+		FuncName:        "NotesProviderInterfaceGetNoteResponse",
+		PayloadTypeName: "NotesProviderInterfaceGetNoteResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/list-note-folders": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "list-note-folders",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "NotesProviderInterfaceListNoteFoldersMessage",
+		Description:     "List note folders.",
+		FuncName:        "NotesProviderInterfaceListNoteFolders",
+		PayloadTypeName: "NotesProviderInterfaceListNoteFoldersMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/list-note-folders-response": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "list-note-folders-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "NotesProviderInterfaceListNoteFoldersResponseMessage",
+		Description:     "List note folders.",
+		FuncName:        "NotesProviderInterfaceListNoteFoldersResponse",
+		PayloadTypeName: "NotesProviderInterfaceListNoteFoldersResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/list-notes": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "list-notes",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "NotesProviderInterfaceListNotesMessage",
+		Description:     "List note summaries.",
+		FuncName:        "NotesProviderInterfaceListNotes",
+		PayloadTypeName: "NotesProviderInterfaceListNotesMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
+	},
+
+	"port1/systems/zero/capability-interfaces/notes-provider/list-notes-response": {
+		ConstName:       "INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/notes-provider",
+		Name:            "list-notes-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "NotesProviderInterfaceListNotesResponseMessage",
+		Description:     "List note summaries.",
+		FuncName:        "NotesProviderInterfaceListNotesResponse",
+		PayloadTypeName: "NotesProviderInterfaceListNotesResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_NOTES_PROVIDER",
 	},
 
 	"port1/systems/zero/capability-interfaces/notification/notification": {
@@ -3337,6 +3647,90 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "PowerLevelInterfaceSetPowerLevel",
 		PayloadTypeName: "PowerLevelInterfaceSetPowerLevelMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_POWER_LEVEL",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/cancel-job": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_CANCEL_JOB",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "cancel-job",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "PrinterInterfaceCancelJobMessage",
+		Description:     "Cancel a print job that has not finished. Pages already printed stay printed.",
+		FuncName:        "PrinterInterfaceCancelJob",
+		PayloadTypeName: "PrinterInterfaceCancelJobMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/cancel-job-response": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_CANCEL_JOB_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "cancel-job-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "PrinterInterfaceCancelJobResponseMessage",
+		Description:     "The print job after the cancel request; it reads CANCELED once the printer has stopped it.",
+		FuncName:        "PrinterInterfaceCancelJobResponse",
+		PayloadTypeName: "PrinterInterfaceCancelJobResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/get-job": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_GET_JOB",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "get-job",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "PrinterInterfaceGetJobMessage",
+		Description:     "Read a print job, for example to confirm that it completed.",
+		FuncName:        "PrinterInterfaceGetJob",
+		PayloadTypeName: "PrinterInterfaceGetJobMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/get-job-response": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_GET_JOB_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "get-job-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "PrinterInterfaceGetJobResponseMessage",
+		Description:     "The print job as the printer reports it now.",
+		FuncName:        "PrinterInterfaceGetJobResponse",
+		PayloadTypeName: "PrinterInterfaceGetJobResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/print-document": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "print-document",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "PrinterInterfacePrintDocumentMessage",
+		Description:     "Print a document, such as an image, and answer with the new job. Never retried: after a timeout without a job it may already be printing, so ask the person before printing again.",
+		FuncName:        "PrinterInterfacePrintDocument",
+		PayloadTypeName: "PrinterInterfacePrintDocumentMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/print-document-response": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "print-document-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "PrinterInterfacePrintDocumentResponseMessage",
+		Description:     "The job the printer created for the document.",
+		FuncName:        "PrinterInterfacePrintDocumentResponse",
+		PayloadTypeName: "PrinterInterfacePrintDocumentResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
 	},
 
 	"port1/systems/zero/capability-interfaces/pump-configuration-and-control/set-mode": {
@@ -3571,7 +3965,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Leave remote control and return the device to normal operation. Send it when you have finished driving. It succeeds once the robot has left remote control and accepts normal commands. A robot vacuum stays where it stopped and does not return to its dock on its own: send robotic-vacuum-cleaner/return-to-dock after end-session has SUCCEEDED to send it home.",
+		Description:     "Leave remote control and return the device to normal operation. A robot vacuum stays where it stopped and does not dock on its own.",
 		FuncName:        "RemoteControlInterfaceEndSession",
 		PayloadTypeName: "RemoteControlInterfaceEndSessionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -3585,7 +3979,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Drive at a forward speed and turning rate. Send start-session first (it drives a docked device off its dock), and send this with waitForResult true: SUCCEEDED means the device has finished the motion, and the reply carries the resulting pose (same shape as spatial/pose), distanceMetres (straight-line displacement) and turnedDegrees (signed, positive is left; for a left turn it runs from -90 to 270 degrees and for a right turn from -270 to 90, so a 181 degree left turn reads +181, not -179), so no separate pose read is needed. A move is judged on what it asked for: a move with velocity must cover at least 5 cm, whatever it turned, and a turn in place (velocity 0) must turn at least 5 degrees. A move that is partly blocked still succeeds with the measured values; a move that did not do what it asked (a forward move that only turned or barely moved, or a turn that did not turn, because of an obstacle, a wall, its dock, or a camera request just before) fails with remote_control_move_not_carried_out, and the error message gives the measured distance, turn and pose, so change direction or resend. Duration must be a multiple of durationIncrement in the route's remote-control configuration, between minDuration and maxDuration; other values are rejected with value-out-of-range. Turn angle is omega x duration in seconds, so 90 degrees (pi/2 rad) is omega 0.785 for 2000 ms and 180 degrees (pi rad) is omega 0.785 for 4000 ms (positive turns left); distance is velocity x duration, so 0.2 m/s for 5000 ms covers about 1 m. The device drops remote control after about 30 s without a move, and the next move re-enters it first (a few seconds longer), so you do not need to send start-session again after a pause. Only a device back on its dock fails with remote_control_not_active: send start-session, which drives it off. Send one move at a time and wait for its result: a move (or start-session) that arrives while another is still running on the same device fails at once with remote_control_move_in_progress, and is never queued or allowed to preempt the running one (REST responseType SYNC or MCP waitForResult true; never fire-and-forget moves). Bounds are in the route's remote-control configuration.",
+		Description:     "Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.",
 		FuncName:        "RemoteControlInterfaceMove",
 		PayloadTypeName: "RemoteControlInterfaceMoveMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -3599,7 +3993,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "The outcome of a move that was carried out, wholly or partly, measured from the device's pose before and after it. pose is where the device is now (the spatial/pose attribute, heading included), so no separate pose read is needed. distanceMetres is the straight-line displacement and turnedDegrees the signed heading change in the direction the move commanded (positive is left, counter-clockwise). A move that did not do what it asked is not a response; it fails with remote_control_move_not_carried_out.",
+		Description:     "Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.",
 		FuncName:        "RemoteControlInterfaceMoveResponse",
 		PayloadTypeName: "RemoteControlInterfaceMoveResponseMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -3613,7 +4007,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Put the device into remote control so it accepts move messages, and return once it does and is standing still (this can take up to 30 s; send with waitForResult true). A device that is still moving when the wait ends, for example still leaving its dock, fails with remote_control_not_started; read spatial/pose and send start-session again. Send it before the first move; the move sequence number then starts at 1. A docked device drives itself off its dock first and ends facing away from it, so turning 180 degrees faces the dock again. Read spatial/pose with forceDeviceAttributeQuery for its starting position and heading. The device drops remote control after about 30 s without a move, but the next move re-enters it first (a few seconds longer), so you do not need start-session again after a pause. Only a device back on its dock needs start-session again, because that is what drives it off the dock.",
+		Description:     "Put the device into remote control so it accepts move messages, driving a docked device off its dock. Returns once the device is under remote control and standing still.",
 		FuncName:        "RemoteControlInterfaceStartSession",
 		PayloadTypeName: "RemoteControlInterfaceStartSessionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -3627,7 +4021,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Halt the device's motion but stay in remote control, so more moves can follow (the device still drops remote control after about 30 s without a move, and the next move re-enters it). Unlike end-session, which leaves remote control and lets the device go back to normal operation.",
+		Description:     "Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.",
 		FuncName:        "RemoteControlInterfaceStopSession",
 		PayloadTypeName: "RemoteControlInterfaceStopSessionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -3641,7 +4035,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Clean one or more rooms, in the requested order. Each entry is a canonical endpoint group the robot can control through a CAN_CONTROL relationship. More than one room requires the configuration to declare supportsMultiRoomCleaning; otherwise the request is rejected with MULTI_ROOM_UNSUPPORTED.",
+		Description:     "Clean one or more rooms in the requested order. Each entry is an endpoint group the robot can control. More than one room needs supportsMultiRoomCleaning in the configuration.",
 		FuncName:        "RoboticVacuumCleanerInterfaceCleanRoom",
 		PayloadTypeName: "RoboticVacuumCleanerInterfaceCleanRoomMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER",
@@ -3655,7 +4049,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Drive the robot to a map point by its own path planning, without cleaning. The request returns once the robot has started travelling; read arrival from the operational state, which reads GOING_TO_POINT while travelling and leaves it when the robot stops at the point. The point is a GeoJSON Point whose coordinates are [x, y] in metres, x to the right and y up. The robot stays at the point and does not return to the dock. The robot must not be under remote control: end the remote-control session first. The point must lie inside the map and in the frame the robot's pose reports.",
+		Description:     "Drive the robot to a map point by its own path planning, without cleaning. Returns once travelling starts; the state is GOING_TO_POINT until arrival. Not allowed under remote control.",
 		FuncName:        "RoboticVacuumCleanerInterfaceGoToPoint",
 		PayloadTypeName: "RoboticVacuumCleanerInterfaceGoToPointMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER",
@@ -3795,7 +4189,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Rename a provider group route. Reply with control-route-groups-provider/group-routes-changed after reading back its full current state. If the provider changes the native route identity, report the previous identity as retired and the replacement in groupRoutes.",
+		Description:     "Rename a provider group route. Reply with group-routes-changed after reading back its current state, reporting a changed native identity as retired.",
 		FuncName:        "RouteDiscoveryInterfaceSetGroupRouteName",
 		PayloadTypeName: "RouteDiscoveryInterfaceSetGroupRouteNameMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_ROUTE_DISCOVERY",
@@ -3815,6 +4209,20 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
 	},
 
+	"port1/systems/zero/capability-interfaces/rtc-session/complete-session-with-answer": {
+		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_COMPLETE_SESSION_WITH_ANSWER",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
+		Name:            "complete-session-with-answer",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Completes a subscriber that initiate-session-for-answer started, with the viewer's SDP answer. The media starts flowing once the viewer connects.",
+		FuncName:        "RtcSessionInterfaceCompleteSessionWithAnswer",
+		PayloadTypeName: "RtcSessionInterfaceCompleteSessionWithAnswerMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
+	},
+
 	"port1/systems/zero/capability-interfaces/rtc-session/disconnect-session": {
 		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_DISCONNECT_SESSION",
 		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
@@ -3826,6 +4234,20 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Description:     "Disconnect a real-time communication session by its session ID.",
 		FuncName:        "RtcSessionInterfaceDisconnectSession",
 		PayloadTypeName: "RtcSessionInterfaceDisconnectSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-session/initiate-session-for-answer": {
+		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_FOR_ANSWER",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
+		Name:            "initiate-session-for-answer",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Joins the endpoint's shared session with an offer the endpoint makes. Send the viewer's answer with\ncomplete-session-with-answer before answerDeadline. Needs ENDPOINT_OFFER in offerModes.",
+		FuncName:        "RtcSessionInterfaceInitiateSessionForAnswer",
+		PayloadTypeName: "RtcSessionInterfaceInitiateSessionForAnswerMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
 	},
 
@@ -3843,6 +4265,34 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
 	},
 
+	"port1/systems/zero/capability-interfaces/rtc-session/offer-generated-for-session": {
+		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_OFFER_GENERATED_FOR_SESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
+		Name:            "offer-generated-for-session",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The endpoint's offer for a subscriber that answers: a full SDP offer with every ICE candidate, and the lease the viewer holds while it plays.",
+		FuncName:        "RtcSessionInterfaceOfferGeneratedForSession",
+		PayloadTypeName: "RtcSessionInterfaceOfferGeneratedForSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-session/session-answer-accepted": {
+		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_SESSION_ANSWER_ACCEPTED",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
+		Name:            "session-answer-accepted",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The endpoint applied the viewer's answer; the viewer connects next.",
+		FuncName:        "RtcSessionInterfaceSessionAnswerAccepted",
+		PayloadTypeName: "RtcSessionInterfaceSessionAnswerAcceptedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
+	},
+
 	"port1/systems/zero/capability-interfaces/rtc-session/session-disconnected": {
 		ConstName:       "INTERFACE_PORTOS_RTC_SESSION_SESSION_DISCONNECTED",
 		Namespace:       "port1/systems/zero/capability-interfaces/rtc-session",
@@ -3855,6 +4305,132 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "RtcSessionInterfaceSessionDisconnected",
 		PayloadTypeName: "RtcSessionInterfaceSessionDisconnectedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_RTC_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/complete-viewing-with-answer": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_COMPLETE_VIEWING_WITH_ANSWER",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "complete-viewing-with-answer",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Completes a view that view-session-for-answer offered, with the peer's SDP answer carrying every ICE candidate. Answered with viewing-answer-accepted.",
+		FuncName:        "RtcViewerInterfaceCompleteViewingWithAnswer",
+		PayloadTypeName: "RtcViewerInterfaceCompleteViewingWithAnswerMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/send-viewing-data": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_SEND_VIEWING_DATA",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "send-viewing-data",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Sends text on a data channel that view-session-for-answer opened, as one message. Dropped when the view or the channel is not open.",
+		FuncName:        "RtcViewerInterfaceSendViewingData",
+		PayloadTypeName: "RtcViewerInterfaceSendViewingDataMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/stop-viewing": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_STOP_VIEWING",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "stop-viewing",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Stops the view with this viewId and releases its session. Stopping a view that is not playing succeeds.",
+		FuncName:        "RtcViewerInterfaceStopViewing",
+		PayloadTypeName: "RtcViewerInterfaceStopViewingMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/view-session-for-answer": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_FOR_ANSWER",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "view-session-for-answer",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Asks the viewer for a full SDP offer that receives video and audio, answered with viewing-offer-generated. Send the\npeer's answer with complete-viewing-with-answer. Needs ENDPOINT_OFFER in offerModes.",
+		FuncName:        "RtcViewerInterfaceViewSessionForAnswer",
+		PayloadTypeName: "RtcViewerInterfaceViewSessionForAnswerMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/view-session-with-offer": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_WITH_OFFER",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "view-session-with-offer",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Plays a live WebRTC session full screen from a full SDP offer and answers with viewing-answer-generated. The offer sets\ndirections; a new view replaces the playing one. See the screens skill.",
+		FuncName:        "RtcViewerInterfaceViewSessionWithOffer",
+		PayloadTypeName: "RtcViewerInterfaceViewSessionWithOfferMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/viewing-answer-accepted": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_ACCEPTED",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "viewing-answer-accepted",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The viewer applied the answer; it connects next and plays full screen.",
+		FuncName:        "RtcViewerInterfaceViewingAnswerAccepted",
+		PayloadTypeName: "RtcViewerInterfaceViewingAnswerAcceptedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/viewing-answer-generated": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_GENERATED",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "viewing-answer-generated",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The device's answer to the offer, with every ICE candidate. Send it to the session's endpoint with rtc-session complete-session-with-answer.",
+		FuncName:        "RtcViewerInterfaceViewingAnswerGenerated",
+		PayloadTypeName: "RtcViewerInterfaceViewingAnswerGeneratedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/viewing-ended": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ENDED",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "viewing-ended",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "A view that answered or offered has ended, and why.",
+		FuncName:        "RtcViewerInterfaceViewingEnded",
+		PayloadTypeName: "RtcViewerInterfaceViewingEndedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/viewing-offer-generated": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_VIEWING_OFFER_GENERATED",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "viewing-offer-generated",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The viewer's full SDP offer with every ICE candidate. Answer it with complete-viewing-with-answer before answerDeadline.",
+		FuncName:        "RtcViewerInterfaceViewingOfferGenerated",
+		PayloadTypeName: "RtcViewerInterfaceViewingOfferGeneratedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
 	},
 
 	"port1/systems/zero/capability-interfaces/rtsp-session/start-session": {
@@ -3935,7 +4511,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Save the current lighting state of the selected room or group as a new named scene. This snapshots the member states without activating or changing them. To save a new lighting arrangement, first set the member lights to the desired state, then send this message. A correlated scene-created response identifies the saved scene; activate that scene on the same target to recall it later. Providers may impose a shorter name limit. An uncertain response does not prove that creation failed; inspect available-scenes before considering another create.",
+		Description:     "Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.",
 		FuncName:        "SceneInterfaceCreateScene",
 		PayloadTypeName: "SceneInterfaceCreateSceneMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SCENE",
@@ -4005,7 +4581,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Arms the security panel. The body takes no fields: send an empty object ({}). Unknown fields are rejected. The simulator arms to ARMED_AWAY; read the resulting arm-state attribute for the current mode.",
+		Description:     "Arms the security panel. Send an empty object; unknown fields are rejected. Read the arm-state attribute for the resulting mode.",
 		FuncName:        "SecurityPanelInterfaceArm",
 		PayloadTypeName: "SecurityPanelInterfaceArmMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SECURITY_PANEL",
@@ -4061,7 +4637,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "Correlated safe PIN provisioning result. APPLIED requires vendor-confirmed completion, not dispatch acceptance. CREATE supplies recordId once assigned; UPDATE and DELETE retain the requested ID. FAILED requires a safe code; other statuses forbid code. Never include credentials or raw vendor errors.",
+		Description:     "Result of a PIN provisioning operation. APPLIED means the vendor confirmed completion; FAILED carries a safe code. Never includes credentials or raw vendor errors.",
 		FuncName:        "SecurityPinInterfacePinOperationResult",
 		PayloadTypeName: "SecurityPinInterfacePinOperationResultMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SECURITY_PIN",
@@ -4089,7 +4665,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Retrieve an endpoint-scoped PIN operation result by its original correlation token. Enforce caller and endpoint ownership. Return pin-operation-result, preserving the original operation correlation token in its payload and using this query's correlation token in the response header.",
+		Description:     "Retrieve the result of a PIN operation by its original correlation token. Replies with pin-operation-result; only the owning caller and endpoint can read it.",
 		FuncName:        "SecurityPinInterfaceQueryOperation",
 		PayloadTypeName: "SecurityPinInterfaceQueryOperationMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SECURITY_PIN",
@@ -4103,7 +4679,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Query a bounded endpoint-scoped PIN record page. Requires message-send permission. Continuations bind caller, endpoint and page size; return pin-records-report with the request correlation token in its header.",
+		Description:     "Query a bounded page of the endpoint's PIN records. Requires message-send permission. Replies with pin-records-report.",
 		FuncName:        "SecurityPinInterfaceQueryPins",
 		PayloadTypeName: "SecurityPinInterfaceQueryPinsMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SECURITY_PIN",
@@ -4131,7 +4707,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Request a still image from the camera or screen. responseFormat chooses how the image comes back: URL (default) is a short-lived Port OS link that an agent without a browser cannot view, BASE64 is the image bytes inline. Pass responseFormat BASE64 to see the image. Over MCP the image arrives as a separate image content block in the tool result, not inside the structured body, so look at the result's content blocks.",
+		Description:     "Request a still image from the camera or screen. responseFormat chooses a short-lived URL (default) or inline BASE64 bytes.",
 		FuncName:        "SnapshotInterfaceGetSnapshot",
 		PayloadTypeName: "SnapshotInterfaceGetSnapshotMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SNAPSHOT",
@@ -4201,7 +4777,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "SpeechAudioGenerationInterfaceAudioGeneratedMessage",
-		Description:     "The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat. To play it, pass the URL form of audio unchanged as audio.url of media-player/play-audio; do not copy base64 between calls",
+		Description:     "The speech audio synthesized by generate-speech, as a short-lived URL or inline base64 according to the request's responseFormat.",
 		FuncName:        "SpeechAudioGenerationInterfaceAudioGenerated",
 		PayloadTypeName: "SpeechAudioGenerationInterfaceAudioGeneratedMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SPEECH_AUDIO_GENERATION",
@@ -4215,7 +4791,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url; send that URL as audio.url of media-player/play-audio to speak it on a speaker or camera, without copying the audio.",
+		Description:     "Turn text into speech audio using a model and voice from the model catalog. With responseFormat URL (the default) the reply carries a short-lived Port OS audio.url.",
 		FuncName:        "SpeechAudioGenerationInterfaceGenerateSpeech",
 		PayloadTypeName: "SpeechAudioGenerationInterfaceGenerateSpeechMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SPEECH_AUDIO_GENERATION",
@@ -4243,7 +4819,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Converts the voice in input audio to another voice, keeping the words and delivery. Both audio inputs carry base64 data, at most 5.5 MiB decoded each so that two of them fit the 16 MiB request body, and inputAudio at most 60 seconds; url inputs are rejected (a URL input would need host rules for caller-supplied addresses and is a follow-up).",
+		Description:     "Convert the voice in input audio to another voice, keeping the words and delivery. Inputs carry base64 data (url inputs are rejected); inputAudio is at most 60 seconds.",
 		FuncName:        "SpeechToSpeechInterfaceConvertSpeech",
 		PayloadTypeName: "SpeechToSpeechInterfaceConvertSpeechMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SPEECH_TO_SPEECH",
@@ -4383,7 +4959,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Tap the device screen once, as a finger would. x and y are fractions of the screen as seen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right, so a point found in a snapshot image of any size maps straight onto the screen.",
+		Description:     "Tap the device screen once, as a finger would. x and y are fractions of the screen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right.",
 		FuncName:        "TouchInputInterfaceTap",
 		PayloadTypeName: "TouchInputInterfaceTapMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_TOUCH_INPUT",
@@ -4544,6 +5120,91 @@ func NewApplicationLauncherInterfaceStopApplicationMessage(payload ApplicationLa
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_APPLICATION_LAUNCHER,
 			Name:      INTERFACE_PORTOS_APPLICATION_LAUNCHER_STOP_APPLICATION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceEndSessionMessage creates a new end-session message
+func NewAssistantSessionInterfaceEndSessionMessage(payload AssistantSessionInterfaceEndSessionMessage) Message {
+	messageType := INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceEndSessionResponseMessage creates a new end-session-response message
+func NewAssistantSessionInterfaceEndSessionResponseMessage(payload AssistantSessionInterfaceEndSessionResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      INTERFACE_PORTOS_ASSISTANT_SESSION_END_SESSION_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceSessionEndedMessage creates a new session-ended message
+func NewAssistantSessionInterfaceSessionEndedMessage(payload AssistantSessionInterfaceSessionEndedMessage) Message {
+	messageType := INTERFACE_PORTOS_ASSISTANT_SESSION_SESSION_ENDED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      INTERFACE_PORTOS_ASSISTANT_SESSION_SESSION_ENDED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceStartSessionMessage creates a new start-session message
+func NewAssistantSessionInterfaceStartSessionMessage(payload AssistantSessionInterfaceStartSessionMessage) Message {
+	messageType := INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceStartSessionResponseMessage creates a new start-session-response message
+func NewAssistantSessionInterfaceStartSessionResponseMessage(payload AssistantSessionInterfaceStartSessionResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      INTERFACE_PORTOS_ASSISTANT_SESSION_START_SESSION_RESPONSE,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -4748,6 +5409,40 @@ func NewBrightnessInterfaceSetBrightnessMessage(payload BrightnessInterfaceSetBr
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_BRIGHTNESS,
 			Name:      INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewCalendarProviderInterfaceListCalendarsMessage creates a new list-calendars message
+func NewCalendarProviderInterfaceListCalendarsMessage(payload CalendarProviderInterfaceListCalendarsMessage) Message {
+	messageType := INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_CALENDAR_PROVIDER,
+			Name:      INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewCalendarProviderInterfaceListCalendarsResponseMessage creates a new list-calendars-response message
+func NewCalendarProviderInterfaceListCalendarsResponseMessage(payload CalendarProviderInterfaceListCalendarsResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_CALENDAR_PROVIDER,
+			Name:      INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -5462,6 +6157,23 @@ func NewEventDetectionSensorInterfacePersonDetectedMessage(payload EventDetectio
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_EVENT_DETECTION_SENSOR,
 			Name:      INTERFACE_PORTOS_EVENT_DETECTION_SENSOR_PERSON_DETECTED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewFacialExpressionInterfaceShowExpressionMessage creates a new show-expression message
+func NewFacialExpressionInterfaceShowExpressionMessage(payload FacialExpressionInterfaceShowExpressionMessage) Message {
+	messageType := INTERFACE_PORTOS_FACIAL_EXPRESSION_SHOW_EXPRESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_FACIAL_EXPRESSION,
+			Name:      INTERFACE_PORTOS_FACIAL_EXPRESSION_SHOW_EXPRESSION,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -6947,6 +7659,108 @@ func NewMusicGenerationInterfaceMusicGeneratedMessage(payload MusicGenerationInt
 	}
 }
 
+// NewNotesProviderInterfaceGetNoteMessage creates a new get-note message
+func NewNotesProviderInterfaceGetNoteMessage(payload NotesProviderInterfaceGetNoteMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewNotesProviderInterfaceGetNoteResponseMessage creates a new get-note-response message
+func NewNotesProviderInterfaceGetNoteResponseMessage(payload NotesProviderInterfaceGetNoteResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_GET_NOTE_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewNotesProviderInterfaceListNoteFoldersMessage creates a new list-note-folders message
+func NewNotesProviderInterfaceListNoteFoldersMessage(payload NotesProviderInterfaceListNoteFoldersMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewNotesProviderInterfaceListNoteFoldersResponseMessage creates a new list-note-folders-response message
+func NewNotesProviderInterfaceListNoteFoldersResponseMessage(payload NotesProviderInterfaceListNoteFoldersResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTE_FOLDERS_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewNotesProviderInterfaceListNotesMessage creates a new list-notes message
+func NewNotesProviderInterfaceListNotesMessage(payload NotesProviderInterfaceListNotesMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewNotesProviderInterfaceListNotesResponseMessage creates a new list-notes-response message
+func NewNotesProviderInterfaceListNotesResponseMessage(payload NotesProviderInterfaceListNotesResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_NOTES_PROVIDER,
+			Name:      INTERFACE_PORTOS_NOTES_PROVIDER_LIST_NOTES_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewNotificationInterfaceNotificationMessage creates a new notification message
 func NewNotificationInterfaceNotificationMessage(payload NotificationInterfaceNotificationMessage) Message {
 	messageType := INTERFACE_PORTOS_NOTIFICATION_NOTIFICATION_MESSAGE_TYPE
@@ -7196,6 +8010,108 @@ func NewPowerLevelInterfaceSetPowerLevelMessage(payload PowerLevelInterfaceSetPo
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_POWER_LEVEL,
 			Name:      INTERFACE_PORTOS_POWER_LEVEL_SET_POWER_LEVEL,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfaceCancelJobMessage creates a new cancel-job message
+func NewPrinterInterfaceCancelJobMessage(payload PrinterInterfaceCancelJobMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_CANCEL_JOB_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_CANCEL_JOB,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfaceCancelJobResponseMessage creates a new cancel-job-response message
+func NewPrinterInterfaceCancelJobResponseMessage(payload PrinterInterfaceCancelJobResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_CANCEL_JOB_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_CANCEL_JOB_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfaceGetJobMessage creates a new get-job message
+func NewPrinterInterfaceGetJobMessage(payload PrinterInterfaceGetJobMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_GET_JOB_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_GET_JOB,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfaceGetJobResponseMessage creates a new get-job-response message
+func NewPrinterInterfaceGetJobResponseMessage(payload PrinterInterfaceGetJobResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_GET_JOB_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_GET_JOB_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfacePrintDocumentMessage creates a new print-document message
+func NewPrinterInterfacePrintDocumentMessage(payload PrinterInterfacePrintDocumentMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfacePrintDocumentResponseMessage creates a new print-document-response message
+func NewPrinterInterfacePrintDocumentResponseMessage(payload PrinterInterfacePrintDocumentResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      INTERFACE_PORTOS_PRINTER_PRINT_DOCUMENT_RESPONSE,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -7780,6 +8696,23 @@ func NewRtcSessionInterfaceAnswerGeneratedForSessionMessage(payload RtcSessionIn
 	}
 }
 
+// NewRtcSessionInterfaceCompleteSessionWithAnswerMessage creates a new complete-session-with-answer message
+func NewRtcSessionInterfaceCompleteSessionWithAnswerMessage(payload RtcSessionInterfaceCompleteSessionWithAnswerMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_SESSION_COMPLETE_SESSION_WITH_ANSWER_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_SESSION,
+			Name:      INTERFACE_PORTOS_RTC_SESSION_COMPLETE_SESSION_WITH_ANSWER,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewRtcSessionInterfaceDisconnectSessionMessage creates a new disconnect-session message
 func NewRtcSessionInterfaceDisconnectSessionMessage(payload RtcSessionInterfaceDisconnectSessionMessage) Message {
 	messageType := INTERFACE_PORTOS_RTC_SESSION_DISCONNECT_SESSION_MESSAGE_TYPE
@@ -7791,6 +8724,23 @@ func NewRtcSessionInterfaceDisconnectSessionMessage(payload RtcSessionInterfaceD
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_RTC_SESSION,
 			Name:      INTERFACE_PORTOS_RTC_SESSION_DISCONNECT_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcSessionInterfaceInitiateSessionForAnswerMessage creates a new initiate-session-for-answer message
+func NewRtcSessionInterfaceInitiateSessionForAnswerMessage(payload RtcSessionInterfaceInitiateSessionForAnswerMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_FOR_ANSWER_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_SESSION,
+			Name:      INTERFACE_PORTOS_RTC_SESSION_INITIATE_SESSION_FOR_ANSWER,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -7814,6 +8764,40 @@ func NewRtcSessionInterfaceInitiateSessionWithOfferMessage(payload RtcSessionInt
 	}
 }
 
+// NewRtcSessionInterfaceOfferGeneratedForSessionMessage creates a new offer-generated-for-session message
+func NewRtcSessionInterfaceOfferGeneratedForSessionMessage(payload RtcSessionInterfaceOfferGeneratedForSessionMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_SESSION_OFFER_GENERATED_FOR_SESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_SESSION,
+			Name:      INTERFACE_PORTOS_RTC_SESSION_OFFER_GENERATED_FOR_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcSessionInterfaceSessionAnswerAcceptedMessage creates a new session-answer-accepted message
+func NewRtcSessionInterfaceSessionAnswerAcceptedMessage(payload RtcSessionInterfaceSessionAnswerAcceptedMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_SESSION_SESSION_ANSWER_ACCEPTED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_SESSION,
+			Name:      INTERFACE_PORTOS_RTC_SESSION_SESSION_ANSWER_ACCEPTED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewRtcSessionInterfaceSessionDisconnectedMessage creates a new session-disconnected message
 func NewRtcSessionInterfaceSessionDisconnectedMessage(payload RtcSessionInterfaceSessionDisconnectedMessage) Message {
 	messageType := INTERFACE_PORTOS_RTC_SESSION_SESSION_DISCONNECTED_MESSAGE_TYPE
@@ -7825,6 +8809,159 @@ func NewRtcSessionInterfaceSessionDisconnectedMessage(payload RtcSessionInterfac
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_RTC_SESSION,
 			Name:      INTERFACE_PORTOS_RTC_SESSION_SESSION_DISCONNECTED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceCompleteViewingWithAnswerMessage creates a new complete-viewing-with-answer message
+func NewRtcViewerInterfaceCompleteViewingWithAnswerMessage(payload RtcViewerInterfaceCompleteViewingWithAnswerMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_COMPLETE_VIEWING_WITH_ANSWER_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_COMPLETE_VIEWING_WITH_ANSWER,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceSendViewingDataMessage creates a new send-viewing-data message
+func NewRtcViewerInterfaceSendViewingDataMessage(payload RtcViewerInterfaceSendViewingDataMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_SEND_VIEWING_DATA_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_SEND_VIEWING_DATA,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceStopViewingMessage creates a new stop-viewing message
+func NewRtcViewerInterfaceStopViewingMessage(payload RtcViewerInterfaceStopViewingMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_STOP_VIEWING_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_STOP_VIEWING,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewSessionForAnswerMessage creates a new view-session-for-answer message
+func NewRtcViewerInterfaceViewSessionForAnswerMessage(payload RtcViewerInterfaceViewSessionForAnswerMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_FOR_ANSWER_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_FOR_ANSWER,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewSessionWithOfferMessage creates a new view-session-with-offer message
+func NewRtcViewerInterfaceViewSessionWithOfferMessage(payload RtcViewerInterfaceViewSessionWithOfferMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_WITH_OFFER_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEW_SESSION_WITH_OFFER,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewingAnswerAcceptedMessage creates a new viewing-answer-accepted message
+func NewRtcViewerInterfaceViewingAnswerAcceptedMessage(payload RtcViewerInterfaceViewingAnswerAcceptedMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_ACCEPTED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_ACCEPTED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewingAnswerGeneratedMessage creates a new viewing-answer-generated message
+func NewRtcViewerInterfaceViewingAnswerGeneratedMessage(payload RtcViewerInterfaceViewingAnswerGeneratedMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_GENERATED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ANSWER_GENERATED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewingEndedMessage creates a new viewing-ended message
+func NewRtcViewerInterfaceViewingEndedMessage(payload RtcViewerInterfaceViewingEndedMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ENDED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEWING_ENDED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewingOfferGeneratedMessage creates a new viewing-offer-generated message
+func NewRtcViewerInterfaceViewingOfferGeneratedMessage(payload RtcViewerInterfaceViewingOfferGeneratedMessage) Message {
+	messageType := INTERFACE_PORTOS_RTC_VIEWER_VIEWING_OFFER_GENERATED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      INTERFACE_PORTOS_RTC_VIEWER_VIEWING_OFFER_GENERATED,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -8589,6 +9726,9 @@ const (
 	INTERFACE_PORTOS_ALARM_ATTRIBUTE_ALARM_STATE                                       = "alarm-state"
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_ATTRIBUTE_APPLICATION_LIST                   = "application-list"
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_ATTRIBUTE_CURRENT_APPLICATION                = "current-application"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_ORIGIN                                = "origin"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_SESSION_ID                            = "session-id"
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_STATE                                 = "state"
 	INTERFACE_PORTOS_BARRIER_CONTROL_ATTRIBUTE_BARRIER_POSITION                        = "barrier-position"
 	INTERFACE_PORTOS_BARRIER_CONTROL_ATTRIBUTE_BARRIER_STATE                           = "barrier-state"
 	INTERFACE_PORTOS_BATTERY_ATTRIBUTE_BATTERY                                         = "battery"
@@ -8618,6 +9758,7 @@ const (
 	INTERFACE_PORTOS_EQUALIZER_ATTRIBUTE_MODE                                          = "mode"
 	INTERFACE_PORTOS_EVENT_DETECTION_SENSOR_ATTRIBUTE_HUMAN_PRESENCE_DETECTION_STATE   = "human-presence-detection-state"
 	INTERFACE_PORTOS_EXTRACTOR_HOOD_ATTRIBUTE_FAN_SPEED                                = "fan-speed"
+	INTERFACE_PORTOS_FACIAL_EXPRESSION_ATTRIBUTE_EXPRESSION                            = "expression"
 	INTERFACE_PORTOS_FAN_CONTROL_ATTRIBUTE_FAN_MODE                                    = "fan-mode"
 	INTERFACE_PORTOS_FAN_CONTROL_ATTRIBUTE_FAN_SPEED                                   = "fan-speed"
 	INTERFACE_PORTOS_FLOW_SENSOR_ATTRIBUTE_MEASURED_VALUE                              = "measured-value"
@@ -8657,6 +9798,8 @@ const (
 	INTERFACE_PORTOS_POWER_ATTRIBUTE_POWER                                             = "power"
 	INTERFACE_PORTOS_POWER_LEVEL_ATTRIBUTE_POWER_LEVEL                                 = "power-level"
 	INTERFACE_PORTOS_PRESSURE_SENSOR_ATTRIBUTE_MEASURED_VALUE                          = "measured-value"
+	INTERFACE_PORTOS_PRINTER_ATTRIBUTE_PRINTER_STATE                                   = "printer-state"
+	INTERFACE_PORTOS_PRINTER_ATTRIBUTE_SUPPLIES                                        = "supplies"
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_CAPACITY                 = "capacity"
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_PUMP_MODE                = "pump-mode"
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_PUMP_STATUS              = "pump-status"
@@ -8664,6 +9807,7 @@ const (
 	INTERFACE_PORTOS_REMOTE_CONTROL_ATTRIBUTE_SESSION                                  = "session"
 	INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_ATTRIBUTE_CLEANING_MODE                    = "cleaning-mode"
 	INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_ATTRIBUTE_OPERATIONAL_STATE                = "operational-state"
+	INTERFACE_PORTOS_RTC_VIEWER_ATTRIBUTE_VIEWING_STATE                                = "viewing-state"
 	INTERFACE_PORTOS_SCENE_ATTRIBUTE_ACTIVE_SCENE                                      = "active-scene"
 	INTERFACE_PORTOS_SCENE_ATTRIBUTE_AVAILABLE_SCENES                                  = "available-scenes"
 	INTERFACE_PORTOS_SECURITY_PANEL_ATTRIBUTE_ARM_STATE                                = "arm-state"
@@ -8707,6 +9851,12 @@ const (
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_ATTRIBUTE_APPLICATION_LIST_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/application-launcher/application-list"
 
 	INTERFACE_PORTOS_APPLICATION_LAUNCHER_ATTRIBUTE_CURRENT_APPLICATION_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/application-launcher/current-application"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_ORIGIN_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/origin"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_SESSION_ID_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/session-id"
+
+	INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/assistant-session/state"
 
 	INTERFACE_PORTOS_BARRIER_CONTROL_ATTRIBUTE_BARRIER_POSITION_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/barrier-control/barrier-position"
 
@@ -8765,6 +9915,8 @@ const (
 	INTERFACE_PORTOS_EVENT_DETECTION_SENSOR_ATTRIBUTE_HUMAN_PRESENCE_DETECTION_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/event-detection-sensor/human-presence-detection-state"
 
 	INTERFACE_PORTOS_EXTRACTOR_HOOD_ATTRIBUTE_FAN_SPEED_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/extractor-hood/fan-speed"
+
+	INTERFACE_PORTOS_FACIAL_EXPRESSION_ATTRIBUTE_EXPRESSION_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/facial-expression/expression"
 
 	INTERFACE_PORTOS_FAN_CONTROL_ATTRIBUTE_FAN_MODE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/fan-control/fan-mode"
 
@@ -8844,6 +9996,10 @@ const (
 
 	INTERFACE_PORTOS_PRESSURE_SENSOR_ATTRIBUTE_MEASURED_VALUE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/pressure-sensor/measured-value"
 
+	INTERFACE_PORTOS_PRINTER_ATTRIBUTE_PRINTER_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/printer/printer-state"
+
+	INTERFACE_PORTOS_PRINTER_ATTRIBUTE_SUPPLIES_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/printer/supplies"
+
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_CAPACITY_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/pump-configuration-and-control/capacity"
 
 	INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_PUMP_MODE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/pump-configuration-and-control/pump-mode"
@@ -8857,6 +10013,8 @@ const (
 	INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_ATTRIBUTE_CLEANING_MODE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner/cleaning-mode"
 
 	INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_ATTRIBUTE_OPERATIONAL_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner/operational-state"
+
+	INTERFACE_PORTOS_RTC_VIEWER_ATTRIBUTE_VIEWING_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-state"
 
 	INTERFACE_PORTOS_SCENE_ATTRIBUTE_ACTIVE_SCENE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/scene/active-scene"
 
@@ -8980,6 +10138,48 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		PayloadTypeName: "ApplicationLauncherInterfaceCurrentApplicationAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_APPLICATION_LAUNCHER",
 		AttributeName:   "current-application",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/origin": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_ORIGIN",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "origin",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "How the active session started. WAKE: someone in the room said the wake word or touched the device. REMOTE: an agent sent start-session. Not reported while no session is active.",
+		FuncName:        "AssistantSessionInterfaceOrigin",
+		PayloadTypeName: "AssistantSessionInterfaceOriginAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+		AttributeName:   "origin",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/session-id": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_SESSION_ID",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "session-id",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "The id of the active session. Not reported while no session is active.",
+		FuncName:        "AssistantSessionInterfaceSessionId",
+		PayloadTypeName: "AssistantSessionInterfaceSessionIdAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+		AttributeName:   "session-id",
+	},
+
+	"port1/systems/zero/capability-interfaces/assistant-session/state": {
+		ConstName:       "INTERFACE_PORTOS_ASSISTANT_SESSION_ATTRIBUTE_STATE",
+		Namespace:       "port1/systems/zero/capability-interfaces/assistant-session",
+		Name:            "state",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "What the device's assistant is doing. MUTED means the microphone privacy latch is set; it outranks every other state and no session can start.",
+		FuncName:        "AssistantSessionInterfaceState",
+		PayloadTypeName: "AssistantSessionInterfaceStateAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
+		AttributeName:   "state",
 	},
 
 	"port1/systems/zero/capability-interfaces/barrier-control/barrier-position": {
@@ -9227,7 +10427,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Observed white-temperature setting relative to the device's physical range. Zero is the warmest setting and 100 is the coolest. This does not establish an absolute Kelvin value or prove the white preset is currently emitting light.",
+		Description:     "White-temperature setting relative to the device's physical range, from 0 (warmest) to 100 (coolest). It is not an absolute Kelvin value.",
 		FuncName:        "ColorTemperatureInterfaceRelativeColorTemperature",
 		PayloadTypeName: "ColorTemperatureInterfaceRelativeColorTemperatureAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_COLOR_TEMPERATURE",
@@ -9283,7 +10483,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Whether the contact sensor detects an opening. DETECTED means the sensor reports open (contact broken, for example an open door, window or garage door). NOT_DETECTED means it reports closed (contact made). This follows Alexa.ContactSensor and the SmartThings and Tuya mappings.",
+		Description:     "Whether the contact sensor detects an opening. DETECTED means open (contact broken, such as an open door or window); NOT_DETECTED means closed.",
 		FuncName:        "ContactSensorInterfaceDetectionState",
 		PayloadTypeName: "ContactSensorInterfaceDetectionStateAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_CONTACT_SENSOR",
@@ -9386,6 +10586,20 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		PayloadTypeName: "ExtractorHoodInterfaceFanSpeedAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_EXTRACTOR_HOOD",
 		AttributeName:   "fan-speed",
+	},
+
+	"port1/systems/zero/capability-interfaces/facial-expression/expression": {
+		ConstName:       "INTERFACE_PORTOS_FACIAL_EXPRESSION_ATTRIBUTE_EXPRESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/facial-expression",
+		Name:            "expression",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "The expression the device's face shows now.",
+		FuncName:        "FacialExpressionInterfaceExpression",
+		PayloadTypeName: "FacialExpressionInterfaceExpressionAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_FACIAL_EXPRESSION",
+		AttributeName:   "expression",
 	},
 
 	"port1/systems/zero/capability-interfaces/fan-control/fan-mode": {
@@ -9577,7 +10791,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Latest admitted vendor observation for the latest physical-player clip attempt. This is separate from ordinary group playback. Missing, expired or revoked observations are unavailable, never inferred completion. Command acceptance alone supplies no value; physical clips do not support pause or resume.",
+		Description:     "Latest vendor observation for the latest clip attempt on the physical player, separate from group playback. Unavailable when missing or expired; completion is never inferred.",
 		FuncName:        "MediaPlayerInterfaceClipStatus",
 		PayloadTypeName: "MediaPlayerInterfaceClipStatusAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_PLAYER",
@@ -9934,6 +11148,34 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		AttributeName:   "measured-value",
 	},
 
+	"port1/systems/zero/capability-interfaces/printer/printer-state": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_ATTRIBUTE_PRINTER_STATE",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "printer-state",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "Whether the printer is ready, printing or stopped, and why it needs attention, such as an empty paper tray or a paper jam.",
+		FuncName:        "PrinterInterfacePrinterState",
+		PayloadTypeName: "PrinterInterfacePrinterStateAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+		AttributeName:   "printer-state",
+	},
+
+	"port1/systems/zero/capability-interfaces/printer/supplies": {
+		ConstName:       "INTERFACE_PORTOS_PRINTER_ATTRIBUTE_SUPPLIES",
+		Namespace:       "port1/systems/zero/capability-interfaces/printer",
+		Name:            "supplies",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "The ink, toner and other supplies the printer reports, with their remaining level.",
+		FuncName:        "PrinterInterfaceSupplies",
+		PayloadTypeName: "PrinterInterfaceSuppliesAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_PRINTER",
+		AttributeName:   "supplies",
+	},
+
 	"port1/systems/zero/capability-interfaces/pump-configuration-and-control/capacity": {
 		ConstName:       "INTERFACE_PORTOS_PUMP_CONFIGURATION_AND_CONTROL_ATTRIBUTE_CAPACITY",
 		Namespace:       "port1/systems/zero/capability-interfaces/pump-configuration-and-control",
@@ -9997,7 +11239,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Whether the device is under remote control. ACTIVE means it accepts move messages now. INACTIVE means it does not accept a move right now. A session turns INACTIVE by itself after about 30 s without a move and the device stays where it is; that is not a failure, because the next move re-enters remote control first (a few seconds longer). Only a device on its dock needs start-session, which drives it off the dock. Read it with forceDeviceAttributeQuery for a current answer. ACTIVE does not prove the last move was carried out.",
+		Description:     "Whether the device is under remote control. ACTIVE means it accepts move messages now. A session turns INACTIVE after about 30 s without a move; the next move re-enters it.",
 		FuncName:        "RemoteControlInterfaceSession",
 		PayloadTypeName: "RemoteControlInterfaceSessionAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -10025,11 +11267,25 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "The vacuum's current operational state, such as cleaning, docked or returning to its dock. While the robot is under remote control it may report no operational state; read remote-control/session instead.",
+		Description:     "The vacuum's current operational state, such as cleaning, docked or returning to its dock. It may be absent while the robot is under remote control.",
 		FuncName:        "RoboticVacuumCleanerInterfaceOperationalState",
 		PayloadTypeName: "RoboticVacuumCleanerInterfaceOperationalStateAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER",
 		AttributeName:   "operational-state",
+	},
+
+	"port1/systems/zero/capability-interfaces/rtc-viewer/viewing-state": {
+		ConstName:       "INTERFACE_PORTOS_RTC_VIEWER_ATTRIBUTE_VIEWING_STATE",
+		Namespace:       "port1/systems/zero/capability-interfaces/rtc-viewer",
+		Name:            "viewing-state",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "Whether the viewer is playing a session now.",
+		FuncName:        "RtcViewerInterfaceViewingState",
+		PayloadTypeName: "RtcViewerInterfaceViewingStateAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_RTC_VIEWER",
+		AttributeName:   "viewing-state",
 	},
 
 	"port1/systems/zero/capability-interfaces/scene/active-scene": {
@@ -10235,7 +11491,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Observed area of the group route in the coordinate system of its reference frame. Room shapes are a MultiPolygon: polygons are separate parts, later rings of a polygon are holes (furniture, obstacles, unmapped floor). Islands and holes under 0.05 square metres are map noise and are dropped. The shape is cached from the last map read: observedAt says when, and a FRESH report only means the cache was returned now, so re-read the device state for a newer map.",
+		Description:     "Observed area of the group route as a MultiPolygon in its reference frame; later rings of a polygon are holes. Cached from the last map read; observedAt says when.",
 		FuncName:        "SpatialInterfaceGeometry",
 		PayloadTypeName: "SpatialInterfaceGeometryAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_SPATIAL",
@@ -10249,7 +11505,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "Live position of a located device (for example a robot vacuum) on a map. Unlike position, which labels a group, pose is where the device is now. point is a GeoJSON Point whose coordinates are [x, y] in metres in the frame named by relativeToGroupRouteId; heading and the other fields sit beside point, not inside it. The spatial/geometry attribute of the room groups (group_query over MCP, or GET /endpoint-groups with expand=interfaces.attributes over REST) carries the same relativeToGroupRouteId value, and the pose and the room shapes share one frame and unit, so they overlay with no conversion. containedInRoomGroupId names the room the device is in with the same group id group_query returns, so match it to a group directly. A docked device is at its charger, so its point is the charger position and it reports no heading. A device whose location is not known reports no pose.",
+		Description:     "Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted when unknown.",
 		FuncName:        "SpatialInterfacePose",
 		PayloadTypeName: "SpatialInterfacePoseAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_SPATIAL",
@@ -10417,7 +11673,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "The sensor's reported water-leak alarm state. DETECTED means its leak alarm is active; NOT_DETECTED means the provider explicitly reports the alarm reset. Missing, invalid, stale or unreachable readings do not establish the current alarm state or that an area is dry.",
+		Description:     "The sensor's water-leak alarm state. DETECTED means the alarm is active. Missing, stale or unreachable readings do not show that an area is dry.",
 		FuncName:        "WaterLeakSensorInterfaceDetectionState",
 		PayloadTypeName: "WaterLeakSensorInterfaceDetectionStateAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_WATER_LEAK_SENSOR",
@@ -10549,6 +11805,60 @@ func NewApplicationLauncherInterfaceCurrentApplicationAttributeMessage(payload A
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_APPLICATION_LAUNCHER,
 			Name:      "current-application",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceOriginAttributeMessage creates a new message wrapper for origin attribute
+// The operation name in the message header will be the attribute name: origin
+func NewAssistantSessionInterfaceOriginAttributeMessage(payload AssistantSessionInterfaceOriginAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/assistant-session/origin"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      "origin",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceSessionIdAttributeMessage creates a new message wrapper for session-id attribute
+// The operation name in the message header will be the attribute name: session-id
+func NewAssistantSessionInterfaceSessionIdAttributeMessage(payload AssistantSessionInterfaceSessionIdAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/assistant-session/session-id"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      "session-id",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAssistantSessionInterfaceStateAttributeMessage creates a new message wrapper for state attribute
+// The operation name in the message header will be the attribute name: state
+func NewAssistantSessionInterfaceStateAttributeMessage(payload AssistantSessionInterfaceStateAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/assistant-session/state"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_ASSISTANT_SESSION,
+			Name:      "state",
 			Version:   "1.0",
 		},
 		Body: body,
@@ -11071,6 +12381,24 @@ func NewExtractorHoodInterfaceFanSpeedAttributeMessage(payload ExtractorHoodInte
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_EXTRACTOR_HOOD,
 			Name:      "fan-speed",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewFacialExpressionInterfaceExpressionAttributeMessage creates a new message wrapper for expression attribute
+// The operation name in the message header will be the attribute name: expression
+func NewFacialExpressionInterfaceExpressionAttributeMessage(payload FacialExpressionInterfaceExpressionAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/facial-expression/expression"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_FACIAL_EXPRESSION,
+			Name:      "expression",
 			Version:   "1.0",
 		},
 		Body: body,
@@ -11779,6 +13107,42 @@ func NewPressureSensorInterfaceMeasuredValueAttributeMessage(payload PressureSen
 	}
 }
 
+// NewPrinterInterfacePrinterStateAttributeMessage creates a new message wrapper for printer-state attribute
+// The operation name in the message header will be the attribute name: printer-state
+func NewPrinterInterfacePrinterStateAttributeMessage(payload PrinterInterfacePrinterStateAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/printer/printer-state"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      "printer-state",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewPrinterInterfaceSuppliesAttributeMessage creates a new message wrapper for supplies attribute
+// The operation name in the message header will be the attribute name: supplies
+func NewPrinterInterfaceSuppliesAttributeMessage(payload PrinterInterfaceSuppliesAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/printer/supplies"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_PRINTER,
+			Name:      "supplies",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewPumpConfigurationAndControlInterfaceCapacityAttributeMessage creates a new message wrapper for capacity attribute
 // The operation name in the message header will be the attribute name: capacity
 func NewPumpConfigurationAndControlInterfaceCapacityAttributeMessage(payload PumpConfigurationAndControlInterfaceCapacityAttribute) Message {
@@ -11899,6 +13263,24 @@ func NewRoboticVacuumCleanerInterfaceOperationalStateAttributeMessage(payload Ro
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER,
 			Name:      "operational-state",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewRtcViewerInterfaceViewingStateAttributeMessage creates a new message wrapper for viewing-state attribute
+// The operation name in the message header will be the attribute name: viewing-state
+func NewRtcViewerInterfaceViewingStateAttributeMessage(payload RtcViewerInterfaceViewingStateAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/rtc-viewer/viewing-state"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_RTC_VIEWER,
+			Name:      "viewing-state",
 			Version:   "1.0",
 		},
 		Body: body,

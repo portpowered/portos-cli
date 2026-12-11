@@ -210,13 +210,13 @@ class GoingTo(unittest.TestCase):
         self.assertEqual(robot.where(), pose)
         self.assertEqual(robot.trail[-1], (1.5, -2.0))
 
-    def test_go_to_reads_the_pose_when_the_reply_has_none(self):
+    def test_go_to_returns_none_when_the_reply_has_no_pose(self):
         port = FakePort()
         port.trip_pose = False
         robot = self.robot(port)
-        pose = robot.go_to(1.5, -2.0)
-        self.assertEqual((pose.x, pose.y), (1.5, -2.0))
-        self.assertEqual(port.calls[-1][:2], ["endpoint", "attribute"])
+        self.assertIsNone(robot.go_to(1.5, -2.0))
+        self.assertEqual(port.calls[-1][:2], ["message", "go-to-point"], "no pose read follows")
+        self.assertIsNone(robot.last_pose)
 
     def test_go_to_passes_negative_numbers_after_a_terminator(self):
         port = FakePort()

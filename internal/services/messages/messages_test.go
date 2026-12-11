@@ -89,7 +89,7 @@ func (f *fakeSnapshots) PTZ(_ context.Context, holdID, name string, body map[str
 	f.holdID = holdID
 	f.stepName = name
 	f.stepBody = body
-	return &api.MessageRequest{Id: "stepped", Status: api.SUCCEEDED}, f.stepErr
+	return &api.MessageRequest{Id: "stepped", Status: api.MessageRequestStatusSUCCEEDED}, f.stepErr
 }
 
 func newService(auth *fakeAuth, mover *fakeMover) Service {
@@ -98,7 +98,7 @@ func newService(auth *fakeAuth, mover *fakeMover) Service {
 
 func TestDispatchRoutesMove(t *testing.T) {
 	auth := &fakeAuth{}
-	want := &api.MessageRequest{Id: "from-port-os", Status: api.SUCCEEDED}
+	want := &api.MessageRequest{Id: "from-port-os", Status: api.MessageRequestStatusSUCCEEDED}
 	mover := &fakeMover{reply: want}
 	reply, err := newService(auth, mover).Dispatch(t.Context(), "the-lease", request("move"))
 	require.NoError(t, err)
@@ -115,7 +115,7 @@ func TestDispatchRejectsStartSession(t *testing.T) {
 		mover := &fakeMover{}
 		reply, err := newService(&fakeAuth{}, mover).Dispatch(t.Context(), "the-lease", request(name))
 		require.NoError(t, err)
-		require.Equal(t, api.FAILED, reply.Status)
+		require.Equal(t, api.MessageRequestStatusFAILED, reply.Status)
 		require.Equal(t, holds.CodeHoldOwnsSession, exitcode.ProviderCode(reply))
 		require.Equal(t, api.REJECTED, reply.Errors[0].Code)
 		require.Equal(t, exitcode.ExitHold, exitcode.Code(&apiclient.MessageRequestFailed{Request: reply}))
@@ -179,7 +179,7 @@ func TestDispatchServesASnapshotFromTheHeldCamera(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, holds.KindCamera, auth.kind)
 	require.Equal(t, "hold-1", snaps.holdID)
-	require.Equal(t, api.SUCCEEDED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusSUCCEEDED, reply.Status)
 	require.Len(t, reply.Results, 1)
 	message := reply.Results[0].Message
 	require.Equal(t, api.INTERFACE_PORTOS_SNAPSHOT_GET_SNAPSHOT_RESPONSE, message.Header.Name)
@@ -228,7 +228,7 @@ func TestDispatchPlaysAClipOnTheHeldCamera(t *testing.T) {
 		playAudioRequest("play-audio", map[string]any{"data": base64.StdEncoding.EncodeToString(clip), "mimeType": "audio/ogg; codecs=opus"}))
 	require.NoError(t, err)
 	require.Equal(t, holds.KindCamera, auth.kind)
-	require.Equal(t, api.SUCCEEDED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusSUCCEEDED, reply.Status)
 	require.Equal(t, clip, camera.played)
 	require.Equal(t, api.INTERFACE_PORTOS_MEDIA_PLAYER_PLAYBACK_RESULT, reply.Results[0].Message.Header.Name)
 }
@@ -280,7 +280,7 @@ func goToPointRequest() *api.CreateMessageRequest {
 
 func TestDispatchRoutesGoToPointToTheMotionSession(t *testing.T) {
 	auth := &fakeAuth{}
-	want := &api.MessageRequest{Id: "arrived", Status: api.SUCCEEDED}
+	want := &api.MessageRequest{Id: "arrived", Status: api.MessageRequestStatusSUCCEEDED}
 	mover := &fakeMover{reply: want}
 	reply, err := newService(auth, mover).Dispatch(t.Context(), "the-lease", goToPointRequest())
 	require.NoError(t, err)
@@ -293,7 +293,7 @@ func TestDispatchRoutesGoToPointToTheMotionSession(t *testing.T) {
 }
 
 func TestDispatchGoToPointPassesPortOSRefusalThrough(t *testing.T) {
-	refusal := &api.MessageRequest{Id: "refused", Status: api.FAILED}
+	refusal := &api.MessageRequest{Id: "refused", Status: api.MessageRequestStatusFAILED}
 	reply, err := newService(&fakeAuth{}, &fakeMover{reply: refusal}).Dispatch(t.Context(), "the-lease", goToPointRequest())
 	require.NoError(t, err)
 	require.Same(t, refusal, reply)
@@ -303,7 +303,7 @@ func TestDispatchGoToPointTripFailureIsATypedRefusal(t *testing.T) {
 	mover := &fakeMover{tripErr: &holds.Error{Code: "go_to_point_timeout", Message: "still travelling"}}
 	reply, err := newService(&fakeAuth{}, mover).Dispatch(t.Context(), "the-lease", goToPointRequest())
 	require.NoError(t, err)
-	require.Equal(t, api.FAILED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusFAILED, reply.Status)
 	require.Equal(t, "go_to_point_timeout", exitcode.ProviderCode(reply))
 	require.Equal(t, exitcode.ExitNotCarriedOut, exitcode.Code(&apiclient.MessageRequestFailed{Request: reply}))
 }

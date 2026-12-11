@@ -5,8 +5,11 @@ parameters:
   spread: degrees either side of the middle to check (default 90)
   tilt: tilt angle up from the bottom end to patrol at (default where the camera already points)
   out: directory for the frames
+  every: patrol again every this many seconds (default once)
+  for: with every, how many seconds to keep patrolling; keep it under the shared session's hour
 checkpoints:
   patrol: the three frames (left, middle, right) with their angles; you look at each and say what you checked
+  patrol-round: with every, one round's frames, when it ran and how many tries it took
 validated: never
 runs: 0
 successes: 0

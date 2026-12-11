@@ -11,6 +11,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/api"
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/exitcode"
+	hoststatus "github.com/portpowered/portos-cli/internal/host"
 	"github.com/portpowered/portos-cli/internal/hostclient"
 	"github.com/stretchr/testify/require"
 )
@@ -154,7 +155,7 @@ func TestResolverGoToPointWithALeaseAndNoHoldIsRefused(t *testing.T) {
 	require.True(t, Held(sender))
 	reply, err := sender.Send(t.Context(), req(), "key")
 	require.NoError(t, err)
-	require.Equal(t, api.FAILED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusFAILED, reply.Status)
 	require.Zero(t, messages.sent, "a stale lease never reaches the cloud")
 }
 
@@ -214,9 +215,27 @@ func requireRefusal(t *testing.T, sender Sender, code string) {
 	t.Helper()
 	reply, err := sender.Send(t.Context(), req(), "key")
 	require.NoError(t, err)
-	require.Equal(t, api.FAILED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusFAILED, reply.Status)
 	require.Len(t, reply.Errors, 1)
 	require.Equal(t, code, *reply.Errors[0].Error.Details.ProviderCode)
+}
+
+// A lease of a hold that ended on its own tells the next command why and when it ended.
+func TestResolverEndedHoldRefusalSaysWhyItEnded(t *testing.T) {
+	const ep = "me/ep/I-r_4j-cTIaVkx7o8yKJHg"
+	at := time.Date(2026, 11, 19, 7, 1, 2, 0, time.UTC)
+	host := &fakeHost{holds: []hostclient.Hold{
+		{ID: "hold-1", EndpointID: ep, Kinds: []string{"camera"}, State: "ended", Ending: &hoststatus.EndingStatus{Reason: "released", At: at.Add(-time.Hour)}},
+		{ID: "hold-2", EndpointID: ep, Kinds: []string{"camera"}, State: "ended", DeadManSeconds: 600, Ending: &hoststatus.EndingStatus{Reason: "dead-man", At: at}},
+	}}
+	r, _ := newResolver("d", host, nil, "old-lease")
+	sender, err := r.For(t.Context(), ep, api.INTERFACE_PORTOS_MEDIA_PLAYER, api.INTERFACE_PORTOS_MEDIA_PLAYER_PLAY_AUDIO)
+	require.NoError(t, err)
+	require.True(t, Held(sender), "a leased play-audio after the hold ended must be refused, not sent unheld")
+	reply, err := sender.Send(t.Context(), req(), "key")
+	require.NoError(t, err)
+	require.Equal(t, "hold_ended", *reply.Errors[0].Error.Details.ProviderCode)
+	require.Equal(t, "hold hold-2 ended at 2026-11-19T07:01:02Z: its dead-man ended it after 10m0s with no command under its lease; open a new hold with `port session hold`", reply.Errors[0].Error.Message)
 }
 
 func TestResolverStaleLeaseOnEndedHoldRefusesHoldEnded(t *testing.T) {

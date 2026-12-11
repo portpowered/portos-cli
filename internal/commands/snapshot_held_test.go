@@ -22,7 +22,7 @@ func heldSnapshotReply(t *testing.T, jpeg []byte, capturedAt time.Time) *api.Mes
 		Image:        api.MediaContent{MimeType: api.Imagejpeg, Data: &jpeg, ByteLength: &size},
 		TimeOfSample: capturedAt,
 	})
-	raw, err := json.Marshal(api.MessageRequest{Id: "host-1", Status: api.SUCCEEDED, Results: []api.MessageRequestResult{{TargetId: "ep/1", Message: &message}}})
+	raw, err := json.Marshal(api.MessageRequest{Id: "host-1", Status: api.MessageRequestStatusSUCCEEDED, Results: []api.MessageRequestResult{{TargetId: "ep/1", Message: &message}}})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -36,9 +36,10 @@ type GoToPointResult struct {
 }
 
 // GoToPoint sends the robot to a point by its own path planning. Under a
-// motion hold (a lease) it is one operation: the host ends the remote-control
-// session, sends robotic-vacuum-cleaner/go-to-point, waits for the robot to
-// arrive, starts the session again and replies with the arrival pose. Without
+// motion hold (a lease) it is one operation: the host ends remote control when
+// it is on, sends robotic-vacuum-cleaner/go-to-point, waits for the robot to
+// arrive and replies with the arrival pose; the next move starts remote control
+// again. Without
 // a hold it sends the message to Port OS as is, which replies once the robot
 // has started travelling; the robot must not be under remote control and the
 // frame is required.

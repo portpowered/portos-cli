@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Report.Title}}</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #f6f6f6;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e4e4e4;
+  --audio: #257de0;
+  --video: #00b894;
+  --marks: #6a4ce2;
+  --good: #0aac23;
+  --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #333333;
+    --audio: #338ced;
+    --video: #00a888;
+    --marks: #9887ef;
+  }
+}
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); font: 14px/1.45 system-ui, sans-serif; padding: 24px; min-height: 100vh; box-sizing: border-box; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 28px 0 8px; }
+.muted { color: var(--text-secondary); }
+table { border-collapse: collapse; margin: 4px 0; }
+th, td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num { font-variant-numeric: tabular-nums; }
+.status { white-space: nowrap; font-weight: 600; }
+.status.pass { color: var(--good); }
+.status.fail { color: var(--critical); }
+.graph { display: grid; grid-template-columns: 150px 1fr; border: 1px solid var(--grid); border-radius: 6px; overflow: hidden; }
+.labels div { height: 56px; display: flex; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--grid); font-size: 12px; overflow-wrap: anywhere; }
+.labels .axis { height: 28px; color: var(--text-secondary); }
+.plot { position: relative; }
+canvas { display: block; width: 100%; cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 4px; padding: 6px 8px; font-size: 12px; white-space: pre; display: none; z-index: 2; }
+.controls { margin: 8px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; padding: 3px 10px; border: 1px solid var(--grid); background: var(--surface-2); color: var(--text-primary); border-radius: 4px; cursor: pointer; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-secondary); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<h1>{{.Report.Title}}</h1>
+<div class="muted">{{if .Passed}}<span class="status pass">✓ All checks pass</span>{{else}}<span class="status fail">✕ Some checks fail</span>{{end}}
+{{range .Report.Summary}} · {{.}}{{end}}</div>
+
+<h2>Checks</h2>
+<table>
+<tr><th>Status</th><th>Check</th><th>Measured</th><th>Limit</th><th>Detail</th></tr>
+{{range .Report.Checks}}<tr>
+<td class="status {{if .Pass}}pass{{else}}fail{{end}}">{{if .Pass}}✓ pass{{else}}✕ fail{{end}}</td>
+<td>{{.Name}}</td><td class="num">{{.Value}}</td><td class="num">{{.Limit}}</td><td class="muted">{{.Detail}}</td>
+</tr>{{end}}
+</table>
+{{with .Report.Unmeasured}}<h2>Not measured</h2>
+<ul class="muted">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+
+{{range .Report.Tables}}<h2>{{.Title}}</h2>
+<table><tr>{{range .Head}}<th>{{.}}</th>{{end}}</tr>
+{{range .Rows}}<tr>{{range .}}<td class="num">{{.}}</td>{{end}}</tr>{{end}}</table>
+{{end}}
+
+<h2>Timeline</h2>
+<div class="controls">
+<button id="all">Whole run</button>
+{{range .Report.Zooms}}<button data-zoom="{{.Range}}">{{.Label}}</button>{{end}}
+<span class="muted">Scroll to zoom, drag to pan, hover for values. Times are when each piece arrived at this computer.</span>
+</div>
+<div class="legend"><span style="--c: var(--audio)">audio loudness (band: voiced)</span><span style="--c: var(--video)">video frames and picture activity</span><span style="--c: var(--marks)">events</span></div>
+<div class="graph">
+<div class="labels" id="labels"><div class="axis">time (s)</div></div>
+<div class="plot"><canvas id="c"></canvas><div class="tip" id="tip"></div></div>
+</div>
+</div>
+<script>
+const R = {{.Data}};
+const LANE = 56, AXIS = 28;
+const canvas = document.getElementById("c"), tip = document.getElementById("tip");
+const labels = document.getElementById("labels");
+for (const lane of R.lanes) {
+  const d = document.createElement("div");
+  d.textContent = lane.name;
+  labels.appendChild(d);
+}
+let view = [0, R.end];
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+function size() {
+  const w = canvas.clientWidth, h = AXIS + LANE * R.lanes.length, dpr = window.devicePixelRatio || 1;
+  canvas.style.height = h + "px";
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  return [w, h, dpr];
+}
+const x = (t, w) => (t - view[0]) / (view[1] - view[0]) * w;
+const tOf = (px, w) => view[0] + px / w * (view[1] - view[0]);
+function step(span) {
+  for (const s of [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 60000]) if (span / s <= 12) return s;
+  return 120000;
+}
+function draw(hover) {
+  const [w, h, dpr] = size();
+  const g = canvas.getContext("2d");
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.font = "11px system-ui, sans-serif";
+  const s = step(view[1] - view[0]);
+  g.fillStyle = css("--text-secondary"); g.strokeStyle = css("--grid"); g.lineWidth = 1;
+  for (let t = Math.ceil(view[0] / s) * s; t <= view[1]; t += s) {
+    const px = Math.round(x(t, w)) + 0.5;
+    g.beginPath(); g.moveTo(px, AXIS - 6); g.lineTo(px, h); g.stroke();
+    g.fillText((t / 1000).toFixed(s < 100 ? 2 : s < 1000 ? 1 : 0), px + 3, AXIS - 10);
+  }
+  R.lanes.forEach((lane, i) => drawLane(g, lane, AXIS + i * LANE, w));
+  if (hover != null) {
+    g.strokeStyle = css("--text-primary"); g.globalAlpha = 0.5;
+    g.beginPath(); g.moveTo(hover + 0.5, AXIS); g.lineTo(hover + 0.5, h); g.stroke();
+    g.globalAlpha = 1;
+  }
+}
+function drawLane(g, lane, top, w) {
+  const color = css(lane.kind === "audio" ? "--audio" : lane.kind === "video" ? "--video" : "--marks");
+  g.strokeStyle = css("--grid");
+  g.beginPath(); g.moveTo(0, top + LANE - 0.5); g.lineTo(w, top + LANE - 0.5); g.stroke();
+  g.fillStyle = color;
+  if (lane.spans) {
+    g.globalAlpha = 0.15;
+    for (const sp of lane.spans) g.fillRect(x(sp.From, w), top + 2, Math.max(1, x(sp.To, w) - x(sp.From, w)), LANE - 5);
+    g.globalAlpha = 1;
+  }
+  if (lane.values) {
+    const base = top + LANE - 4, height = LANE - 10;
+    const from = Math.max(0, Math.floor(view[0] / R.bin)), to = Math.min(lane.values.length, Math.ceil(view[1] / R.bin) + 1);
+    const per = Math.max(1, Math.floor((to - from) / w));
+    g.beginPath(); g.moveTo(x(from * R.bin, w), base);
+    for (let b = from; b < to; b += per) {
+      let v = 0;
+      for (let k = b; k < Math.min(to, b + per); k++) v = Math.max(v, lane.values[k]);
+      g.lineTo(x(b * R.bin, w), base - v * height);
+    }
+    g.lineTo(x(to * R.bin, w), base); g.closePath();
+    g.globalAlpha = 0.35; g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = color; g.lineWidth = 1.5; g.stroke(); g.lineWidth = 1;
+  }
+  if (lane.marks) {
+    const dense = lane.kind === "video";
+    let labelEnd = -1e9;
+    g.strokeStyle = color;
+    for (const m of lane.marks) {
+      if (m.t < view[0] || m.t > view[1]) continue;
+      const px = Math.round(x(m.t, w)) + 0.5;
+      g.beginPath();
+      g.moveTo(px, dense ? (m.key ? top + 2 : top + 8) : top + 4);
+      g.lineTo(px, dense ? top + 14 : top + 18);
+      g.lineWidth = m.key ? 2 : 1; g.stroke(); g.lineWidth = 1;
+      if (!dense && px > labelEnd) {
+        const text = m.label.length > 48 ? m.label.slice(0, 47) + "…" : m.label;
+        g.fillStyle = css("--text-primary");
+        g.fillText(text, px + 3, top + 30);
+        labelEnd = px + 3 + g.measureText(text).width + 8;
+      }
+    }
+  }
+}
+function valueAt(lane, t) {
+  if (!lane.values) return null;
+  const b = Math.floor(t / R.bin);
+  if (b < 0 || b >= lane.values.length) return null;
+  return lane.values[b] * (lane.scale || 1);
+}
+canvas.addEventListener("mousemove", e => {
+  const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, w = r.width;
+  if (drag) {
+    const dt = (drag.px - px) / w * (drag.view[1] - drag.view[0]);
+    view = [drag.view[0] + dt, drag.view[1] + dt];
+  }
+  const t = tOf(px, w), tol = 6 / w * (view[1] - view[0]);
+  const lines = [(t / 1000).toFixed(3) + " s"];
+  for (const lane of R.lanes) {
+    const parts = [];
+    const v = valueAt(lane, t);
+    if (v != null) parts.push(v.toFixed(1) + " " + (lane.unit || ""));
+    if (lane.marks) {
+      const near = lane.marks.filter(m => Math.abs(m.t - t) <= tol && lane.kind !== "video");
+      for (const m of near.slice(0, 3)) parts.push(m.label + " @" + (m.t / 1000).toFixed(3));
+    }
+    if (parts.length) lines.push(lane.name + ": " + parts.join(", "));
+  }
+  tip.textContent = lines.join("\n");
+  tip.style.display = "block";
+  tip.style.left = Math.min(px + 12, w - tip.offsetWidth - 4) + "px";
+  tip.style.top = (e.clientY - r.top + 12) + "px";
+  draw(px);
+});
+canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; drag = null; draw(); });
+let drag = null;
+canvas.addEventListener("mousedown", e => { drag = { px: e.clientX - canvas.getBoundingClientRect().left, view: [...view] }; });
+window.addEventListener("mouseup", () => { drag = null; });
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect(), t = tOf(e.clientX - r.left, r.width);
+  const k = Math.exp(e.deltaY * 0.0015), span = Math.max(50, (view[1] - view[0]) * k);
+  const f = (t - view[0]) / (view[1] - view[0]);
+  view = [t - f * span, t + (1 - f) * span];
+  draw();
+}, { passive: false });
+canvas.addEventListener("dblclick", () => { view = [0, R.end]; draw(); });
+document.getElementById("all").onclick = () => { view = [0, R.end]; draw(); };
+for (const a of document.querySelectorAll("[data-zoom]")) {
+  a.onclick = () => { const [f, t] = a.dataset.zoom.split(",").map(Number); view = [f, t]; draw(); canvas.scrollIntoView({ block: "center" }); };
+}
+window.addEventListener("resize", () => draw());
+draw();
+</script>
+</body>
+</html>

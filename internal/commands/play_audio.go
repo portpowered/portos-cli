@@ -40,8 +40,8 @@ func NewPlayAudioCommand(resolver transport.Resolver, formatter output.Formatter
 	return &PlayAudioCommand{resolver: resolver, formatter: formatter, logger: logger, now: time.Now}
 }
 
-// PlayAudioParams are the inputs of PlayAudioCommand.Run. Exactly one of FilePath, Text and
-// Chirp names the audio.
+// PlayAudioParams are the inputs of PlayAudioCommand.Run. Exactly one of FilePath and Text names
+// the audio.
 type PlayAudioParams struct {
 	EndpointID string
 	FilePath   string
@@ -50,9 +50,7 @@ type PlayAudioParams struct {
 	Voice          string
 	SpeechEndpoint string
 	SpeechModel    string
-	// Chirp plays a short rising tone, which a recording can be aligned on.
-	Chirp bool
-	Title string
+	Title          string
 	// Listen records the camera's microphone from the clip's start until Listen after its end,
 	// to OutputPath. It needs a camera hold opened with --listen.
 	Listen          time.Duration
@@ -84,7 +82,7 @@ func (c *PlayAudioCommand) Run(ctx context.Context, params PlayAudioParams) erro
 	}
 	held := transport.Held(sender)
 	if params.Listen > 0 && !held {
-		return exitcode.NewInvalidArgument(errors.New("--listen records through a camera hold: open one with session hold --camera --listen and pass its lease"))
+		return exitcode.NewInvalidArgument(errors.New("--listen records through a camera hold, and no live camera hold on this endpoint answered (none is open, or it ended: `port session status` says why); open one with `port session hold --camera --listen` and pass its lease"))
 	}
 	clip, err := c.clip(ctx, params, held)
 	if err != nil {
@@ -120,18 +118,12 @@ func (c *PlayAudioCommand) Run(ctx context.Context, params PlayAudioParams) erro
 
 // check refuses impossible flag sets and quiet hours before anything is sent.
 func (c *PlayAudioCommand) check(params PlayAudioParams) error {
-	sources := 0
-	for _, given := range []bool{params.FilePath != "", params.Text != "", params.Chirp} {
-		if given {
-			sources++
-		}
-	}
 	invalid := func(message string) error { return exitcode.NewInvalidArgument(errors.New(message)) }
 	switch {
 	case params.EndpointID == "":
 		return invalid("endpoint ID is required")
-	case sources != 1:
-		return invalid("name the audio with exactly one of --file, --text or --chirp")
+	case (params.FilePath == "") == (params.Text == ""):
+		return invalid("name the audio with exactly one of --file or --text")
 	case params.Text != "" && (params.SpeechEndpoint == "" || params.SpeechModel == ""):
 		return invalid("--text needs --speech-endpoint (an endpoint with speech-audio-generation) and --speech-model (from query-models)")
 	case params.Text == "" && (params.Voice != "" || params.SpeechEndpoint != "" || params.SpeechModel != ""):

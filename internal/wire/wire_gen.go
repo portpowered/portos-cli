@@ -40,8 +40,6 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	formatter := output.NewRootFormatter(loggerRef, writer, globalFlags)
 	initCommand := commands.NewInitCommand(managerProvider, formatter, loggerRef)
 	cliInitCommand := cli.NewInitCommand(initCommand)
-	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, client)
-	cliStatusCommand := cli.NewStatusCommand(statusCommand)
 	authCommand := cli.NewAuthCommand()
 	commandsAuthCommand := commands.NewAuthCommand(service, managerProvider, formatter, loggerRef)
 	authSetTokenCommand := cli.NewAuthSetTokenCommand(commandsAuthCommand)
@@ -49,6 +47,9 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	operatorLogin := auth.NewOperatorLogin(client, tokenStorage, commandRunner)
 	operatorAuthCommand := commands.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
 	authLoginCommand := cli.NewAuthLoginCommand(commandsAuthCommand, operatorAuthCommand)
+	authTokenCommand := cli.NewAuthTokenCommand(commandsAuthCommand)
+	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, client)
+	cliStatusCommand := cli.NewStatusCommand(statusCommand)
 	endpointCommand := cli.NewEndpointCommand()
 	commandsEndpointCommand := commands.NewEndpointCommand(apiClient, formatter, loggerRef, managerProvider)
 	endpointListCommand := cli.NewEndpointListCommand(commandsEndpointCommand)
@@ -65,6 +66,10 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	cliSnapshotCommand := cli.NewSnapshotCommand(snapshotCommand)
 	recordCommand := commands.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
 	cliRecordCommand := cli.NewRecordCommand(recordCommand)
+	bridgeCommand := commands.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
+	cliBridgeCommand := cli.NewBridgeCommand(bridgeCommand)
+	avatarCommand := commands.NewAvatarCommand(recorder, formatter, loggerRef)
+	cliAvatarCommand := cli.NewAvatarCommand(avatarCommand)
 	playAudioCommand := commands.NewPlayAudioCommand(resolver, formatter, loggerRef)
 	playAudioCliCommand := cli.NewPlayAudioCliCommand(playAudioCommand)
 	moveCommand := commands.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
@@ -81,6 +86,10 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	establishRevokeCommand := cli.NewEstablishRevokeCommand(establishCommand)
 	establishCheckCommand := cli.NewEstablishCheckCommand(establishCommand)
 	establishListCommand := cli.NewEstablishListCommand(establishCommand)
+	principalsGroupCommand := cli.NewPrincipalsGroupCommand()
+	principalsCommand := commands.NewPrincipalsCommand(apiClient, managerProvider, formatter, loggerRef)
+	principalsListCommand := cli.NewPrincipalsListCommand(principalsCommand)
+	principalsDeleteCommand := cli.NewPrincipalsDeleteCommand(principalsCommand)
 	sessionGroupCommand := cli.NewSessionGroupCommand()
 	sessionCommand := commands.NewSessionCommand(formatter, loggerRef, managerProvider)
 	sessionHoldCommand := cli.NewSessionHoldCommand(sessionCommand)
@@ -89,7 +98,49 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	serveCommand := commands.NewServeCommand(apiClient, formatter, service, loggerRef)
 	cliServeCommand := cli.NewServeCommand(serveCommand)
 	hostCommand := cli.NewHostCommand(managerProvider, apiClient, tokenStorage, recorder)
-	router := cli.NewRouter(loggerRef, globalFlags, rootCommand, cliInitCommand, cliStatusCommand, authCommand, authSetTokenCommand, authLoginCommand, endpointCommand, endpointListCommand, endpointShowCommand, endpointAttributeCommand, groupCommand, groupListCommand, cliMessageCommand, cliSnapshotCommand, cliRecordCommand, playAudioCliCommand, moveCliCommand, listCommandsCliCommand, rulesCommand, listRulesCommand, createRuleCommand, deleteRuleCommand, establishGroupCommand, establishGrantCommand, establishRevokeCommand, establishCheckCommand, establishListCommand, sessionGroupCommand, sessionHoldCommand, sessionStatusCommand, sessionReleaseCommand, cliServeCommand, hostCommand)
+	router := &cli.Router{
+		LoggerRef:                loggerRef,
+		Flags:                    globalFlags,
+		RootCommand:              rootCommand,
+		InitCommand:              cliInitCommand,
+		AuthCommand:              authCommand,
+		AuthSetTokenCommand:      authSetTokenCommand,
+		AuthLoginCommand:         authLoginCommand,
+		AuthTokenCommand:         authTokenCommand,
+		StatusCommand:            cliStatusCommand,
+		EndpointCommand:          endpointCommand,
+		EndpointListCommand:      endpointListCommand,
+		EndpointShowCommand:      endpointShowCommand,
+		EndpointAttributeCommand: endpointAttributeCommand,
+		GroupCommand:             groupCommand,
+		GroupListCommand:         groupListCommand,
+		MessageCommand:           cliMessageCommand,
+		SnapshotCommand:          cliSnapshotCommand,
+		RecordCommand:            cliRecordCommand,
+		BridgeCommand:            cliBridgeCommand,
+		AvatarCommand:            cliAvatarCommand,
+		PlayAudioCliCommand:      playAudioCliCommand,
+		MoveCliCommand:           moveCliCommand,
+		ListCommandsCliCommand:   listCommandsCliCommand,
+		RulesCliCommand:          rulesCommand,
+		ListRulesCommand:         listRulesCommand,
+		CreateRuleCommand:        createRuleCommand,
+		DeleteRuleCommand:        deleteRuleCommand,
+		EstablishGroupCommand:    establishGroupCommand,
+		EstablishGrantCommand:    establishGrantCommand,
+		EstablishRevokeCommand:   establishRevokeCommand,
+		EstablishCheckCommand:    establishCheckCommand,
+		EstablishListCommand:     establishListCommand,
+		PrincipalsGroupCommand:   principalsGroupCommand,
+		PrincipalsListCommand:    principalsListCommand,
+		PrincipalsDeleteCommand:  principalsDeleteCommand,
+		SessionGroupCommand:      sessionGroupCommand,
+		SessionHoldCommand:       sessionHoldCommand,
+		SessionStatusCommand:     sessionStatusCommand,
+		SessionReleaseCommand:    sessionReleaseCommand,
+		ServeCommand:             cliServeCommand,
+		HostCommand:              hostCommand,
+	}
 	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, apiClient, router, formatter)
 	return cliApp, nil
 }
@@ -108,8 +159,6 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	formatter := output.NewRootFormatter(loggerRef, cliWriter, globalFlags)
 	initCommand := commands.NewInitCommand(managerProvider, formatter, loggerRef)
 	cliInitCommand := cli.NewInitCommand(initCommand)
-	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, httpClient)
-	cliStatusCommand := cli.NewStatusCommand(statusCommand)
 	authCommand := cli.NewAuthCommand()
 	commandsAuthCommand := commands.NewAuthCommand(service, managerProvider, formatter, loggerRef)
 	authSetTokenCommand := cli.NewAuthSetTokenCommand(commandsAuthCommand)
@@ -117,6 +166,9 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	operatorLogin := auth.NewOperatorLogin(httpClient, tokenStorage, commandRunner)
 	operatorAuthCommand := commands.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
 	authLoginCommand := cli.NewAuthLoginCommand(commandsAuthCommand, operatorAuthCommand)
+	authTokenCommand := cli.NewAuthTokenCommand(commandsAuthCommand)
+	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, httpClient)
+	cliStatusCommand := cli.NewStatusCommand(statusCommand)
 	endpointCommand := cli.NewEndpointCommand()
 	commandsEndpointCommand := commands.NewEndpointCommand(client, formatter, loggerRef, managerProvider)
 	endpointListCommand := cli.NewEndpointListCommand(commandsEndpointCommand)
@@ -133,6 +185,10 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	cliSnapshotCommand := cli.NewSnapshotCommand(snapshotCommand)
 	recordCommand := commands.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
 	cliRecordCommand := cli.NewRecordCommand(recordCommand)
+	bridgeCommand := commands.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
+	cliBridgeCommand := cli.NewBridgeCommand(bridgeCommand)
+	avatarCommand := commands.NewAvatarCommand(recorder, formatter, loggerRef)
+	cliAvatarCommand := cli.NewAvatarCommand(avatarCommand)
 	playAudioCommand := commands.NewPlayAudioCommand(resolver, formatter, loggerRef)
 	playAudioCliCommand := cli.NewPlayAudioCliCommand(playAudioCommand)
 	moveCommand := commands.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
@@ -149,6 +205,10 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	establishRevokeCommand := cli.NewEstablishRevokeCommand(establishCommand)
 	establishCheckCommand := cli.NewEstablishCheckCommand(establishCommand)
 	establishListCommand := cli.NewEstablishListCommand(establishCommand)
+	principalsGroupCommand := cli.NewPrincipalsGroupCommand()
+	principalsCommand := commands.NewPrincipalsCommand(client, managerProvider, formatter, loggerRef)
+	principalsListCommand := cli.NewPrincipalsListCommand(principalsCommand)
+	principalsDeleteCommand := cli.NewPrincipalsDeleteCommand(principalsCommand)
 	sessionGroupCommand := cli.NewSessionGroupCommand()
 	sessionCommand := commands.NewSessionCommand(formatter, loggerRef, managerProvider)
 	sessionHoldCommand := cli.NewSessionHoldCommand(sessionCommand)
@@ -157,7 +217,49 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	serveCommand := commands.NewServeCommand(client, formatter, service, loggerRef)
 	cliServeCommand := cli.NewServeCommand(serveCommand)
 	hostCommand := cli.NewHostCommand(managerProvider, client, tokenStorage, recorder)
-	router := cli.NewRouter(loggerRef, globalFlags, rootCommand, cliInitCommand, cliStatusCommand, authCommand, authSetTokenCommand, authLoginCommand, endpointCommand, endpointListCommand, endpointShowCommand, endpointAttributeCommand, groupCommand, groupListCommand, cliMessageCommand, cliSnapshotCommand, cliRecordCommand, playAudioCliCommand, moveCliCommand, listCommandsCliCommand, rulesCommand, listRulesCommand, createRuleCommand, deleteRuleCommand, establishGroupCommand, establishGrantCommand, establishRevokeCommand, establishCheckCommand, establishListCommand, sessionGroupCommand, sessionHoldCommand, sessionStatusCommand, sessionReleaseCommand, cliServeCommand, hostCommand)
+	router := &cli.Router{
+		LoggerRef:                loggerRef,
+		Flags:                    globalFlags,
+		RootCommand:              rootCommand,
+		InitCommand:              cliInitCommand,
+		AuthCommand:              authCommand,
+		AuthSetTokenCommand:      authSetTokenCommand,
+		AuthLoginCommand:         authLoginCommand,
+		AuthTokenCommand:         authTokenCommand,
+		StatusCommand:            cliStatusCommand,
+		EndpointCommand:          endpointCommand,
+		EndpointListCommand:      endpointListCommand,
+		EndpointShowCommand:      endpointShowCommand,
+		EndpointAttributeCommand: endpointAttributeCommand,
+		GroupCommand:             groupCommand,
+		GroupListCommand:         groupListCommand,
+		MessageCommand:           cliMessageCommand,
+		SnapshotCommand:          cliSnapshotCommand,
+		RecordCommand:            cliRecordCommand,
+		BridgeCommand:            cliBridgeCommand,
+		AvatarCommand:            cliAvatarCommand,
+		PlayAudioCliCommand:      playAudioCliCommand,
+		MoveCliCommand:           moveCliCommand,
+		ListCommandsCliCommand:   listCommandsCliCommand,
+		RulesCliCommand:          rulesCommand,
+		ListRulesCommand:         listRulesCommand,
+		CreateRuleCommand:        createRuleCommand,
+		DeleteRuleCommand:        deleteRuleCommand,
+		EstablishGroupCommand:    establishGroupCommand,
+		EstablishGrantCommand:    establishGrantCommand,
+		EstablishRevokeCommand:   establishRevokeCommand,
+		EstablishCheckCommand:    establishCheckCommand,
+		EstablishListCommand:     establishListCommand,
+		PrincipalsGroupCommand:   principalsGroupCommand,
+		PrincipalsListCommand:    principalsListCommand,
+		PrincipalsDeleteCommand:  principalsDeleteCommand,
+		SessionGroupCommand:      sessionGroupCommand,
+		SessionHoldCommand:       sessionHoldCommand,
+		SessionStatusCommand:     sessionStatusCommand,
+		SessionReleaseCommand:    sessionReleaseCommand,
+		ServeCommand:             cliServeCommand,
+		HostCommand:              hostCommand,
+	}
 	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, client, router, formatter)
 	return cliApp, nil
 }
@@ -179,9 +281,9 @@ var AuthSet = wire.NewSet(auth.NewTokenStorage, auth.NewDeviceAuthClient, auth.N
 // FlagsSet provides global flags dependencies
 var FlagsSet = wire.NewSet(flags.NewGlobalFlags)
 
-var CommandsSet = wire.NewSet(commands.NewRecorder, commands.NewInitCommand, commands.NewStatusCommand, commands.NewAuthCommand, commands.NewEndpointCommand, commands.NewGroupCommand, commands.NewMessageCommand, commands.NewSnapshotCommand, commands.NewRecordCommand, commands.NewMoveCommand, commands.NewPlayAudioCommand, commands.NewRulesCommand, commands.NewEstablishCommand, commands.NewOperatorAuthCommand, commands.NewServeCommand, commands.NewSessionCommand)
+var CommandsSet = wire.NewSet(commands.NewRecorder, commands.NewInitCommand, commands.NewStatusCommand, commands.NewAuthCommand, commands.NewEndpointCommand, commands.NewGroupCommand, commands.NewMessageCommand, commands.NewSnapshotCommand, commands.NewRecordCommand, commands.NewBridgeCommand, commands.NewAvatarCommand, commands.NewMoveCommand, commands.NewPlayAudioCommand, commands.NewRulesCommand, commands.NewEstablishCommand, commands.NewPrincipalsCommand, commands.NewOperatorAuthCommand, commands.NewServeCommand, commands.NewSessionCommand)
 
-var CliSet = wire.NewSet(cli.NewRouter, cli.NewInitCommand, cli.NewStatusCommand, cli.NewAuthCommand, cli.NewAuthSetTokenCommand, cli.NewAuthLoginCommand, cli.NewEndpointCommand, cli.NewEndpointListCommand, cli.NewEndpointShowCommand, cli.NewEndpointAttributeCommand, cli.NewGroupCommand, cli.NewGroupListCommand, cli.NewMessageCommand, cli.NewSnapshotCommand, cli.NewRecordCommand, cli.NewMoveCliCommand, cli.NewPlayAudioCliCommand, cli.NewListCommandsCliCommand, cli.NewRulesCommand, cli.NewListRulesCommand, cli.NewCreateRuleCommand, cli.NewDeleteRuleCommand, cli.NewEstablishGroupCommand, cli.NewEstablishGrantCommand, cli.NewEstablishRevokeCommand, cli.NewEstablishCheckCommand, cli.NewEstablishListCommand, cli.NewSessionGroupCommand, cli.NewSessionHoldCommand, cli.NewSessionStatusCommand, cli.NewSessionReleaseCommand, cli.NewServeCommand, cli.NewHostCommand, cli.NewRootCommand)
+var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), cli.NewInitCommand, cli.NewStatusCommand, cli.NewAuthCommand, cli.NewAuthSetTokenCommand, cli.NewAuthLoginCommand, cli.NewAuthTokenCommand, cli.NewEndpointCommand, cli.NewEndpointListCommand, cli.NewEndpointShowCommand, cli.NewEndpointAttributeCommand, cli.NewGroupCommand, cli.NewGroupListCommand, cli.NewMessageCommand, cli.NewSnapshotCommand, cli.NewRecordCommand, cli.NewBridgeCommand, cli.NewAvatarCommand, cli.NewMoveCliCommand, cli.NewPlayAudioCliCommand, cli.NewListCommandsCliCommand, cli.NewRulesCommand, cli.NewListRulesCommand, cli.NewCreateRuleCommand, cli.NewDeleteRuleCommand, cli.NewEstablishGroupCommand, cli.NewEstablishGrantCommand, cli.NewEstablishRevokeCommand, cli.NewEstablishCheckCommand, cli.NewEstablishListCommand, cli.NewPrincipalsGroupCommand, cli.NewPrincipalsListCommand, cli.NewPrincipalsDeleteCommand, cli.NewSessionGroupCommand, cli.NewSessionHoldCommand, cli.NewSessionStatusCommand, cli.NewSessionReleaseCommand, cli.NewServeCommand, cli.NewHostCommand, cli.NewRootCommand)
 
 // TransportSet provides the resolver that picks cloud or session host per message.
 var TransportSet = wire.NewSet(transport.NewResolver)

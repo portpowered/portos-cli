@@ -292,8 +292,9 @@ func (s *service) Open(ctx context.Context, endpointID string, kinds []Kind, dea
 	s.mu.Lock()
 	for _, e := range s.holds {
 		if endpointid.Same(e.hold.EndpointID, endpointID) && e.hold.State != StateEnded {
+			text := heldText(endpointID, e.hold, s.clock.Now())
 			s.mu.Unlock()
-			return Hold{}, &Error{Code: CodeHoldOwnedByOther, Message: "endpoint " + endpointID + " is already held"}
+			return Hold{}, &Error{Code: CodeHoldOwnedByOther, Message: text}
 		}
 	}
 	s.counter++
@@ -387,7 +388,7 @@ func (s *service) Authorize(lease, endpointID string, kind Kind) (Hold, error) {
 			continue
 		}
 		if e.hold.State != StateLive {
-			return Hold{}, &Error{Code: CodeHoldEnded, Message: "hold " + e.hold.ID + " has ended"}
+			return Hold{}, endedError(e.hold)
 		}
 		if !e.covers(kind) {
 			return Hold{}, &Error{Code: CodeNotServedByHold, Message: "hold " + e.hold.ID + " does not cover " + string(kind)}

@@ -18,7 +18,7 @@ import (
 type okPortos struct{}
 
 func (okPortos) SendSync(_ context.Context, _, _, name string, _ map[string]any) (*api.MessageRequest, error) {
-	return &api.MessageRequest{Id: "r-" + name, Status: api.SUCCEEDED}, nil
+	return &api.MessageRequest{Id: "r-" + name, Status: api.MessageRequestStatusSUCCEEDED}, nil
 }
 
 type storage struct {

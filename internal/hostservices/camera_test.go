@@ -34,7 +34,7 @@ func (s *stubStream) Capture(_ context.Context, from time.Time, d time.Duration)
 	return camera.Audio{Path: "held.ogg", From: from, Until: from.Add(d), Packets: 50}, nil
 }
 func (s *stubStream) PTZ(context.Context, string, map[string]any) (*api.MessageRequest, error) {
-	return &api.MessageRequest{Id: "step", Status: api.SUCCEEDED}, nil
+	return &api.MessageRequest{Id: "step", Status: api.MessageRequestStatusSUCCEEDED}, nil
 }
 func (s *stubStream) ExpiresAt() time.Time        { return time.Time{} }
 func (s *stubStream) EndReason() string           { return "" }
@@ -97,7 +97,7 @@ func TestACameraOnlyHoldEndsWhenAnotherViewerTakesTheCamera(t *testing.T) {
 	require.Nil(t, opened.Motion)
 
 	reply := snapshotThroughHost(t, built, opened.Lease)
-	require.Equal(t, api.SUCCEEDED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusSUCCEEDED, reply.Status)
 
 	opener.last().end()
 	require.Eventually(t, func() bool {
@@ -174,7 +174,7 @@ func TestASharedCameraHoldOpensSharedStepsAndRefusesTalkback(t *testing.T) {
 	}
 	reply, err := built.Services.Messages.Dispatch(t.Context(), opened.Lease, step)
 	require.NoError(t, err)
-	require.Equal(t, api.SUCCEEDED, reply.Status)
+	require.Equal(t, api.MessageRequestStatusSUCCEEDED, reply.Status)
 	reply, err = built.Services.Messages.Dispatch(t.Context(), "", step)
 	require.NoError(t, err)
 	require.Equal(t, holds.CodeHoldLeaseRequired, exitcode.ProviderCode(reply))

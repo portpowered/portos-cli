@@ -1,11 +1,13 @@
 // Package motion drives a robot's remote control for a hold. One goroutine per
-// hold owns that hold's FIFO queue of moves, sends them one at a time, and sends
-// keepalive moves while the agent is idle so the robot keeps remote control.
+// hold owns that hold's FIFO queue of moves and sends them one at a time.
+// Opening a hold sends nothing to the robot: the first move starts remote
+// control, and while it is active the goroutine sends keepalive moves when the
+// agent is idle so the robot keeps it. A go-to-point trip ends remote control,
+// and the next move starts it again.
 package motion
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -47,16 +49,17 @@ const (
 	TripPollInterval = time.Second
 	// tripStateFailures is how many state reads in a row may fail before the trip is given up.
 	tripStateFailures = 3
-	// tripCleanupTimeout bounds each start-session try and the stop that follows a trip, which run even if the caller
-	// gave up. It outlasts Port OS's own 30 s request deadline, so a slow provider answers with its typed timeout.
+	// tripCleanupTimeout bounds the stop that follows a failed trip and the pose read after an arrival, which run even
+	// if the caller gave up.
 	tripCleanupTimeout = 40 * time.Second
-	// StartAttempts is how many times start-session is sent, when a hold opens and when a trip ends, while the
+	// startTimeout bounds each start-session try. It outlasts Port OS's own 30 s request deadline, so a slow provider
+	// answers with its typed timeout.
+	startTimeout = 40 * time.Second
+	// StartAttempts is how many times a move that finds remote control inactive sends start-session, while the
 	// provider times out, no answer comes back or the robot is still leaving its dock.
 	StartAttempts = 3
 	// StartRetryPause is how long the CLI waits before it sends start-session again.
 	StartRetryPause = 5 * time.Second
-	// OpenBudget is the longest opening a motion session can take: every start-session try and the pauses between them.
-	OpenBudget = tripCleanupTimeout*StartAttempts + StartRetryPause*(StartAttempts-1)
 )
 
 // Provider codes GoToPoint adds to the ones Port OS returns.
@@ -67,9 +70,6 @@ const (
 	CodeGoToPointTimeout = "go_to_point_timeout"
 	// CodeGoToPointStateUnavailable is a trip whose operational state could not be read.
 	CodeGoToPointStateUnavailable = "go_to_point_state_unavailable"
-	// CodeGoToPointSessionLost is a trip after which Port OS refused to start the remote-control session again, or
-	// timed out on every one of StartAttempts tries; the hold ends.
-	CodeGoToPointSessionLost = "go_to_point_session_lost"
 )
 
 // Errors a Move can return besides transport errors.
@@ -95,22 +95,27 @@ type Service interface {
 	// Move queues an agent move for the hold, rewrites its seqNum, waits for it
 	// to run and returns Port OS's reply unchanged. A reply that reports a failed
 	// move is a reply, not an error.
+	//
+	// When remote control is inactive (the hold just opened, or a trip ended it)
+	// the move first starts it, sending start-session up to StartAttempts times.
+	// A start that fails is that move's answer, its reply or its error, and the
+	// move itself is not sent. The hold stays open with remote control inactive,
+	// so the next move tries again; only a start Port OS rejects for the
+	// credentials ends the hold.
 	Move(ctx context.Context, holdID string, body map[string]any) (*api.MessageRequest, error)
 	// GoToPoint sends the robot to the point in body (a robotic-vacuum-cleaner
 	// go-to-point body; the frame may be left out and is then the one the robot's
-	// pose reports) as one operation: it ends the remote-control session, sends
-	// go-to-point, waits for the robot to leave GOING_TO_POINT, and starts the
-	// session again so the hold is live for the last metre.
+	// pose reports) as one operation: it ends remote control when it is active,
+	// sends go-to-point and waits for the robot to leave GOING_TO_POINT. Remote
+	// control stays inactive afterwards; the next move starts it again.
 	//
 	// The trip runs on the hold's goroutine like a move, so a move sent while a
-	// trip is under way waits behind it and runs once the session is back. The
-	// keepalive is silent while the session is down. A refusal by Port OS
-	// (invalid_value, value_out_of_range, map_not_active, go_to_point_not_started)
-	// is a FAILED reply, not an error, and the session is started again. A trip
-	// that fails (CodeGoToPointFailed, CodeGoToPointTimeout,
-	// CodeGoToPointStateUnavailable) is a *holds.Error, again with the session
-	// restarted. On success the reply carries the arrival pose and operational
-	// state, and the pose is cached for LastPose.
+	// trip is under way waits behind it. A refusal by Port OS (invalid_value,
+	// value_out_of_range, map_not_active, go_to_point_not_started) is a FAILED
+	// reply, not an error. A trip that fails (CodeGoToPointFailed,
+	// CodeGoToPointTimeout, CodeGoToPointStateUnavailable) is a *holds.Error. On
+	// success the reply carries the operational state on arrival and the pose
+	// when the robot reports one, and that pose is cached for LastPose.
 	GoToPoint(ctx context.Context, holdID string, body map[string]any) (*api.MessageRequest, error)
 	// LastPose is the pose from the last SUCCEEDED move or keepalive, and when
 	// it was cached.
@@ -128,7 +133,6 @@ type service struct {
 
 	mu       sync.Mutex
 	sessions map[string]*session
-	opening  map[string]chan struct{} // closed when that hold's Open finishes
 }
 
 var _ Service = (*service)(nil)
@@ -141,7 +145,7 @@ func New(client portos.Client, state portos.StateReader, c clock.Clock, mode kee
 	if !mode.Valid() {
 		mode = keepalive.Default
 	}
-	return &service{client: client, state: state, clock: c, mode: mode, onFatal: onFatal, sessions: map[string]*session{}, opening: map[string]chan struct{}{}}
+	return &service{client: client, state: state, clock: c, mode: mode, onFatal: onFatal, sessions: map[string]*session{}}
 }
 
 type result struct {
@@ -186,9 +190,12 @@ type session struct {
 	lastMoveAt time.Time
 	pose       *api.SpatialInterfacePoseAttribute
 	poseAt     time.Time
+	// frame is the map frame of the newest trip. The robot reports no pose
+	// after a trip until a move starts remote control, so the next trip takes it from here.
+	frame      string
 	dead       bool
 	closed     bool
-	down       bool // the remote-control session is ended for a trip
+	remote     remoteState
 	deadReason holds.Reason
 }
 
@@ -210,7 +217,7 @@ func replyError(name string, reply *api.MessageRequest, err error) error {
 	if reply == nil {
 		return fmt.Errorf("%s: no reply", name)
 	}
-	if reply.Status != api.SUCCEEDED {
+	if reply.Status != api.MessageRequestStatusSUCCEEDED {
 		codes := portos.ProviderCodes(reply)
 		if portos.OutcomeUnknown(reply) {
 			codes = append(codes, string(api.TIMEDOUT))
@@ -220,35 +227,13 @@ func replyError(name string, reply *api.MessageRequest, err error) error {
 	return nil
 }
 
-func (m *service) Open(ctx context.Context, holdID, endpointID string) error {
+// Open registers the hold's motion session. It sends nothing to the robot:
+// remote control starts with the first move.
+func (m *service) Open(_ context.Context, holdID, endpointID string) error {
 	m.mu.Lock()
-	_, live := m.sessions[holdID]
-	_, busy := m.opening[holdID]
-	if live || busy {
-		m.mu.Unlock()
+	defer m.mu.Unlock()
+	if _, live := m.sessions[holdID]; live {
 		return fmt.Errorf("motion: hold %s already has a motion session", holdID)
-	}
-	opened := make(chan struct{})
-	m.opening[holdID] = opened
-	m.mu.Unlock()
-	reply, err := m.startSession(ctx, endpointID, func(d time.Duration) error {
-		if ctx.Err() == nil {
-			m.pause(d)
-		}
-		return ctx.Err()
-	})
-	if startErr := replyError(api.INTERFACE_PORTOS_REMOTE_CONTROL_START_SESSION, reply, err); startErr != nil {
-		if startWorthRetrying(reply, err) {
-			// The robot may be in remote control, or leaving its dock, with nobody holding it.
-			if homeErr := m.endAndSendHome(ctx, endpointID); homeErr != nil {
-				startErr = errors.Join(startErr, homeErr)
-			}
-		}
-		m.mu.Lock()
-		delete(m.opening, holdID)
-		m.mu.Unlock()
-		close(opened)
-		return startErr
 	}
 	s := &session{
 		svc: m, id: holdID, endpoint: endpointID,
@@ -256,20 +241,15 @@ func (m *service) Open(ctx context.Context, holdID, endpointID string) error {
 		closeReq: make(chan closeRequest, 1), closing: make(chan struct{}), exited: make(chan struct{}),
 		lastMoveAt: m.clock.Now(),
 	}
-	s.arm()
-	m.mu.Lock()
-	delete(m.opening, holdID)
 	m.sessions[holdID] = s
-	m.mu.Unlock()
-	close(opened)
 	go s.run()
 	return nil
 }
 
 func (m *service) Close(ctx context.Context, holdID string, _ holds.Ending) error {
-	s, err := m.awaitSession(ctx, holdID)
-	if s == nil {
-		return err // nil when the hold was never opened or is already closed and pruned
+	s, err := m.find(holdID)
+	if err != nil {
+		return nil // the hold was never opened, or is already closed and pruned
 	}
 	defer m.prune(holdID, s)
 	s.closeOne.Do(func() { close(s.closing) })
@@ -293,28 +273,6 @@ func (m *service) Close(ctx context.Context, holdID string, _ holds.Ending) erro
 		return s.closeErr
 	case <-ctx.Done():
 		return ctx.Err()
-	}
-}
-
-// awaitSession returns the hold's session, first waiting for an Open still in
-// flight to finish so Close cannot miss the session it is about to register.
-func (m *service) awaitSession(ctx context.Context, holdID string) (*session, error) {
-	for {
-		m.mu.Lock()
-		s, ok := m.sessions[holdID]
-		opened, busy := m.opening[holdID]
-		m.mu.Unlock()
-		if ok {
-			return s, nil
-		}
-		if !busy {
-			return nil, nil
-		}
-		select {
-		case <-opened:
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		}
 	}
 }
 
@@ -382,9 +340,9 @@ func (m *service) GoToPoint(ctx context.Context, holdID string, body map[string]
 	s.queue = append(s.queue, j)
 	s.mu.Unlock()
 	signal(s.wake)
-	// A caller that gives up does not leave the robot mid-trip with its session
-	// down: the trip on the hold's goroutine sees the context end, stops the
-	// robot and restarts the session before it frees the queue.
+	// A caller that gives up does not leave the robot travelling: the trip on
+	// the hold's goroutine sees the context end and stops the robot before it
+	// frees the queue.
 	r := <-j.done
 	return r.reply, r.err
 }
@@ -485,7 +443,7 @@ func (s *session) runAgent(j *job) {
 	case j.trip:
 		r.reply, r.err = s.goToPoint(j.ctx, j.body)
 	default:
-		r.reply, r.err = s.send(j.ctx, j.body)
+		r.reply, r.err = s.move(j.ctx, j.body)
 	}
 	s.mu.Lock()
 	s.running = false
@@ -498,91 +456,6 @@ func (s *session) isDead() bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.dead
-}
-
-// keepalive sends a keepalive move if one is due, then re-arms the timer.
-func (s *session) keepalive(mirror bool) {
-	s.mu.Lock()
-	last, dead := s.lastMoveAt, s.dead || s.down
-	s.mu.Unlock()
-	if dead {
-		s.pendingMirror = false
-		return
-	}
-	body, due := keepalive.Next(s.svc.mode, last, s.svc.clock.Now(), mirror)
-	if !due {
-		s.arm()
-		return
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), keepaliveTimeout)
-	defer cancel()
-	_, err := s.send(ctx, body)
-	s.pendingMirror = s.svc.mode == keepalive.ModeFidget && !mirror && err == nil && !s.isDead()
-	s.arm()
-}
-
-// arm schedules the next keepalive check for 20 s after the last move started.
-func (s *session) arm() {
-	if s.timer != nil {
-		s.timer.Stop()
-		s.timer = nil
-	}
-	s.mu.Lock()
-	last, dead := s.lastMoveAt, s.dead || s.down // a session that is down for a trip has nothing to keep alive
-	s.mu.Unlock()
-	if dead {
-		return
-	}
-	d := keepalive.Interval - s.svc.clock.Now().Sub(last)
-	if d <= 0 {
-		signal(s.kick)
-		return
-	}
-	s.timer = s.svc.clock.AfterFunc(d, func() { signal(s.kick) })
-}
-
-// send assigns the next seqNum to a copy of body, sends the move and reacts to the outcome.
-func (s *session) send(ctx context.Context, body map[string]any) (*api.MessageRequest, error) {
-	out := make(map[string]any, len(body)+1)
-	for k, v := range body {
-		out[k] = v
-	}
-	s.mu.Lock()
-	s.seq++
-	out[seqNumKey] = s.seq
-	s.lastMoveAt = s.svc.clock.Now()
-	s.mu.Unlock()
-
-	reply, err := s.svc.client.SendSync(ctx, s.endpoint, api.INTERFACE_PORTOS_REMOTE_CONTROL, api.INTERFACE_PORTOS_REMOTE_CONTROL_MOVE, out)
-	switch {
-	case err != nil:
-		if portos.IsUnauthorized(err) {
-			s.fatal(holds.ReasonAuthRejected, err.Error())
-		}
-	case portos.HasCode(reply, providerNotActive):
-		s.fatal(holds.ReasonRemoteControlNotActive, "the robot is not in remote control; it is probably on its dock")
-	case reply != nil && reply.Status == api.SUCCEEDED:
-		s.cachePose(reply)
-	}
-	return reply, err
-}
-
-func (s *session) cachePose(reply *api.MessageRequest) {
-	if len(reply.Results) == 0 || reply.Results[0].Message == nil {
-		return
-	}
-	raw, err := json.Marshal(reply.Results[0].Message.Body)
-	if err != nil {
-		return
-	}
-	var body api.RemoteControlInterfaceMoveResponseMessage
-	if json.Unmarshal(raw, &body) != nil || len(body.Pose.Point.Coordinates) == 0 {
-		return
-	}
-	s.mu.Lock()
-	s.pose = &body.Pose
-	s.poseAt = s.svc.clock.Now()
-	s.mu.Unlock()
 }
 
 // fatal marks the session dead, refuses its queued moves and tells the owner of
@@ -606,110 +479,4 @@ func (s *session) fatal(reason holds.Reason, detail string) {
 	if s.svc.onFatal != nil {
 		go s.svc.onFatal(s.id, reason, detail)
 	}
-}
-
-// shutdown runs on the hold's goroutine after any move in flight has finished.
-func (s *session) shutdown(ctx context.Context) error {
-	s.mu.Lock()
-	s.closed = true
-	queued := s.queue
-	s.queue = nil
-	notActive := s.dead && s.deadReason == holds.ReasonRemoteControlNotActive
-	down := s.down
-	s.mu.Unlock()
-	for _, j := range queued {
-		j.done <- result{err: errEnded}
-	}
-	if s.timer != nil {
-		s.timer.Stop()
-		s.timer = nil
-	}
-	if notActive {
-		return nil // the robot is already docked: nothing to send
-	}
-	if down { // a trip that gave way to this close left the session ended already
-		return s.svc.sendHome(ctx, s.endpoint)
-	}
-	return s.svc.endAndSendHome(ctx, s.endpoint)
-}
-
-// startMayHaveLanded reports whether a failed start-session may still have
-// put the robot in remote control: no reply came back, the provider timed out,
-// or Port OS ended the dispatch TIMED_OUT at the request deadline. An auth
-// rejection never reached the robot.
-func startMayHaveLanded(reply *api.MessageRequest, err error) bool {
-	if err != nil {
-		return !portos.IsUnauthorized(err)
-	}
-	return reply == nil || portos.HasCode(reply, string(api.ErrorCodePROVIDERTIMEOUT)) || portos.OutcomeUnknown(reply)
-}
-
-// startWorthRetrying reports whether a failed start-session may succeed when
-// sent again: it may have landed, or the robot was still moving when the
-// provider's wait ended (remote_control_not_started). Both may leave the robot
-// in remote control or off its dock.
-func startWorthRetrying(reply *api.MessageRequest, err error) bool {
-	return startMayHaveLanded(reply, err) || portos.HasCode(reply, providerNotStarted)
-}
-
-// startSession sends start-session, and sends it again while the failure is
-// worth retrying, up to StartAttempts tries. Each try has tripCleanupTimeout
-// within ctx. wait pauses between tries; an error from it stops the retries.
-func (m *service) startSession(ctx context.Context, endpoint string, wait func(time.Duration) error) (*api.MessageRequest, error) {
-	start := api.INTERFACE_PORTOS_REMOTE_CONTROL_START_SESSION
-	for try := 1; ; try++ {
-		tryCtx, cancel := context.WithTimeout(ctx, tripCleanupTimeout)
-		reply, err := m.client.SendSync(tryCtx, endpoint, api.INTERFACE_PORTOS_REMOTE_CONTROL, start, map[string]any{})
-		cancel()
-		if replyError(start, reply, err) == nil || try == StartAttempts || !startWorthRetrying(reply, err) || wait(StartRetryPause) != nil {
-			return reply, err
-		}
-	}
-}
-
-// endAndSendHome sends end-session, then return-to-dock, even if the caller
-// gave up. Each send has its own budget, so a provider that times out on
-// end-session still leaves the dock its full time.
-func (m *service) endAndSendHome(ctx context.Context, endpoint string) error {
-	var errs []error
-	if err := m.closeSend(ctx, endpoint, api.INTERFACE_PORTOS_REMOTE_CONTROL, api.INTERFACE_PORTOS_REMOTE_CONTROL_END_SESSION); err != nil {
-		errs = append(errs, err)
-	}
-	if err := m.sendHome(ctx, endpoint); err != nil {
-		errs = append(errs, err)
-	}
-	return errors.Join(errs...)
-}
-
-// sendHome sends return-to-dock, and sends it again after a pause while the
-// replies fail, up to DockAttempts tries. A provider that timed out often
-// answers the next try. An auth rejection is not retried: the next try would be rejected too.
-func (m *service) sendHome(ctx context.Context, endpoint string) error {
-	dock := api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_RETURN_TO_DOCK
-	for try := 1; ; try++ {
-		err := m.closeSend(ctx, endpoint, api.INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER, dock)
-		if err == nil || portos.IsUnauthorized(err) {
-			return err
-		}
-		if try == DockAttempts {
-			return fmt.Errorf("%w (sent %d times)", err, try)
-		}
-		m.pause(DockRetryPause)
-	}
-}
-
-// closeSend sends one message of a close on its own budget, detached from the caller.
-func (m *service) closeSend(ctx context.Context, endpoint, namespace, name string) error {
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), closeTimeout)
-	defer cancel()
-	reply, err := m.client.SendSync(ctx, endpoint, namespace, name, map[string]any{})
-	return replyError(name, reply, err)
-}
-
-// pause waits d on the service clock.
-func (m *service) pause(d time.Duration) {
-	done := make(chan struct{})
-	t := m.clock.AfterFunc(d, func() { close(done) })
-	defer t.Stop()
-	<-done
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"time"
 
 	"github.com/portpowered/portos-cli/internal/api"
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
@@ -76,26 +77,28 @@ func (r *resolver) For(ctx context.Context, endpointID, namespace, name string) 
 	leased := lease != "" && coveredNamespace(namespace, name)
 	hostConn, err := r.dial(ctx, dir)
 	if errors.Is(err, hostclient.ErrNotRunning) {
-		return r.noLiveHold(leased, endpointID, false), nil
+		return r.noLiveHold(leased, endpointID, nil), nil
 	}
 	if err != nil {
 		return nil, err
 	}
 	holds, err := hostConn.ListHolds(ctx)
 	if errors.Is(err, hostclient.ErrNotRunning) || errors.Is(err, hostclient.ErrRouteNotServed) {
-		return r.noLiveHold(leased, endpointID, false), nil // the host went away, or serves no holds
+		return r.noLiveHold(leased, endpointID, nil), nil // the host went away, or serves no holds
 	}
 	if err != nil {
 		return nil, err
 	}
 	_, keyed := endpointid.Key(endpointID)
-	ended := false
+	var ended *host.HoldStatus // the newest ended hold on the endpoint
 	for _, hold := range holds {
 		if !covers(hold.Kinds, namespace, name) {
 			continue
 		}
 		if hold.State == host.StateEnded {
-			ended = ended || endpointid.Same(hold.EndpointID, endpointID)
+			if endpointid.Same(hold.EndpointID, endpointID) {
+				ended = &hold
+			}
 			continue
 		}
 		// An id with no local key (an alias) cannot be matched to a hold, so
@@ -110,12 +113,18 @@ func (r *resolver) For(ctx context.Context, endpointID, namespace, name string) 
 
 // noLiveHold is the sender when no live hold matches: the cloud, unless the
 // caller holds a lease.
-func (r *resolver) noLiveHold(leased bool, endpointID string, ended bool) Sender {
+func (r *resolver) noLiveHold(leased bool, endpointID string, ended *host.HoldStatus) Sender {
 	if !leased {
 		return r.cloud
 	}
-	if ended {
-		return &refusingSender{endpointID: endpointID, code: holds.CodeHoldEnded, message: "the hold on " + endpointID + " has ended; open a new hold"}
+	if ended != nil {
+		var ending host.EndingStatus
+		if ended.Ending != nil {
+			ending = *ended.Ending
+		}
+		deadMan := time.Duration(ended.DeadManSeconds) * time.Second
+		message := holds.EndedText(ended.ID, holds.Reason(ending.Reason), ending.At, ending.Detail, deadMan)
+		return &refusingSender{endpointID: endpointID, code: holds.CodeHoldEnded, message: message}
 	}
 	return &refusingSender{endpointID: endpointID, code: host.CodeHoldNotFound, message: "no live hold on " + endpointID + " is running; open one with `port session`"}
 }

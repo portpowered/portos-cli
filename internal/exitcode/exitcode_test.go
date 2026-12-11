@@ -14,7 +14,7 @@ import (
 func failedWith(providerCode string) *apiclient.MessageRequestFailed {
 	return &apiclient.MessageRequestFailed{Request: &api.MessageRequest{
 		Id:     "req-1",
-		Status: api.FAILED,
+		Status: api.MessageRequestStatusFAILED,
 		Errors: []api.MessageRequestError{{
 			TargetId: "ep/1",
 			Error:    &api.Error{Message: "failed", Details: &api.ErrorDetails{ProviderCode: &providerCode}},
@@ -52,7 +52,6 @@ func TestExitCodeClasses(t *testing.T) {
 		{"talkback busy", failedWith("talkback_busy"), ExitBusy},
 		{"go-to-point robot error", failedWith("go_to_point_failed"), ExitNotCarriedOut},
 		{"go-to-point timeout", failedWith("go_to_point_timeout"), ExitNotCarriedOut},
-		{"go-to-point session lost", failedWith("go_to_point_session_lost"), ExitSessionNotActive},
 		{"hold lease required", failedWith("hold_lease_required"), ExitHold},
 		{"hold owned by other", failedWith("hold_owned_by_other"), ExitHold},
 		{"hold owns session", failedWith("hold_owns_session"), ExitHold},
@@ -62,7 +61,7 @@ func TestExitCodeClasses(t *testing.T) {
 		{"camera pin", failedWith("camera_pin_required"), ExitCamera},
 		{"unknown provider code", failedWith("something_else"), ExitFailure},
 		{"wrapped request failure", fmt.Errorf("x: %w", failedWith("talkback_busy")), ExitBusy},
-		{"failure without errors", &apiclient.MessageRequestFailed{Request: &api.MessageRequest{Id: "r", Status: api.FAILED}}, ExitFailure},
+		{"failure without errors", &apiclient.MessageRequestFailed{Request: &api.MessageRequest{Id: "r", Status: api.MessageRequestStatusFAILED}}, ExitFailure},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

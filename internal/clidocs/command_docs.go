@@ -1,5 +1,6 @@
 package clidocs
 
+const AuthTokenID = "port.auth.token"
 const EndpointListID = "port.endpoint.list"
 const EndpointAttributeID = "port.endpoint.attribute"
 const GroupID = "port.group"

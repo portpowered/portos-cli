@@ -179,7 +179,7 @@ func (c *SnapshotCommand) runHeld(ctx context.Context, sender transport.Sender, 
 
 // decodeHeldSnapshot reads the inline JPEG and its capture time from a get-snapshot reply.
 func decodeHeldSnapshot(response *api.MessageRequest) ([]byte, time.Time, error) {
-	if response == nil || response.Status != api.SUCCEEDED {
+	if response == nil || response.Status != api.MessageRequestStatusSUCCEEDED {
 		return nil, time.Time{}, errors.New("get-snapshot did not succeed")
 	}
 	for _, result := range response.Results {

@@ -79,13 +79,14 @@ type mockAPIClient struct {
 	ws apiclient.WebSocketClient
 }
 
-func (m *mockAPIClient) Endpoints() apiclient.EndpointsClient  { return nil }
-func (m *mockAPIClient) Groups() apiclient.GroupsClient        { return nil }
-func (m *mockAPIClient) Messages() apiclient.MessagesClient    { return nil }
-func (m *mockAPIClient) Relay() apiclient.RelayClient          { return nil }
-func (m *mockAPIClient) Rules() apiclient.RulesClient          { return nil }
-func (m *mockAPIClient) RulesFor(string) apiclient.RulesClient { return nil }
-func (m *mockAPIClient) WebSocket() apiclient.WebSocketClient  { return m.ws }
+func (m *mockAPIClient) Endpoints() apiclient.EndpointsClient            { return nil }
+func (m *mockAPIClient) Groups() apiclient.GroupsClient                  { return nil }
+func (m *mockAPIClient) Messages() apiclient.MessagesClient              { return nil }
+func (m *mockAPIClient) Relay() apiclient.RelayClient                    { return nil }
+func (m *mockAPIClient) Rules() apiclient.RulesClient                    { return nil }
+func (m *mockAPIClient) RulesFor(string) apiclient.RulesClient           { return nil }
+func (m *mockAPIClient) PrincipalsFor(string) apiclient.PrincipalsClient { return nil }
+func (m *mockAPIClient) WebSocket() apiclient.WebSocketClient            { return m.ws }
 
 // mockFormatter captures output
 type mockFormatter struct {

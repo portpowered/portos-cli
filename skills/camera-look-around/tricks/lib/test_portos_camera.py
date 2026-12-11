@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from portos_camera import (
-    GESTURES, PATROL_SPREAD, Port, TO_END, TO_END_SECONDS, TURN_RATES, Camera, CameraError, HoldProblem, Position, fit_gesture,
+    GESTURES, PATROL_SPREAD, Port, TO_END, TO_END_SECONDS, TURN_RATES, Camera, CameraError, HoldProblem, Position, PositionForgotten, fit_gesture,
     follow_turns, motion_center, scan_angles, turns_to,
 )
 
@@ -31,7 +31,7 @@ class Planning(unittest.TestCase):
 
     def test_turns_to_refuses_an_axis_counted_from_the_session_start(self):
         start = Position(pan=-15, tilt=0, pan_range=PAN_RANGE, tilt_range=TILT_RANGE, pan_known=False, tilt_known=True)
-        with self.assertRaises(ValueError):
+        with self.assertRaises(PositionForgotten):
             turns_to(start, pan=100)
         self.assertEqual(turns_to(start, tilt=30), [("UP", 30)])
 
@@ -289,6 +289,78 @@ class CameraCalls(unittest.TestCase):
             Camera("cam", self.port, self.log).patrol(out)
         self.assertEqual(self.port.calls[0], ["message", "stop-ptz", "cam"])
         self.assertNotIn(str(TO_END_SECONDS), [call[-1] for call in self.port.calls])
+
+    def _clock(self):
+        now = [0.0]
+        return now, (lambda: now[0]), (lambda seconds: now.__setitem__(0, now[0] + seconds))
+
+    def test_patrol_rounds_repeat_on_time_each_in_its_own_folder(self):
+        self.port.rate = TURN_RATES["PAN"]
+        now, clock, sleep = self._clock()
+        with tempfile.TemporaryDirectory() as out:
+            rounds = Camera("cam", self.port, self.log).patrol_rounds(out, 100, 300, clock=clock, sleep=sleep)
+            self.assertEqual([r["round"] for r in rounds], [1, 2, 3])
+            self.assertEqual([r["tries"] for r in rounds], [1, 1, 1])
+            for number in (1, 2, 3):
+                for name in ("left", "middle", "right"):
+                    self.assertTrue(os.path.exists(os.path.join(out, "round-%03d" % number, name + ".jpg")))
+        self.assertEqual(self.log.getvalue().count('"patrol-round"'), 3)
+        anchors = [call for call in self.port.calls if call[:4] == ["message", "move-ptz", "cam", "LEFT"]
+                   and str(TO_END_SECONDS) in call]
+        self.assertEqual(len(anchors), 1, "pan stays anchored while the camera remembers it")
+
+    def test_patrol_rounds_try_a_refused_round_again(self):
+        self.port.rate = TURN_RATES["PAN"]
+        now, clock, base_sleep = self._clock()
+        refusals = []
+        answer = self.port.json
+
+        def flaky(args):
+            if refusals:
+                raise refusals.pop()
+            return answer(args)
+
+        def sleep(seconds):
+            if not refusals and now[0] < 100 <= now[0] + seconds:
+                refusals.append(CameraError(1, "Ring is opening the shared session's next live view"))
+            base_sleep(seconds)
+
+        self.port.json = flaky
+        with tempfile.TemporaryDirectory() as out:
+            rounds = Camera("cam", self.port, self.log).patrol_rounds(out, 100, 200, clock=clock, sleep=sleep)
+        self.assertEqual([r["tries"] for r in rounds], [1, 2])
+        self.assertIn("patrol round 2 refused", self.log.getvalue())
+
+    def test_patrol_rounds_anchor_again_when_the_camera_forgets_partway(self):
+        self.port.rate = TURN_RATES["PAN"]
+        now, clock, sleep = self._clock()
+        answer = self.port.json
+        snapshots = []
+
+        def reopening(args):
+            reply = answer(args)
+            if args[:2] == ["message", "snapshot"]:
+                snapshots.append(args)
+                if len(snapshots) == 4:  # round 2, after its left frame: Ring opens the next live view
+                    self.port.pan_known = False
+                    self.port.start = (self.port.pan, self.port.tilt)
+            return reply
+
+        self.port.json = reopening
+        with tempfile.TemporaryDirectory() as out:
+            rounds = Camera("cam", self.port, self.log).patrol_rounds(out, 100, 200, clock=clock, sleep=sleep)
+        self.assertEqual([r["tries"] for r in rounds], [1, 2])
+        self.assertIn("patrol round 2 refused (pan is counted from the session start", self.log.getvalue())
+        anchors = [call for call in self.port.calls if call[:4] == ["message", "move-ptz", "cam", "LEFT"]
+                   and str(TO_END_SECONDS) in call]
+        self.assertEqual(len(anchors), 2, "the second try anchors pan again")
+
+    def test_patrol_rounds_stop_when_the_hold_ends(self):
+        now, clock, sleep = self._clock()
+        self.port.fail = HoldProblem(13, "hold_ended")
+        with tempfile.TemporaryDirectory() as out, self.assertRaises(HoldProblem):
+            Camera("cam", self.port, self.log).patrol_rounds(out, 100, 300, clock=clock, sleep=sleep)
+        self.assertEqual(len(self.port.calls), 1, "a hold that ended is not tried again")
 
     def test_level_runs_to_the_bottom_then_glides_up(self):
         self.port.rate = TURN_RATES["TILT"]

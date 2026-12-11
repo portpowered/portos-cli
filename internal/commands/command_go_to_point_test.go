@@ -16,7 +16,7 @@ const vacuumNamespace = "port1/systems/zero/capability-interfaces/robotic-vacuum
 func arrivalReply(x, y float64) *api.MessageRequest {
 	return &api.MessageRequest{
 		Id:     "host-1",
-		Status: api.SUCCEEDED,
+		Status: api.MessageRequestStatusSUCCEEDED,
 		Results: []api.MessageRequestResult{{
 			TargetId: "ep/1",
 			Message: &api.CapabilityResponseMessage{
@@ -92,7 +92,7 @@ func TestGoToPointWithoutAHoldNeedsAFrame(t *testing.T) {
 func TestGoToPointRefusalKeepsItsCode(t *testing.T) {
 	code := "value_out_of_range"
 	refusal := &api.MessageRequest{
-		Id: "req", Status: api.FAILED,
+		Id: "req", Status: api.MessageRequestStatusFAILED,
 		Errors: []api.MessageRequestError{{TargetId: "ep/1", Error: &api.Error{Message: "outside the map", Details: &api.ErrorDetails{ProviderCode: &code}}}},
 	}
 	messages := &scriptedMessages{responses: []*api.MessageRequest{refusal}}

@@ -17,6 +17,15 @@ const (
 	TalkbackMaxDuration = 60 * time.Second
 	// talkbackDrain lets the last packets reach the robot before the clip counts as played.
 	talkbackDrain = 500 * time.Millisecond
+	// talkbackLeadIn is the silence sent before every clip. A Ring whose talkback sat idle loses
+	// the start of the next clip on the device after its media server received all of it: on the
+	// bench, plain clips played 8 s into a hold woke an Echo 0 times in 4 (about half over a longer
+	// night), and the same clip after 1.5 s of Opus silence 4 times in 4. A quiet noise lead-in
+	// did worse (2 in 4), so the lead-in is silence.
+	talkbackLeadIn = 1500 * time.Millisecond
+	// talkbackSilenceFrame is 20 ms of stereo Opus silence (a CELT frame, RFC 6716), the packet
+	// libopus encodes for digital silence.
+	talkbackSilenceFrame = 20 * time.Millisecond
 	// talkbackClockRate and talkbackChannels are what the robot's talkback channel negotiates.
 	talkbackClockRate = 48000
 	talkbackChannels  = 2
@@ -65,7 +74,7 @@ func (h *HeldCamera) addTalkback(listen bool) error {
 }
 
 // Play starts an Ogg/Opus clip on the held camera's talkback track and returns its length once
-// the first packet is sent. The clip plays on in real time; a second clip while it plays is
+// the clip's first packet is sent, after the silent lead-in. The clip plays on in real time; a second clip while it plays is
 // ErrTalkbackBusy.
 func (h *HeldCamera) Play(ctx context.Context, ogg []byte) (time.Duration, error) {
 	packets, length, err := parseOggOpus(ogg)
@@ -80,20 +89,27 @@ func (h *HeldCamera) Play(ctx context.Context, ogg []byte) (time.Duration, error
 	case h.talkback == nil:
 		h.mu.Unlock()
 		return 0, errors.New("the held camera has no talkback track")
-	case h.playing:
+	case h.playing != nil:
 		h.mu.Unlock()
 		return 0, ErrTalkbackBusy
 	}
-	h.playing = true
+	played := make(chan struct{})
+	h.playing = played
 	track, life := h.talkback, h.life
+	var idle time.Duration
+	if !h.talkbackEnd.IsZero() {
+		idle = time.Since(h.talkbackEnd)
+	}
 	h.mu.Unlock()
 
 	first := make(chan error, 1)
 	go func() {
-		err := sendClip(life, track, packets, first)
+		end, err := sendClip(life, track, packets, idle, first)
 		h.mu.Lock()
-		h.playing = false
+		h.playing = nil
+		h.talkbackEnd = end
 		h.mu.Unlock()
+		close(played)
 		if err != nil && life.Err() == nil {
 			h.recorder.logger.Logger().Warn("held camera clip ended early", zap.Error(err))
 		}
@@ -109,25 +125,46 @@ func (h *HeldCamera) Play(ctx context.Context, ogg []byte) (time.Duration, error
 	}
 }
 
-// sendClip writes the packets on a real-time clock, reports the first write on first, and waits
-// for the last packets to play out.
-func sendClip(ctx context.Context, track *webrtc.TrackLocalStaticSample, packets []talkbackPacket, first chan<- error) error {
+// sendClip writes talkbackLeadIn of silence and then the packets on a real-time clock, reports the
+// clip's first packet on first, and waits for the last packets to play out. It returns when the
+// clip's audio stopped on the wall clock.
+//
+// The track stamps each packet by the audio written before it, so the time the track sat idle
+// since the last clip has to be skipped first: without it a later clip's RTP timestamps run on
+// from the last clip's final packet as if no time had passed, and the Ring drops that clip (it
+// played the first clip of a hold and cut off every later one). The skip is an empty sample, which
+// moves the timestamp on without a packet or a sequence number, as a paused talkspurt does.
+func sendClip(ctx context.Context, track *webrtc.TrackLocalStaticSample, packets []talkbackPacket, idle time.Duration, first chan<- error) (time.Time, error) {
+	if idle > 0 {
+		if err := track.WriteSample(media.Sample{Duration: idle}); err != nil {
+			first <- err
+			return time.Now(), fmt.Errorf("skip the idle talkback time: %w", err)
+		}
+	}
+	lead := make([]talkbackPacket, 0, int(talkbackLeadIn/talkbackSilenceFrame)+len(packets))
+	for range int(talkbackLeadIn / talkbackSilenceFrame) {
+		lead = append(lead, talkbackPacket{data: []byte{0xfc, 0xff, 0xfe}, duration: talkbackSilenceFrame})
+	}
+	clipStart := len(lead)
 	start := time.Now()
 	var played time.Duration
-	for i, packet := range packets {
+	for i, packet := range append(lead, packets...) {
 		err := track.WriteSample(media.Sample{Data: packet.data, Duration: packet.duration})
-		if i == 0 {
+		if i < clipStart && err != nil {
+			first <- err
+		}
+		if i == clipStart {
 			first <- err
 		}
 		if err != nil {
-			return fmt.Errorf("write talkback packet: %w", err)
+			return start.Add(played), fmt.Errorf("write talkback packet: %w", err)
 		}
 		played += packet.duration
 		if err := waitUntil(ctx, start.Add(played)); err != nil {
-			return err
+			return start.Add(played), err
 		}
 	}
-	return waitUntil(ctx, start.Add(played+talkbackDrain))
+	return start.Add(played), waitUntil(ctx, start.Add(played+talkbackDrain))
 }
 
 func waitUntil(ctx context.Context, moment time.Time) error {

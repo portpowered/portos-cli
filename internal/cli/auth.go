@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"github.com/portpowered/portos-cli/internal/clidocs"
 	"github.com/portpowered/portos-cli/internal/commands"
 	"github.com/spf13/cobra"
 )
@@ -29,6 +30,8 @@ Available authentication methods:
                authorization server.
   set-token    Set an access token directly. Use when you already have a
                token (e.g., from an API or another tool).
+  token        Print the current access token for another tool, refreshing
+               it first when it is near expiry. The token is a secret.
 
 You can also set the PORTOS_ACCESS_TOKEN environment variable to authenticate
 without storing credentials on disk.`,
@@ -68,6 +71,38 @@ which avoids writing the token to disk.
 			return c.command.SetToken(ctx, params)
 		},
 	}
+}
+
+// AuthTokenCommand wraps the auth token subcommand.
+type AuthTokenCommand struct {
+	command *commands.AuthCommand
+}
+
+// NewAuthTokenCommand returns a new AuthTokenCommand.
+func NewAuthTokenCommand(command *commands.AuthCommand) *AuthTokenCommand {
+	return &AuthTokenCommand{command: command}
+}
+
+// Generate returns the cobra command for auth token.
+func (c *AuthTokenCommand) Generate() *cobra.Command {
+	doc, _ := clidocs.Command(clidocs.AuthTokenID)
+	cmd := &cobra.Command{
+		Use:     "token",
+		Short:   doc.Summary,
+		Long:    doc.Description,
+		Example: formatGeneratedExamples(doc.Examples),
+		Args:    cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			refresh, _ := cmd.Flags().GetBool("refresh")
+			return c.command.Token(cmd.Context(), commands.TokenParams{Refresh: refresh})
+		},
+	}
+	refreshDescription := "Refresh the token even when it is not near expiry"
+	if flag, ok := doc.Flag("refresh"); ok {
+		refreshDescription = flag.Description
+	}
+	cmd.Flags().Bool("refresh", false, refreshDescription)
+	return cmd
 }
 
 // AuthLoginCommand wraps the auth login subcommand.

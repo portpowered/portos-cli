@@ -19,8 +19,10 @@ import (
 const (
 	// Lifetime is the camera session length the host asks for. Roborock allows an hour.
 	Lifetime = 30 * time.Minute
-	// renewBefore is how long before the session ends the host opens its replacement.
-	renewBefore = 2 * time.Minute
+	// renewBefore is how long before the session ends the host opens its replacement. A
+	// recording still running on the old stream finishes there (retireLocked), so this
+	// outlasts the longest held recording (commands.HeldClipMax, 10 minutes) with a margin.
+	renewBefore = 12 * time.Minute
 	// FreshFrame is the age under which a snapshot uses the newest frame as is.
 	FreshFrame = time.Second
 	// renewTimeout bounds opening the replacement stream.
@@ -149,6 +151,10 @@ type held struct {
 	closing    bool
 	shared     bool
 	audio      holds.Audio
+	// recordings counts the recordings running on each stream. A renewed stream that still
+	// has some is retiring: it closes when its last recording ends.
+	recordings map[Stream]int
+	retiring   map[Stream]bool
 }
 
 type service struct {
@@ -176,7 +182,8 @@ func (s *service) Open(ctx context.Context, holdID, endpointID string) error {
 	}
 	now := s.clock.Now()
 	status := Status{Live: true, OpenedAt: now, Shared: shared, Listening: audio.Listen, Talking: !shared || audio.Talk}
-	h := &held{endpointID: endpointID, stream: stream, shared: shared, audio: audio, status: status}
+	h := &held{endpointID: endpointID, stream: stream, shared: shared, audio: audio, status: status,
+		recordings: map[Stream]int{}, retiring: map[Stream]bool{}}
 	s.mu.Lock()
 	if old := s.holds[holdID]; old != nil {
 		s.mu.Unlock()
@@ -307,9 +314,12 @@ func (s *service) renew(holdID string) {
 	now := s.clock.Now()
 	h.status.Renewals++
 	s.armLocked(holdID, h, now)
+	closeOld := retireLocked(h, old)
 	s.mu.Unlock()
 	go s.watch(holdID, stream)
-	_ = old.Close(ctx)
+	if closeOld {
+		_ = old.Close(ctx)
+	}
 }
 
 func (s *service) Close(ctx context.Context, holdID string, _ holds.Ending) error {
@@ -325,8 +335,13 @@ func (s *service) Close(ctx context.Context, holdID string, _ holds.Ending) erro
 		h.timer.Stop()
 	}
 	stream := h.stream
+	retiring := h.retiring
+	h.retiring = map[Stream]bool{}
 	delete(s.holds, holdID)
 	s.mu.Unlock()
+	for old := range retiring {
+		_ = old.Close(ctx)
+	}
 	return stream.Close(ctx)
 }
 
@@ -412,21 +427,6 @@ func (s *service) PTZ(ctx context.Context, holdID, name string, body map[string]
 		return nil, unavailable("turn the held camera: " + err.Error())
 	}
 	return reply, nil
-}
-
-func (s *service) Record(ctx context.Context, holdID string, duration time.Duration) (Clip, error) {
-	stream, err := s.liveStream(holdID)
-	if err != nil {
-		return Clip{}, err
-	}
-	clip, err := stream.Record(ctx, duration)
-	if err != nil {
-		if ctx.Err() != nil {
-			return Clip{}, ctx.Err()
-		}
-		return Clip{}, unavailable("record the held camera: " + err.Error())
-	}
-	return clip, nil
 }
 
 func (s *service) Snapshot(ctx context.Context, holdID string) (Frame, error) {

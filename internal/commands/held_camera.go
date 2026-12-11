@@ -69,10 +69,14 @@ type HeldCamera struct {
 	frameReady chan struct{} // closed and replaced on every new frame
 	counter    int
 	closed     bool
-	playing    bool
-	taps       []*heldTap // recordings in progress
-	expiresAt  time.Time  // shared: when the session ends
-	endReason  string     // shared: why the session hold ended
+	// playing is closed when the clip on the talkback track has stopped; nil while none plays.
+	playing chan struct{}
+	// talkbackEnd is when the last clip's audio stopped (zero before the first clip); the next clip
+	// skips the RTP clock past the idle time since then.
+	talkbackEnd time.Time
+	taps        []*heldTap // recordings in progress
+	expiresAt   time.Time  // shared: when the session ends
+	endReason   string     // shared: why the session hold ended
 
 	audioMu   sync.Mutex
 	kept      []heldAudioPacket // the newest HeldAudioKeep of microphone audio, oldest first
@@ -311,7 +315,23 @@ func (h *HeldCamera) requestKeyframe() {
 
 // Latest returns the newest frame as JPEG and when it arrived. A frame older than maxAge makes it
 // ask for a keyframe and wait briefly for a newer one; it then returns the newest it has.
+//
+// While a clip plays on the talkback track, Latest first waits for it to stop. Copying and
+// decoding a segment mid-clip garbles what the camera's speaker says: on the Ring bench an Echo
+// misheard or ignored 9 of 22 spoken questions with a snapshot taken during them, and 0 of 15
+// without, though every talkback packet was still sent within 34 ms of its time.
 func (h *HeldCamera) Latest(ctx context.Context, maxAge time.Duration) ([]byte, time.Time, error) {
+	h.mu.Lock()
+	playing := h.playing
+	h.mu.Unlock()
+	if playing != nil {
+		select {
+		case <-ctx.Done():
+			return nil, time.Time{}, ctx.Err()
+		case <-h.done:
+		case <-playing:
+		}
+	}
 	h.mu.Lock()
 	ready, last := h.frameReady, h.lastFrame
 	h.mu.Unlock()

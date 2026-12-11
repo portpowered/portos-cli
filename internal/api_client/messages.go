@@ -106,13 +106,13 @@ func validMessageRequest(request api.MessageRequest) bool {
 		}
 	}
 	switch request.Status {
-	case api.QUEUED, api.INPROGRESS:
+	case api.MessageRequestStatusQUEUED, api.MessageRequestStatusINPROGRESS:
 		return true
-	case api.SUCCEEDED:
+	case api.MessageRequestStatusSUCCEEDED:
 		return len(request.Results) > 0 && len(request.Errors) == 0
-	case api.FAILED:
+	case api.MessageRequestStatusFAILED:
 		return len(request.Results) == 0 && len(request.Errors) > 0
-	case api.PARTIALLYSUCCEEDED:
+	case api.MessageRequestStatusPARTIALLYSUCCEEDED:
 		return len(request.Results) > 0 && len(request.Errors) > 0
 	default:
 		return false

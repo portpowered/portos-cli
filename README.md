@@ -9,7 +9,19 @@ are welcome; changes land upstream and are synced here.
 
 ## Install
 
-Download the binary for your platform from the
+With Node.js 18 or later, run it from npm:
+
+```bash
+npx @portpowered/cli --help           # run without installing
+npm install -g @portpowered/cli       # or install the port command
+port --version
+```
+
+`@portpowered/cli` runs the prebuilt binary for your platform (Linux, macOS and
+Windows on x64 and arm64), which npm installs as an optional dependency, so do
+not install it with `--omit=optional`. pnpm and yarn work the same way.
+
+Or download the binary for your platform from the
 [latest release](https://github.com/portpowered/portos-cli/releases/latest)
 and check it against `SHA256SUMS`:
 
@@ -46,6 +58,13 @@ port auth login --device
 The CLI prints a link and a code. Open the link in any browser where you are
 signed in to Port OS, check that the code matches, and allow it. The CLI then
 stores a login it refreshes on its own.
+
+`port auth token` prints the signed-in user's access token, refreshed when
+needed, for an SDK or a script:
+
+```bash
+export PORTOS_ACCESS_TOKEN=$(port auth token)
+```
 
 ## Use
 
@@ -86,6 +105,17 @@ that a call already uses, instead of taking it away. Snapshots, recordings and
 `port message step-ptz <endpoint-id> LEFT|RIGHT|UP|DOWN` then work under the
 printed lease. [`skills/camera-look-around`](skills/camera-look-around/SKILL.md)
 is an Agent Skill for agents that look around this way.
+
+## Release
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`: it tests, builds the
+six binaries, attaches them and `SHA256SUMS` to a GitHub release, then publishes
+the npm packages from those binaries: `@portpowered/cli` (the `port` launcher)
+and `@portpowered/cli-<os>-<cpu>` for `linux`, `darwin` and `win32` on `x64` and
+`arm64`. npm trusts the workflow through trusted publishing (OIDC), so there is
+no npm token; each package is published with provenance.
+`node npm/release.mjs stage|publish` does the packaging; publish skips versions
+the registry already has, so rerunning a failed job finishes the release.
 
 ## Build and test
 

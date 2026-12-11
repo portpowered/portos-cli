@@ -215,7 +215,7 @@ func (c *MoveCommand) sendMessage(ctx context.Context, sender transport.Sender, 
 	if response == nil {
 		return nil, fmt.Errorf("%s: no message request was returned", name)
 	}
-	if response.Status != api.SUCCEEDED {
+	if response.Status != api.MessageRequestStatusSUCCEEDED {
 		return response, fmt.Errorf("%s: request %s is %s, not SUCCEEDED; the outcome is unknown", name, response.Id, response.Status)
 	}
 	return response, nil

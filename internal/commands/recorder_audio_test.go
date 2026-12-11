@@ -11,10 +11,12 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/pion/rtp"
 	"github.com/pion/webrtc/v4"
 	"github.com/pion/webrtc/v4/pkg/media"
 	"github.com/pion/webrtc/v4/pkg/media/h264reader"
@@ -141,13 +143,31 @@ type pionCamera struct {
 	// dropEvery skips every Nth frame but keeps the RTP clock moving, like a camera that stamps
 	// 25 fps and delivers fewer frames.
 	dropEvery int
-	// heard counts the audio packets the client sends the camera (talkback).
-	heard atomic.Int64
+	// heard counts the audio packets the client sends the camera (talkback), and talkback keeps
+	// their RTP headers and arrival times in arrival order.
+	heard    atomic.Int64
+	talkMu   sync.Mutex
+	talkback []rtp.Header
+	talkAt   []time.Time
+}
+
+// talkbackHeaders copies the RTP headers of the talkback packets the camera has received.
+func (c *pionCamera) talkbackHeaders() []rtp.Header {
+	c.talkMu.Lock()
+	defer c.talkMu.Unlock()
+	return append([]rtp.Header(nil), c.talkback...)
+}
+
+// talkbackArrivals copies when each talkback packet reached the camera.
+func (c *pionCamera) talkbackArrivals() []time.Time {
+	c.talkMu.Lock()
+	defer c.talkMu.Unlock()
+	return append([]time.Time(nil), c.talkAt...)
 }
 
 func (c *pionCamera) Send(ctx context.Context, request *api.CreateMessageRequest, _ ...string) (*api.MessageRequest, error) {
 	if request.Message.Header.Name != rtcSessionInitiate {
-		return &api.MessageRequest{Id: "disconnect", Status: api.SUCCEEDED}, nil
+		return &api.MessageRequest{Id: "disconnect", Status: api.MessageRequestStatusSUCCEEDED}, nil
 	}
 	offer := request.Message.Body["offer"].(map[string]interface{})["value"].(string)
 	pc, err := webrtc.NewPeerConnection(webrtc.Configuration{})
@@ -184,9 +204,14 @@ func (c *pionCamera) Send(ctx context.Context, request *api.CreateMessageRequest
 			return
 		}
 		for {
-			if _, _, err := track.ReadRTP(); err != nil {
+			packet, _, err := track.ReadRTP()
+			if err != nil {
 				return
 			}
+			c.talkMu.Lock()
+			c.talkback = append(c.talkback, packet.Header)
+			c.talkAt = append(c.talkAt, time.Now())
+			c.talkMu.Unlock()
 			c.heard.Add(1)
 		}
 	})
@@ -204,7 +229,7 @@ func (c *pionCamera) Send(ctx context.Context, request *api.CreateMessageRequest
 	<-gathered
 	c.t.Cleanup(func() { _ = pc.Close() })
 	go c.pump(started, video, audio)
-	return &api.MessageRequest{Id: "initiate", Status: api.SUCCEEDED, Results: []api.MessageRequestResult{{Message: &api.Message{
+	return &api.MessageRequest{Id: "initiate", Status: api.MessageRequestStatusSUCCEEDED, Results: []api.MessageRequestResult{{Message: &api.Message{
 		Header: &api.MessageHeader{Namespace: rtcSessionNamespace, Name: rtcAnswerGenerated, Version: "1.0"},
 		Body:   map[string]interface{}{"answer": map[string]interface{}{"value": pc.LocalDescription().SDP}},
 	}}}}, nil

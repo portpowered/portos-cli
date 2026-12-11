@@ -358,7 +358,7 @@ class Robot:
         for _ in range(attempts):
             current = self.where().heading
             if current is None:
-                raise RobotError(EXIT_SESSION_NOT_ACTIVE, "the robot reports no heading (docked?); hold it first")
+                raise RobotError(EXIT_SESSION_NOT_ACTIVE, "the robot reports no heading (docked?); a move starts remote control and drives it off the dock")
             remaining = angle_diff(heading, current)
             if abs(remaining) < MIN_TURN_DEGREES:
                 break
@@ -413,15 +413,18 @@ class Robot:
             return True
         return error < 45 and distance * math.sin(math.radians(error)) <= tolerance / 2
 
-    def go_to(self, x: float, y: float, frame: str = "") -> Pose:
-        """Sends the robot to (x, y) metres by its own path planning and returns the arrival pose.
+    def go_to(self, x: float, y: float, frame: str = "") -> Optional[Pose]:
+        """Sends the robot to (x, y) metres by its own path planning and returns the arrival pose, or
+        None when the robot reports none (an S8 idle off its dock reports no pose until a move starts
+        remote control; the next move's reply carries one).
 
-        One call: the host ends the remote-control session, the robot plans and drives its own
-        route (it does not clean), the host waits for it to stop and starts the session again, so
-        the hold is live for the last metre. The robot stops within a few centimetres of the point,
+        One call: the host ends remote control when it is on, the robot plans and drives its own
+        route (it does not clean), and the host waits for it to stop. Remote control stays off until
+        the next move, which starts it again. The robot stops within a few centimetres of the point,
         not always on it; finish with drive_to or turn_to. frame is the pose's relativeToGroupRouteId;
-        when empty it is the frame of the newest pose this Robot has seen, else the host reads the
-        robot's own (a live read that can fail while Roborock answers slowly). A trip that fails or takes over 180 seconds raises NotCarriedOut
+        when empty it is the frame of the newest pose this Robot has seen, else the host's newest
+        trip's, else the host reads the robot's own (a live read that can fail while Roborock answers
+        slowly). A trip that fails or takes over 180 seconds raises NotCarriedOut
         (the robot is told to stop; .pose is where it is), and a refusal (a point off the map, another
         frame) raises RobotError with the reason."""
         frame = frame or (self.last_pose.frame if self.last_pose is not None else "")
@@ -435,7 +438,7 @@ class Robot:
         reply = _move_body(out)
         self.replies.append(reply)
         if not reply.get("pose"):
-            return self.pose()  # the robot gave no arrival pose; read it now that the session is back
+            return None  # the host already read the state once more after the arrival
         return self._seen(Pose.from_attribute(reply["pose"]))
 
     # Looking.
