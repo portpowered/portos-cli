@@ -178,6 +178,9 @@ const (
 	// INTERFACE_PORTOS_LEAF_WETNESS_SENSOR represents the port1/systems/zero/capability-interfaces/leaf-wetness-sensor namespace
 	INTERFACE_PORTOS_LEAF_WETNESS_SENSOR = "port1/systems/zero/capability-interfaces/leaf-wetness-sensor"
 
+	// INTERFACE_PORTOS_LIGHT_EFFECT represents the port1/systems/zero/capability-interfaces/light-effect namespace
+	INTERFACE_PORTOS_LIGHT_EFFECT = "port1/systems/zero/capability-interfaces/light-effect"
+
 	// INTERFACE_PORTOS_LIGHT_SENSOR represents the port1/systems/zero/capability-interfaces/light-sensor namespace
 	INTERFACE_PORTOS_LIGHT_SENSOR = "port1/systems/zero/capability-interfaces/light-sensor"
 
@@ -459,6 +462,8 @@ const (
 	INTERFACE_PORTOS_INPUT_NAVIGATE_INPUT                               = "navigate-input"
 	INTERFACE_PORTOS_INPUT_SELECT_INPUT                                 = "select-input"
 	INTERFACE_PORTOS_KEYPAD_INPUT_SEND_KEY                              = "send-key"
+	INTERFACE_PORTOS_LIGHT_EFFECT_START_EFFECT                          = "start-effect"
+	INTERFACE_PORTOS_LIGHT_EFFECT_STOP_EFFECT                           = "stop-effect"
 	INTERFACE_PORTOS_LOCATION_TRACKER_START_LOCATOR                     = "start-locator"
 	INTERFACE_PORTOS_LOCK_LOCK                                          = "lock"
 	INTERFACE_PORTOS_LOCK_UNLOCK                                        = "unlock"
@@ -555,7 +560,7 @@ const (
 	INTERFACE_PORTOS_REMINDERS_PROVIDER_UPDATE_REMINDER_RESPONSE        = "update-reminder-response"
 	INTERFACE_PORTOS_REMOTE_CONTROL_END_SESSION                         = "end-session"
 	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE                                = "move"
-	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_RESPONSE                       = "move-response"
+	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_BATCH                          = "move-batch"
 	INTERFACE_PORTOS_REMOTE_CONTROL_START_SESSION                       = "start-session"
 	INTERFACE_PORTOS_REMOTE_CONTROL_STOP_SESSION                        = "stop-session"
 	INTERFACE_PORTOS_ROBOTIC_VACUUM_CLEANER_CLEAN_ROOM                  = "clean-room"
@@ -841,6 +846,10 @@ const (
 
 	INTERFACE_PORTOS_KEYPAD_INPUT_SEND_KEY_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/keypad-input/send-key"
 
+	INTERFACE_PORTOS_LIGHT_EFFECT_START_EFFECT_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/light-effect/start-effect"
+
+	INTERFACE_PORTOS_LIGHT_EFFECT_STOP_EFFECT_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/light-effect/stop-effect"
+
 	INTERFACE_PORTOS_LOCATION_TRACKER_START_LOCATOR_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/location-tracker/start-locator"
 
 	INTERFACE_PORTOS_LOCK_LOCK_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/lock/lock"
@@ -1033,7 +1042,7 @@ const (
 
 	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/remote-control/move"
 
-	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/remote-control/move-response"
+	INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_BATCH_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/remote-control/move-batch"
 
 	INTERFACE_PORTOS_REMOTE_CONTROL_START_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/remote-control/start-session"
 
@@ -1319,7 +1328,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.",
+		Description:     "Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while muted or disabled; whenActive covers an active session.",
 		FuncName:        "AssistantSessionInterfaceStartSession",
 		PayloadTypeName: "AssistantSessionInterfaceStartSessionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
@@ -1333,7 +1342,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "out",
 		Title:           "",
-		Description:     "The session that start-session started and the state it is in.",
+		Description:     "The session that start-session started, or the active session it delivered its text to, and the state it is in.",
 		FuncName:        "AssistantSessionInterfaceStartSessionResponse",
 		PayloadTypeName: "AssistantSessionInterfaceStartSessionResponseMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_ASSISTANT_SESSION",
@@ -2639,6 +2648,34 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "KeypadInputInterfaceSendKey",
 		PayloadTypeName: "KeypadInputInterfaceSendKeyMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_KEYPAD_INPUT",
+	},
+
+	"port1/systems/zero/capability-interfaces/light-effect/start-effect": {
+		ConstName:       "INTERFACE_PORTOS_LIGHT_EFFECT_START_EFFECT",
+		Namespace:       "port1/systems/zero/capability-interfaces/light-effect",
+		Name:            "start-effect",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Start playing a dynamic lighting effect, such as candle or fire, on the light. Names one of the light's available-effects.",
+		FuncName:        "LightEffectInterfaceStartEffect",
+		PayloadTypeName: "LightEffectInterfaceStartEffectMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_LIGHT_EFFECT",
+	},
+
+	"port1/systems/zero/capability-interfaces/light-effect/stop-effect": {
+		ConstName:       "INTERFACE_PORTOS_LIGHT_EFFECT_STOP_EFFECT",
+		Namespace:       "port1/systems/zero/capability-interfaces/light-effect",
+		Name:            "stop-effect",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Stop the playing effect and return the light to a static state. Power, brightness and color are not changed.",
+		FuncName:        "LightEffectInterfaceStopEffect",
+		PayloadTypeName: "LightEffectInterfaceStopEffectMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_LIGHT_EFFECT",
 	},
 
 	"port1/systems/zero/capability-interfaces/location-tracker/start-locator": {
@@ -3979,23 +4016,23 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.",
+		Description:     "Drive at a forward speed and turning rate for a set duration. Answers once the device accepts it, with no message; a newer move takes over. Read spatial/pose to see where it went.",
 		FuncName:        "RemoteControlInterfaceMove",
 		PayloadTypeName: "RemoteControlInterfaceMoveMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
 	},
 
-	"port1/systems/zero/capability-interfaces/remote-control/move-response": {
-		ConstName:       "INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_RESPONSE",
+	"port1/systems/zero/capability-interfaces/remote-control/move-batch": {
+		ConstName:       "INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_BATCH",
 		Namespace:       "port1/systems/zero/capability-interfaces/remote-control",
-		Name:            "move-response",
+		Name:            "move-batch",
 		Version:         "1.0",
 		Type:            "message",
-		Directionality:  "out",
+		Directionality:  "in",
 		Title:           "",
-		Description:     "Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.",
-		FuncName:        "RemoteControlInterfaceMoveResponse",
-		PayloadTypeName: "RemoteControlInterfaceMoveResponseMessage",
+		Description:     "Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.",
+		FuncName:        "RemoteControlInterfaceMoveBatch",
+		PayloadTypeName: "RemoteControlInterfaceMoveBatchMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
 	},
 
@@ -4021,7 +4058,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.",
+		Description:     "Halt the device's motion at once, even during a running move, and stay in remote control so more moves can follow. Unlike end-session, which leaves remote control.",
 		FuncName:        "RemoteControlInterfaceStopSession",
 		PayloadTypeName: "RemoteControlInterfaceStopSessionMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",
@@ -4511,7 +4548,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.",
+		Description:     "Save a new named scene on the group without changing it: the given timed actions, or the members' current lighting state when actions are omitted. Answers with scene-created.",
 		FuncName:        "SceneInterfaceCreateScene",
 		PayloadTypeName: "SceneInterfaceCreateSceneMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_SCENE",
@@ -6792,6 +6829,40 @@ func NewKeypadInputInterfaceSendKeyMessage(payload KeypadInputInterfaceSendKeyMe
 	}
 }
 
+// NewLightEffectInterfaceStartEffectMessage creates a new start-effect message
+func NewLightEffectInterfaceStartEffectMessage(payload LightEffectInterfaceStartEffectMessage) Message {
+	messageType := INTERFACE_PORTOS_LIGHT_EFFECT_START_EFFECT_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_LIGHT_EFFECT,
+			Name:      INTERFACE_PORTOS_LIGHT_EFFECT_START_EFFECT,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewLightEffectInterfaceStopEffectMessage creates a new stop-effect message
+func NewLightEffectInterfaceStopEffectMessage(payload LightEffectInterfaceStopEffectMessage) Message {
+	messageType := INTERFACE_PORTOS_LIGHT_EFFECT_STOP_EFFECT_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_LIGHT_EFFECT,
+			Name:      INTERFACE_PORTOS_LIGHT_EFFECT_STOP_EFFECT,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewLocationTrackerInterfaceStartLocatorMessage creates a new start-locator message
 func NewLocationTrackerInterfaceStartLocatorMessage(payload LocationTrackerInterfaceStartLocatorMessage) Message {
 	messageType := INTERFACE_PORTOS_LOCATION_TRACKER_START_LOCATOR_MESSAGE_TYPE
@@ -8424,9 +8495,9 @@ func NewRemoteControlInterfaceMoveMessage(payload RemoteControlInterfaceMoveMess
 	}
 }
 
-// NewRemoteControlInterfaceMoveResponseMessage creates a new move-response message
-func NewRemoteControlInterfaceMoveResponseMessage(payload RemoteControlInterfaceMoveResponseMessage) Message {
-	messageType := INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_RESPONSE_MESSAGE_TYPE
+// NewRemoteControlInterfaceMoveBatchMessage creates a new move-batch message
+func NewRemoteControlInterfaceMoveBatchMessage(payload RemoteControlInterfaceMoveBatchMessage) Message {
+	messageType := INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_BATCH_MESSAGE_TYPE
 	bodyData, _ := json.Marshal(payload)
 	var body map[string]interface{}
 	json.Unmarshal(bodyData, &body)
@@ -8434,7 +8505,7 @@ func NewRemoteControlInterfaceMoveResponseMessage(payload RemoteControlInterface
 		Type: &messageType,
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_REMOTE_CONTROL,
-			Name:      INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_RESPONSE,
+			Name:      INTERFACE_PORTOS_REMOTE_CONTROL_MOVE_BATCH,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -9768,6 +9839,8 @@ const (
 	INTERFACE_PORTOS_LAUNDRY_DRYER_ATTRIBUTE_OPERATIONAL_STATE                         = "operational-state"
 	INTERFACE_PORTOS_LAUNDRY_WASHER_ATTRIBUTE_OPERATIONAL_STATE                        = "operational-state"
 	INTERFACE_PORTOS_LEAF_WETNESS_SENSOR_ATTRIBUTE_MEASURED_VALUE                      = "measured-value"
+	INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_ACTIVE_EFFECT                              = "active-effect"
+	INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_AVAILABLE_EFFECTS                          = "available-effects"
 	INTERFACE_PORTOS_LIGHT_SENSOR_ATTRIBUTE_ILLUMINANCE                                = "illuminance"
 	INTERFACE_PORTOS_LOCATION_ATTRIBUTE_GEOLOCATION                                    = "geolocation"
 	INTERFACE_PORTOS_LOCATION_TRACKER_ATTRIBUTE_LOCATOR_SIGNAL                         = "locator-signal"
@@ -9935,6 +10008,10 @@ const (
 	INTERFACE_PORTOS_LAUNDRY_WASHER_ATTRIBUTE_OPERATIONAL_STATE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/laundry-washer/operational-state"
 
 	INTERFACE_PORTOS_LEAF_WETNESS_SENSOR_ATTRIBUTE_MEASURED_VALUE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/leaf-wetness-sensor/measured-value"
+
+	INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_ACTIVE_EFFECT_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/light-effect/active-effect"
+
+	INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_AVAILABLE_EFFECTS_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/light-effect/available-effects"
 
 	INTERFACE_PORTOS_LIGHT_SENSOR_ATTRIBUTE_ILLUMINANCE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/light-sensor/illuminance"
 
@@ -10726,6 +10803,34 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		PayloadTypeName: "LeafWetnessSensorInterfaceMeasuredValueAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_LEAF_WETNESS_SENSOR",
 		AttributeName:   "measured-value",
+	},
+
+	"port1/systems/zero/capability-interfaces/light-effect/active-effect": {
+		ConstName:       "INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_ACTIVE_EFFECT",
+		Namespace:       "port1/systems/zero/capability-interfaces/light-effect",
+		Name:            "active-effect",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "The dynamic lighting effect the light is playing. effectId is omitted when the light shows a static state.",
+		FuncName:        "LightEffectInterfaceActiveEffect",
+		PayloadTypeName: "LightEffectInterfaceActiveEffectAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_LIGHT_EFFECT",
+		AttributeName:   "active-effect",
+	},
+
+	"port1/systems/zero/capability-interfaces/light-effect/available-effects": {
+		ConstName:       "INTERFACE_PORTOS_LIGHT_EFFECT_ATTRIBUTE_AVAILABLE_EFFECTS",
+		Namespace:       "port1/systems/zero/capability-interfaces/light-effect",
+		Name:            "available-effects",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "The dynamic lighting effects this light can play, such as candle or fire. Effect ids belong to the provider.",
+		FuncName:        "LightEffectInterfaceAvailableEffects",
+		PayloadTypeName: "LightEffectInterfaceAvailableEffectsAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_LIGHT_EFFECT",
+		AttributeName:   "available-effects",
 	},
 
 	"port1/systems/zero/capability-interfaces/light-sensor/illuminance": {
@@ -12561,6 +12666,42 @@ func NewLeafWetnessSensorInterfaceMeasuredValueAttributeMessage(payload LeafWetn
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_LEAF_WETNESS_SENSOR,
 			Name:      "measured-value",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewLightEffectInterfaceActiveEffectAttributeMessage creates a new message wrapper for active-effect attribute
+// The operation name in the message header will be the attribute name: active-effect
+func NewLightEffectInterfaceActiveEffectAttributeMessage(payload LightEffectInterfaceActiveEffectAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/light-effect/active-effect"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_LIGHT_EFFECT,
+			Name:      "active-effect",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewLightEffectInterfaceAvailableEffectsAttributeMessage creates a new message wrapper for available-effects attribute
+// The operation name in the message header will be the attribute name: available-effects
+func NewLightEffectInterfaceAvailableEffectsAttributeMessage(payload LightEffectInterfaceAvailableEffectsAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/light-effect/available-effects"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_LIGHT_EFFECT,
+			Name:      "available-effects",
 			Version:   "1.0",
 		},
 		Body: body,

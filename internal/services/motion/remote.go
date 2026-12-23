@@ -2,7 +2,6 @@ package motion
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"time"
@@ -105,27 +104,12 @@ func (s *session) send(ctx context.Context, body map[string]any) (*api.MessageRe
 	case portos.HasCode(reply, providerNotActive):
 		s.fatal(holds.ReasonRemoteControlNotActive, "the robot is not in remote control; it is probably on its dock")
 	case reply != nil && reply.Status == api.MessageRequestStatusSUCCEEDED:
-		s.cachePose(reply)
+		// A move reads no pose, so the trip's arrival pose no longer says where the robot is.
+		s.mu.Lock()
+		s.pose = nil
+		s.mu.Unlock()
 	}
 	return reply, err
-}
-
-func (s *session) cachePose(reply *api.MessageRequest) {
-	if len(reply.Results) == 0 || reply.Results[0].Message == nil {
-		return
-	}
-	raw, err := json.Marshal(reply.Results[0].Message.Body)
-	if err != nil {
-		return
-	}
-	var body api.RemoteControlInterfaceMoveResponseMessage
-	if json.Unmarshal(raw, &body) != nil || len(body.Pose.Point.Coordinates) == 0 {
-		return
-	}
-	s.mu.Lock()
-	s.pose = &body.Pose
-	s.poseAt = s.svc.clock.Now()
-	s.mu.Unlock()
 }
 
 // startRemote starts remote control on the hold's goroutine, trying up to

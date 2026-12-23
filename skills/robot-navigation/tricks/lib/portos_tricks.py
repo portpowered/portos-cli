@@ -34,12 +34,16 @@ EXIT_BUSY = 12
 EXIT_HOLD = 13
 EXIT_CAMERA = 14
 
-# The robot rejects a turn in place under 5 degrees and a drive under 5 cm as not carried out.
+# A move that turned in place under 5 degrees, or drove under 5 cm, did not happen: the robot
+# ignores a move near an obstacle or its dock, and a tiny one is lost in the pose's noise.
 MIN_TURN_DEGREES = 5.0
 MIN_DRIVE_METRES = 0.05
-# A correction turn under this can measure under the 5 degree floor (the robot turns a little short)
-# and be refused; the heading it reached is close enough.
+# A correction turn under this can measure under the 5 degree floor (the robot turns a little short);
+# the heading it reached is close enough.
 SMALL_TURN_DEGREES = 2 * MIN_TURN_DEGREES
+# The robot answers a move as soon as it accepts it and drives on for the move's duration. move()
+# waits that long, then this much more for the robot to stop, before it reads the pose.
+SETTLE_SECONDS = 0.5
 # A straight drive that turned more than this went around something: re-aim before the next leg.
 BEND_DEGREES = 15.0
 
@@ -55,7 +59,8 @@ class RobotError(Exception):
 
 
 class NotCarriedOut(RobotError):
-    """The robot did not do what the move asked: an obstacle, a wall, its dock, or a stall."""
+    """The robot did not do what was asked: an obstacle, a wall, its dock, or a stall. pose is
+    where it is."""
 
 
 class SessionNotActive(RobotError):
@@ -116,7 +121,8 @@ class Pose:
 
 @dataclass
 class MoveReply:
-    """A measured move: the pose after it, the straight-line distance and the signed turn."""
+    """What a move did, from the poses read before and after it: the pose after, the straight-line
+    distance and the signed turn."""
 
     pose: Pose
     distance: float
@@ -137,6 +143,17 @@ class Bounds:
 def angle_diff(target: float, current: float) -> float:
     """The signed turn in (-180, 180] that takes heading current to heading target."""
     diff = (target - current) % 360.0
+    return diff - 360.0 if diff > 180.0 else diff
+
+
+def signed_turn(before: float, after: float, omega: float) -> float:
+    """The turn from heading before to heading after, in the direction omega turned: a left turn
+    (omega > 0) in (-90, 270], a right turn in [-270, 90), no turn asked in (-180, 180]."""
+    diff = (after - before) % 360.0
+    if omega > 0:
+        return diff - 360.0 if diff > 270.0 else diff
+    if omega < 0:
+        return diff if diff < 90.0 else diff - 360.0
     return diff - 360.0 if diff > 180.0 else diff
 
 
@@ -239,7 +256,8 @@ class Robot:
     when the trick fails."""
 
     def __init__(self, endpoint: str, port: Optional[Port] = None, bounds: Bounds = Bounds(),
-                 dead_man: str = "", camera: bool = False, log=None):
+                 dead_man: str = "", camera: bool = False, log=None, pace: bool = True,
+                 sleep=time.sleep, clock=time.monotonic):
         self.endpoint = endpoint
         self.port = port or Port()
         self.bounds = bounds
@@ -252,6 +270,9 @@ class Robot:
         self.replies: List[dict] = []
         self.log = log if log is not None else sys.stderr
         self._snapshot_at = 0.0
+        # pace=False skips the wait after each move: a simulator finishes a move when it accepts it.
+        self._sleep = sleep if pace else (lambda _: None)
+        self._clock = clock
 
     # Hold and release.
 
@@ -300,7 +321,7 @@ class Robot:
         return self._seen(Pose.from_attribute(value.get("value", value)))
 
     def where(self) -> Pose:
-        """The newest pose a move reply gave, or a fresh read when there is none."""
+        """The newest pose read (after a move, a trip or pose()), or a fresh read when there is none."""
         return self.last_pose if self.last_pose is not None else self.pose()
 
     def _seen(self, pose: Pose) -> Pose:
@@ -311,21 +332,26 @@ class Robot:
     # Moving.
 
     def move(self, velocity: float, omega: float, duration_ms: int) -> MoveReply:
-        """Sends one move and returns the measured reply. A failure raises its typed error, with
-        the pose read afterwards when the robot did not do what was asked."""
+        """Sends one move, waits until the robot has driven it, reads the pose and returns what the
+        move did. The robot answers a move once it accepts it, before it has driven, and a new move
+        takes over from a running one, so the wait is what keeps moves whole. A move that drove
+        under 5 cm, or turned in place under 5 degrees, raises NotCarriedOut with the pose read."""
+        before = self.where()
         body = json.dumps({"velocity": velocity, "omega": omega, "duration": int(duration_ms)})
-        try:
-            out = self.port.json(["message", "remote-control/move", self.endpoint, "--wait", "--body", body])
-        except NotCarriedOut as failure:
-            failure.pose = self.pose()
-            raise
-        reply = _move_body(out)
-        self.replies.append(reply)
-        return MoveReply(
-            pose=self._seen(Pose.from_attribute(reply["pose"])),
-            distance=float(reply.get("distanceMetres", 0.0)),
-            turned=float(reply.get("turnedDegrees", 0.0)),
-        )
+        sent = self._clock()
+        self.port.json(["message", "remote-control/move", self.endpoint, "--wait", "--body", body])
+        self._sleep(max(0.0, duration_ms / 1000.0 - (self._clock() - sent)) + SETTLE_SECONDS)
+        after = self.pose()
+        distance = math.hypot(after.x - before.x, after.y - before.y)
+        turned = 0.0
+        if before.heading is not None and after.heading is not None:
+            turned = signed_turn(before.heading, after.heading, omega)
+        self.replies.append({"velocity": velocity, "omega": omega, "duration": int(duration_ms),
+                             "distance": distance, "turned": turned, "pose": asdict(after)})
+        if (velocity != 0 and distance < MIN_DRIVE_METRES) or (velocity == 0 and omega != 0 and abs(turned) < MIN_TURN_DEGREES):
+            raise NotCarriedOut(EXIT_NOT_CARRIED_OUT, "the move drove %.2f m and turned %.0f degrees: the robot did "
+                                "not do what was asked (an obstacle, a wall or its dock)" % (distance, turned), pose=after)
+        return MoveReply(pose=after, distance=distance, turned=turned)
 
     def _turn_move(self, omega: float, duration_ms: int) -> MoveReply:
         # A turn sent right after a snapshot is sometimes ignored; send it once more.

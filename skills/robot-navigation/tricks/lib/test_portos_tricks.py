@@ -45,11 +45,10 @@ class FakePort:
     """A robot on an open floor: moves follow the kinematics, scaled by `turn_gain` for turns, with
     an optional wall at x = wall_x that stops forward motion."""
 
-    def __init__(self, x=0.0, y=0.0, heading=0.0, turn_gain=1.0, wall_x=None, turn_floor=None):
+    def __init__(self, x=0.0, y=0.0, heading=0.0, turn_gain=1.0, wall_x=None):
         self.x, self.y, self.heading = x, y, heading
         self.turn_gain = turn_gain
         self.wall_x = wall_x
-        self.turn_floor = turn_floor  # a turn in place measuring under this is refused, as the S8's 5 degrees
         self.env = {}
         self.calls = []
         self.trips = []
@@ -70,7 +69,6 @@ class FakePort:
             body = json.loads(args[args.index("--body") + 1])
             seconds = body["duration"] / 1000.0
             turned = math.degrees(body["omega"] * seconds) * self.turn_gain
-            start = (self.x, self.y)
             self.heading = (self.heading + turned) % 360
             step = body["velocity"] * seconds
             nx = self.x + step * math.cos(math.radians(self.heading))
@@ -78,13 +76,7 @@ class FakePort:
                 nx = self.wall_x
             self.y += (nx - self.x) * math.tan(math.radians(self.heading)) if abs(math.cos(math.radians(self.heading))) > 1e-9 else step
             self.x = nx
-            moved = math.hypot(self.x - start[0], self.y - start[1])
-            if body["velocity"] != 0 and moved < 0.05:
-                raise NotCarriedOut(10, "the robot did not move as asked")
-            if body["velocity"] == 0 and self.turn_floor is not None and abs(turned) < self.turn_floor:
-                raise NotCarriedOut(10, "the robot did not move as asked")
-            return {"results": [{"message": {"body": {"pose": self._pose(), "distanceMetres": moved,
-                                                       "turnedDegrees": turned}}}]}
+            return {"id": "req", "status": "SUCCEEDED", "results": [], "errors": []}  # accepted, nothing measured
         if args[:2] == ["message", "go-to-point"]:
             self.trips.append(list(args))
             if self.trip_error is not None:
@@ -119,7 +111,7 @@ class FakePort:
 
 class Correction(unittest.TestCase):
     def robot(self, port):
-        return Robot("vacuum", port=port, log=io.StringIO())
+        return Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
 
     def test_turn_by_corrects_a_short_turn(self):
         port = FakePort(turn_gain=0.9)  # every turn delivers 90 percent
@@ -135,7 +127,8 @@ class Correction(unittest.TestCase):
         robot = self.robot(port)
         robot.pose()
         robot.turn_to(20)
-        body = json.loads(port.calls[-1][port.calls[-1].index("--body") + 1])
+        last = [c for c in port.calls if c[:2] == ["message", "remote-control/move"]][-1]
+        body = json.loads(last[last.index("--body") + 1])
         self.assertGreater(body["omega"], 0, "350 to 20 is a 30 degree left turn")
         self.assertLess(abs(angle_diff(20, port.heading)), 5)
 
@@ -177,18 +170,36 @@ class Correction(unittest.TestCase):
         self.assertLess(math.hypot(pose.x - 0.4, pose.y - 0.04), 0.10)
 
     def test_a_small_correction_the_robot_refuses_is_close_enough(self):
-        port = FakePort(heading=0, turn_gain=0.8, turn_floor=5)  # 6 degrees asked, 4.8 delivered, refused
+        port = FakePort(heading=0, turn_gain=0.8)  # 6 degrees asked, 4.8 delivered: under the 5 degree floor
         robot = self.robot(port)
         robot.pose()
         pose = robot.turn_to(6)
         self.assertLess(abs(angle_diff(6, pose.heading)), 2)
 
     def test_a_large_turn_the_robot_refuses_still_raises(self):
-        port = FakePort(heading=0, turn_gain=0.04, turn_floor=5)
+        port = FakePort(heading=0, turn_gain=0.04)
         robot = self.robot(port)
         robot.pose()
         with self.assertRaises(NotCarriedOut):
             robot.turn_to(90)
+
+    def test_move_waits_out_its_duration_then_reads_the_pose(self):
+        port = FakePort()
+        waits = []
+        robot = Robot("vacuum", port=port, log=io.StringIO(), sleep=waits.append, clock=lambda: 10.0)
+        robot.pose()
+        reply = robot.forward(0.5)
+        self.assertEqual(waits, [2.0 + 0.5], "the move's 2000 ms plus the settle")
+        self.assertEqual(port.calls[-1][:2], ["endpoint", "attribute"], "the pose is read after the wait")
+        self.assertAlmostEqual(reply.distance, 0.5)
+        self.assertAlmostEqual(reply.pose.x, 0.5)
+
+    def test_a_left_turn_past_180_measures_as_left(self):
+        port = FakePort(heading=0)
+        robot = self.robot(port)
+        robot.pose()
+        reply = robot.move(0.0, 0.8, 5000)
+        self.assertAlmostEqual(reply.turned, math.degrees(4.0), places=3)
 
     def test_drive_to_gives_up_after_its_moves(self):
         port = FakePort()
@@ -200,7 +211,7 @@ class Correction(unittest.TestCase):
 
 class GoingTo(unittest.TestCase):
     def robot(self, port):
-        return Robot("vacuum", port=port, log=io.StringIO())
+        return Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
 
     def test_go_to_returns_the_arrival_pose_and_remembers_it(self):
         port = FakePort()
@@ -270,7 +281,7 @@ class Holding(unittest.TestCase):
     def test_with_block_releases_the_hold_it_opened_even_on_failure(self):
         port = FakePort()
         with self.assertRaises(RuntimeError):
-            with Robot("vacuum", port=port, log=io.StringIO()):
+            with Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None):
                 self.assertEqual(port.env["PORTOS_LEASE"], "secret")
                 raise RuntimeError("trick failed")
         self.assertIn(["session", "release", "h1", "--json"], port.calls)
@@ -278,7 +289,7 @@ class Holding(unittest.TestCase):
 
     def test_camera_true_holds_the_camera_too(self):
         port = FakePort()
-        with Robot("vacuum", port=port, camera=True, log=io.StringIO()):
+        with Robot("vacuum", port=port, camera=True, log=io.StringIO(), sleep=lambda _: None):
             pass
         hold = next(c for c in port.calls if c[:2] == ["session", "hold"])
         self.assertIn("--camera", hold)
@@ -287,14 +298,14 @@ class Holding(unittest.TestCase):
     def test_an_existing_lease_is_used_and_left_open(self):
         port = FakePort()
         port.env["PORTOS_LEASE"] = "theirs"
-        with Robot("vacuum", port=port, log=io.StringIO()):
+        with Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None):
             pass
         self.assertFalse([c for c in port.calls if c[:1] == ["session"]], "no hold opened or released")
         self.assertEqual(port.env["PORTOS_LEASE"], "theirs")
 
     def test_checkpoint_prints_one_json_line_with_the_pose(self):
         port = FakePort(x=1.0, y=2.0, heading=90)
-        robot = Robot("vacuum", port=port, log=io.StringIO())
+        robot = Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
         robot.pose()
         out = io.StringIO()
         import contextlib
@@ -315,7 +326,7 @@ class Holding(unittest.TestCase):
 class Mapping(unittest.TestCase):
     def test_rooms_are_the_groups_in_the_pose_frame_across_pages(self):
         port = FakePort()
-        robot = Robot("vacuum", port=port, log=io.StringIO())
+        robot = Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
         rooms = robot.rooms()
         self.assertEqual([room["name"] for room in rooms], ["Hall"])
         self.assertEqual(rooms[0]["shape"]["type"], "MultiPolygon")
@@ -327,7 +338,7 @@ class Mapping(unittest.TestCase):
     def test_scene_renders(self):
         from render_map import render, ROBOT
         port = FakePort(x=1.0, y=1.0, heading=0)
-        robot = Robot("vacuum", port=port, log=io.StringIO())
+        robot = Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
         robot.pose()
         scene = robot.scene(places=[{"name": "Dock", "x": 0.5, "y": 0.5}])
         self.assertEqual(scene["robot"], {"x": 1.0, "y": 1.0, "heading": 0})

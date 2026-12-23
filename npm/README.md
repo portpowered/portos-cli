@@ -8,6 +8,7 @@ npx @portpowered/cli --help          # run it once
 npm install -g @portpowered/cli      # or install the port command
 port auth login
 port endpoint list
+port endpoint query --type LIGHT     # find devices
 ```
 
 Give an SDK or a script the signed-in user's access token:

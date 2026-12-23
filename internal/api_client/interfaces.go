@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"net"
+	"net/url"
 
 	"github.com/portpowered/portos-cli/internal/api"
 )
@@ -32,6 +33,33 @@ type Client interface {
 
 	// Relay returns the media relay API client
 	Relay() RelayClient
+
+	// Resources returns the client for resources without a typed client of their own
+	Resources() ResourcesClient
+}
+
+// WriteOptions are the headers of a state-changing request.
+type WriteOptions struct {
+	// Etag is the version the change applies to (If-Match); empty for a create.
+	Etag string
+	// IdempotencyKey makes a retry safe; empty sends none.
+	IdempotencyKey string
+	// Secret keeps the request body, which holds a credential, out of debug logs.
+	Secret bool
+}
+
+// ResourcesClient reads and changes resources addressed by path, and translates resource IDs.
+type ResourcesClient interface {
+	// Read decodes GET path, with query, into out.
+	Read(ctx context.Context, path string, query url.Values, out any) error
+	// Write sends body as POST path and decodes the response into out; a nil out drops it.
+	Write(ctx context.Context, path string, body any, options WriteOptions, out any) error
+	// Delete sends DELETE path.
+	Delete(ctx context.Context, path string, options WriteOptions) error
+	// FullID returns the full ID of a short reference such as me/ep/..., and any other ID unchanged.
+	FullID(ctx context.Context, ref string) (string, error)
+	// ShortID returns the short reference of a resource the caller or system zero owns, else id.
+	ShortID(ctx context.Context, id string) string
 }
 
 // RelayClient fetches credentials for the Port OS media relay and tunnels to it.
@@ -63,6 +91,9 @@ type EndpointsClient interface {
 	// GetByIDWithExpand queries for an endpoint by its full ID and requested expansion set.
 	// id: The full endpoint identifier (e.g. port1/principals/abc/endpoints/xyz)
 	GetByIDWithExpand(ctx context.Context, id string, expand string, forceDeviceAttributeQuery bool) (*api.EndpointQueryResponse, error)
+
+	// Query lists the endpoints a query expression matches.
+	Query(ctx context.Context, request api.EndpointQueryRequest) (*api.EndpointQueryResponse, error)
 }
 
 // GroupsClient reads endpoint groups (rooms, floors, zones and customer groups).
@@ -70,6 +101,21 @@ type GroupsClient interface {
 	// Enumerate lists one page of the caller's enabled endpoint groups. expand passes the API's
 	// expansion tokens, such as interfaces.attributes for each group route's stored attributes.
 	Enumerate(ctx context.Context, nextToken *string, maxResults *int, expand []string) (*api.EnumerateEndpointGroupsResponse, error)
+
+	// Get reads one group by its exact ID, whatever its enablement.
+	Get(ctx context.Context, id string) (*api.EndpointGroup, error)
+
+	// ListRoutes lists one page of the provider group routes the caller can read (GET /group-routes).
+	ListRoutes(ctx context.Context, params api.ListGroupRoutesParams) (*api.EnumerateGroupRoutesResponse, error)
+
+	// GetRoute reads one group route by its ID.
+	GetRoute(ctx context.Context, id string) (*api.EndpointGroupRoute, error)
+
+	// Manage sends one POST /endpoint-groups-manage batch with the given Idempotency-Key.
+	Manage(ctx context.Context, request api.EndpointGroupsManageRequest, idempotencyKey string) (*api.EndpointGroupsManageResponse, error)
+
+	// DeleteRoute deletes one group route at version etag (If-Match) with the given Idempotency-Key.
+	DeleteRoute(ctx context.Context, id, etag, idempotencyKey string) error
 }
 
 // MessagesClient defines the interface for message operations

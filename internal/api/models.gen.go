@@ -119,6 +119,18 @@ const (
 	AssistantSessionInterfaceSessionEndedMessageReasonUSER      AssistantSessionInterfaceSessionEndedMessageReason = "USER"
 )
 
+// Defines values for AssistantSessionInterfaceStartSessionMessageWhenActive.
+const (
+	AssistantSessionInterfaceStartSessionMessageWhenActiveDELIVER AssistantSessionInterfaceStartSessionMessageWhenActive = "DELIVER"
+	AssistantSessionInterfaceStartSessionMessageWhenActiveREFUSE  AssistantSessionInterfaceStartSessionMessageWhenActive = "REFUSE"
+)
+
+// Defines values for AssistantSessionInterfaceStartSessionResponseMessageDelivery.
+const (
+	AssistantSessionInterfaceStartSessionResponseMessageDeliveryDELIVERED AssistantSessionInterfaceStartSessionResponseMessageDelivery = "DELIVERED"
+	AssistantSessionInterfaceStartSessionResponseMessageDeliverySTARTED   AssistantSessionInterfaceStartSessionResponseMessageDelivery = "STARTED"
+)
+
 // Defines values for AssistantSessionInterfaceStartSessionResponseMessageState.
 const (
 	AssistantSessionInterfaceStartSessionResponseMessageStateLISTENING AssistantSessionInterfaceStartSessionResponseMessageState = "LISTENING"
@@ -3061,8 +3073,11 @@ type AssistantSessionInterfaceSessionIdAttribute struct {
 	Value string `json:"value"`
 }
 
-// AssistantSessionInterfaceStartSessionMessage Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.
+// AssistantSessionInterfaceStartSessionMessage Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while muted or disabled; whenActive covers an active session.
 type AssistantSessionInterfaceStartSessionMessage struct {
+	// Context Data the assistant gets with the start, such as {"kind": "alarm"} for the alarm that prompted it. Any JSON object of at most 8192 bytes as compact JSON; the device refuses a larger one.
+	Context *map[string]interface{} `json:"context,omitempty"`
+
 	// InitialText The user's first turn, answered as if spoken in the room.
 	InitialText *string `json:"initialText,omitempty"`
 
@@ -3071,11 +3086,17 @@ type AssistantSessionInterfaceStartSessionMessage struct {
 
 	// Reason Why the agent starts the session, for the device's audit log. It is never spoken.
 	Reason string `json:"reason"`
+
+	// WhenActive What happens while a session is already active. DELIVER gives initialText to that session; REFUSE refuses the start as busy.
+	WhenActive *AssistantSessionInterfaceStartSessionMessageWhenActive `json:"whenActive,omitempty"`
 }
+
+// AssistantSessionInterfaceStartSessionMessageWhenActive What happens while a session is already active. DELIVER gives initialText to that session; REFUSE refuses the start as busy.
+type AssistantSessionInterfaceStartSessionMessageWhenActive string
 
 // AssistantSessionInterfaceStartSessionMessageEnvelope The `start-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type AssistantSessionInterfaceStartSessionMessageEnvelope struct {
-	// Body Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while busy, muted or disabled.
+	// Body Start a conversation on the device, with initialText as the user's first turn or by waiting for someone in the room to speak. Refused while muted or disabled; whenActive covers an active session.
 	Body AssistantSessionInterfaceStartSessionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3088,18 +3109,23 @@ type AssistantSessionInterfaceStartSessionMessageEnvelope struct {
 // AssistantSessionInterfaceStartSessionMessageHeader Identifies this capability message.
 type AssistantSessionInterfaceStartSessionMessageHeader = MessageHeader
 
-// AssistantSessionInterfaceStartSessionResponseMessage The session that start-session started and the state it is in.
+// AssistantSessionInterfaceStartSessionResponseMessage The session that start-session started, or the active session it delivered its text to, and the state it is in.
 type AssistantSessionInterfaceStartSessionResponseMessage struct {
-	SessionId string                                                    `json:"sessionId"`
-	State     AssistantSessionInterfaceStartSessionResponseMessageState `json:"state"`
+	// Delivery STARTED when start-session began a new session, DELIVERED when its text went to the session already active. Devices that predate it leave it out.
+	Delivery  *AssistantSessionInterfaceStartSessionResponseMessageDelivery `json:"delivery,omitempty"`
+	SessionId string                                                        `json:"sessionId"`
+	State     AssistantSessionInterfaceStartSessionResponseMessageState     `json:"state"`
 }
+
+// AssistantSessionInterfaceStartSessionResponseMessageDelivery STARTED when start-session began a new session, DELIVERED when its text went to the session already active. Devices that predate it leave it out.
+type AssistantSessionInterfaceStartSessionResponseMessageDelivery string
 
 // AssistantSessionInterfaceStartSessionResponseMessageState defines model for AssistantSessionInterfaceStartSessionResponseMessage.State.
 type AssistantSessionInterfaceStartSessionResponseMessageState string
 
 // AssistantSessionInterfaceStartSessionResponseMessageEnvelope The `start-session-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/assistant-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
 type AssistantSessionInterfaceStartSessionResponseMessageEnvelope struct {
-	// Body The session that start-session started and the state it is in.
+	// Body The session that start-session started, or the active session it delivered its text to, and the state it is in.
 	Body AssistantSessionInterfaceStartSessionResponseMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -3136,6 +3162,15 @@ type AttributeAutoUpdateFrequency string
 // keeps its original `sampledAt` and is `STALE`. Report the value together with
 // `sampledAt`, never as the present reading.
 type AttributeFreshness string
+
+// AttributeReportError Why a provider that answered gives no value for one requested attribute; NOT_SUPPORTED_IN_CURRENT_MODE marks a reading the device's present mode leaves without a value.
+type AttributeReportError struct {
+	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
+	Error     PluginDispatchError `json:"error"`
+	Name      string              `json:"name"`
+	Namespace string              `json:"namespace"`
+	Version   string              `json:"version"`
+}
 
 // AttributeRetrievability Whether the serving route supports retrieving this attribute.
 type AttributeRetrievability string
@@ -4779,8 +4814,11 @@ type ControlRouteGroupsProviderInterfaceGroupRoutesChangedMessageHeader = Messag
 
 // ControlRouteItem A control route item with its plugin route and attributes. The optional error says why not all attributes could be read, and answers every requested attribute the report omits.
 type ControlRouteItem struct {
-	AssociatedPluginRouteId string            `json:"associatedPluginRouteId"`
-	Attributes              []AttributeSchema `json:"attributes"`
+	AssociatedPluginRouteId string `json:"associatedPluginRouteId"`
+
+	// AttributeErrors Requested attributes the provider answered for without a value, each with the typed reason, such as an attribute inactive in the device's current mode.
+	AttributeErrors *[]AttributeReportError `json:"attributeErrors,omitempty"`
+	Attributes      []AttributeSchema       `json:"attributes"`
 
 	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
 	Error *PluginDispatchError `json:"error,omitempty"`
@@ -7989,6 +8027,69 @@ type LeafWetnessSensorInterfaceMeasuredValueAttribute struct {
 	Value MeasurementValue `json:"value"`
 }
 
+// LightEffectInfo A dynamic lighting effect a light can play
+type LightEffectInfo struct {
+	// Id Effect identifier to pass to the start-effect message
+	Id string `json:"id"`
+
+	// Name Human readable effect name
+	Name string `json:"name"`
+}
+
+// LightEffectInterfaceActiveEffectAttribute The dynamic lighting effect the light is playing. effectId is omitted when the light shows a static state.
+type LightEffectInterfaceActiveEffectAttribute struct {
+	// EffectId Identifier of the playing effect, one of the available-effects ids
+	EffectId *string `json:"effectId,omitempty"`
+}
+
+// LightEffectInterfaceAvailableEffectsAttribute The dynamic lighting effects this light can play, such as candle or fire. Effect ids belong to the provider.
+type LightEffectInterfaceAvailableEffectsAttribute struct {
+	// Effects Every effect the light offers, in provider order. The static no-effect state is not listed; stop-effect returns to it.
+	Effects []LightEffectInfo `json:"effects"`
+}
+
+// LightEffectInterfaceConfiguration defines model for LightEffectInterfaceConfiguration.
+type LightEffectInterfaceConfiguration = map[string]interface{}
+
+// LightEffectInterfaceStartEffectMessage Start playing a dynamic lighting effect, such as candle or fire, on the light. Names one of the light's available-effects.
+type LightEffectInterfaceStartEffectMessage struct {
+	// EffectId Identifier of the effect to play, exactly as listed in the light's available-effects attribute
+	EffectId string `json:"effectId"`
+}
+
+// LightEffectInterfaceStartEffectMessageEnvelope The `start-effect` message (version 1.0) of the `port1/systems/zero/capability-interfaces/light-effect` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type LightEffectInterfaceStartEffectMessageEnvelope struct {
+	// Body Start playing a dynamic lighting effect, such as candle or fire, on the light. Names one of the light's available-effects.
+	Body LightEffectInterfaceStartEffectMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header LightEffectInterfaceStartEffectMessageHeader `json:"header"`
+}
+
+// LightEffectInterfaceStartEffectMessageHeader Identifies this capability message.
+type LightEffectInterfaceStartEffectMessageHeader = MessageHeader
+
+// LightEffectInterfaceStopEffectMessage Stop the playing effect and return the light to a static state. Power, brightness and color are not changed.
+type LightEffectInterfaceStopEffectMessage = map[string]interface{}
+
+// LightEffectInterfaceStopEffectMessageEnvelope The `stop-effect` message (version 1.0) of the `port1/systems/zero/capability-interfaces/light-effect` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type LightEffectInterfaceStopEffectMessageEnvelope struct {
+	// Body Stop the playing effect and return the light to a static state. Power, brightness and color are not changed.
+	Body LightEffectInterfaceStopEffectMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header LightEffectInterfaceStopEffectMessageHeader `json:"header"`
+}
+
+// LightEffectInterfaceStopEffectMessageHeader Identifies this capability message.
+type LightEffectInterfaceStopEffectMessageHeader = MessageHeader
+
 // LightSensorInterfaceConfiguration defines model for LightSensorInterfaceConfiguration.
 type LightSensorInterfaceConfiguration = map[string]interface{}
 
@@ -9620,10 +9721,22 @@ type MessageTargetGroupRoute struct {
 	// Id Typed group-route ID (…/endpoint-group-routes/…).
 	Id string `json:"id"`
 
+	// Members The group route's native members that Port OS resolved to endpoints, so the plugin can address the endpoints a message body names, such as the endpointIds of a scene action. Only Port OS sets this field.
+	Members *[]MessageTargetGroupRouteMember `json:"members,omitempty"`
+
 	// Parent A group route Port OS resolved for this dispatch. The plugin addresses it by its own pluginRouteId and cookie (the group route's pluginCustomMetadata).
 	Parent *MessageTargetGroupRouteReference `json:"parent,omitempty"`
 
 	// PluginRouteId The plugin's own identifier for the group route, as reported in discovery.
+	PluginRouteId string `json:"pluginRouteId"`
+}
+
+// MessageTargetGroupRouteMember One native member of a selected group route and the Port OS endpoint it is bound to.
+type MessageTargetGroupRouteMember struct {
+	// EndpointId Typed endpoint ID of the member.
+	EndpointId string `json:"endpointId"`
+
+	// PluginRouteId The plugin's own identifier for the member route, as listed in the group route's memberPluginRouteIds.
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
@@ -12564,10 +12677,28 @@ type RemindersProviderInterfaceUpdateReminderResponseMessageEnvelope struct {
 // RemindersProviderInterfaceUpdateReminderResponseMessageHeader Identifies this capability message.
 type RemindersProviderInterfaceUpdateReminderResponseMessageHeader = MessageHeader
 
-// RemoteControlInterfaceConfiguration Movement bounds the device accepts in move messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.
+// RemoteControlBatchMove One move of a remote-control move-batch, in the same units and bounds as a move message.
+type RemoteControlBatchMove struct {
+	// Duration How long to hold this velocity and omega, in milliseconds. A multiple of durationIncrement between minDuration and maxDuration in the route's remote-control configuration.
+	Duration int `json:"duration"`
+
+	// Omega Turning rate in radians per second. Positive turns left (counter-clockwise seen from above), negative turns right.
+	Omega float32 `json:"omega"`
+
+	// Velocity Speed in metres per second. Positive drives forward, negative reverses.
+	Velocity float32 `json:"velocity"`
+}
+
+// RemoteControlInterfaceConfiguration Movement bounds the device accepts in move and move-batch messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.
 type RemoteControlInterfaceConfiguration struct {
 	// DurationIncrement Granularity of move durations in milliseconds. A move duration must be a whole multiple of it.
 	DurationIncrement *int `json:"durationIncrement,omitempty"`
+
+	// MaxBatchDuration Longest total duration of one move-batch in milliseconds, the sum of its moves' durations. Absent when the route does not take move-batch.
+	MaxBatchDuration *int `json:"maxBatchDuration,omitempty"`
+
+	// MaxBatchMoves Most moves one move-batch may carry. Absent when the route does not take move-batch.
+	MaxBatchMoves *int `json:"maxBatchMoves,omitempty"`
 
 	// MaxDuration Longest accepted move duration in milliseconds.
 	MaxDuration *int `json:"maxDuration,omitempty"`
@@ -12606,7 +12737,31 @@ type RemoteControlInterfaceEndSessionMessageEnvelope struct {
 // RemoteControlInterfaceEndSessionMessageHeader Identifies this capability message.
 type RemoteControlInterfaceEndSessionMessageHeader = MessageHeader
 
-// RemoteControlInterfaceMoveMessage Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.
+// RemoteControlInterfaceMoveBatchMessage Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.
+type RemoteControlInterfaceMoveBatchMessage struct {
+	// Moves The moves in the order to drive them. At most maxBatchMoves, lasting at most maxBatchDuration in all, from the route's remote-control configuration.
+	Moves []RemoteControlBatchMove `json:"moves"`
+
+	// SeqNum Sequence number shared with move: one more than the last move or move-batch sent since start-session.
+	SeqNum int `json:"seqNum"`
+}
+
+// RemoteControlInterfaceMoveBatchMessageEnvelope The `move-batch` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type RemoteControlInterfaceMoveBatchMessageEnvelope struct {
+	// Body Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.
+	Body RemoteControlInterfaceMoveBatchMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header RemoteControlInterfaceMoveBatchMessageHeader `json:"header"`
+}
+
+// RemoteControlInterfaceMoveBatchMessageHeader Identifies this capability message.
+type RemoteControlInterfaceMoveBatchMessageHeader = MessageHeader
+
+// RemoteControlInterfaceMoveMessage Drive at a forward speed and turning rate for a set duration. Answers once the device accepts it, with no message; a newer move takes over. Read spatial/pose to see where it went.
 type RemoteControlInterfaceMoveMessage struct {
 	// Duration How long to hold this velocity and omega, in milliseconds. A multiple of durationIncrement between minDuration and maxDuration in the route's remote-control configuration.
 	Duration int `json:"duration"`
@@ -12623,7 +12778,7 @@ type RemoteControlInterfaceMoveMessage struct {
 
 // RemoteControlInterfaceMoveMessageEnvelope The `move` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceMoveMessageEnvelope struct {
-	// Body Drive at a forward speed and turning rate for a set duration. Send one move at a time and wait for its result, which carries the measured pose, distance and turn.
+	// Body Drive at a forward speed and turning rate for a set duration. Answers once the device accepts it, with no message; a newer move takes over. Read spatial/pose to see where it went.
 	Body RemoteControlInterfaceMoveMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -12635,33 +12790,6 @@ type RemoteControlInterfaceMoveMessageEnvelope struct {
 
 // RemoteControlInterfaceMoveMessageHeader Identifies this capability message.
 type RemoteControlInterfaceMoveMessageHeader = MessageHeader
-
-// RemoteControlInterfaceMoveResponseMessage Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.
-type RemoteControlInterfaceMoveResponseMessage struct {
-	// DistanceMetres Straight-line distance in metres between the pose before the move and the pose after it. It is displacement, not path length, so a move that drives out and back reads near zero.
-	DistanceMetres float32 `json:"distanceMetres"`
-
-	// Pose Live position of a located device (for example a robot vacuum) on a map: a GeoJSON Point of [x, y] metres in the frame named by relativeToGroupRouteId, plus heading. Omitted when unknown.
-	Pose SpatialInterfacePoseAttribute `json:"pose"`
-
-	// TurnedDegrees Signed heading change in degrees in the direction the move commanded. Positive is a left (counter-clockwise) turn, negative a right turn.
-	TurnedDegrees float32 `json:"turnedDegrees"`
-}
-
-// RemoteControlInterfaceMoveResponseMessageEnvelope The `move-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
-type RemoteControlInterfaceMoveResponseMessageEnvelope struct {
-	// Body Outcome of a move that was carried out, measured from the device's pose before and after: the new pose, the straight-line distance and the signed turn.
-	Body RemoteControlInterfaceMoveResponseMessage `json:"body"`
-
-	// CorrelationToken Token used for correlating related messages
-	CorrelationToken *string `json:"correlationToken,omitempty"`
-
-	// Header Identifies this capability message.
-	Header RemoteControlInterfaceMoveResponseMessageHeader `json:"header"`
-}
-
-// RemoteControlInterfaceMoveResponseMessageHeader Identifies this capability message.
-type RemoteControlInterfaceMoveResponseMessageHeader = MessageHeader
 
 // RemoteControlInterfaceSessionAttribute Whether the device is under remote control. ACTIVE means it accepts move messages now. A session turns INACTIVE after about 30 s without a move; the next move re-enters it.
 type RemoteControlInterfaceSessionAttribute struct {
@@ -12690,12 +12818,12 @@ type RemoteControlInterfaceStartSessionMessageEnvelope struct {
 // RemoteControlInterfaceStartSessionMessageHeader Identifies this capability message.
 type RemoteControlInterfaceStartSessionMessageHeader = MessageHeader
 
-// RemoteControlInterfaceStopSessionMessage Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.
+// RemoteControlInterfaceStopSessionMessage Halt the device's motion at once, even during a running move, and stay in remote control so more moves can follow. Unlike end-session, which leaves remote control.
 type RemoteControlInterfaceStopSessionMessage = map[string]interface{}
 
 // RemoteControlInterfaceStopSessionMessageEnvelope The `stop-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceStopSessionMessageEnvelope struct {
-	// Body Halt the device's motion but stay in remote control, so more moves can follow. Unlike end-session, which leaves remote control.
+	// Body Halt the device's motion at once, even during a running move, and stay in remote control so more moves can follow. Unlike end-session, which leaves remote control.
 	Body RemoteControlInterfaceStopSessionMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages
@@ -13234,6 +13362,9 @@ type RtcSessionInterfaceAnswerGeneratedForSessionMessage struct {
 	// Answer An RTC session answer
 	Answer RtcAnswer `json:"answer"`
 
+	// Lease The message request whose hold keeps a session running. A relayed session's answer carries one; a shared subscriber copies its lease unchanged into view-session-with-offer.
+	Lease *RtcSessionLease `json:"lease,omitempty"`
+
 	// SessionExpiresAt When the session ends at the latest. Present for SHARED subscribers.
 	SessionExpiresAt *time.Time `json:"sessionExpiresAt,omitempty"`
 }
@@ -13423,7 +13554,7 @@ type RtcSessionInterfaceOfferGeneratedForSessionMessage struct {
 	SessionExpiresAt *time.Time `json:"sessionExpiresAt,omitempty"`
 	SessionId        string     `json:"sessionId"`
 
-	// SessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+	// SessionLease The message request whose hold keeps a session running. A relayed session's answer carries one; a shared subscriber copies its lease unchanged into view-session-with-offer.
 	SessionLease RtcSessionLease `json:"sessionLease"`
 }
 
@@ -13482,7 +13613,7 @@ type RtcSessionInterfaceSessionDisconnectedMessageEnvelope struct {
 // RtcSessionInterfaceSessionDisconnectedMessageHeader Identifies this capability message.
 type RtcSessionInterfaceSessionDisconnectedMessageHeader = MessageHeader
 
-// RtcSessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+// RtcSessionLease The message request whose hold keeps a session running. A relayed session's answer carries one; a shared subscriber copies its lease unchanged into view-session-with-offer.
 type RtcSessionLease struct {
 	// MessageRequest The message request that attached the subscriber. Its holder opens GET /message-requests/{id}/hold and keeps it open while it plays; closing the hold detaches the subscriber.
 	MessageRequest string `json:"messageRequest"`
@@ -13660,7 +13791,7 @@ type RtcViewerInterfaceViewSessionWithOfferMessage struct {
 	// Offer An RTC session offer
 	Offer RtcOffer `json:"offer"`
 
-	// SessionLease What keeps a shared session subscriber attached: the message request whose hold the viewer keeps open. Copy it unchanged into view-session-with-offer; other peers' offers have none.
+	// SessionLease The message request whose hold keeps a session running. A relayed session's answer carries one; a shared subscriber copies its lease unchanged into view-session-with-offer.
 	SessionLease *RtcSessionLease `json:"sessionLease,omitempty"`
 
 	// Title Shown over the video for a few seconds when it starts, such as the camera's name.
@@ -13883,6 +14014,27 @@ type RtspSessionInterfaceStopSessionResponseMessageEnvelope struct {
 // RtspSessionInterfaceStopSessionResponseMessageHeader Identifies this capability message.
 type RtspSessionInterfaceStopSessionResponseMessageHeader = MessageHeader
 
+// SceneAction One timed scene step: capability messages applied together to a set of the group's members, reaching their new state over transitionMs
+type SceneAction struct {
+	// EndpointIds Members of the target group this action applies to. Each endpoint appears in at most one action of a scene.
+	EndpointIds []string `json:"endpointIds"`
+
+	// Messages Capability messages applied to every endpoint of this action, such as brightness/set-brightness or light-effect/start-effect. Two messages that set the same state are rejected.
+	Messages []SceneActionMessage `json:"messages"`
+
+	// TransitionMs Milliseconds over which the endpoints move to their new state when the scene is recalled. Omit it for the provider's default transition.
+	TransitionMs *int `json:"transitionMs,omitempty"`
+}
+
+// SceneActionMessage One capability message a scene applies to every endpoint of its action, with that message's body
+type SceneActionMessage struct {
+	// Body The message body exactly as that message's schema defines it; {} for a message without fields
+	Body map[string]interface{} `json:"body"`
+
+	// Message Full capability message id, such as port1/systems/zero/capability-interfaces/brightness/messages/set-brightness; MCP control also accepts brightness/set-brightness.
+	Message string `json:"message"`
+}
+
 // SceneInfo A scene that can be activated
 type SceneInfo struct {
 	// Id Scene identifier to pass to the activate message
@@ -13928,15 +14080,18 @@ type SceneInterfaceAvailableScenesAttribute struct {
 // SceneInterfaceConfiguration defines model for SceneInterfaceConfiguration.
 type SceneInterfaceConfiguration = map[string]interface{}
 
-// SceneInterfaceCreateSceneMessage Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.
+// SceneInterfaceCreateSceneMessage Save a new named scene on the group without changing it: the given timed actions, or the members' current lighting state when actions are omitted. Answers with scene-created.
 type SceneInterfaceCreateSceneMessage struct {
+	// Actions The scene's timed steps. Members no action names are left unchanged on recall. Omit to capture the current state instead.
+	Actions *[]SceneAction `json:"actions,omitempty"`
+
 	// Name Name for the new scene, containing at least one non-whitespace character
 	Name string `json:"name"`
 }
 
 // SceneInterfaceCreateSceneMessageEnvelope The `create-scene` message (version 1.0) of the `port1/systems/zero/capability-interfaces/scene` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type SceneInterfaceCreateSceneMessageEnvelope struct {
-	// Body Save the current lighting state of the room or group as a new named scene, without changing it. Answers with a scene-created message carrying the new scene's ID.
+	// Body Save a new named scene on the group without changing it: the given timed actions, or the members' current lighting state when actions are omitted. Answers with scene-created.
 	Body SceneInterfaceCreateSceneMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages

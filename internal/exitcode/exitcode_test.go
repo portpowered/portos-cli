@@ -45,7 +45,6 @@ func TestExitCodeClasses(t *testing.T) {
 		{"wrapped invalid argument", fmt.Errorf("x: %w", NewInvalidArgument(errors.New("bad"))), ExitInvalid},
 		{"host hold error", fmt.Errorf("open: %w", hostCoded("hold_owned_by_other")), ExitHold},
 		{"host unrelated error", hostCoded("host_closing"), ExitFailure},
-		{"not carried out", failedWith("remote_control_move_not_carried_out"), ExitNotCarriedOut},
 		{"not active", failedWith("remote_control_not_active"), ExitSessionNotActive},
 		{"not started", failedWith("remote_control_not_started"), ExitSessionNotActive},
 		{"move in progress", failedWith("remote_control_move_in_progress"), ExitBusy},

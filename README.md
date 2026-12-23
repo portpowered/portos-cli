@@ -71,9 +71,14 @@ export PORTOS_ACCESS_TOKEN=$(port auth token)
 ```bash
 port endpoint list                        # your devices
 port endpoint show <endpoint-id>          # what one device can do
-port message snapshot <endpoint-id> --output ./frame.jpg
+port message snapshot <endpoint-id> --output frame.jpg
 port message record <endpoint-id> --output ./clip.mp4 --duration 30
+port endpoint query --type LIGHT          # find devices by type, interface or group
+port message query turn-off '{"match":{"key":"type","value":"LIGHT"}}'   # one message to every match
 ```
+
+The CLI also manages groups, routes, simulated devices, access tokens, OAuth
+apps and stored secrets. A command that cannot be undone asks for `--yes`.
 
 `record` saves video, with sound when the device sends it, for the requested
 duration. `.mp4` and `.mov` encode the audio as AAC, `.mkv` copies both tracks,

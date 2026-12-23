@@ -32,6 +32,7 @@ func (s *stubAuthService) SetToken(context.Context, string) error { return nil }
 func (s *stubAuthService) Login(context.Context, string, auth.LoginMessageHandler) error {
 	return nil
 }
+func (s *stubAuthService) Logout(context.Context) (bool, error)                         { return false, nil }
 func (s *stubAuthService) BrowserLogin(context.Context, auth.LoginMessageHandler) error { return nil }
 func (s *stubAuthService) GetAccessToken(context.Context) (string, error)               { return s.token, nil }
 func (s *stubAuthService) RefreshToken(context.Context) error                           { return nil }

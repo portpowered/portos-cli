@@ -59,8 +59,8 @@ func runMove(t *testing.T, instructions ...string) (map[string]interface{}, []ma
 	return result, requests
 }
 
-// moveRoundTripper answers each message request SUCCEEDED, with a measured
-// move-response for moves, as the server does for a SYNC send.
+// moveRoundTripper answers each message request SUCCEEDED with no reply
+// message, as the server does for a SYNC send of these commands.
 type moveRoundTripper struct {
 	capture func([]byte)
 }
@@ -68,18 +68,7 @@ type moveRoundTripper struct {
 func (m *moveRoundTripper) RoundTrip(req *http.Request) (*http.Response, error) {
 	body, _ := io.ReadAll(req.Body)
 	m.capture(body)
-	var sent struct {
-		Message struct {
-			Header struct {
-				Name string `json:"name"`
-			} `json:"header"`
-		} `json:"message"`
-	}
-	_ = json.Unmarshal(body, &sent)
 	results := `[{"routeId":"route-1","targetId":"ep1"}]`
-	if sent.Message.Header.Name == "move" {
-		results = `[{"routeId":"route-1","targetId":"ep1","message":{"header":{"namespace":"port1/systems/zero/capability-interfaces/remote-control","name":"move-response","version":"1.0"},"body":{"distanceMetres":0.05,"turnedDegrees":0,"pose":{"point":{"type":"Point","coordinates":[1,2]},"relativeToGroupRouteId":"map-1","observedAt":"2026-11-10T09:00:00Z"}}}}]`
-	}
 	return mocks.NewJSONMockRoundTripper(200, `{"id":"request","status":"SUCCEEDED","results":`+results+`,"errors":[],"deadline":"2026-10-27T00:00:30Z","syncDeadlineSeconds":30}`).RoundTrip(req)
 }
 
@@ -129,9 +118,8 @@ func TestMoveCommandForward(t *testing.T) {
 	if result["endpoint_id"] != "port1/principals/user123/endpoints/ep1" {
 		t.Errorf("expected endpoint_id in result, got %v", result["endpoint_id"])
 	}
-	replies, ok := result["replies"].([]interface{})
-	if !ok || len(replies) != 1 || replies[0].(map[string]interface{})["distanceMetres"] != 0.05 {
-		t.Errorf("expected one measured reply, got %v", result["replies"])
+	if result["accepted"] != 1.0 {
+		t.Errorf("expected one accepted move, got %v", result["accepted"])
 	}
 	moves := requireSession(t, requests, 1)
 	if v := moves[0]["velocity"].(float64); v <= 0 {

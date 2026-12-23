@@ -24,8 +24,15 @@ func (m *MessagesClientImpl) Send(ctx context.Context, request *api.CreateMessag
 		return nil, NewSetupError("request cannot be nil")
 	}
 
+	target, err := m.fullTarget(ctx, request.Target)
+	if err != nil {
+		return nil, err
+	}
+	expanded := *request
+	expanded.Target = target
+
 	// Serialize request body
-	body, err := json.Marshal(request)
+	body, err := json.Marshal(expanded)
 	if err != nil {
 		return nil, &SetupError{Message: "failed to marshal request: " + err.Error(), Err: err}
 	}
@@ -57,6 +64,23 @@ func (m *MessagesClientImpl) Send(ctx context.Context, request *api.CreateMessag
 		return nil, fmt.Errorf("invalid message request response; recover identical input with --idempotency-key %q", key)
 	}
 	return &result, nil
+}
+
+// fullTarget writes out the short references of a target, because the API takes full IDs only.
+func (m *MessagesClientImpl) fullTarget(ctx context.Context, target api.CreateMessageTarget) (api.CreateMessageTarget, error) {
+	id, err := m.client.fullID(ctx, target.Id)
+	if err != nil {
+		return target, err
+	}
+	target.Id = id
+	if target.Query != nil {
+		query, err := m.client.expandQuery(ctx, *target.Query)
+		if err != nil {
+			return target, err
+		}
+		target.Query = &query
+	}
+	return target, nil
 }
 
 // Hold waits on the message request's session hold until the subscriber's attachment ends.
@@ -117,4 +141,13 @@ func validMessageRequest(request api.MessageRequest) bool {
 	default:
 		return false
 	}
+}
+
+// RequestFailure returns a MessageRequestFailed when Port OS ended the request without full
+// success, and nil otherwise.
+func RequestFailure(response *api.MessageRequest) error {
+	if response != nil && (response.Status == "FAILED" || response.Status == "PARTIALLY_SUCCEEDED") {
+		return &MessageRequestFailed{Request: response}
+	}
+	return nil
 }

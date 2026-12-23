@@ -12,7 +12,35 @@ import (
 	api "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/cli"
-	"github.com/portpowered/portos-cli/internal/commands"
+	accesscli "github.com/portpowered/portos-cli/internal/cli/access"
+	accountcli "github.com/portpowered/portos-cli/internal/cli/account"
+	credentialcli "github.com/portpowered/portos-cli/internal/cli/credential"
+	endpointcli "github.com/portpowered/portos-cli/internal/cli/endpoint"
+	groupcli "github.com/portpowered/portos-cli/internal/cli/group"
+	hostcli "github.com/portpowered/portos-cli/internal/cli/host"
+	mediacli "github.com/portpowered/portos-cli/internal/cli/media"
+	messagecli "github.com/portpowered/portos-cli/internal/cli/message"
+	motioncli "github.com/portpowered/portos-cli/internal/cli/motion"
+	routecli "github.com/portpowered/portos-cli/internal/cli/route"
+	servecli "github.com/portpowered/portos-cli/internal/cli/serve"
+	sessioncli "github.com/portpowered/portos-cli/internal/cli/session"
+	simulatorcli "github.com/portpowered/portos-cli/internal/cli/simulator"
+	accesscommands "github.com/portpowered/portos-cli/internal/commands/access"
+	accountcommands "github.com/portpowered/portos-cli/internal/commands/account"
+	avatarcommands "github.com/portpowered/portos-cli/internal/commands/avatar"
+	bridgecommands "github.com/portpowered/portos-cli/internal/commands/bridge"
+	capturecommands "github.com/portpowered/portos-cli/internal/commands/capture"
+	credentialcommands "github.com/portpowered/portos-cli/internal/commands/credential"
+	endpointcommands "github.com/portpowered/portos-cli/internal/commands/endpoint"
+	groupcommands "github.com/portpowered/portos-cli/internal/commands/group"
+	messagecommands "github.com/portpowered/portos-cli/internal/commands/message"
+	motioncommands "github.com/portpowered/portos-cli/internal/commands/motion"
+	playaudiocommands "github.com/portpowered/portos-cli/internal/commands/playaudio"
+	recordcommands "github.com/portpowered/portos-cli/internal/commands/record"
+	routecommands "github.com/portpowered/portos-cli/internal/commands/route"
+	servecommands "github.com/portpowered/portos-cli/internal/commands/serve"
+	sessioncommands "github.com/portpowered/portos-cli/internal/commands/session"
+	simulatorcommands "github.com/portpowered/portos-cli/internal/commands/simulator"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/http_client"
@@ -51,67 +79,81 @@ var FlagsSet = wire.NewSet(
 )
 
 var CommandsSet = wire.NewSet(
-	commands.NewRecorder,
-	commands.NewInitCommand,
-	commands.NewStatusCommand,
-	commands.NewAuthCommand,
-	commands.NewEndpointCommand,
-	commands.NewGroupCommand,
-	commands.NewMessageCommand,
-	commands.NewSnapshotCommand,
-	commands.NewRecordCommand,
-	commands.NewBridgeCommand,
-	commands.NewAvatarCommand,
-	commands.NewMoveCommand,
-	commands.NewPlayAudioCommand,
-	commands.NewRulesCommand,
-	commands.NewEstablishCommand,
-	commands.NewPrincipalsCommand,
-	commands.NewOperatorAuthCommand,
-	commands.NewServeCommand,
-	commands.NewSessionCommand,
+	capturecommands.NewRecorder,
+	accountcommands.NewInitCommand,
+	accountcommands.NewStatusCommand,
+	accountcommands.NewAuthCommand,
+	endpointcommands.NewEndpointCommand,
+	groupcommands.NewGroupCommand,
+	messagecommands.NewMessageCommand,
+	recordcommands.NewSnapshotCommand,
+	recordcommands.NewRecordCommand,
+	bridgecommands.NewBridgeCommand,
+	avatarcommands.NewAvatarCommand,
+	motioncommands.NewMoveCommand,
+	playaudiocommands.NewPlayAudioCommand,
+	accesscommands.NewRulesCommand,
+	accesscommands.NewEstablishCommand,
+	accesscommands.NewPrincipalsCommand,
+	accountcommands.NewOperatorAuthCommand,
+	servecommands.NewServeCommand,
+	sessioncommands.NewSessionCommand,
+	credentialcommands.NewInputReader,
+	routecommands.NewRouteCommand,
+	simulatorcommands.NewSimulatorCommand,
+	credentialcommands.NewTokenCommand,
+	credentialcommands.NewOAuthClientCommand,
+	credentialcommands.NewSecretCommand,
 )
 
 var CliSet = wire.NewSet(
 	wire.Struct(new(cli.Router), "*"),
-	cli.NewInitCommand,
-	cli.NewStatusCommand,
-	cli.NewAuthCommand,
-	cli.NewAuthSetTokenCommand,
-	cli.NewAuthLoginCommand,
-	cli.NewAuthTokenCommand,
-	cli.NewEndpointCommand,
-	cli.NewEndpointListCommand,
-	cli.NewEndpointShowCommand,
-	cli.NewEndpointAttributeCommand,
-	cli.NewGroupCommand,
-	cli.NewGroupListCommand,
-	cli.NewMessageCommand,
-	cli.NewSnapshotCommand,
-	cli.NewRecordCommand,
-	cli.NewBridgeCommand,
-	cli.NewAvatarCommand,
-	cli.NewMoveCliCommand,
-	cli.NewPlayAudioCliCommand,
-	cli.NewListCommandsCliCommand,
-	cli.NewRulesCommand,
-	cli.NewListRulesCommand,
-	cli.NewCreateRuleCommand,
-	cli.NewDeleteRuleCommand,
-	cli.NewEstablishGroupCommand,
-	cli.NewEstablishGrantCommand,
-	cli.NewEstablishRevokeCommand,
-	cli.NewEstablishCheckCommand,
-	cli.NewEstablishListCommand,
-	cli.NewPrincipalsGroupCommand,
-	cli.NewPrincipalsListCommand,
-	cli.NewPrincipalsDeleteCommand,
-	cli.NewSessionGroupCommand,
-	cli.NewSessionHoldCommand,
-	cli.NewSessionStatusCommand,
-	cli.NewSessionReleaseCommand,
-	cli.NewServeCommand,
-	cli.NewHostCommand,
+	accountcli.NewInitCommand,
+	accountcli.NewStatusCommand,
+	accountcli.NewAuthCommand,
+	accountcli.NewAuthSetTokenCommand,
+	accountcli.NewAuthLoginCommand,
+	accountcli.NewAuthTokenCommand,
+	endpointcli.NewEndpointCommand,
+	endpointcli.NewEndpointListCommand,
+	endpointcli.NewEndpointShowCommand,
+	endpointcli.NewEndpointAttributeCommand,
+	groupcli.NewGroupCommand,
+	groupcli.NewGroupListCommand,
+	groupcli.NewGroupRoutesCommand,
+	messagecli.NewMessageCommand,
+	mediacli.NewSnapshotCommand,
+	mediacli.NewRecordCommand,
+	mediacli.NewBridgeCommand,
+	mediacli.NewAvatarCommand,
+	motioncli.NewMoveCliCommand,
+	mediacli.NewPlayAudioCliCommand,
+	messagecli.NewListCommandsCliCommand,
+	accesscli.NewRulesCommand,
+	accesscli.NewListRulesCommand,
+	accesscli.NewCreateRuleCommand,
+	accesscli.NewDeleteRuleCommand,
+	accesscli.NewEstablishGroupCommand,
+	accesscli.NewEstablishGrantCommand,
+	accesscli.NewEstablishRevokeCommand,
+	accesscli.NewEstablishCheckCommand,
+	accesscli.NewEstablishListCommand,
+	accesscli.NewPrincipalsGroupCommand,
+	accesscli.NewPrincipalsListCommand,
+	accesscli.NewPrincipalsDeleteCommand,
+	sessioncli.NewSessionGroupCommand,
+	sessioncli.NewSessionHoldCommand,
+	sessioncli.NewSessionStatusCommand,
+	sessioncli.NewSessionReleaseCommand,
+	endpointcli.NewEndpointManageCommands,
+	groupcli.NewGroupManageCommands,
+	routecli.NewRouteCommands,
+	simulatorcli.NewSimulatorCommands,
+	credentialcli.NewTokenCommands,
+	credentialcli.NewOAuthClientCommands,
+	credentialcli.NewSecretCommands,
+	servecli.NewServeCommand,
+	hostcli.NewHostCommand,
 	cli.NewRootCommand,
 )
 

@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"testing"
 
+	"github.com/portpowered/portos-cli/internal/cli/account"
+	"github.com/portpowered/portos-cli/internal/cli/endpoint"
 	"github.com/spf13/cobra"
 )
 
@@ -13,8 +15,8 @@ func TestGroupCommands_RejectUnknownSubcommand(t *testing.T) {
 		command Command
 		use     string
 	}{
-		{"endpoint", NewEndpointCommand(), "endpoint"},
-		{"auth", NewAuthCommand(), "auth"},
+		{"endpoint", endpoint.NewEndpointCommand(), "endpoint"},
+		{"auth", account.NewAuthCommand(), "auth"},
 	}
 
 	for _, tt := range tests {
@@ -43,8 +45,8 @@ func TestGroupCommands_AcceptNoArgs(t *testing.T) {
 		command Command
 		use     string
 	}{
-		{"endpoint", NewEndpointCommand(), "endpoint"},
-		{"auth", NewAuthCommand(), "auth"},
+		{"endpoint", endpoint.NewEndpointCommand(), "endpoint"},
+		{"auth", account.NewAuthCommand(), "auth"},
 	}
 
 	for _, tt := range tests {
@@ -71,8 +73,8 @@ func TestGroupCommands_HelpFlag(t *testing.T) {
 		command Command
 		use     string
 	}{
-		{"endpoint", NewEndpointCommand(), "endpoint"},
-		{"auth", NewAuthCommand(), "auth"},
+		{"endpoint", endpoint.NewEndpointCommand(), "endpoint"},
+		{"auth", account.NewAuthCommand(), "auth"},
 	}
 
 	for _, tt := range tests {

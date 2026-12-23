@@ -54,7 +54,7 @@ auth setup entirely.`,
   port init --api-url http://localhost:8080   # Initialize configuration
   port auth set-token <your-token>            # Set your access token
   port endpoint list                          # List your devices
-  port message turn-on ep/0abc1234            # Send a command to a device`,
+  port message turn-on ep/AZAAAAAAcACAAAAAAAAAAQ            # Send a command to a device`,
 		PersistentPreRun: func(cmd *cobra.Command, args []string) {
 			c.LoggerRef.Set(logging.ProvideLogger(c.Flags))
 		},

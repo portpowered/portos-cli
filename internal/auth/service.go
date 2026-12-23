@@ -509,6 +509,28 @@ func (s *ServiceImpl) RefreshToken(ctx context.Context) error {
 	return nil
 }
 
+// Logout deletes the stored credentials, then asks the server to revoke the refresh token.
+func (s *ServiceImpl) Logout(ctx context.Context) (bool, error) {
+	creds, err := s.tokenStorage.LoadCredentials()
+	if err != nil {
+		return false, fmt.Errorf("failed to load credentials: %w", err)
+	}
+	if creds.AccessToken == "" && creds.RefreshToken == "" {
+		return false, nil
+	}
+	// Delete first, so a server that cannot be reached never leaves this computer signed in.
+	if err := s.tokenStorage.DeleteCredentials(); err != nil {
+		return true, fmt.Errorf("failed to delete credentials: %w", err)
+	}
+	if creds.RefreshToken == "" || s.browserClient == nil {
+		return true, nil
+	}
+	if err := s.browserClient.RevokeToken(ctx, creds.RefreshToken, defaultCLIClientID); err != nil {
+		return true, fmt.Errorf("signed out on this computer, but the server was not told to revoke the session: %w", err)
+	}
+	return true, nil
+}
+
 // IsAuthenticated checks if valid credentials are stored
 func (s *ServiceImpl) IsAuthenticated(ctx context.Context) (bool, error) {
 	creds, err := s.tokenStorage.LoadCredentials()

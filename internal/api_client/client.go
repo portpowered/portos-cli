@@ -27,6 +27,7 @@ type ClientImpl struct {
 	messages       *MessagesClientImpl
 	rules          *RulesClientImpl
 	relay          *RelayClientImpl
+	resources      *ResourcesClientImpl
 	websocket      *WebSocketClientImpl
 
 	initOnce sync.Once
@@ -73,6 +74,10 @@ func NewClient(
 		client: client,
 	}
 
+	client.resources = &ResourcesClientImpl{
+		client: client,
+	}
+
 	return client
 }
 
@@ -106,6 +111,11 @@ func (c *ClientImpl) Groups() GroupsClient {
 // Messages returns the messages API client
 func (c *ClientImpl) Messages() MessagesClient {
 	return c.messages
+}
+
+// Resources returns the client for resources without a typed client of their own
+func (c *ClientImpl) Resources() ResourcesClient {
+	return c.resources
 }
 
 // Relay returns the media relay API client
@@ -198,7 +208,9 @@ func (c *ClientImpl) doRequest(ctx context.Context, method, path string, body io
 
 	// Perform request — redact sensitive headers to avoid token leaks in verbose output
 	safeReqHeaders := logging.RedactSensitiveHeaders(req.Header)
-	if len(payload) > 0 {
+	if hasSecretBody(ctx) {
+		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders), zap.String("body", "[redacted]"))
+	} else if len(payload) > 0 {
 		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders), zap.ByteString("body", payload))
 	} else {
 		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders))

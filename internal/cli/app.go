@@ -3,6 +3,7 @@ package cli
 import (
 	api "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
+	"github.com/portpowered/portos-cli/internal/cli/commandtree"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/portpowered/portos-cli/internal/output"
@@ -33,7 +34,7 @@ func NewCLIApp(config *config.ManagerProvider, loggerRef *logging.LoggerRef, aut
 func (c *CLIApp) Generate() *cobra.Command {
 	root := c.Router.BuildRoot()
 
-	root.PersistentPreRun = PreRunChain(
+	root.PersistentPreRun = commandtree.PreRunChain(
 		root.PersistentPreRun, // logger setup (from root.go)
 	)
 

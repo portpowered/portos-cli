@@ -11,7 +11,35 @@ import (
 	"github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/cli"
-	"github.com/portpowered/portos-cli/internal/commands"
+	"github.com/portpowered/portos-cli/internal/cli/access"
+	account2 "github.com/portpowered/portos-cli/internal/cli/account"
+	credential2 "github.com/portpowered/portos-cli/internal/cli/credential"
+	"github.com/portpowered/portos-cli/internal/cli/endpoint"
+	"github.com/portpowered/portos-cli/internal/cli/group"
+	"github.com/portpowered/portos-cli/internal/cli/host"
+	"github.com/portpowered/portos-cli/internal/cli/media"
+	message2 "github.com/portpowered/portos-cli/internal/cli/message"
+	motion2 "github.com/portpowered/portos-cli/internal/cli/motion"
+	route2 "github.com/portpowered/portos-cli/internal/cli/route"
+	serve2 "github.com/portpowered/portos-cli/internal/cli/serve"
+	"github.com/portpowered/portos-cli/internal/cli/session"
+	simulator2 "github.com/portpowered/portos-cli/internal/cli/simulator"
+	access2 "github.com/portpowered/portos-cli/internal/commands/access"
+	"github.com/portpowered/portos-cli/internal/commands/account"
+	"github.com/portpowered/portos-cli/internal/commands/avatar"
+	"github.com/portpowered/portos-cli/internal/commands/bridge"
+	"github.com/portpowered/portos-cli/internal/commands/capture"
+	"github.com/portpowered/portos-cli/internal/commands/credential"
+	endpoint2 "github.com/portpowered/portos-cli/internal/commands/endpoint"
+	group2 "github.com/portpowered/portos-cli/internal/commands/group"
+	"github.com/portpowered/portos-cli/internal/commands/message"
+	"github.com/portpowered/portos-cli/internal/commands/motion"
+	"github.com/portpowered/portos-cli/internal/commands/playaudio"
+	"github.com/portpowered/portos-cli/internal/commands/record"
+	"github.com/portpowered/portos-cli/internal/commands/route"
+	"github.com/portpowered/portos-cli/internal/commands/serve"
+	session2 "github.com/portpowered/portos-cli/internal/commands/session"
+	"github.com/portpowered/portos-cli/internal/commands/simulator"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/http_client"
@@ -38,87 +66,102 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	rootCommand := cli.NewRootCommand(loggerRef, globalFlags)
 	writer := output.NewCLIWriter()
 	formatter := output.NewRootFormatter(loggerRef, writer, globalFlags)
-	initCommand := commands.NewInitCommand(managerProvider, formatter, loggerRef)
-	cliInitCommand := cli.NewInitCommand(initCommand)
-	authCommand := cli.NewAuthCommand()
-	commandsAuthCommand := commands.NewAuthCommand(service, managerProvider, formatter, loggerRef)
-	authSetTokenCommand := cli.NewAuthSetTokenCommand(commandsAuthCommand)
+	initCommand := account.NewInitCommand(managerProvider, formatter, loggerRef)
+	accountInitCommand := account2.NewInitCommand(initCommand)
+	authCommand := account2.NewAuthCommand()
+	accountAuthCommand := account.NewAuthCommand(service, managerProvider, formatter, loggerRef)
+	authSetTokenCommand := account2.NewAuthSetTokenCommand(accountAuthCommand)
 	commandRunner := auth.NewExecRunner()
 	operatorLogin := auth.NewOperatorLogin(client, tokenStorage, commandRunner)
-	operatorAuthCommand := commands.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
-	authLoginCommand := cli.NewAuthLoginCommand(commandsAuthCommand, operatorAuthCommand)
-	authTokenCommand := cli.NewAuthTokenCommand(commandsAuthCommand)
-	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, client)
-	cliStatusCommand := cli.NewStatusCommand(statusCommand)
-	endpointCommand := cli.NewEndpointCommand()
-	commandsEndpointCommand := commands.NewEndpointCommand(apiClient, formatter, loggerRef, managerProvider)
-	endpointListCommand := cli.NewEndpointListCommand(commandsEndpointCommand)
-	endpointShowCommand := cli.NewEndpointShowCommand(commandsEndpointCommand)
-	endpointAttributeCommand := cli.NewEndpointAttributeCommand(commandsEndpointCommand)
-	groupCommand := cli.NewGroupCommand()
-	commandsGroupCommand := commands.NewGroupCommand(apiClient, formatter)
-	groupListCommand := cli.NewGroupListCommand(commandsGroupCommand)
+	operatorAuthCommand := account.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
+	authLoginCommand := account2.NewAuthLoginCommand(accountAuthCommand, operatorAuthCommand)
+	authTokenCommand := account2.NewAuthTokenCommand(accountAuthCommand)
+	statusCommand := account.NewStatusCommand(managerProvider, formatter, loggerRef, client)
+	accountStatusCommand := account2.NewStatusCommand(statusCommand)
+	endpointCommand := endpoint.NewEndpointCommand()
+	endpointEndpointCommand := endpoint2.NewEndpointCommand(apiClient, formatter, loggerRef, managerProvider)
+	endpointListCommand := endpoint.NewEndpointListCommand(endpointEndpointCommand)
+	endpointShowCommand := endpoint.NewEndpointShowCommand(endpointEndpointCommand)
+	endpointAttributeCommand := endpoint.NewEndpointAttributeCommand(endpointEndpointCommand)
+	groupCommand := group.NewGroupCommand()
+	groupGroupCommand := group2.NewGroupCommand(apiClient, formatter)
+	groupListCommand := group.NewGroupListCommand(groupGroupCommand)
+	groupRoutesCommand := group.NewGroupRoutesCommand(groupGroupCommand)
 	resolver := transport.NewResolver(managerProvider, apiClient, globalFlags)
-	messageCommand := commands.NewMessageCommand(apiClient, resolver, formatter, loggerRef, managerProvider)
-	cliMessageCommand := cli.NewMessageCommand(messageCommand)
-	recorder := commands.NewRecorder(apiClient, loggerRef)
-	snapshotCommand := commands.NewSnapshotCommand(recorder, resolver, formatter, loggerRef, managerProvider)
-	cliSnapshotCommand := cli.NewSnapshotCommand(snapshotCommand)
-	recordCommand := commands.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
-	cliRecordCommand := cli.NewRecordCommand(recordCommand)
-	bridgeCommand := commands.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
-	cliBridgeCommand := cli.NewBridgeCommand(bridgeCommand)
-	avatarCommand := commands.NewAvatarCommand(recorder, formatter, loggerRef)
-	cliAvatarCommand := cli.NewAvatarCommand(avatarCommand)
-	playAudioCommand := commands.NewPlayAudioCommand(resolver, formatter, loggerRef)
-	playAudioCliCommand := cli.NewPlayAudioCliCommand(playAudioCommand)
-	moveCommand := commands.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
-	moveCliCommand := cli.NewMoveCliCommand(moveCommand)
-	listCommandsCliCommand := cli.NewListCommandsCliCommand(messageCommand)
-	rulesCommand := cli.NewRulesCommand()
-	commandsRulesCommand := commands.NewRulesCommand(apiClient, service, formatter, loggerRef)
-	listRulesCommand := cli.NewListRulesCommand(commandsRulesCommand)
-	createRuleCommand := cli.NewCreateRuleCommand(commandsRulesCommand)
-	deleteRuleCommand := cli.NewDeleteRuleCommand(commandsRulesCommand)
-	establishGroupCommand := cli.NewEstablishGroupCommand()
-	establishCommand := commands.NewEstablishCommand(apiClient, managerProvider, formatter, loggerRef)
-	establishGrantCommand := cli.NewEstablishGrantCommand(establishCommand)
-	establishRevokeCommand := cli.NewEstablishRevokeCommand(establishCommand)
-	establishCheckCommand := cli.NewEstablishCheckCommand(establishCommand)
-	establishListCommand := cli.NewEstablishListCommand(establishCommand)
-	principalsGroupCommand := cli.NewPrincipalsGroupCommand()
-	principalsCommand := commands.NewPrincipalsCommand(apiClient, managerProvider, formatter, loggerRef)
-	principalsListCommand := cli.NewPrincipalsListCommand(principalsCommand)
-	principalsDeleteCommand := cli.NewPrincipalsDeleteCommand(principalsCommand)
-	sessionGroupCommand := cli.NewSessionGroupCommand()
-	sessionCommand := commands.NewSessionCommand(formatter, loggerRef, managerProvider)
-	sessionHoldCommand := cli.NewSessionHoldCommand(sessionCommand)
-	sessionStatusCommand := cli.NewSessionStatusCommand(sessionCommand)
-	sessionReleaseCommand := cli.NewSessionReleaseCommand(sessionCommand)
-	serveCommand := commands.NewServeCommand(apiClient, formatter, service, loggerRef)
-	cliServeCommand := cli.NewServeCommand(serveCommand)
-	hostCommand := cli.NewHostCommand(managerProvider, apiClient, tokenStorage, recorder)
+	messageCommand := message.NewMessageCommand(apiClient, resolver, formatter, loggerRef, managerProvider)
+	messageMessageCommand := message2.NewMessageCommand(messageCommand)
+	recorder := capture.NewRecorder(apiClient, loggerRef)
+	snapshotCommand := record.NewSnapshotCommand(recorder, resolver, formatter, loggerRef, managerProvider)
+	mediaSnapshotCommand := media.NewSnapshotCommand(snapshotCommand)
+	recordCommand := record.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
+	mediaRecordCommand := media.NewRecordCommand(recordCommand)
+	bridgeCommand := bridge.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
+	mediaBridgeCommand := media.NewBridgeCommand(bridgeCommand)
+	avatarCommand := avatar.NewAvatarCommand(recorder, formatter, loggerRef)
+	mediaAvatarCommand := media.NewAvatarCommand(avatarCommand)
+	playAudioCommand := playaudio.NewPlayAudioCommand(resolver, formatter, loggerRef)
+	playAudioCliCommand := media.NewPlayAudioCliCommand(playAudioCommand)
+	moveCommand := motion.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
+	moveCliCommand := motion2.NewMoveCliCommand(moveCommand)
+	listCommandsCliCommand := message2.NewListCommandsCliCommand(messageCommand)
+	rulesCommand := access.NewRulesCommand()
+	accessRulesCommand := access2.NewRulesCommand(apiClient, service, formatter, loggerRef)
+	listRulesCommand := access.NewListRulesCommand(accessRulesCommand)
+	createRuleCommand := access.NewCreateRuleCommand(accessRulesCommand)
+	deleteRuleCommand := access.NewDeleteRuleCommand(accessRulesCommand)
+	establishGroupCommand := access.NewEstablishGroupCommand()
+	establishCommand := access2.NewEstablishCommand(apiClient, managerProvider, formatter, loggerRef)
+	establishGrantCommand := access.NewEstablishGrantCommand(establishCommand)
+	establishRevokeCommand := access.NewEstablishRevokeCommand(establishCommand)
+	establishCheckCommand := access.NewEstablishCheckCommand(establishCommand)
+	establishListCommand := access.NewEstablishListCommand(establishCommand)
+	principalsGroupCommand := access.NewPrincipalsGroupCommand()
+	principalsCommand := access2.NewPrincipalsCommand(apiClient, managerProvider, formatter, loggerRef)
+	principalsListCommand := access.NewPrincipalsListCommand(principalsCommand)
+	principalsDeleteCommand := access.NewPrincipalsDeleteCommand(principalsCommand)
+	sessionGroupCommand := session.NewSessionGroupCommand()
+	sessionCommand := session2.NewSessionCommand(formatter, loggerRef, managerProvider)
+	sessionHoldCommand := session.NewSessionHoldCommand(sessionCommand)
+	sessionStatusCommand := session.NewSessionStatusCommand(sessionCommand)
+	sessionReleaseCommand := session.NewSessionReleaseCommand(sessionCommand)
+	endpointManageCommands := endpoint.NewEndpointManageCommands(endpointEndpointCommand)
+	groupManageCommands := group.NewGroupManageCommands(groupGroupCommand)
+	routeCommand := route.NewRouteCommand(apiClient, formatter)
+	routeCommands := route2.NewRouteCommands(routeCommand)
+	simulatorCommand := simulator.NewSimulatorCommand(apiClient, formatter)
+	simulatorCommands := simulator2.NewSimulatorCommands(simulatorCommand)
+	tokenCommand := credential.NewTokenCommand(apiClient, formatter)
+	tokenCommands := credential2.NewTokenCommands(tokenCommand)
+	inputReader := credential.NewInputReader()
+	oAuthClientCommand := credential.NewOAuthClientCommand(apiClient, formatter, inputReader)
+	oAuthClientCommands := credential2.NewOAuthClientCommands(oAuthClientCommand)
+	secretCommand := credential.NewSecretCommand(apiClient, formatter, inputReader)
+	secretCommands := credential2.NewSecretCommands(secretCommand)
+	serveCommand := serve.NewServeCommand(apiClient, formatter, service, loggerRef)
+	serveServeCommand := serve2.NewServeCommand(serveCommand)
+	hostCommand := host.NewHostCommand(managerProvider, apiClient, tokenStorage, recorder)
 	router := &cli.Router{
 		LoggerRef:                loggerRef,
 		Flags:                    globalFlags,
 		RootCommand:              rootCommand,
-		InitCommand:              cliInitCommand,
+		InitCommand:              accountInitCommand,
 		AuthCommand:              authCommand,
 		AuthSetTokenCommand:      authSetTokenCommand,
 		AuthLoginCommand:         authLoginCommand,
 		AuthTokenCommand:         authTokenCommand,
-		StatusCommand:            cliStatusCommand,
+		StatusCommand:            accountStatusCommand,
 		EndpointCommand:          endpointCommand,
 		EndpointListCommand:      endpointListCommand,
 		EndpointShowCommand:      endpointShowCommand,
 		EndpointAttributeCommand: endpointAttributeCommand,
 		GroupCommand:             groupCommand,
 		GroupListCommand:         groupListCommand,
-		MessageCommand:           cliMessageCommand,
-		SnapshotCommand:          cliSnapshotCommand,
-		RecordCommand:            cliRecordCommand,
-		BridgeCommand:            cliBridgeCommand,
-		AvatarCommand:            cliAvatarCommand,
+		GroupRoutesCommand:       groupRoutesCommand,
+		MessageCommand:           messageMessageCommand,
+		SnapshotCommand:          mediaSnapshotCommand,
+		RecordCommand:            mediaRecordCommand,
+		BridgeCommand:            mediaBridgeCommand,
+		AvatarCommand:            mediaAvatarCommand,
 		PlayAudioCliCommand:      playAudioCliCommand,
 		MoveCliCommand:           moveCliCommand,
 		ListCommandsCliCommand:   listCommandsCliCommand,
@@ -138,7 +181,14 @@ func InitializeCLI() (*cli.CLIApp, error) {
 		SessionHoldCommand:       sessionHoldCommand,
 		SessionStatusCommand:     sessionStatusCommand,
 		SessionReleaseCommand:    sessionReleaseCommand,
-		ServeCommand:             cliServeCommand,
+		EndpointManage:           endpointManageCommands,
+		GroupManage:              groupManageCommands,
+		Routes:                   routeCommands,
+		Simulators:               simulatorCommands,
+		Tokens:                   tokenCommands,
+		OAuthClients:             oAuthClientCommands,
+		Secrets:                  secretCommands,
+		ServeCommand:             serveServeCommand,
 		HostCommand:              hostCommand,
 	}
 	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, apiClient, router, formatter)
@@ -157,87 +207,102 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	client := api.NewClient(managerProvider, service, loggerRef, httpClient)
 	rootCommand := cli.NewRootCommand(loggerRef, globalFlags)
 	formatter := output.NewRootFormatter(loggerRef, cliWriter, globalFlags)
-	initCommand := commands.NewInitCommand(managerProvider, formatter, loggerRef)
-	cliInitCommand := cli.NewInitCommand(initCommand)
-	authCommand := cli.NewAuthCommand()
-	commandsAuthCommand := commands.NewAuthCommand(service, managerProvider, formatter, loggerRef)
-	authSetTokenCommand := cli.NewAuthSetTokenCommand(commandsAuthCommand)
+	initCommand := account.NewInitCommand(managerProvider, formatter, loggerRef)
+	accountInitCommand := account2.NewInitCommand(initCommand)
+	authCommand := account2.NewAuthCommand()
+	accountAuthCommand := account.NewAuthCommand(service, managerProvider, formatter, loggerRef)
+	authSetTokenCommand := account2.NewAuthSetTokenCommand(accountAuthCommand)
 	commandRunner := auth.NewExecRunner()
 	operatorLogin := auth.NewOperatorLogin(httpClient, tokenStorage, commandRunner)
-	operatorAuthCommand := commands.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
-	authLoginCommand := cli.NewAuthLoginCommand(commandsAuthCommand, operatorAuthCommand)
-	authTokenCommand := cli.NewAuthTokenCommand(commandsAuthCommand)
-	statusCommand := commands.NewStatusCommand(managerProvider, formatter, loggerRef, httpClient)
-	cliStatusCommand := cli.NewStatusCommand(statusCommand)
-	endpointCommand := cli.NewEndpointCommand()
-	commandsEndpointCommand := commands.NewEndpointCommand(client, formatter, loggerRef, managerProvider)
-	endpointListCommand := cli.NewEndpointListCommand(commandsEndpointCommand)
-	endpointShowCommand := cli.NewEndpointShowCommand(commandsEndpointCommand)
-	endpointAttributeCommand := cli.NewEndpointAttributeCommand(commandsEndpointCommand)
-	groupCommand := cli.NewGroupCommand()
-	commandsGroupCommand := commands.NewGroupCommand(client, formatter)
-	groupListCommand := cli.NewGroupListCommand(commandsGroupCommand)
+	operatorAuthCommand := account.NewOperatorAuthCommand(operatorLogin, managerProvider, formatter, loggerRef)
+	authLoginCommand := account2.NewAuthLoginCommand(accountAuthCommand, operatorAuthCommand)
+	authTokenCommand := account2.NewAuthTokenCommand(accountAuthCommand)
+	statusCommand := account.NewStatusCommand(managerProvider, formatter, loggerRef, httpClient)
+	accountStatusCommand := account2.NewStatusCommand(statusCommand)
+	endpointCommand := endpoint.NewEndpointCommand()
+	endpointEndpointCommand := endpoint2.NewEndpointCommand(client, formatter, loggerRef, managerProvider)
+	endpointListCommand := endpoint.NewEndpointListCommand(endpointEndpointCommand)
+	endpointShowCommand := endpoint.NewEndpointShowCommand(endpointEndpointCommand)
+	endpointAttributeCommand := endpoint.NewEndpointAttributeCommand(endpointEndpointCommand)
+	groupCommand := group.NewGroupCommand()
+	groupGroupCommand := group2.NewGroupCommand(client, formatter)
+	groupListCommand := group.NewGroupListCommand(groupGroupCommand)
+	groupRoutesCommand := group.NewGroupRoutesCommand(groupGroupCommand)
 	resolver := transport.NewResolver(managerProvider, client, globalFlags)
-	messageCommand := commands.NewMessageCommand(client, resolver, formatter, loggerRef, managerProvider)
-	cliMessageCommand := cli.NewMessageCommand(messageCommand)
-	recorder := commands.NewRecorder(client, loggerRef)
-	snapshotCommand := commands.NewSnapshotCommand(recorder, resolver, formatter, loggerRef, managerProvider)
-	cliSnapshotCommand := cli.NewSnapshotCommand(snapshotCommand)
-	recordCommand := commands.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
-	cliRecordCommand := cli.NewRecordCommand(recordCommand)
-	bridgeCommand := commands.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
-	cliBridgeCommand := cli.NewBridgeCommand(bridgeCommand)
-	avatarCommand := commands.NewAvatarCommand(recorder, formatter, loggerRef)
-	cliAvatarCommand := cli.NewAvatarCommand(avatarCommand)
-	playAudioCommand := commands.NewPlayAudioCommand(resolver, formatter, loggerRef)
-	playAudioCliCommand := cli.NewPlayAudioCliCommand(playAudioCommand)
-	moveCommand := commands.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
-	moveCliCommand := cli.NewMoveCliCommand(moveCommand)
-	listCommandsCliCommand := cli.NewListCommandsCliCommand(messageCommand)
-	rulesCommand := cli.NewRulesCommand()
-	commandsRulesCommand := commands.NewRulesCommand(client, service, formatter, loggerRef)
-	listRulesCommand := cli.NewListRulesCommand(commandsRulesCommand)
-	createRuleCommand := cli.NewCreateRuleCommand(commandsRulesCommand)
-	deleteRuleCommand := cli.NewDeleteRuleCommand(commandsRulesCommand)
-	establishGroupCommand := cli.NewEstablishGroupCommand()
-	establishCommand := commands.NewEstablishCommand(client, managerProvider, formatter, loggerRef)
-	establishGrantCommand := cli.NewEstablishGrantCommand(establishCommand)
-	establishRevokeCommand := cli.NewEstablishRevokeCommand(establishCommand)
-	establishCheckCommand := cli.NewEstablishCheckCommand(establishCommand)
-	establishListCommand := cli.NewEstablishListCommand(establishCommand)
-	principalsGroupCommand := cli.NewPrincipalsGroupCommand()
-	principalsCommand := commands.NewPrincipalsCommand(client, managerProvider, formatter, loggerRef)
-	principalsListCommand := cli.NewPrincipalsListCommand(principalsCommand)
-	principalsDeleteCommand := cli.NewPrincipalsDeleteCommand(principalsCommand)
-	sessionGroupCommand := cli.NewSessionGroupCommand()
-	sessionCommand := commands.NewSessionCommand(formatter, loggerRef, managerProvider)
-	sessionHoldCommand := cli.NewSessionHoldCommand(sessionCommand)
-	sessionStatusCommand := cli.NewSessionStatusCommand(sessionCommand)
-	sessionReleaseCommand := cli.NewSessionReleaseCommand(sessionCommand)
-	serveCommand := commands.NewServeCommand(client, formatter, service, loggerRef)
-	cliServeCommand := cli.NewServeCommand(serveCommand)
-	hostCommand := cli.NewHostCommand(managerProvider, client, tokenStorage, recorder)
+	messageCommand := message.NewMessageCommand(client, resolver, formatter, loggerRef, managerProvider)
+	messageMessageCommand := message2.NewMessageCommand(messageCommand)
+	recorder := capture.NewRecorder(client, loggerRef)
+	snapshotCommand := record.NewSnapshotCommand(recorder, resolver, formatter, loggerRef, managerProvider)
+	mediaSnapshotCommand := media.NewSnapshotCommand(snapshotCommand)
+	recordCommand := record.NewRecordCommand(recorder, resolver, formatter, loggerRef, managerProvider)
+	mediaRecordCommand := media.NewRecordCommand(recordCommand)
+	bridgeCommand := bridge.NewBridgeCommand(recorder, formatter, loggerRef, managerProvider)
+	mediaBridgeCommand := media.NewBridgeCommand(bridgeCommand)
+	avatarCommand := avatar.NewAvatarCommand(recorder, formatter, loggerRef)
+	mediaAvatarCommand := media.NewAvatarCommand(avatarCommand)
+	playAudioCommand := playaudio.NewPlayAudioCommand(resolver, formatter, loggerRef)
+	playAudioCliCommand := media.NewPlayAudioCliCommand(playAudioCommand)
+	moveCommand := motion.NewMoveCommand(resolver, formatter, loggerRef, managerProvider)
+	moveCliCommand := motion2.NewMoveCliCommand(moveCommand)
+	listCommandsCliCommand := message2.NewListCommandsCliCommand(messageCommand)
+	rulesCommand := access.NewRulesCommand()
+	accessRulesCommand := access2.NewRulesCommand(client, service, formatter, loggerRef)
+	listRulesCommand := access.NewListRulesCommand(accessRulesCommand)
+	createRuleCommand := access.NewCreateRuleCommand(accessRulesCommand)
+	deleteRuleCommand := access.NewDeleteRuleCommand(accessRulesCommand)
+	establishGroupCommand := access.NewEstablishGroupCommand()
+	establishCommand := access2.NewEstablishCommand(client, managerProvider, formatter, loggerRef)
+	establishGrantCommand := access.NewEstablishGrantCommand(establishCommand)
+	establishRevokeCommand := access.NewEstablishRevokeCommand(establishCommand)
+	establishCheckCommand := access.NewEstablishCheckCommand(establishCommand)
+	establishListCommand := access.NewEstablishListCommand(establishCommand)
+	principalsGroupCommand := access.NewPrincipalsGroupCommand()
+	principalsCommand := access2.NewPrincipalsCommand(client, managerProvider, formatter, loggerRef)
+	principalsListCommand := access.NewPrincipalsListCommand(principalsCommand)
+	principalsDeleteCommand := access.NewPrincipalsDeleteCommand(principalsCommand)
+	sessionGroupCommand := session.NewSessionGroupCommand()
+	sessionCommand := session2.NewSessionCommand(formatter, loggerRef, managerProvider)
+	sessionHoldCommand := session.NewSessionHoldCommand(sessionCommand)
+	sessionStatusCommand := session.NewSessionStatusCommand(sessionCommand)
+	sessionReleaseCommand := session.NewSessionReleaseCommand(sessionCommand)
+	endpointManageCommands := endpoint.NewEndpointManageCommands(endpointEndpointCommand)
+	groupManageCommands := group.NewGroupManageCommands(groupGroupCommand)
+	routeCommand := route.NewRouteCommand(client, formatter)
+	routeCommands := route2.NewRouteCommands(routeCommand)
+	simulatorCommand := simulator.NewSimulatorCommand(client, formatter)
+	simulatorCommands := simulator2.NewSimulatorCommands(simulatorCommand)
+	tokenCommand := credential.NewTokenCommand(client, formatter)
+	tokenCommands := credential2.NewTokenCommands(tokenCommand)
+	inputReader := credential.NewInputReader()
+	oAuthClientCommand := credential.NewOAuthClientCommand(client, formatter, inputReader)
+	oAuthClientCommands := credential2.NewOAuthClientCommands(oAuthClientCommand)
+	secretCommand := credential.NewSecretCommand(client, formatter, inputReader)
+	secretCommands := credential2.NewSecretCommands(secretCommand)
+	serveCommand := serve.NewServeCommand(client, formatter, service, loggerRef)
+	serveServeCommand := serve2.NewServeCommand(serveCommand)
+	hostCommand := host.NewHostCommand(managerProvider, client, tokenStorage, recorder)
 	router := &cli.Router{
 		LoggerRef:                loggerRef,
 		Flags:                    globalFlags,
 		RootCommand:              rootCommand,
-		InitCommand:              cliInitCommand,
+		InitCommand:              accountInitCommand,
 		AuthCommand:              authCommand,
 		AuthSetTokenCommand:      authSetTokenCommand,
 		AuthLoginCommand:         authLoginCommand,
 		AuthTokenCommand:         authTokenCommand,
-		StatusCommand:            cliStatusCommand,
+		StatusCommand:            accountStatusCommand,
 		EndpointCommand:          endpointCommand,
 		EndpointListCommand:      endpointListCommand,
 		EndpointShowCommand:      endpointShowCommand,
 		EndpointAttributeCommand: endpointAttributeCommand,
 		GroupCommand:             groupCommand,
 		GroupListCommand:         groupListCommand,
-		MessageCommand:           cliMessageCommand,
-		SnapshotCommand:          cliSnapshotCommand,
-		RecordCommand:            cliRecordCommand,
-		BridgeCommand:            cliBridgeCommand,
-		AvatarCommand:            cliAvatarCommand,
+		GroupRoutesCommand:       groupRoutesCommand,
+		MessageCommand:           messageMessageCommand,
+		SnapshotCommand:          mediaSnapshotCommand,
+		RecordCommand:            mediaRecordCommand,
+		BridgeCommand:            mediaBridgeCommand,
+		AvatarCommand:            mediaAvatarCommand,
 		PlayAudioCliCommand:      playAudioCliCommand,
 		MoveCliCommand:           moveCliCommand,
 		ListCommandsCliCommand:   listCommandsCliCommand,
@@ -257,7 +322,14 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 		SessionHoldCommand:       sessionHoldCommand,
 		SessionStatusCommand:     sessionStatusCommand,
 		SessionReleaseCommand:    sessionReleaseCommand,
-		ServeCommand:             cliServeCommand,
+		EndpointManage:           endpointManageCommands,
+		GroupManage:              groupManageCommands,
+		Routes:                   routeCommands,
+		Simulators:               simulatorCommands,
+		Tokens:                   tokenCommands,
+		OAuthClients:             oAuthClientCommands,
+		Secrets:                  secretCommands,
+		ServeCommand:             serveServeCommand,
 		HostCommand:              hostCommand,
 	}
 	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, client, router, formatter)
@@ -281,9 +353,9 @@ var AuthSet = wire.NewSet(auth.NewTokenStorage, auth.NewDeviceAuthClient, auth.N
 // FlagsSet provides global flags dependencies
 var FlagsSet = wire.NewSet(flags.NewGlobalFlags)
 
-var CommandsSet = wire.NewSet(commands.NewRecorder, commands.NewInitCommand, commands.NewStatusCommand, commands.NewAuthCommand, commands.NewEndpointCommand, commands.NewGroupCommand, commands.NewMessageCommand, commands.NewSnapshotCommand, commands.NewRecordCommand, commands.NewBridgeCommand, commands.NewAvatarCommand, commands.NewMoveCommand, commands.NewPlayAudioCommand, commands.NewRulesCommand, commands.NewEstablishCommand, commands.NewPrincipalsCommand, commands.NewOperatorAuthCommand, commands.NewServeCommand, commands.NewSessionCommand)
+var CommandsSet = wire.NewSet(capture.NewRecorder, account.NewInitCommand, account.NewStatusCommand, account.NewAuthCommand, endpoint2.NewEndpointCommand, group2.NewGroupCommand, message.NewMessageCommand, record.NewSnapshotCommand, record.NewRecordCommand, bridge.NewBridgeCommand, avatar.NewAvatarCommand, motion.NewMoveCommand, playaudio.NewPlayAudioCommand, access2.NewRulesCommand, access2.NewEstablishCommand, access2.NewPrincipalsCommand, account.NewOperatorAuthCommand, serve.NewServeCommand, session2.NewSessionCommand, credential.NewInputReader, route.NewRouteCommand, simulator.NewSimulatorCommand, credential.NewTokenCommand, credential.NewOAuthClientCommand, credential.NewSecretCommand)
 
-var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), cli.NewInitCommand, cli.NewStatusCommand, cli.NewAuthCommand, cli.NewAuthSetTokenCommand, cli.NewAuthLoginCommand, cli.NewAuthTokenCommand, cli.NewEndpointCommand, cli.NewEndpointListCommand, cli.NewEndpointShowCommand, cli.NewEndpointAttributeCommand, cli.NewGroupCommand, cli.NewGroupListCommand, cli.NewMessageCommand, cli.NewSnapshotCommand, cli.NewRecordCommand, cli.NewBridgeCommand, cli.NewAvatarCommand, cli.NewMoveCliCommand, cli.NewPlayAudioCliCommand, cli.NewListCommandsCliCommand, cli.NewRulesCommand, cli.NewListRulesCommand, cli.NewCreateRuleCommand, cli.NewDeleteRuleCommand, cli.NewEstablishGroupCommand, cli.NewEstablishGrantCommand, cli.NewEstablishRevokeCommand, cli.NewEstablishCheckCommand, cli.NewEstablishListCommand, cli.NewPrincipalsGroupCommand, cli.NewPrincipalsListCommand, cli.NewPrincipalsDeleteCommand, cli.NewSessionGroupCommand, cli.NewSessionHoldCommand, cli.NewSessionStatusCommand, cli.NewSessionReleaseCommand, cli.NewServeCommand, cli.NewHostCommand, cli.NewRootCommand)
+var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), account2.NewInitCommand, account2.NewStatusCommand, account2.NewAuthCommand, account2.NewAuthSetTokenCommand, account2.NewAuthLoginCommand, account2.NewAuthTokenCommand, endpoint.NewEndpointCommand, endpoint.NewEndpointListCommand, endpoint.NewEndpointShowCommand, endpoint.NewEndpointAttributeCommand, group.NewGroupCommand, group.NewGroupListCommand, group.NewGroupRoutesCommand, message2.NewMessageCommand, media.NewSnapshotCommand, media.NewRecordCommand, media.NewBridgeCommand, media.NewAvatarCommand, motion2.NewMoveCliCommand, media.NewPlayAudioCliCommand, message2.NewListCommandsCliCommand, access.NewRulesCommand, access.NewListRulesCommand, access.NewCreateRuleCommand, access.NewDeleteRuleCommand, access.NewEstablishGroupCommand, access.NewEstablishGrantCommand, access.NewEstablishRevokeCommand, access.NewEstablishCheckCommand, access.NewEstablishListCommand, access.NewPrincipalsGroupCommand, access.NewPrincipalsListCommand, access.NewPrincipalsDeleteCommand, session.NewSessionGroupCommand, session.NewSessionHoldCommand, session.NewSessionStatusCommand, session.NewSessionReleaseCommand, endpoint.NewEndpointManageCommands, group.NewGroupManageCommands, route2.NewRouteCommands, simulator2.NewSimulatorCommands, credential2.NewTokenCommands, credential2.NewOAuthClientCommands, credential2.NewSecretCommands, serve2.NewServeCommand, host.NewHostCommand, cli.NewRootCommand)
 
 // TransportSet provides the resolver that picks cloud or session host per message.
 var TransportSet = wire.NewSet(transport.NewResolver)

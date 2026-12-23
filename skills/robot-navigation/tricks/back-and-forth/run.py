@@ -34,12 +34,14 @@ def main(argv=None) -> int:
     parser.add_argument("--tolerance", type=float, default=0.15, help="metres a turnaround may miss its point by")
     parser.add_argument("--cli", default="port", help="the port binary")
     parser.add_argument("--config-dir", default="", help="passed to port as --config-dir")
+    parser.add_argument("--no-pace", action="store_true",
+                        help="do not wait out each move (a simulator finishes a move when it accepts it)")
     args = parser.parse_args(argv)
 
     laps = []
     result = {"trick": "back-and-forth", "ok": False, "laps": laps}
     try:
-        with Robot(args.endpoint, Port(args.cli, args.config_dir)) as robot:
+        with Robot(args.endpoint, Port(args.cli, args.config_dir), pace=not args.no_pace) as robot:
             here = robot.pose()
             if here.heading is None:
                 raise RobotError(11, "the robot reports no heading; is it still docked?")

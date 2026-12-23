@@ -2,7 +2,6 @@ package motion_test
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"sync"
 	"sync/atomic"
@@ -70,7 +69,7 @@ func (f *fakeClient) SendSync(_ context.Context, endpoint, namespace, name strin
 	if f.handler != nil {
 		return f.handler(n, c)
 	}
-	return moveReply(0, 0), nil
+	return moveReply(), nil
 }
 
 func cloneBody(in map[string]any) map[string]any {
@@ -101,20 +100,12 @@ func (f *fakeClient) overlap() int {
 	return f.maxInflight
 }
 
-// moveReply is a SUCCEEDED SYNC move reply whose pose is at (x, y).
-func moveReply(x, y float32) *api.MessageRequest {
-	pose := api.SpatialInterfacePoseAttribute{
-		ObservedAt:             start,
-		Point:                  api.SpatialPoint{Type: "Point", Coordinates: []float32{x, y}},
-		RelativeToGroupRouteId: "map",
-	}
-	raw, _ := json.Marshal(api.RemoteControlInterfaceMoveResponseMessage{Pose: pose})
-	var body map[string]interface{}
-	_ = json.Unmarshal(raw, &body)
+// moveReply is a SUCCEEDED SYNC move reply: the robot accepted the move and nothing came back.
+func moveReply() *api.MessageRequest {
 	return &api.MessageRequest{
 		Id:      "req",
 		Status:  api.MessageRequestStatusSUCCEEDED,
-		Results: []api.MessageRequestResult{{TargetId: endpointID, Message: &api.Message{Body: body}}},
+		Results: []api.MessageRequestResult{},
 		Errors:  []api.MessageRequestError{},
 	}
 }
@@ -226,7 +217,7 @@ func (r *rig) gate(n int) (release func()) {
 		if i == n {
 			<-gate
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 	return func() { close(gate) }
 }
@@ -240,7 +231,7 @@ func failStart(reply *api.MessageRequest, err error) func(int, call) (*api.Messa
 		if c.name == "start-session" {
 			return reply, err
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 }
 
@@ -332,7 +323,7 @@ func TestAMoveRidesOutASlowStart(t *testing.T) {
 				if c.name == "start-session" && int(starts.Add(1)) < motion.StartAttempts {
 					return failure, nil
 				}
-				return moveReply(0, 0), nil
+				return moveReply(), nil
 			}
 			reply, err := r.moveAdvancing(t)
 			require.NoError(t, err)
@@ -356,7 +347,7 @@ func TestAStartThatMayHaveLandedIsEndedOnClose(t *testing.T) {
 				if c.name == "start-session" {
 					return failure()
 				}
-				return moveReply(0, 0), nil
+				return moveReply(), nil
 			}
 			reply, err := r.moveAdvancing(t)
 			_, wantErr := failure()
@@ -427,7 +418,7 @@ func TestMoveRewritesSeqNum(t *testing.T) {
 func TestMoveReturnsReplyUnchanged(t *testing.T) {
 	r := newRig(keepalive.ModePing)
 	r.open(t)
-	want := moveReply(3, 4)
+	want := moveReply()
 	r.client.handler = func(int, call) (*api.MessageRequest, error) { return want, nil }
 	require.Same(t, want, r.move(t, agentMove()))
 }
@@ -514,21 +505,14 @@ func TestAgentMoveDropsPendingMirror(t *testing.T) {
 	require.Equal(t, 1, r.client.overlap())
 }
 
-func TestKeepaliveRefreshesPose(t *testing.T) {
+func TestKeepaliveKeepsNoPose(t *testing.T) {
 	r := newRig(keepalive.ModePing)
 	r.activate(t)
-	r.client.handler = func(int, call) (*api.MessageRequest, error) { return moveReply(5, 6), nil }
 	r.clock.Advance(20 * time.Second)
-	require.Eventually(t, func() bool {
-		pose, _, ok := r.svc.LastPose(holdID)
-		return ok && len(pose.Point.Coordinates) == 2 && pose.Point.Coordinates[0] == 5
-	}, waitFor, pollEvery)
-	pose, at, _ := r.svc.LastPose(holdID)
-	require.Equal(t, []float32{5, 6}, pose.Point.Coordinates)
-	require.Equal(t, start.Add(20*time.Second), at)
-	status := r.svc.Status(holdID)
-	require.NotNil(t, status.LastPose)
-	require.Equal(t, start.Add(20*time.Second), status.LastMoveAt)
+	require.Eventually(t, func() bool { return r.svc.Status(holdID).LastMoveAt.Equal(start.Add(20 * time.Second)) }, waitFor, pollEvery)
+	_, _, ok := r.svc.LastPose(holdID)
+	require.False(t, ok, "a move reads no pose")
+	require.Nil(t, r.svc.Status(holdID).LastPose)
 }
 
 func TestNotActiveEndsHoldWithoutRestart(t *testing.T) {
@@ -539,7 +523,7 @@ func TestNotActiveEndsHoldWithoutRestart(t *testing.T) {
 		if c.name == "move" {
 			return reply, nil
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 	got, err := r.svc.Move(context.Background(), holdID, agentMove())
 	require.NoError(t, err)
@@ -671,12 +655,12 @@ func dockFails(succeedOn int) func(int, call) (*api.MessageRequest, error) {
 	var tries atomic.Int32
 	return func(_ int, c call) (*api.MessageRequest, error) {
 		if c.name != "return-to-dock" {
-			return moveReply(0, 0), nil
+			return moveReply(), nil
 		}
 		if try := int(tries.Add(1)); succeedOn == 0 || try < succeedOn {
 			return failedReply("provider_timeout"), nil
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 }
 
@@ -731,7 +715,7 @@ func TestCloseStillDocksWhenEndSessionTimesOut(t *testing.T) {
 		if c.name == "end-session" {
 			return nil, context.DeadlineExceeded
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 	err := r.svc.Close(context.Background(), holdID, holds.Ending{Reason: holds.ReasonReleased})
 	require.ErrorIs(t, err, context.DeadlineExceeded, "the end-session failure is reported")

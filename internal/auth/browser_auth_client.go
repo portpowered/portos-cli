@@ -108,3 +108,26 @@ func (c *browserAuthClient) postTokenForm(ctx context.Context, data url.Values, 
 	}
 	return &tokenResp, nil
 }
+
+// RevokeToken posts a refresh token to the revocation endpoint.
+func (c *browserAuthClient) RevokeToken(ctx context.Context, refreshToken, clientID string) error {
+	baseURL, err := c.getAuthBaseURL()
+	if err != nil {
+		return fmt.Errorf("failed to load config: %w", err)
+	}
+	form := url.Values{"token": {refreshToken}, "token_type_hint": {"refresh_token"}, "client_id": {clientID}}
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, baseURL+"/auth/revoke", strings.NewReader(form.Encode()))
+	if err != nil {
+		return fmt.Errorf("failed to create revocation request: %w", err)
+	}
+	httpReq.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	resp, err := c.httpClient.Do(httpReq)
+	if err != nil {
+		return fmt.Errorf("failed to execute revocation request: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("revocation failed with status %d", resp.StatusCode)
+	}
+	return nil
+}

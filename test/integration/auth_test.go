@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/portpowered/portos-cli/internal/auth"
-	"github.com/portpowered/portos-cli/internal/commands"
+	"github.com/portpowered/portos-cli/internal/commands/account"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/logging"
@@ -25,6 +25,8 @@ func (m *mockAuthService) SetToken(_ context.Context, _ string) error { return n
 func (m *mockAuthService) Login(_ context.Context, _ string, _ auth.LoginMessageHandler) error {
 	return nil
 }
+func (m *mockAuthService) Logout(context.Context) (bool, error) { return false, nil }
+
 func (m *mockAuthService) BrowserLogin(_ context.Context, handler auth.LoginMessageHandler) error {
 	if handler != nil {
 		handler("Authentication successful!\n")
@@ -90,8 +92,8 @@ func TestAuthLoginSuccess(t *testing.T) {
 	configProvider := config.NewManagerProvider(globalFlags)
 	mockSvc := &mockAuthService{}
 
-	authCmd := commands.NewAuthCommand(mockSvc, configProvider, jsonFmt, logRef)
-	err := authCmd.Login(context.Background(), commands.LoginParams{})
+	authCmd := account.NewAuthCommand(mockSvc, configProvider, jsonFmt, logRef)
+	err := authCmd.Login(context.Background(), account.LoginParams{})
 	if err != nil {
 		t.Fatalf("expected auth login to succeed, got: %v", err)
 	}

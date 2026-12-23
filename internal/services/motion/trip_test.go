@@ -206,15 +206,15 @@ func TestGoToPointWithNoPoseReportsTheStateAlone(t *testing.T) {
 	require.False(t, ok)
 }
 
-func TestGoToPointTakesTheFrameFromTheLastPose(t *testing.T) {
+func TestGoToPointAfterAMoveReadsTheFrame(t *testing.T) {
 	r := newRig(keepalive.ModePing)
-	r.activate(t) // moveReply's pose is in the frame "map"
+	r.activate(t) // a move reply carries no pose
 	r.state.set(arrivedAt(1, 1))
 	body := tripBody()
 	delete(body, "relativeToGroupRouteId")
 	require.NoError(t, r.finish(t, r.startTrip(body)).err)
 	require.Equal(t, "go-to-point", r.client.names()[3])
-	require.Equal(t, "map", r.client.snapshot()[3].body["relativeToGroupRouteId"])
+	require.Equal(t, floor, r.client.snapshot()[3].body["relativeToGroupRouteId"])
 	require.NotContains(t, body, "relativeToGroupRouteId", "the caller's body is not modified")
 }
 
@@ -263,7 +263,7 @@ func TestGoToPointRefusalPassesThrough(t *testing.T) {
 				if c.name == "go-to-point" {
 					return refusal, nil
 				}
-				return moveReply(0, 0), nil
+				return moveReply(), nil
 			}
 			o := r.finish(t, r.startTrip(tripBody()))
 			require.NoError(t, o.err)
@@ -317,7 +317,7 @@ func TestGoToPointEndSessionFailureLeavesRemoteControlAlone(t *testing.T) {
 		if c.name == "end-session" {
 			return failedReply("remote_control_busy"), nil
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 	r.state.set(arrivedAt(1.5, 0))
 	o := r.finish(t, r.startTrip(tripBody()))
@@ -335,7 +335,7 @@ func TestGoToPointGoesOnWhenRemoteControlHadAlreadyEnded(t *testing.T) {
 		if c.name == "end-session" {
 			return failedReply(notActiveCode), nil
 		}
-		return moveReply(0, 0), nil
+		return moveReply(), nil
 	}
 	r.state.set(arrivedAt(1.5, 0))
 	require.NoError(t, r.finish(t, r.startTrip(tripBody())).err)

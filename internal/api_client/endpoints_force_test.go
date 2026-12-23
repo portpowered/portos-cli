@@ -16,12 +16,12 @@ func TestGetByIDWithExpandSendsForceOnlyWhenAsked(t *testing.T) {
 		}))
 		client, _ := newTestClient(t, server.URL)
 		endpoints := &EndpointsClientImpl{client: client}
-		if _, err := endpoints.GetByIDWithExpand(t.Context(), "ep/1", "interfaces.attributes", force); err != nil {
+		if _, err := endpoints.GetByIDWithExpand(t.Context(), "port1/principals/a/endpoints/1", "interfaces.attributes", force); err != nil {
 			t.Fatal(err)
 		}
 		server.Close()
 		values, sent := query["forceDeviceAttributeQuery"]
-		if sent != force || (force && values[0] != "true") || query["expand"][0] != "interfaces.attributes" || query["id"][0] != "ep/1" {
+		if sent != force || (force && values[0] != "true") || query["expand"][0] != "interfaces.attributes" || query["id"][0] != "port1/principals/a/endpoints/1" {
 			t.Fatalf("force=%v query=%v", force, query)
 		}
 	}

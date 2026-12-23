@@ -11,7 +11,7 @@ scene.json, all in metres in one map frame (the frame the pose's relativeToGroup
      "places": [{"name": "Sofa", "x": 3.0, "y": 1.5}]}
 
 Room shapes are the spatial/geometry attribute of the room groups; the robot and the trail come
-from move replies. Labels are drawn in capitals with a small built-in font. +y points up.
+from the poses the helper read. Labels are drawn in capitals with a small built-in font. +y points up.
 """
 
 import argparse

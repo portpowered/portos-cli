@@ -32,6 +32,10 @@ type Service interface {
 	// RefreshToken refreshes the access token using the stored refresh token
 	RefreshToken(ctx context.Context) error
 
+	// Logout deletes the stored credentials and asks the server to revoke the refresh token. The
+	// credentials are gone even when it returns an error. signedIn is false when none were stored.
+	Logout(ctx context.Context) (signedIn bool, err error)
+
 	// IsAuthenticated checks if valid credentials are stored
 	IsAuthenticated(ctx context.Context) (bool, error)
 
@@ -69,6 +73,9 @@ type BrowserAuthClient interface {
 	ExchangeCodeForToken(ctx context.Context, req CodeExchangeRequest) (*TokenResponse, error)
 	// RefreshAccessToken redeems a refresh token (RFC 6749 section 6). A returned *OAuthError carries the server's error code.
 	RefreshAccessToken(ctx context.Context, req RefreshGrantRequest) (*TokenResponse, error)
+	// RevokeToken asks the server to revoke a refresh token (RFC 7009). The server answers the same
+	// for a token it does not recognise, so success does not prove a revocation.
+	RevokeToken(ctx context.Context, refreshToken, clientID string) error
 }
 
 // RefreshGrantRequest contains the parameters for the refresh_token grant.

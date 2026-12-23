@@ -5,6 +5,11 @@ const EndpointListID = "port.endpoint.list"
 const EndpointAttributeID = "port.endpoint.attribute"
 const GroupID = "port.group"
 const GroupListID = "port.group.list"
+const GroupRoutesID = "port.group.routes"
+const GroupRoutesListID = "port.group.routes.list"
+const GroupRoutesDisableID = "port.group.routes.disable"
+const GroupRoutesEnableID = "port.group.routes.enable"
+const GroupRoutesDeleteID = "port.group.routes.delete"
 
 type CommandDoc struct {
 	ID                 string

@@ -117,8 +117,9 @@ type Service interface {
 	// success the reply carries the operational state on arrival and the pose
 	// when the robot reports one, and that pose is cached for LastPose.
 	GoToPoint(ctx context.Context, holdID string, body map[string]any) (*api.MessageRequest, error)
-	// LastPose is the pose from the last SUCCEEDED move or keepalive, and when
-	// it was cached.
+	// LastPose is the pose the last trip arrived at, and when it was cached. A
+	// move or keepalive the robot accepted forgets it, since a move reads no
+	// pose and the robot has since moved.
 	LastPose(holdID string) (api.SpatialInterfacePoseAttribute, time.Time, bool)
 	// Status reports the hold's motion state. An unknown hold reports the zero Status.
 	Status(holdID string) Status

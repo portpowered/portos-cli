@@ -24,10 +24,12 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="look-around", help="directory for the frames")
     parser.add_argument("--cli", default="port", help="the port binary")
     parser.add_argument("--config-dir", default="", help="passed to port as --config-dir")
+    parser.add_argument("--no-pace", action="store_true",
+                        help="do not wait out each move (a simulator finishes a move when it accepts it)")
     args = parser.parse_args(argv)
 
     try:
-        with Robot(args.endpoint, Port(args.cli, args.config_dir)) as robot:
+        with Robot(args.endpoint, Port(args.cli, args.config_dir), pace=not args.no_pace) as robot:
             robot.pose()
             frames = robot.look_around(args.step, args.out)
             robot.checkpoint("look-around", frames=frames)

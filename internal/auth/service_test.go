@@ -20,6 +20,7 @@ type mockTokenStorage struct {
 	loadErr error
 	saveErr error
 	saved   *Credentials
+	deleted bool
 }
 
 func (m *mockTokenStorage) SaveCredentials(creds *Credentials) error {
@@ -39,6 +40,7 @@ func (m *mockTokenStorage) LoadCredentials() (*Credentials, error) {
 
 func (m *mockTokenStorage) DeleteCredentials() error {
 	m.creds = &Credentials{}
+	m.deleted = true
 	return nil
 }
 
@@ -241,8 +243,14 @@ func TestGetAccessToken_ValidToken(t *testing.T) {
 
 // fakeBrowserClient records every call so a test can assert the browser login makes no other request.
 type fakeBrowserClient struct {
-	calls    []string
-	response *TokenResponse
+	calls     []string
+	response  *TokenResponse
+	revokeErr error
+}
+
+func (f *fakeBrowserClient) RevokeToken(_ context.Context, refreshToken, clientID string) error {
+	f.calls = append(f.calls, "RevokeToken "+refreshToken+" "+clientID)
+	return f.revokeErr
 }
 
 func (f *fakeBrowserClient) ExchangeCodeForToken(_ context.Context, _ CodeExchangeRequest) (*TokenResponse, error) {
@@ -280,5 +288,33 @@ func TestBrowserLoginStoresRefreshToken(t *testing.T) {
 	}
 	if len(fake.calls) != 1 || fake.calls[0] != "ExchangeCodeForToken" {
 		t.Fatalf("calls = %v, want only ExchangeCodeForToken", fake.calls)
+	}
+}
+
+func TestLogoutDeletesTheCredentialsAndRevokesTheRefreshToken(t *testing.T) {
+	for _, revokeErr := range []error{nil, errors.New("server unreachable")} {
+		storage := &mockTokenStorage{creds: &Credentials{AccessToken: "a", RefreshToken: "r"}}
+		browser := &fakeBrowserClient{revokeErr: revokeErr}
+		svc := newTestService(storage)
+		svc.browserClient = browser
+
+		signedIn, err := svc.Logout(t.Context())
+		if !signedIn || !errors.Is(err, revokeErr) {
+			t.Fatalf("signedIn=%v err=%v, want the revocation's error %v", signedIn, err, revokeErr)
+		}
+		if !storage.deleted {
+			t.Fatal("the credentials must be deleted even when the server cannot be reached")
+		}
+		if len(browser.calls) != 1 || browser.calls[0] != "RevokeToken r "+defaultCLIClientID {
+			t.Fatalf("calls %v", browser.calls)
+		}
+	}
+}
+
+func TestLogoutWithoutCredentialsDoesNothing(t *testing.T) {
+	storage := &mockTokenStorage{creds: &Credentials{}}
+	signedIn, err := newTestService(storage).Logout(t.Context())
+	if signedIn || err != nil || storage.deleted {
+		t.Fatalf("signedIn=%v err=%v deleted=%v", signedIn, err, storage.deleted)
 	}
 }
