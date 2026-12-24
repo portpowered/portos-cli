@@ -101,12 +101,14 @@ func (c *EndpointCommand) Query(ctx context.Context, params EndpointQueryParams)
 		result.Endpoints[i] = c.transformEndpoint(ctx, endpoint)
 		if request.Expand != nil {
 			result.Endpoints[i].State = stateFromAttributes(endpoint.Attributes)
+			result.Endpoints[i].StateErrors = stateErrorsFromAttributes(endpoint.Attributes)
 		}
 	}
 	if response.PaginationContext != nil {
 		result.NextToken = response.PaginationContext.NextToken
 	}
 	if response.Errors != nil {
+		result.Errors = *response.Errors
 		// A device that did not answer leaves the rest of the page usable, so say so beside it.
 		for _, failure := range *response.Errors {
 			fmt.Fprintf(c.stderr, "warning: %s\n", failure.Message)

@@ -4,6 +4,7 @@ import (
 	api "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/cli/commandtree"
+	"github.com/portpowered/portos-cli/internal/commands/upgrade"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/portpowered/portos-cli/internal/output"
@@ -18,9 +19,10 @@ type CLIApp struct {
 	APIClient api.Client
 	Router    *Router
 	Formatter output.Formatter
+	Notifier  *upgrade.Notifier
 }
 
-func NewCLIApp(config *config.ManagerProvider, loggerRef *logging.LoggerRef, auth auth.Service, apiClient api.Client, router *Router, formatter output.Formatter) *CLIApp {
+func NewCLIApp(config *config.ManagerProvider, loggerRef *logging.LoggerRef, auth auth.Service, apiClient api.Client, router *Router, formatter output.Formatter, notifier *upgrade.Notifier) *CLIApp {
 	return &CLIApp{
 		Config:    config,
 		LoggerRef: loggerRef,
@@ -28,6 +30,7 @@ func NewCLIApp(config *config.ManagerProvider, loggerRef *logging.LoggerRef, aut
 		APIClient: apiClient,
 		Router:    router,
 		Formatter: formatter,
+		Notifier:  notifier,
 	}
 }
 

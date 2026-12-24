@@ -8,6 +8,9 @@ import (
 	"github.com/portpowered/portos-cli/internal/logging"
 )
 
+// NotFoundHint goes with a 404. It names no resource kind, because every command shares it.
+const NotFoundHint = "The requested resource was not found. Check that the resource exists and that you have the correct identifier."
+
 // JSONFormatter handles JSON output formatting
 type JSONFormatter struct {
 	writer Writer
@@ -54,7 +57,7 @@ func (f *JSONFormatter) PrintError(err error) error {
 			errorObj["message"] = *apiErr.Message
 		}
 		if apiErr.StatusCode == 404 {
-			errorObj["hint"] = "The filesystem may not exist. Run 'port files list-filesystems' to check, or 'port files create-filesystem' to create one."
+			errorObj["hint"] = NotFoundHint
 		}
 	}
 

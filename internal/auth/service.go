@@ -3,10 +3,12 @@ package auth
 import (
 	"context"
 	"crypto/ed25519"
+	"crypto/rand"
 	"encoding/base64"
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -31,6 +33,8 @@ type ServiceImpl struct {
 	browserClient  BrowserAuthClient
 	configProvider *config.ManagerProvider
 	logger         *logging.LoggerRef
+	// refreshMu makes concurrent callers in one process share one refresh.
+	refreshMu sync.Mutex
 }
 
 // NewService creates a new authentication service
@@ -223,7 +227,8 @@ func (s *ServiceImpl) BrowserLogin(ctx context.Context, messageHandler LoginMess
 	}
 
 	// Step 2: Start local callback server
-	callbackServer, err := StartCallbackServer()
+	state := rand.Text()
+	callbackServer, err := StartCallbackServer(state)
 	if err != nil {
 		return fmt.Errorf("failed to start callback server: %w", err)
 	}
@@ -241,6 +246,7 @@ func (s *ServiceImpl) BrowserLogin(ctx context.Context, messageHandler LoginMess
 		defaultCLIClientID,
 		callbackServer.RedirectURI(),
 		pkce.CodeChallenge,
+		state,
 	)
 
 	// Step 5: Print instructions via message handler
@@ -387,7 +393,7 @@ func expiryBuffer(refreshable bool) time.Duration {
 	return nonRefreshableExpirySkew
 }
 
-// GetAccessToken retrieves the current access token
+// GetAccessToken returns an access token that can be sent now, refreshing the login first when it must.
 func (s *ServiceImpl) GetAccessToken(ctx context.Context) (string, error) {
 	creds, err := s.tokenStorage.LoadCredentials()
 	// Log only whether a token is present — never log the raw token value to avoid credential leaks
@@ -396,42 +402,67 @@ func (s *ServiceImpl) GetAccessToken(ctx context.Context) (string, error) {
 		s.logger.Logger().Warn("Failed to load credentials", zap.Error(err))
 		return "", fmt.Errorf("failed to load credentials: %w", err)
 	}
-
-	if creds.AccessToken == "" {
-		s.logger.Logger().Warn("No access token configured")
-		return "", newAuthError(fmt.Sprintf("no access token — %s", AuthRemediationHint), ErrNoCredentials)
+	usable, err := checkAccessToken(creds)
+	if err != nil {
+		s.logger.Logger().Warn("Access token cannot be used", zap.Error(err))
+		return "", err
 	}
+	if usable {
+		return creds.AccessToken, nil
+	}
+	return s.renewAccessToken(ctx)
+}
 
-	// Extract expiry from JWT token
+// checkAccessToken reports whether the access token can be sent now; false without an error means the
+// login can refresh it.
+func checkAccessToken(creds *Credentials) (usable bool, err error) {
+	if creds.AccessToken == "" {
+		return false, newAuthError(fmt.Sprintf("no access token — %s", AuthRemediationHint), ErrNoCredentials)
+	}
 	expiresAt, err := extractExpiryFromJWT(creds.AccessToken)
 	if err != nil {
-		s.logger.Logger().Debug("Failed to extract expiry from JWT, token may be invalid", zap.Error(err))
-		return "", newAuthError(fmt.Sprintf("invalid access token — %s", AuthRemediationHint), ErrTokenInvalid)
+		return false, newAuthError(fmt.Sprintf("invalid access token — %s", AuthRemediationHint), ErrTokenInvalid)
 	}
+	if !expiresAt.Before(time.Now().Add(expiryBuffer(creds.RefreshToken != ""))) {
+		return true, nil
+	}
+	if creds.RefreshToken == "" {
+		return false, newAuthError(fmt.Sprintf("access token expired — %s", AuthRemediationHint), ErrTokenExpired)
+	}
+	return false, nil
+}
 
-	// Check if token is expired (with 5 minute buffer)
-	if expiresAt.Before(time.Now().Add(expiryBuffer(creds.RefreshToken != ""))) {
-		// Token is expired or about to expire - try to refresh if refresh token is available
-		if creds.RefreshToken != "" {
-			if err := s.RefreshToken(ctx); err != nil {
-				s.logger.Logger().Warn("Failed to refresh token", zap.Error(err))
-				// Only a rejected refresh token (invalid_grant) means the session is over. Anything else
-				// (network, 5xx, local failure) is surfaced as its own error so callers can retry.
-				if errors.Is(err, ErrTokenExpired) {
-					return "", newAuthError(fmt.Sprintf("access token expired and refresh failed — %s", AuthRemediationHint), ErrTokenExpired)
-				}
-				return "", fmt.Errorf("access token expired and could not be refreshed: %w", err)
-			}
-			// Reload credentials after refresh
-			creds, err = s.tokenStorage.LoadCredentials()
-			if err != nil {
-				return "", fmt.Errorf("failed to reload credentials after refresh: %w", err)
-			}
-		} else {
-			return "", newAuthError(fmt.Sprintf("access token expired — %s", AuthRemediationHint), ErrTokenExpired)
+// renewAccessToken refreshes the login and returns its new access token. It reads the credentials file
+// again first: another process may have refreshed the login, replaced it or signed out since.
+func (s *ServiceImpl) renewAccessToken(ctx context.Context) (string, error) {
+	s.refreshMu.Lock()
+	defer s.refreshMu.Unlock()
+	creds, err := s.tokenStorage.ReloadCredentials()
+	if err != nil {
+		return "", fmt.Errorf("failed to reload credentials: %w", err)
+	}
+	usable, err := checkAccessToken(creds)
+	if err != nil {
+		return "", err
+	}
+	if usable {
+		return creds.AccessToken, nil
+	}
+	if err := s.redeemRefreshToken(ctx, creds); err != nil {
+		s.logger.Logger().Warn("Failed to refresh token", zap.Error(err))
+		// Only a rejected refresh token (invalid_grant) means the session is over. Anything else
+		// (network, 5xx, local failure) is surfaced as its own error so callers can retry.
+		if errors.Is(err, ErrTokenExpired) {
+			return "", newAuthError(fmt.Sprintf("access token expired and refresh failed — %s", AuthRemediationHint), ErrTokenExpired)
 		}
+		return "", fmt.Errorf("access token expired and could not be refreshed: %w", err)
 	}
-
+	if creds, err = s.tokenStorage.LoadCredentials(); err != nil {
+		return "", fmt.Errorf("failed to reload credentials after refresh: %w", err)
+	}
+	if creds.AccessToken == "" {
+		return "", newAuthError(fmt.Sprintf("signed out during the refresh — %s", AuthRemediationHint), ErrNoCredentials)
+	}
 	return creds.AccessToken, nil
 }
 
@@ -463,11 +494,17 @@ func (s *ServiceImpl) GetPrincipalPathFromToken(ctx context.Context) (namespace,
 
 // RefreshToken refreshes the access token using the stored refresh token
 func (s *ServiceImpl) RefreshToken(ctx context.Context) error {
-	creds, err := s.tokenStorage.LoadCredentials()
+	s.refreshMu.Lock()
+	defer s.refreshMu.Unlock()
+	creds, err := s.tokenStorage.ReloadCredentials()
 	if err != nil {
 		return fmt.Errorf("failed to load credentials: %w", err)
 	}
+	return s.redeemRefreshToken(ctx, creds)
+}
 
+// redeemRefreshToken redeems creds' refresh token and stores what the server returns.
+func (s *ServiceImpl) redeemRefreshToken(ctx context.Context, creds *Credentials) error {
 	if creds.RefreshToken == "" {
 		return fmt.Errorf("no refresh token available")
 	}
@@ -503,7 +540,7 @@ func (s *ServiceImpl) RefreshToken(ctx context.Context) error {
 		updated.TokenType = tokenResp.TokenType
 	}
 	updated.ExpiresAt = expiresAtFromNow(tokenResp.ExpiresIn)
-	if err := s.tokenStorage.SaveCredentials(&updated); err != nil {
+	if err := s.tokenStorage.SaveRefreshedCredentials(creds.RefreshToken, &updated); err != nil {
 		return fmt.Errorf("failed to save credentials: %w", err)
 	}
 	return nil
@@ -511,16 +548,13 @@ func (s *ServiceImpl) RefreshToken(ctx context.Context) error {
 
 // Logout deletes the stored credentials, then asks the server to revoke the refresh token.
 func (s *ServiceImpl) Logout(ctx context.Context) (bool, error) {
-	creds, err := s.tokenStorage.LoadCredentials()
+	// Delete first, so a server that cannot be reached never leaves this computer signed in.
+	creds, err := s.tokenStorage.DeleteCredentials()
 	if err != nil {
-		return false, fmt.Errorf("failed to load credentials: %w", err)
+		return false, fmt.Errorf("failed to delete credentials: %w", err)
 	}
 	if creds.AccessToken == "" && creds.RefreshToken == "" {
 		return false, nil
-	}
-	// Delete first, so a server that cannot be reached never leaves this computer signed in.
-	if err := s.tokenStorage.DeleteCredentials(); err != nil {
-		return true, fmt.Errorf("failed to delete credentials: %w", err)
 	}
 	if creds.RefreshToken == "" || s.browserClient == nil {
 		return true, nil
@@ -528,31 +562,5 @@ func (s *ServiceImpl) Logout(ctx context.Context) (bool, error) {
 	if err := s.browserClient.RevokeToken(ctx, creds.RefreshToken, defaultCLIClientID); err != nil {
 		return true, fmt.Errorf("signed out on this computer, but the server was not told to revoke the session: %w", err)
 	}
-	return true, nil
-}
-
-// IsAuthenticated checks if valid credentials are stored
-func (s *ServiceImpl) IsAuthenticated(ctx context.Context) (bool, error) {
-	creds, err := s.tokenStorage.LoadCredentials()
-	if err != nil {
-		return false, err
-	}
-
-	if creds.AccessToken == "" {
-		return false, nil
-	}
-
-	// Extract expiry from JWT token
-	expiresAt, err := extractExpiryFromJWT(creds.AccessToken)
-	if err != nil {
-		// If we can't parse the JWT, consider it invalid
-		return false, nil
-	}
-
-	// Check if token is expired (with the buffer for this credential kind)
-	if expiresAt.Before(time.Now().Add(expiryBuffer(creds.RefreshToken != ""))) {
-		return false, nil
-	}
-
 	return true, nil
 }

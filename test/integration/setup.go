@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/golang-jwt/jwt"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/test/mocks"
 )

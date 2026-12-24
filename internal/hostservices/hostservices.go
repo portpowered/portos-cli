@@ -164,7 +164,8 @@ func (r recordings) Capture(ctx context.Context, lease, endpointID string, from 
 // token and a bare PORTOS_ACCESS_TOKEN cannot be renewed.
 func LoginCheck(storage auth.TokenStorage) holds.LoginCheck {
 	return func(context.Context) error {
-		creds, err := storage.LoadCredentials()
+		// The host outlives logins: read the file again, so a hold after a logout or a new login sees it.
+		creds, err := storage.ReloadCredentials()
 		if err != nil || creds == nil || creds.RefreshToken == "" {
 			return &holds.Error{
 				Code:    holds.CodeHoldRequiresRefreshableLogin,

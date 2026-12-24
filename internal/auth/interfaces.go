@@ -36,9 +36,6 @@ type Service interface {
 	// credentials are gone even when it returns an error. signedIn is false when none were stored.
 	Logout(ctx context.Context) (signedIn bool, err error)
 
-	// IsAuthenticated checks if valid credentials are stored
-	IsAuthenticated(ctx context.Context) (bool, error)
-
 	// GetPrincipalPathFromToken extracts namespace, principalType, principalId from the JWT subject.
 	// Uses unverified JWT parsing (no JWKS validation). The subject is expected to be in
 	// Port OS format: "namespace/principalType/principalId" (e.g. "port1/users/xyz").
@@ -51,11 +48,19 @@ type TokenStorage interface {
 	// SaveCredentials saves authentication credentials
 	SaveCredentials(creds *Credentials) error
 
+	// SaveRefreshedCredentials saves what a refresh returned, unless the stored login is no longer the one
+	// whose refresh token (redeemed) was used: a login or logout by another process meanwhile wins.
+	SaveRefreshedCredentials(redeemed string, creds *Credentials) error
+
 	// LoadCredentials loads authentication credentials
 	LoadCredentials() (*Credentials, error)
 
-	// DeleteCredentials removes stored credentials
-	DeleteCredentials() error
+	// ReloadCredentials loads authentication credentials again, past the in-memory copy, so it sees what
+	// another process stored.
+	ReloadCredentials() (*Credentials, error)
+
+	// DeleteCredentials removes the stored login and returns it; it is empty when none was stored.
+	DeleteCredentials() (*Credentials, error)
 }
 
 // Credentials represents stored authentication credentials

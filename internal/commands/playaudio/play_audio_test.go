@@ -37,7 +37,7 @@ func TestPlayAudioUnderAHoldSendsTheOggClip(t *testing.T) {
 	clip := commandtest.OggClip(t, 1)
 	sent := &commandtest.ScriptedMessages{}
 	formatter := &commandtest.RecordingFormatter{JSON: true}
-	cmd := noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: sent}}, formatter, logging.NewLoggerRef()))
+	cmd := NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: sent}}, formatter, logging.NewLoggerRef())
 	if err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: commandtest.WriteFile(t, "hi.ogg", clip)}); err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +58,7 @@ func TestPlayAudioUnderAHoldConvertsOtherFormats(t *testing.T) {
 		t.Fatalf("ffmpeg: %v\n%s", err, out)
 	}
 	sent := &commandtest.ScriptedMessages{}
-	cmd := noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: sent}}, &commandtest.RecordingFormatter{JSON: true}, logging.NewLoggerRef()))
+	cmd := NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: sent}}, &commandtest.RecordingFormatter{JSON: true}, logging.NewLoggerRef())
 	if err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: wav}); err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestPlayAudioUnderAHoldConvertsOtherFormats(t *testing.T) {
 func TestPlayAudioWithoutAHoldSendsTheFileAsIs(t *testing.T) {
 	mp3 := []byte("ID3 not really an mp3")
 	sent := &commandtest.ScriptedMessages{}
-	cmd := noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: commandtest.CloudSender{Script: sent}}, &commandtest.RecordingFormatter{JSON: true}, logging.NewLoggerRef()))
+	cmd := NewPlayAudioCommand(commandtest.FixedResolver{Sender: commandtest.CloudSender{Script: sent}}, &commandtest.RecordingFormatter{JSON: true}, logging.NewLoggerRef())
 	if err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: commandtest.WriteFile(t, "hi.mp3", mp3), Title: "hello"}); err != nil {
 		t.Fatal(err)
 	}
@@ -88,14 +88,14 @@ func TestPlayAudioWithoutAHoldSendsTheFileAsIs(t *testing.T) {
 }
 
 func TestPlayAudioRefusals(t *testing.T) {
-	cmd := noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: commandtest.CloudSender{Script: &commandtest.ScriptedMessages{}}}, &commandtest.RecordingFormatter{}, logging.NewLoggerRef()))
+	cmd := NewPlayAudioCommand(commandtest.FixedResolver{Sender: commandtest.CloudSender{Script: &commandtest.ScriptedMessages{}}}, &commandtest.RecordingFormatter{}, logging.NewLoggerRef())
 	err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: commandtest.WriteFile(t, "hi.txt", []byte("hi"))})
 	if exitcode.Code(err) != exitcode.ExitInvalid {
 		t.Fatalf("a .txt file: %v (exit %d), want exit %d", err, exitcode.Code(err), exitcode.ExitInvalid)
 	}
 
 	busy := messages.Refusal(time.Now(), "ep/1", "talkback_busy", "a clip is already playing")
-	cmd = noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: &commandtest.ScriptedMessages{Responses: []*api.MessageRequest{busy}}}}, &commandtest.RecordingFormatter{}, logging.NewLoggerRef()))
+	cmd = NewPlayAudioCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: &commandtest.ScriptedMessages{Responses: []*api.MessageRequest{busy}}}}, &commandtest.RecordingFormatter{}, logging.NewLoggerRef())
 	err = cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: commandtest.WriteFile(t, "hi.ogg", commandtest.OggClip(t, 1))})
 	if exitcode.Code(err) != exitcode.ExitBusy {
 		t.Fatalf("a busy talkback track: %v (exit %d), want exit %d", err, exitcode.Code(err), exitcode.ExitBusy)

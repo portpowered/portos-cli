@@ -7,10 +7,11 @@ import (
 
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
+	"github.com/portpowered/portos-cli/internal/output"
 )
 
 // defaultNotFoundHint is used when the resource kind is unknown or unset.
-const defaultNotFoundHint = "Hint: The requested resource was not found. Check that the resource exists and that you have the correct identifier."
+const defaultNotFoundHint = "Hint: " + output.NotFoundHint
 
 // authFailedMessage is the standard message for 401/JWT authentication failures.
 const authFailedMessage = "authentication failed: token invalid or expired. Authenticate with 'port auth login', 'port auth set-token <token>', or PORTOS_ACCESS_TOKEN"
@@ -38,7 +39,7 @@ func WrapError(err error, apiBaseURL string) error {
 		case 401:
 			return errors.New(authFailedMessage)
 		case 403:
-			return errors.New("access denied: you do not have permission to perform this action. If this is unexpected, try 'port auth login' or 'port auth set-token <token>' to re-authenticate")
+			return accessDenied(apiErr.Message)
 		case 404:
 			originalMsg := "requested resource not found"
 			if apiErr.Message != nil {
@@ -53,25 +54,30 @@ func WrapError(err error, apiBaseURL string) error {
 	}
 
 	// Match auth sentinel errors from the auth service
-	switch {
-	case errors.Is(err, auth.ErrTokenExpired), errors.Is(err, auth.ErrTokenInvalid):
+	if errors.Is(err, auth.ErrNoCredentials) || errors.Is(err, auth.ErrTokenExpired) || errors.Is(err, auth.ErrTokenInvalid) {
 		return errors.New(authFailedMessage)
-	case errors.Is(err, auth.ErrNoCredentials):
-		return errors.New(authFailedMessage)
-	case errors.Is(err, apiclient.ErrUnauthorized):
-		return errors.New(authFailedMessage)
-	case errors.Is(err, apiclient.ErrForbidden):
-		return errors.New("access denied: you do not have permission to perform this action. If this is unexpected, try 'port auth login' or 'port auth set-token <token>' to re-authenticate")
 	}
 
 	switch {
 	case errors.Is(err, apiclient.ErrInvalidURL):
 		return fmt.Errorf("invalid API base URL: the configured URL %q appears to be missing http:// or https://.\n  - Check that PORTOS_API_BASE_URL is set correctly\n  - Run 'port init' to reconfigure", displayURL(apiBaseURL))
 	case errors.Is(err, apiclient.ErrConnectionFailed):
-		return fmt.Errorf("connection failed: unable to reach the Port OS server at %s.\n  - Check that PORTOS_API_BASE_URL is set correctly\n  - Verify the backend server is running\n  - Run 'port init' to reconfigure the API URL", displayURL(apiBaseURL))
+		return fmt.Errorf("connection failed: unable to reach the Port OS server at %s.\n  Cause: %v\n  - Check that PORTOS_API_BASE_URL is set correctly\n  - Verify the backend server is running\n  - Run 'port init' to reconfigure the API URL", displayURL(apiBaseURL), err)
 	}
 
 	return err
+}
+
+// accessDenied words a 403. The server's message names what the caller may not do, such as a missing scope,
+// so it replaces the general reason whenever it says more than "forbidden".
+func accessDenied(serverMessage *string) error {
+	reason := "you do not have permission to perform this action"
+	if serverMessage != nil {
+		if said := strings.TrimRight(*serverMessage, ". "); said != "" && !strings.EqualFold(said, "forbidden") {
+			reason = said
+		}
+	}
+	return fmt.Errorf("access denied: %s. If this is unexpected, try 'port auth login' or 'port auth set-token <token>' to re-authenticate", reason)
 }
 
 // displayURL returns the URL for display, or a placeholder if empty.

@@ -37,11 +37,6 @@ func (c *BasePath) CreateCommand() *cobra.Command {
 	return c.command
 }
 
-// CreateCobra returns an empty cobra command (for path-only nodes if needed).
-func (c *BasePath) CreateCobra() *cobra.Command {
-	return &cobra.Command{}
-}
-
 func (c *BasePath) AddCommand(command CommandPath) {
 	c.children = append(c.children, command)
 }

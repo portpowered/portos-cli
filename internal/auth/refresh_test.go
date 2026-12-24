@@ -30,7 +30,15 @@ func (m *memStorage) LoadCredentials() (*Credentials, error) {
 	cp := *m.creds
 	return &cp, nil
 }
-func (m *memStorage) DeleteCredentials() error { m.creds = &Credentials{}; return nil }
+func (m *memStorage) ReloadCredentials() (*Credentials, error) { return m.LoadCredentials() }
+func (m *memStorage) SaveRefreshedCredentials(_ string, c *Credentials) error {
+	return m.SaveCredentials(c)
+}
+func (m *memStorage) DeleteCredentials() (*Credentials, error) {
+	stored := m.creds
+	m.creds = &Credentials{}
+	return stored, nil
+}
 
 // fakeTokenEndpoint is a fake token endpoint: it records each request and answers with status/body.
 type fakeTokenEndpoint struct {

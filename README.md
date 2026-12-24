@@ -40,6 +40,10 @@ source:
 go install github.com/portpowered/portos-cli/cmd/port@latest
 ```
 
+`port upgrade` replaces a downloaded binary with the latest release, after checking it against
+`SHA256SUMS`. A copy from npm or `go install` is left alone, and the command to run is printed. In a
+terminal the CLI looks for a newer release once a day; `PORTOS_NO_UPDATE_CHECK=1` turns that off.
+
 `port message record` needs `ffmpeg` on your `PATH`.
 
 ## Sign in

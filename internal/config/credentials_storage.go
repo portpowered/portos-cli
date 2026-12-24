@@ -32,8 +32,12 @@ func NewCredentialsStorage(credentialsPath string) *CredentialsStorage {
 // We parse the struct for tags with the koanf tag to determine the values to load.
 const structTag = "koanf"
 
-// Load loads credentials with hierarchy: defaults -> credentials file -> environment variables
-// Results are cached in memory to avoid repeated file I/O
+// envLogin reports that PORTOS_ACCESS_TOKEN names the caller. That token is a login of its own: it is never
+// combined with the stored login's refresh token or DPoP key, and never written to the credentials file.
+func envLogin() bool { return os.Getenv(EnvAccessToken) != "" }
+
+// Load returns the login the environment carries when PORTOS_ACCESS_TOKEN is set, else the credentials file
+// with any other PORTOS_* value over it. The result is cached in memory to avoid repeated file I/O.
 func (s *CredentialsStorage) Load() (*Credentials, error) {
 	// Check cache first (read lock)
 	s.mu.RLock()
@@ -61,12 +65,14 @@ func (s *CredentialsStorage) Load() (*Credentials, error) {
 		return nil, fmt.Errorf("failed to load default credentials: %w", err)
 	}
 
-	// 2. Load credentials from YAML file (if exists)
-	if err := k.Load(file.Provider(s.credentialsPath), yaml.Parser()); err != nil {
-		if !os.IsNotExist(err) {
-			return nil, fmt.Errorf("failed to load credentials file %s: %w", s.credentialsPath, err)
+	// 2. Load credentials from YAML file (if exists), unless the environment carries its own login
+	if !envLogin() {
+		if err := k.Load(file.Provider(s.credentialsPath), yaml.Parser()); err != nil {
+			if !os.IsNotExist(err) {
+				return nil, fmt.Errorf("failed to load credentials file %s: %w", s.credentialsPath, err)
+			}
+			// File doesn't exist, continue with defaults
 		}
-		// File doesn't exist, continue with defaults
 	}
 
 	// 3. Load environment variables with PORTOS prefix (override file and defaults)
@@ -90,12 +96,8 @@ func (s *CredentialsStorage) Load() (*Credentials, error) {
 	if creds.AccessToken == "" {
 		if envVal := os.Getenv(EnvAccessToken); envVal == "" {
 			// Env var either not set or explicitly empty — load token from file directly
-			var fileCreds Credentials
-			fileK := koanf.New(".")
-			if err := fileK.Load(file.Provider(s.credentialsPath), yaml.Parser()); err == nil {
-				if err := fileK.Unmarshal("", &fileCreds); err == nil {
-					creds.AccessToken = fileCreds.AccessToken
-				}
+			if stored, err := s.Stored(); err == nil {
+				creds.AccessToken = stored.AccessToken
 			}
 		}
 	}
@@ -103,6 +105,53 @@ func (s *CredentialsStorage) Load() (*Credentials, error) {
 	// Cache the loaded credentials
 	s.cached = &creds
 
+	return &creds, nil
+}
+
+// Reload returns what Load would return in a new process: a login, refresh or logout by another port
+// process since the last Load is seen. A login from the environment is renewed in memory only, so there the
+// in-memory copy is the current one: dropping it would redeem the environment's spent refresh token again.
+func (s *CredentialsStorage) Reload() (*Credentials, error) {
+	if !envLogin() {
+		s.ClearCache()
+	}
+	return s.Load()
+}
+
+// SaveRefreshed stores the credentials a refresh returned, but only while the stored login is still the one
+// whose refresh token was redeemed. When another process signed in or out meanwhile, its result stays and
+// later Loads return it. A login from the environment is kept in memory only.
+func (s *CredentialsStorage) SaveRefreshed(redeemed string, creds *Credentials) error {
+	if envLogin() {
+		s.mu.Lock()
+		s.cached = creds
+		s.mu.Unlock()
+		return nil
+	}
+	current, err := s.Reload()
+	if err != nil {
+		return err
+	}
+	if current.RefreshToken != redeemed {
+		return nil
+	}
+	return s.Save(creds)
+}
+
+// Stored returns the login in the credentials file, whatever the environment holds; it is empty when there
+// is none.
+func (s *CredentialsStorage) Stored() (*Credentials, error) {
+	k := koanf.New(".")
+	if err := k.Load(file.Provider(s.credentialsPath), yaml.Parser()); err != nil {
+		if os.IsNotExist(err) {
+			return &Credentials{}, nil
+		}
+		return nil, fmt.Errorf("failed to load credentials file %s: %w", s.credentialsPath, err)
+	}
+	var creds Credentials
+	if err := k.Unmarshal("", &creds); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal credentials: %w", err)
+	}
 	return &creds, nil
 }
 

@@ -61,6 +61,7 @@ func captureClip(t *testing.T, camera *commandtest.PionCamera, params capture.Re
 }
 
 func TestRecordedClipPlaysAtRealSpeedWithBothStreams(t *testing.T) {
+	t.Parallel()
 	commandtest.NeedFFmpeg(t)
 	want := 3
 	if v, err := strconv.Atoi(os.Getenv("PORTOS_RECORD_TEST_SECONDS")); err == nil && v > 0 {
@@ -71,6 +72,7 @@ func TestRecordedClipPlaysAtRealSpeedWithBothStreams(t *testing.T) {
 		dropEvery        int
 	}{{"mp4", "mp4", "aac", 0}, {"mkv", "mkv", "opus", 0}, {"mp4 with every 5th frame dropped", "mp4", "aac", 5}} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			camera := &commandtest.PionCamera{Source: commandtest.FFmpegSource(t, want+2, 25), WithAudio: true, AudioDelay: 200 * time.Millisecond, DropEvery: tc.dropEvery}
 			result, err := captureClip(t, camera, capture.RecorderParams{Duration: time.Duration(want) * time.Second, Audio: true})
 			if err != nil {

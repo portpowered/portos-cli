@@ -21,9 +21,6 @@ import (
 const (
 	// playAudioMaxBytes is the largest clip Port OS takes inline.
 	playAudioMaxBytes = 10 << 20
-	// QuietHoursEnd is the local hour before which play-audio refuses unless --allow-quiet-hours,
-	// so a script left running overnight never wakes the household.
-	QuietHoursEnd = 9
 	// ListenMax is the longest play-audio --listen.
 	ListenMax = 5 * time.Minute
 )
@@ -35,12 +32,11 @@ type PlayAudioCommand struct {
 	resolver  transport.Resolver
 	formatter output.Formatter
 	logger    *logging.LoggerRef
-	now       func() time.Time // the quiet-hours clock
 }
 
 // NewPlayAudioCommand creates a new play-audio command.
 func NewPlayAudioCommand(resolver transport.Resolver, formatter output.Formatter, logger *logging.LoggerRef) *PlayAudioCommand {
-	return &PlayAudioCommand{resolver: resolver, formatter: formatter, logger: logger, now: time.Now}
+	return &PlayAudioCommand{resolver: resolver, formatter: formatter, logger: logger}
 }
 
 // PlayAudioParams are the inputs of PlayAudioCommand.Run. Exactly one of FilePath and Text names
@@ -56,9 +52,8 @@ type PlayAudioParams struct {
 	Title          string
 	// Listen records the camera's microphone from the clip's start until Listen after its end,
 	// to OutputPath. It needs a camera hold opened with --listen.
-	Listen          time.Duration
-	OutputPath      string
-	AllowQuietHours bool
+	Listen     time.Duration
+	OutputPath string
 }
 
 // PlayAudioResult is what play-audio prints. Seconds is the clip's length when it is Ogg/Opus.
@@ -119,7 +114,7 @@ func (c *PlayAudioCommand) Run(ctx context.Context, params PlayAudioParams) erro
 	return c.print(result)
 }
 
-// check refuses impossible flag sets and quiet hours before anything is sent.
+// check refuses impossible flag sets before anything is sent.
 func (c *PlayAudioCommand) check(params PlayAudioParams) error {
 	invalid := func(message string) error { return exitcode.NewInvalidArgument(errors.New(message)) }
 	switch {
@@ -142,9 +137,6 @@ func (c *PlayAudioCommand) check(params PlayAudioParams) error {
 		if err := mediafile.CheckAudioOutput(params.OutputPath); err != nil {
 			return exitcode.NewInvalidArgument(err)
 		}
-	}
-	if now := c.now(); !params.AllowQuietHours && now.Hour() < QuietHoursEnd {
-		return invalid(fmt.Sprintf("it is %s here, before %02d:00, so play-audio stays quiet; pass --allow-quiet-hours to play anyway", now.Format("15:04"), QuietHoursEnd))
 	}
 	return nil
 }

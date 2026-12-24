@@ -8,7 +8,6 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
-	"time"
 )
 
 // ConfigDirResolver returns the config directory path (may be empty for default).
@@ -200,32 +199,19 @@ func (m *Manager) SaveCredentials(creds *Credentials) error {
 	return m.credentialsStorage.Save(creds)
 }
 
-// IsAuthenticated checks if the user has valid credentials
-func (m *Manager) IsAuthenticated() (bool, error) {
-	creds, err := m.LoadCredentials()
-	if err != nil {
-		return false, err
-	}
-
-	if creds.AccessToken == "" {
-		return false, nil
-	}
-
-	// Check if token is expired (with 5 minute buffer)
-	// If ExpiresAt is 0, consider it valid (for testing with env vars)
-	if creds.ExpiresAt > 0 {
-		expiresAt := time.UnixMilli(creds.ExpiresAt)
-		if expiresAt.Before(time.Now().Add(5 * time.Minute)) {
-			return false, nil
-		}
-	}
-
-	return true, nil
+// ReloadCredentials loads credentials again, past the in-memory copy
+func (m *Manager) ReloadCredentials() (*Credentials, error) {
+	return m.credentialsStorage.Reload()
 }
 
-// ClearCredentialsCache clears the cached credentials (useful for testing)
-func (m *Manager) ClearCredentialsCache() {
-	m.credentialsStorage.ClearCache()
+// StoredCredentials returns the login in the credentials file, whatever the environment holds
+func (m *Manager) StoredCredentials() (*Credentials, error) {
+	return m.credentialsStorage.Stored()
+}
+
+// SaveRefreshedCredentials saves refreshed credentials unless the login they renew was replaced
+func (m *Manager) SaveRefreshedCredentials(redeemed string, creds *Credentials) error {
+	return m.credentialsStorage.SaveRefreshed(redeemed, creds)
 }
 
 // ConfigDir returns the absolute config directory path used by this manager

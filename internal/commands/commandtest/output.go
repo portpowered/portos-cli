@@ -75,8 +75,6 @@ func (m *SignedInAuth) GetAccessToken(ctx context.Context) (string, error) {
 
 func (m *SignedInAuth) SetToken(ctx context.Context, token string) error { return nil }
 
-func (m *SignedInAuth) IsAuthenticated(ctx context.Context) (bool, error) { return true, nil }
-
 func (m *SignedInAuth) Login(ctx context.Context, clientID string, handler auth.LoginMessageHandler) error {
 	return nil
 }

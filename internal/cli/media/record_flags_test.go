@@ -23,3 +23,15 @@ func TestRecordAndSnapshotParseRelayOnly(t *testing.T) {
 		t.Fatal("snapshot --relay-only did not parse")
 	}
 }
+
+func TestSnapshotTakesItsOutputPathAsAnArgument(t *testing.T) {
+	for _, args := range [][]string{{"ep-1", "frame.jpg"}, {"ep-1", "--output", "frame.jpg"}, {"ep-1", "other.jpg", "--output", "frame.jpg"}} {
+		snapshot := (&SnapshotCommand{}).Generate()
+		if err := snapshot.ParseFlags(args); err != nil {
+			t.Fatal(err)
+		}
+		if got := snapshotOutputPath(snapshot, snapshot.Flags().Args()); got != "frame.jpg" {
+			t.Fatalf("snapshot %v writes to %q, want frame.jpg", args, got)
+		}
+	}
+}

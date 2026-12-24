@@ -32,10 +32,7 @@ a robot; a second clip while one plays is refused as busy (exit 12).
 
 --listen N records the camera's microphone from the moment the clip is sent until N seconds after
 it ends, to --output, and reports when the clip started and ended, when the first audio arrived,
-and the recording's mean and peak level. It needs a hold opened with --listen.
-
-Before 09:00 local time play-audio refuses (exit 2) so an overnight script stays quiet; pass
---allow-quiet-hours to play anyway.`,
+and the recording's mean and peak level. It needs a hold opened with --listen.`,
 		Example: `port message play-audio ep/AZAAAAAAcACAAAAAAAAAAQ --file ./hello.ogg
 port message play-audio ep/AZAAAAAAcACAAAAAAAAAAQ --text "Alexa, what time is it?" --speech-endpoint ep/AZAAAAAAcACAAAAAAAAAAg --speech-model tts-1 --listen 10 --output reply.wav`,
 		Args: cobra.ExactArgs(1),
@@ -49,7 +46,6 @@ port message play-audio ep/AZAAAAAAcACAAAAAAAAAAQ --text "Alexa, what time is it
 			params.SpeechEndpoint, _ = flags.GetString("speech-endpoint")
 			params.SpeechModel, _ = flags.GetString("speech-model")
 			params.OutputPath, _ = flags.GetString("output")
-			params.AllowQuietHours, _ = flags.GetBool("allow-quiet-hours")
 			listen, _ := flags.GetFloat64("listen")
 			params.Listen = time.Duration(listen * float64(time.Second))
 			return c.command.Run(cmd.Context(), params)
@@ -63,6 +59,5 @@ port message play-audio ep/AZAAAAAAcACAAAAAAAAAAQ --text "Alexa, what time is it
 	command.Flags().String("title", "", "Now-playing name for endpoints with a display")
 	command.Flags().Float64("listen", 0, "Under a listening camera hold, record the camera's microphone until this many seconds after the clip ends (at most 300)")
 	command.Flags().StringP("output", "o", "", "Where --listen writes what the camera heard (.ogg, .opus, .wav, .mp3, .m4a, .flac)")
-	command.Flags().Bool("allow-quiet-hours", false, "Play before 09:00 local time")
 	return command
 }

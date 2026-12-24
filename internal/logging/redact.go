@@ -1,6 +1,8 @@
 package logging
 
 import (
+	"bytes"
+	"encoding/json"
 	"net/http"
 	"strings"
 )
@@ -40,30 +42,68 @@ func RedactSensitiveHeaders(h http.Header) map[string]string {
 	return safe
 }
 
-// IsSensitiveHeader reports whether the given header name (case-insensitive)
-// is considered sensitive for logging purposes.
-func IsSensitiveHeader(name string) bool {
-	return sensitiveHeaders[http.CanonicalHeaderKey(name)]
+// credentialFields lists the JSON fields whose values are credentials, in lower case without separators, so
+// client_secret and clientSecret are one entry. Page and correlation tokens are not credentials.
+var credentialFields = map[string]bool{
+	"accesstoken":         true,
+	"apikey":              true,
+	"authkey":             true,
+	"clientassertion":     true,
+	"clientsecret":        true,
+	"credential":          true,
+	"credentials":         true,
+	"passcode":            true,
+	"password":            true,
+	"personalaccesstoken": true,
+	"pin":                 true,
+	"privatekey":          true,
+	"refreshtoken":        true,
+	"secret":              true,
+	"token":               true,
 }
 
-// RedactMapValues returns a copy of m with values for any key in
-// sensitiveKeys redacted via RedactString. Key comparison is case-insensitive
-// using strings.EqualFold.
-func RedactMapValues(m map[string]string, sensitiveKeys []string) map[string]string {
-	out := make(map[string]string, len(m))
-	for k, v := range m {
-		redact := false
-		for _, sk := range sensitiveKeys {
-			if strings.EqualFold(k, sk) {
-				redact = true
-				break
+var fieldSeparators = strings.NewReplacer("_", "", "-", "")
+
+// JSONBody is a request body to log. Its text leaves out the value of every credential field at any depth,
+// and the whole body when it is not JSON. zap.Stringer builds the text only when the entry is written.
+type JSONBody []byte
+
+func (b JSONBody) String() string {
+	decoder := json.NewDecoder(bytes.NewReader(b))
+	decoder.UseNumber()
+	var body any
+	if err := decoder.Decode(&body); err != nil {
+		return "[redacted]"
+	}
+	if !redactCredentials(body) {
+		return string(b)
+	}
+	safe, err := json.Marshal(body)
+	if err != nil {
+		return "[redacted]"
+	}
+	return string(safe)
+}
+
+// redactCredentials replaces the credential values inside value and reports whether there were any.
+func redactCredentials(value any) bool {
+	found := false
+	switch v := value.(type) {
+	case map[string]any:
+		for name, field := range v {
+			if credentialFields[strings.ToLower(fieldSeparators.Replace(name))] && field != nil {
+				v[name] = "[redacted]"
+				found = true
+			} else if redactCredentials(field) {
+				found = true
 			}
 		}
-		if redact {
-			out[k] = RedactString(v)
-		} else {
-			out[k] = v
+	case []any:
+		for _, item := range v {
+			if redactCredentials(item) {
+				found = true
+			}
 		}
 	}
-	return out
+	return found
 }

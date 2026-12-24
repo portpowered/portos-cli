@@ -36,15 +36,7 @@ func (p *PrincipalsClientImpl) List(ctx context.Context, params *api.ListPrincip
 	if len(query) > 0 {
 		path += "?" + strings.Join(query, "&")
 	}
-	resp, err := p.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	var result api.EnumeratePrincipalsResponse
-	if err := p.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-	return &result, nil
+	return fetch[api.EnumeratePrincipalsResponse](ctx, p.client, http.MethodGet, path, nil, nil)
 }
 
 // Delete erases the principal id at version etag (If-Match) with a fresh Idempotency-Key. The path

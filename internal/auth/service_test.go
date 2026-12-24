@@ -38,10 +38,17 @@ func (m *mockTokenStorage) LoadCredentials() (*Credentials, error) {
 	return m.creds, nil
 }
 
-func (m *mockTokenStorage) DeleteCredentials() error {
+func (m *mockTokenStorage) ReloadCredentials() (*Credentials, error) { return m.LoadCredentials() }
+
+func (m *mockTokenStorage) SaveRefreshedCredentials(_ string, creds *Credentials) error {
+	return m.SaveCredentials(creds)
+}
+
+func (m *mockTokenStorage) DeleteCredentials() (*Credentials, error) {
+	stored := m.creds
 	m.creds = &Credentials{}
-	m.deleted = true
-	return nil
+	m.deleted = stored.AccessToken != ""
+	return stored, nil
 }
 
 // generateTestJWTWithExpiry creates a JWT with a specific expiry time for testing

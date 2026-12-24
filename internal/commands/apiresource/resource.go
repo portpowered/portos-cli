@@ -229,14 +229,3 @@ func Optional(value string) *string {
 	}
 	return &value
 }
-
-// commaList splits a comma-separated flag value, dropping blanks; nil when nothing is left.
-func commaList(value string) []string {
-	var items []string
-	for _, item := range strings.Split(value, ",") {
-		if item = strings.TrimSpace(item); item != "" {
-			items = append(items, item)
-		}
-	}
-	return items
-}

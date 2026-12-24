@@ -22,6 +22,7 @@ func recordFromCamera(t *testing.T, camera *commandtest.PionCamera, params Recor
 }
 
 func TestRecorderWritesVideoAndOpusAudioTracks(t *testing.T) {
+	t.Parallel()
 	camera := &commandtest.PionCamera{Source: commandtest.SyntheticSource(6, 25), WithAudio: true, AudioDelay: 300 * time.Millisecond}
 	result, err := recordFromCamera(t, camera, RecorderParams{Duration: 3 * time.Second, Audio: true})
 	if err != nil {
@@ -48,6 +49,7 @@ func TestRecorderWritesVideoAndOpusAudioTracks(t *testing.T) {
 // A camera slow to send its first keyframe still yields the full duration: the window runs
 // from the first recorded frame, and the audio keeps recording to the same end.
 func TestRecorderCountsTheDurationFromTheFirstKeyframe(t *testing.T) {
+	t.Parallel()
 	src := commandtest.SyntheticSource(8, 25)
 	for i := 0; i < 50; i++ { // the first keyframe arrives 2 s in
 		src.Video[i] = commandtest.NAL(0x41, 0x9a, 0x24, 0x6c)
@@ -67,6 +69,7 @@ func TestRecorderCountsTheDurationFromTheFirstKeyframe(t *testing.T) {
 }
 
 func TestRecorderWithoutDeviceAudioSavesVideoOnly(t *testing.T) {
+	t.Parallel()
 	camera := &commandtest.PionCamera{Source: commandtest.SyntheticSource(6, 25), WithAudio: false}
 	result, err := recordFromCamera(t, camera, RecorderParams{Duration: 2 * time.Second, Audio: true})
 	if err != nil {
@@ -79,6 +82,7 @@ func TestRecorderWithoutDeviceAudioSavesVideoOnly(t *testing.T) {
 }
 
 func TestRecorderAudioIsNotOfferedUnlessRequested(t *testing.T) {
+	t.Parallel()
 	camera := &commandtest.PionCamera{Source: commandtest.SyntheticSource(6, 25), WithAudio: true}
 	result, err := recordFromCamera(t, camera, RecorderParams{Duration: 2 * time.Second})
 	if err != nil {

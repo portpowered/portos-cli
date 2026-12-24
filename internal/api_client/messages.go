@@ -88,17 +88,13 @@ func (m *MessagesClientImpl) Hold(ctx context.Context, requestID string) (*api.M
 	if requestID == "" {
 		return nil, NewSetupError("message request ID cannot be empty")
 	}
-	resp, err := m.client.doRequest(ctx, http.MethodGet, "/message-requests/"+url.PathEscape(requestID)+"/hold", nil, nil)
+	result, err := fetch[api.MessageRequestHoldEnd](ctx, m.client, http.MethodGet, "/message-requests/"+url.PathEscape(requestID)+"/hold", nil, nil)
 	if err != nil {
-		return nil, err
-	}
-	var result api.MessageRequestHoldEnd
-	if err := m.client.handleResponse(resp, &result); err != nil {
 		return nil, err
 	}
 	switch result.Reason {
 	case api.DETACHED, api.SESSIONCLOSED, api.EXPIRED:
-		return &result, nil
+		return result, nil
 	default:
 		return nil, fmt.Errorf("session hold ended with unknown reason %q", result.Reason)
 	}

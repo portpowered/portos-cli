@@ -24,6 +24,7 @@ import (
 	serve2 "github.com/portpowered/portos-cli/internal/cli/serve"
 	"github.com/portpowered/portos-cli/internal/cli/session"
 	simulator2 "github.com/portpowered/portos-cli/internal/cli/simulator"
+	upgrade2 "github.com/portpowered/portos-cli/internal/cli/upgrade"
 	access2 "github.com/portpowered/portos-cli/internal/commands/access"
 	"github.com/portpowered/portos-cli/internal/commands/account"
 	"github.com/portpowered/portos-cli/internal/commands/avatar"
@@ -40,13 +41,13 @@ import (
 	"github.com/portpowered/portos-cli/internal/commands/serve"
 	session2 "github.com/portpowered/portos-cli/internal/commands/session"
 	"github.com/portpowered/portos-cli/internal/commands/simulator"
+	"github.com/portpowered/portos-cli/internal/commands/upgrade"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/http_client"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/portpowered/portos-cli/internal/output"
 	"github.com/portpowered/portos-cli/internal/transport"
-	"github.com/portpowered/portos-cli/test/mocks"
 	"net/http"
 )
 
@@ -78,6 +79,8 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	authTokenCommand := account2.NewAuthTokenCommand(accountAuthCommand)
 	statusCommand := account.NewStatusCommand(managerProvider, formatter, loggerRef, client)
 	accountStatusCommand := account2.NewStatusCommand(statusCommand)
+	upgradeCommand := upgrade.NewUpgradeCommand(formatter, client, managerProvider)
+	upgradeUpgradeCommand := upgrade2.NewUpgradeCommand(upgradeCommand)
 	endpointCommand := endpoint.NewEndpointCommand()
 	endpointEndpointCommand := endpoint2.NewEndpointCommand(apiClient, formatter, loggerRef, managerProvider)
 	endpointListCommand := endpoint.NewEndpointListCommand(endpointEndpointCommand)
@@ -150,6 +153,7 @@ func InitializeCLI() (*cli.CLIApp, error) {
 		AuthLoginCommand:         authLoginCommand,
 		AuthTokenCommand:         authTokenCommand,
 		StatusCommand:            accountStatusCommand,
+		UpgradeCommand:           upgradeUpgradeCommand,
 		EndpointCommand:          endpointCommand,
 		EndpointListCommand:      endpointListCommand,
 		EndpointShowCommand:      endpointShowCommand,
@@ -191,7 +195,8 @@ func InitializeCLI() (*cli.CLIApp, error) {
 		ServeCommand:             serveServeCommand,
 		HostCommand:              hostCommand,
 	}
-	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, apiClient, router, formatter)
+	notifier := upgrade.NewNotifier(formatter, writer, client, managerProvider)
+	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, apiClient, router, formatter, notifier)
 	return cliApp, nil
 }
 
@@ -219,6 +224,8 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	authTokenCommand := account2.NewAuthTokenCommand(accountAuthCommand)
 	statusCommand := account.NewStatusCommand(managerProvider, formatter, loggerRef, httpClient)
 	accountStatusCommand := account2.NewStatusCommand(statusCommand)
+	upgradeCommand := upgrade.NewUpgradeCommand(formatter, httpClient, managerProvider)
+	upgradeUpgradeCommand := upgrade2.NewUpgradeCommand(upgradeCommand)
 	endpointCommand := endpoint.NewEndpointCommand()
 	endpointEndpointCommand := endpoint2.NewEndpointCommand(client, formatter, loggerRef, managerProvider)
 	endpointListCommand := endpoint.NewEndpointListCommand(endpointEndpointCommand)
@@ -291,6 +298,7 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 		AuthLoginCommand:         authLoginCommand,
 		AuthTokenCommand:         authTokenCommand,
 		StatusCommand:            accountStatusCommand,
+		UpgradeCommand:           upgradeUpgradeCommand,
 		EndpointCommand:          endpointCommand,
 		EndpointListCommand:      endpointListCommand,
 		EndpointShowCommand:      endpointShowCommand,
@@ -332,7 +340,8 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 		ServeCommand:             serveServeCommand,
 		HostCommand:              hostCommand,
 	}
-	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, client, router, formatter)
+	notifier := upgrade.NewNotifier(formatter, cliWriter, httpClient, managerProvider)
+	cliApp := cli.NewCLIApp(managerProvider, loggerRef, service, client, router, formatter, notifier)
 	return cliApp, nil
 }
 
@@ -353,9 +362,9 @@ var AuthSet = wire.NewSet(auth.NewTokenStorage, auth.NewDeviceAuthClient, auth.N
 // FlagsSet provides global flags dependencies
 var FlagsSet = wire.NewSet(flags.NewGlobalFlags)
 
-var CommandsSet = wire.NewSet(capture.NewRecorder, account.NewInitCommand, account.NewStatusCommand, account.NewAuthCommand, endpoint2.NewEndpointCommand, group2.NewGroupCommand, message.NewMessageCommand, record.NewSnapshotCommand, record.NewRecordCommand, bridge.NewBridgeCommand, avatar.NewAvatarCommand, motion.NewMoveCommand, playaudio.NewPlayAudioCommand, access2.NewRulesCommand, access2.NewEstablishCommand, access2.NewPrincipalsCommand, account.NewOperatorAuthCommand, serve.NewServeCommand, session2.NewSessionCommand, credential.NewInputReader, route.NewRouteCommand, simulator.NewSimulatorCommand, credential.NewTokenCommand, credential.NewOAuthClientCommand, credential.NewSecretCommand)
+var CommandsSet = wire.NewSet(capture.NewRecorder, account.NewInitCommand, account.NewStatusCommand, upgrade.NewUpgradeCommand, upgrade.NewNotifier, account.NewAuthCommand, endpoint2.NewEndpointCommand, group2.NewGroupCommand, message.NewMessageCommand, record.NewSnapshotCommand, record.NewRecordCommand, bridge.NewBridgeCommand, avatar.NewAvatarCommand, motion.NewMoveCommand, playaudio.NewPlayAudioCommand, access2.NewRulesCommand, access2.NewEstablishCommand, access2.NewPrincipalsCommand, account.NewOperatorAuthCommand, serve.NewServeCommand, session2.NewSessionCommand, credential.NewInputReader, route.NewRouteCommand, simulator.NewSimulatorCommand, credential.NewTokenCommand, credential.NewOAuthClientCommand, credential.NewSecretCommand)
 
-var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), account2.NewInitCommand, account2.NewStatusCommand, account2.NewAuthCommand, account2.NewAuthSetTokenCommand, account2.NewAuthLoginCommand, account2.NewAuthTokenCommand, endpoint.NewEndpointCommand, endpoint.NewEndpointListCommand, endpoint.NewEndpointShowCommand, endpoint.NewEndpointAttributeCommand, group.NewGroupCommand, group.NewGroupListCommand, group.NewGroupRoutesCommand, message2.NewMessageCommand, media.NewSnapshotCommand, media.NewRecordCommand, media.NewBridgeCommand, media.NewAvatarCommand, motion2.NewMoveCliCommand, media.NewPlayAudioCliCommand, message2.NewListCommandsCliCommand, access.NewRulesCommand, access.NewListRulesCommand, access.NewCreateRuleCommand, access.NewDeleteRuleCommand, access.NewEstablishGroupCommand, access.NewEstablishGrantCommand, access.NewEstablishRevokeCommand, access.NewEstablishCheckCommand, access.NewEstablishListCommand, access.NewPrincipalsGroupCommand, access.NewPrincipalsListCommand, access.NewPrincipalsDeleteCommand, session.NewSessionGroupCommand, session.NewSessionHoldCommand, session.NewSessionStatusCommand, session.NewSessionReleaseCommand, endpoint.NewEndpointManageCommands, group.NewGroupManageCommands, route2.NewRouteCommands, simulator2.NewSimulatorCommands, credential2.NewTokenCommands, credential2.NewOAuthClientCommands, credential2.NewSecretCommands, serve2.NewServeCommand, host.NewHostCommand, cli.NewRootCommand)
+var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), account2.NewInitCommand, account2.NewStatusCommand, upgrade2.NewUpgradeCommand, account2.NewAuthCommand, account2.NewAuthSetTokenCommand, account2.NewAuthLoginCommand, account2.NewAuthTokenCommand, endpoint.NewEndpointCommand, endpoint.NewEndpointListCommand, endpoint.NewEndpointShowCommand, endpoint.NewEndpointAttributeCommand, group.NewGroupCommand, group.NewGroupListCommand, group.NewGroupRoutesCommand, message2.NewMessageCommand, media.NewSnapshotCommand, media.NewRecordCommand, media.NewBridgeCommand, media.NewAvatarCommand, motion2.NewMoveCliCommand, media.NewPlayAudioCliCommand, message2.NewListCommandsCliCommand, access.NewRulesCommand, access.NewListRulesCommand, access.NewCreateRuleCommand, access.NewDeleteRuleCommand, access.NewEstablishGroupCommand, access.NewEstablishGrantCommand, access.NewEstablishRevokeCommand, access.NewEstablishCheckCommand, access.NewEstablishListCommand, access.NewPrincipalsGroupCommand, access.NewPrincipalsListCommand, access.NewPrincipalsDeleteCommand, session.NewSessionGroupCommand, session.NewSessionHoldCommand, session.NewSessionStatusCommand, session.NewSessionReleaseCommand, endpoint.NewEndpointManageCommands, group.NewGroupManageCommands, route2.NewRouteCommands, simulator2.NewSimulatorCommands, credential2.NewTokenCommands, credential2.NewOAuthClientCommands, credential2.NewSecretCommands, serve2.NewServeCommand, host.NewHostCommand, cli.NewRootCommand)
 
 // TransportSet provides the resolver that picks cloud or session host per message.
 var TransportSet = wire.NewSet(transport.NewResolver)
@@ -367,8 +376,6 @@ var OutputSet = wire.NewSet(output.NewRootFormatter, output.NewHumanFormatter, o
 var APISet = wire.NewSet(api.NewClient)
 
 var HTTPClientSet = wire.NewSet(http_client.ProvideHTTPClient)
-
-var MockHTTPClientSet = wire.NewSet(mocks.NewMockHTTPClient)
 
 var CliWriterSet = wire.NewSet(output.NewCLIWriter)
 

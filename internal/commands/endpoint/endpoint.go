@@ -5,8 +5,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/portpowered/portos-cli/internal/api"
@@ -41,6 +43,14 @@ func NewEndpointCommand(apiClient apiclient.Client, formatter output.Formatter, 
 type ListResult struct {
 	Endpoints []EndpointDisplay `json:"endpoints"`
 	NextToken *string           `json:"next_token,omitempty"`
+	// Errors lists the live reads that failed for a whole provider account, with the endpoint each one affects.
+	Errors []api.EndpointQueryResponseError `json:"errors,omitempty"`
+}
+
+// ReadError says why an attribute could not be read.
+type ReadError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
 }
 
 // EndpointDisplay represents an endpoint for display purposes
@@ -59,6 +69,8 @@ type EndpointDisplay struct {
 	ResourceGroups []ResourceGroupDisplay `json:"resource_groups,omitempty"`
 	Routes         []RouteDisplay         `json:"routes,omitempty"`
 	State          map[string]interface{} `json:"state"`
+	// StateErrors says, by attribute, why State has no current value for it.
+	StateErrors map[string]ReadError `json:"state_errors,omitempty"`
 }
 
 // InterfaceDisplay represents an interface for display purposes
@@ -191,6 +203,30 @@ func stateFromAttributes(attributes *[]api.AttributeState) map[string]interface{
 	}
 
 	return state
+}
+
+// stateErrorsFromAttributes returns why attributes could not be read, by attribute name. A name that several
+// interfaces use is qualified with its namespace.
+func stateErrorsFromAttributes(attributes *[]api.AttributeState) map[string]ReadError {
+	if attributes == nil {
+		return nil
+	}
+	uses := make(map[string]int)
+	for _, attr := range *attributes {
+		uses[attr.Name]++
+	}
+	failures := make(map[string]ReadError)
+	for _, attr := range *attributes {
+		if attr.Error == nil {
+			continue
+		}
+		key := attr.Name
+		if uses[key] > 1 {
+			key = fmt.Sprintf("%s/%s", attr.Namespace, attr.Name)
+		}
+		failures[key] = ReadError{Code: string(attr.Error.Code), Message: attr.Error.Message}
+	}
+	return failures
 }
 
 // transformEndpoint converts an API endpoint to a display endpoint
@@ -370,6 +406,7 @@ func (c *EndpointCommand) printListHumanReadable(result ListResult) error {
 		if ep.State != nil {
 			writeShowState(&sb, ep.State)
 		}
+		writeStateErrors(&sb, ep.StateErrors)
 
 		sb.WriteString("\n")
 	}
@@ -490,5 +527,16 @@ func writeShowState(sb *strings.Builder, state map[string]interface{}) {
 		for _, k := range keys {
 			sb.WriteString(fmt.Sprintf("  %s: %v\n", k, state[k]))
 		}
+	}
+}
+
+// writeStateErrors writes the attributes that could not be read, in name order.
+func writeStateErrors(sb *strings.Builder, failures map[string]ReadError) {
+	if len(failures) == 0 {
+		return
+	}
+	sb.WriteString("Could not read:\n")
+	for _, name := range slices.Sorted(maps.Keys(failures)) {
+		sb.WriteString(fmt.Sprintf("  %s: %s (%s)\n", name, failures[name].Message, failures[name].Code))
 	}
 }

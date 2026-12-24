@@ -23,6 +23,7 @@ func TestParseOggOpusReadsEveryPacket(t *testing.T) {
 }
 
 func TestParseOggOpusRefusesWhatItCannotPlay(t *testing.T) {
+	t.Parallel()
 	cases := map[string][]byte{
 		"not ogg":   []byte("RIFF....WAVEfmt "),
 		"empty":     nil,
@@ -39,6 +40,7 @@ func TestParseOggOpusRefusesWhatItCannotPlay(t *testing.T) {
 }
 
 func TestHeldCameraPlaysAClipOnTheTalkbackTrack(t *testing.T) {
+	t.Parallel()
 	held, camera := holdTestCamera(t, 6)
 	clip := commandtest.OggClip(t, 1)
 	length, err := held.Play(t.Context(), clip)
@@ -68,6 +70,7 @@ func TestHeldCameraPlaysAClipOnTheTalkbackTrack(t *testing.T) {
 // Every clip starts after talkbackLeadIn of silence, and Play answers when the clip itself starts:
 // a Ring whose talkback sat idle lost the start of the next clip, where the wake word was.
 func TestHeldCameraLeadsEveryClipWithSilence(t *testing.T) {
+	t.Parallel()
 	held, camera := holdTestCamera(t, 8)
 	started := time.Now()
 	if _, err := held.Play(t.Context(), commandtest.OggClip(t, 0.4)); err != nil {
@@ -93,6 +96,7 @@ func TestHeldCameraLeadsEveryClipWithSilence(t *testing.T) {
 // A later clip's RTP clock runs on by the time the track sat idle, so the camera plays it in time
 // instead of as late audio: the Ring played the first clip of a hold and dropped every later one.
 func TestHeldCameraStampsALaterClipPastTheIdleTime(t *testing.T) {
+	t.Parallel()
 	held, camera := holdTestCamera(t, 8)
 	clip := commandtest.OggClip(t, 0.4)
 	length, err := held.Play(t.Context(), clip)
@@ -128,6 +132,7 @@ func TestHeldCameraStampsALaterClipPastTheIdleTime(t *testing.T) {
 }
 
 func TestHeldCameraSnapshotWaitsForThePlayingClip(t *testing.T) {
+	// Not parallel: it bounds how old or late a frame is, so this package's other cameras must not load it.
 	held, camera := holdTestCamera(t, 8)
 	clip := commandtest.OggClip(t, 2)
 	started := time.Now()
@@ -158,6 +163,7 @@ func TestHeldCameraSnapshotWaitsForThePlayingClip(t *testing.T) {
 }
 
 func TestHeldCameraSnapshotWithNoClipDoesNotWait(t *testing.T) {
+	// Not parallel: it bounds how old or late a frame is, so this package's other cameras must not load it.
 	held, _ := holdTestCamera(t, 8)
 	asked := time.Now()
 	if jpeg, _, err := held.Latest(t.Context(), time.Second); err != nil || !isJPEG(jpeg) {

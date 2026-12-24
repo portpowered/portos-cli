@@ -27,44 +27,68 @@ func (ts *tokenStorage) SaveCredentials(creds *Credentials) error {
 	if err != nil {
 		return err
 	}
-	// Convert auth.Credentials to config.Credentials
-	configCreds := &config.Credentials{
+	return mgr.SaveCredentials(toConfig(creds))
+}
+
+// SaveRefreshedCredentials saves refreshed credentials unless another process replaced the login they renew
+func (ts *tokenStorage) SaveRefreshedCredentials(redeemed string, creds *Credentials) error {
+	mgr, err := ts.configProvider.GetManager()
+	if err != nil {
+		return err
+	}
+	return mgr.SaveRefreshedCredentials(redeemed, toConfig(creds))
+}
+
+// LoadCredentials loads authentication credentials from the config manager
+func (ts *tokenStorage) LoadCredentials() (*Credentials, error) {
+	return ts.read((*config.Manager).LoadCredentials)
+}
+
+// ReloadCredentials loads authentication credentials again, past the in-memory copy
+func (ts *tokenStorage) ReloadCredentials() (*Credentials, error) {
+	return ts.read((*config.Manager).ReloadCredentials)
+}
+
+// DeleteCredentials removes the stored login and returns it
+func (ts *tokenStorage) DeleteCredentials() (*Credentials, error) {
+	stored, err := ts.read((*config.Manager).StoredCredentials)
+	if err != nil {
+		return nil, err
+	}
+	if stored.AccessToken == "" && stored.RefreshToken == "" {
+		return stored, nil
+	}
+	mgr, err := ts.configProvider.GetManager()
+	if err != nil {
+		return nil, err
+	}
+	return stored, mgr.SaveCredentials(&config.Credentials{})
+}
+
+func (ts *tokenStorage) read(load func(*config.Manager) (*config.Credentials, error)) (*Credentials, error) {
+	mgr, err := ts.configProvider.GetManager()
+	if err != nil {
+		return nil, fmt.Errorf("failed to load credentials: %w", err)
+	}
+	creds, err := load(mgr)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load credentials: %w", err)
+	}
+	return &Credentials{
+		AccessToken:    creds.AccessToken,
+		RefreshToken:   creds.RefreshToken,
+		TokenType:      creds.TokenType,
+		ExpiresAt:      creds.ExpiresAt,
+		DPoPPrivateKey: creds.DPoPPrivateKey,
+	}, nil
+}
+
+func toConfig(creds *Credentials) *config.Credentials {
+	return &config.Credentials{
 		AccessToken:    creds.AccessToken,
 		RefreshToken:   creds.RefreshToken,
 		TokenType:      creds.TokenType,
 		ExpiresAt:      creds.ExpiresAt,
 		DPoPPrivateKey: creds.DPoPPrivateKey,
 	}
-	return mgr.SaveCredentials(configCreds)
-}
-
-// LoadCredentials loads authentication credentials from the config manager
-func (ts *tokenStorage) LoadCredentials() (*Credentials, error) {
-	mgr, err := ts.configProvider.GetManager()
-	if err != nil {
-		return nil, fmt.Errorf("failed to load credentials: %w", err)
-	}
-	configCreds, err := mgr.LoadCredentials()
-	if err != nil {
-		return nil, fmt.Errorf("failed to load credentials: %w", err)
-	}
-	// Convert config.Credentials to auth.Credentials
-	creds := &Credentials{
-		AccessToken:    configCreds.AccessToken,
-		RefreshToken:   configCreds.RefreshToken,
-		TokenType:      configCreds.TokenType,
-		ExpiresAt:      configCreds.ExpiresAt,
-		DPoPPrivateKey: configCreds.DPoPPrivateKey,
-	}
-	return creds, nil
-}
-
-// DeleteCredentials removes stored credentials
-func (ts *tokenStorage) DeleteCredentials() error {
-	mgr, err := ts.configProvider.GetManager()
-	if err != nil {
-		return err
-	}
-	emptyCreds := &config.Credentials{}
-	return mgr.SaveCredentials(emptyCreds)
 }

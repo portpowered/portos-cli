@@ -109,6 +109,32 @@ class FakePort:
         return 0, "{}", ""
 
 
+class DockedPort(FakePort):
+    """A held robot still on its dock: until a move arrives it reports no pose."""
+
+    def json(self, args):
+        moved = any(call[:2] == ["message", "remote-control/move"] for call in self.calls)
+        if args[:2] == ["endpoint", "attribute"] and not moved:
+            self.calls.append(list(args))
+            raise RobotError(1, "attribute spatial/pose could not be read")
+        return super().json(args)
+
+
+class Starting(unittest.TestCase):
+    def test_start_drives_a_docked_robot_off_before_reading_its_pose(self):
+        port = DockedPort()
+        pose = Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None).start()
+        self.assertEqual(pose.heading, 0)
+        moves = [call for call in port.calls if call[:2] == ["message", "remote-control/move"]]
+        self.assertEqual(len(moves), 1)
+        self.assertEqual(json.loads(moves[0][-1]), {"velocity": 0, "omega": 0, "duration": 1000})
+
+    def test_start_sends_nothing_to_a_robot_that_reports_its_heading(self):
+        port = FakePort()
+        Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None).start()
+        self.assertEqual([call[:2] for call in port.calls], [["endpoint", "attribute"]])
+
+
 class Correction(unittest.TestCase):
     def robot(self, port):
         return Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)

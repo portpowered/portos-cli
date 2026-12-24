@@ -5,7 +5,6 @@ import (
 	"encoding/base64"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 	"time"
 
@@ -17,14 +16,8 @@ import (
 	"github.com/portpowered/portos-cli/internal/transport"
 )
 
-// noon pins play-audio's quiet-hours clock to midday.
-func noon(cmd *PlayAudioCommand) *PlayAudioCommand {
-	cmd.now = func() time.Time { return time.Date(2026, 11, 13, 12, 0, 0, 0, time.Local) }
-	return cmd
-}
-
 func newPlayAudio(sender transport.Sender, formatter *commandtest.RecordingFormatter) *PlayAudioCommand {
-	return noon(NewPlayAudioCommand(commandtest.FixedResolver{Sender: sender}, formatter, logging.NewLoggerRef()))
+	return NewPlayAudioCommand(commandtest.FixedResolver{Sender: sender}, formatter, logging.NewLoggerRef())
 }
 
 // listeningHost is a held sender whose hold listens: Capture writes the prepared Ogg file.
@@ -63,27 +56,6 @@ func TestPlayAudioChecksItsFlags(t *testing.T) {
 		if err := cmd.Run(t.Context(), params); exitcode.Code(err) != exitcode.ExitInvalid {
 			t.Errorf("%s: %v (exit %d), want exit %d", name, err, exitcode.Code(err), exitcode.ExitInvalid)
 		}
-	}
-}
-
-func TestPlayAudioStaysQuietBeforeNine(t *testing.T) {
-	sent := &commandtest.ScriptedMessages{}
-	cmd := NewPlayAudioCommand(commandtest.FixedResolver{Sender: commandtest.CloudSender{Script: sent}}, &commandtest.RecordingFormatter{}, logging.NewLoggerRef())
-	cmd.now = func() time.Time { return time.Date(2026, 11, 13, 8, 59, 0, 0, time.Local) }
-	file := commandtest.WriteFile(t, "hi.mp3", []byte("ID3"))
-	err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: file})
-	if exitcode.Code(err) != exitcode.ExitInvalid || !strings.Contains(err.Error(), "--allow-quiet-hours") {
-		t.Fatalf("08:59: %v, want a quiet-hours refusal", err)
-	}
-	if len(sent.Sent) != 0 {
-		t.Fatal("a clip was sent in quiet hours")
-	}
-	if err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: file, AllowQuietHours: true}); err != nil {
-		t.Fatalf("--allow-quiet-hours: %v", err)
-	}
-	cmd.now = func() time.Time { return time.Date(2026, 11, 13, 9, 0, 0, 0, time.Local) }
-	if err := cmd.Run(t.Context(), PlayAudioParams{EndpointID: "ep/1", FilePath: file}); err != nil {
-		t.Fatalf("09:00: %v", err)
 	}
 }
 

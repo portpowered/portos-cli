@@ -42,9 +42,7 @@ def main(argv=None) -> int:
     result = {"trick": "back-and-forth", "ok": False, "laps": laps}
     try:
         with Robot(args.endpoint, Port(args.cli, args.config_dir), pace=not args.no_pace) as robot:
-            here = robot.pose()
-            if here.heading is None:
-                raise RobotError(11, "the robot reports no heading; is it still docked?")
+            here = robot.start()
             a = args.a or (here.x, here.y)
             b = args.b or (a[0] + args.distance * math.cos(math.radians(here.heading)),
                            a[1] + args.distance * math.sin(math.radians(here.heading)))

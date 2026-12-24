@@ -2,8 +2,11 @@ package api
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -105,6 +108,20 @@ func TestWebSocketClient_ConnectFailsWithEmptyToken(t *testing.T) {
 	}
 }
 
+func TestWebSocketClient_ConnectTellsARefusedTokenFromAFailure(t *testing.T) {
+	for status, refused := range map[int]bool{http.StatusUnauthorized: true, http.StatusServiceUnavailable: false} {
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(status) }))
+		err := newWSTestClientImpl(t, server.URL).Connect(t.Context())
+		server.Close()
+		if err == nil || errors.Is(err, ErrUnauthorized) != refused || strings.Contains(err.Error(), testAccessToken) {
+			t.Errorf("status %d: err = %v, want unauthorized %t", status, err, refused)
+		}
+		if err != nil && !strings.Contains(err.Error(), fmt.Sprintf("status: %d", status)) {
+			t.Errorf("status %d: the error does not name it: %v", status, err)
+		}
+	}
+}
+
 func TestWebSocketClient_ReadMessageWhenNotConnected(t *testing.T) {
 	ws := &WebSocketClientImpl{client: &ClientImpl{}}
 
@@ -166,19 +183,5 @@ func TestWebSocketClient_GracefulClose(t *testing.T) {
 		// Good — close frame was sent
 	case <-time.After(2 * time.Second):
 		t.Fatal("timeout waiting for close frame")
-	}
-}
-
-func TestIsUnexpectedCloseError(t *testing.T) {
-	// Normal close should not be unexpected
-	normalErr := &websocket.CloseError{Code: websocket.CloseNormalClosure}
-	if IsUnexpectedCloseError(normalErr) {
-		t.Error("normal closure should not be unexpected")
-	}
-
-	// Abnormal close should be unexpected
-	abnormalErr := &websocket.CloseError{Code: websocket.CloseAbnormalClosure}
-	if !IsUnexpectedCloseError(abnormalErr) {
-		t.Error("abnormal closure should be unexpected")
 	}
 }

@@ -25,15 +25,14 @@ func (c *SnapshotCommand) Generate() *cobra.Command {
 Under a camera hold, a snapshot sent while a play-audio clip plays waits until the clip has
 finished, because one taken mid-clip garbles what the camera's speaker says.`,
 		Example: `port msg snap ep-123`,
-		Args:    cobra.MinimumNArgs(1),
+		Args:    cobra.RangeArgs(1, 2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
-			outputPath, _ := cmd.Flags().GetString("output")
 			relayOnly, _ := cmd.Flags().GetBool("relay-only")
 
 			params := record.SnapshotParams{
 				EndpointID: args[0],
-				OutputPath: outputPath,
+				OutputPath: snapshotOutputPath(cmd, args),
 				RelayOnly:  relayOnly,
 			}
 			return c.command.Run(ctx, params)
@@ -44,4 +43,13 @@ finished, because one taken mid-clip garbles what the camera's speaker says.`,
 	command.Flags().Bool("relay-only", false, "Connect only through the Port OS relay (for networks without UDP)")
 
 	return command
+}
+
+// snapshotOutputPath is --output, or else the argument after the endpoint; empty means stdout.
+func snapshotOutputPath(cmd *cobra.Command, args []string) string {
+	path, _ := cmd.Flags().GetString("output")
+	if path == "" && len(args) > 1 {
+		return args[1]
+	}
+	return path
 }

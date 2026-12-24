@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/golang-jwt/jwt"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/wire"
 )
@@ -284,6 +284,11 @@ func TestDestructiveCommandsSendNothingWithoutYes(t *testing.T) {
 	}
 }
 
+// byID is the query that matches two endpoints by ID.
+func byID(first, second string) string {
+	return `{"or":[{"match":{"key":"id","value":"` + first + `"}},{"match":{"key":"id","value":"` + second + `"}}]}`
+}
+
 func TestEndpointQueryBuildsTheQueryFromFlagsOrJSON(t *testing.T) {
 	page := `{"results":[` + endpointJSON(lampID, "Lamp", "e1") + `],"paginationContext":{"nextToken":"n2"}}`
 	power := `{"match":{"key":"interfaces","value":"port1/systems/zero/capability-interfaces/power"}}`
@@ -298,6 +303,8 @@ func TestEndpointQueryBuildsTheQueryFromFlagsOrJSON(t *testing.T) {
 			`{"query":{"and":[` + power + `,` + inRoom + `]},"expand":["interfaces.attributes"],"forceDeviceQuery":true,"paginationContext":{"maxResults":5}}`},
 		{[]string{`{"or":[{"match":{"key":"interfaces","value":"power"}},{"not":{"match":{"key":"groupId","value":"` + roomShort + `"}}}]}`},
 			`{"query":{"or":[` + power + `,{"not":` + inRoom + `}]}}`},
+		{[]string{byID(lampShort, plugID), "--force"},
+			`{"query":` + byID(lampID, plugID) + `,"expand":["interfaces.attributes"],"forceDeviceQuery":true}`},
 	} {
 		fake := &fakeAPI{responses: map[string]string{"POST /endpoint-query": page}}
 		stdout, _, err := runCLI(t, fake, append([]string{"endpoint", "query", "--json"}, tc.args...)...)
@@ -313,8 +320,58 @@ func TestEndpointQueryBuildsTheQueryFromFlagsOrJSON(t *testing.T) {
 	}
 }
 
+func TestEndpointQuerySaysWhatCouldNotBeRead(t *testing.T) {
+	attribute := func(name, rest string) string {
+		return `{"namespace":"port1/systems/zero/capability-interfaces/` + name + `","name":"` + name + `","autoUpdateFrequency":"NONE","retrievability":"RETRIEVABLE",` + rest + `}`
+	}
+	withState := func(endpoint, attributes string) string {
+		return strings.TrimSuffix(endpoint, "}") + `,"attributes":[` + attributes + `]}`
+	}
+	page := `{"results":[` +
+		withState(endpointJSON(lampID, "Lamp", "e1"), attribute("power", `"value":{"value":"ON"}`)) + `,` +
+		withState(endpointJSON(plugID, "Plug", "e2"), attribute("power", `"error":{"code":"ENDPOINT_UNREACHABLE","family":"ENDPOINT_NOT_FOUND","message":"The plug is gone."}`)) +
+		`],"errors":[{"code":"PROVIDER_UNAVAILABLE","family":"PROVIDER","message":"Hue did not answer.","location":"endpoints/` + plugID + `"}]}`
+
+	run := func(args ...string) (string, string) {
+		t.Helper()
+		fake := &fakeAPI{responses: map[string]string{"POST /endpoint-query": page}}
+		stdout, stderr, err := runCLI(t, fake, append([]string{"endpoint", "query", byID(lampShort, plugID), "--force"}, args...)...)
+		if err != nil {
+			t.Fatalf("one unreadable device failed the batch: %v", err)
+		}
+		return stdout, stderr
+	}
+
+	stdout, _ := run("--json")
+	var document struct {
+		Endpoints []struct {
+			State       map[string]any               `json:"state"`
+			StateErrors map[string]map[string]string `json:"state_errors"`
+		} `json:"endpoints"`
+		Errors []map[string]string `json:"errors"`
+	}
+	if err := json.Unmarshal([]byte(stdout), &document); err != nil {
+		t.Fatalf("%v in %s", err, stdout)
+	}
+	if lamp := document.Endpoints[0]; lamp.State["power"] != "ON" || len(lamp.StateErrors) != 0 {
+		t.Errorf("lamp %+v, want its power and no error", lamp)
+	}
+	if plug := document.Endpoints[1]; len(plug.State) != 0 || plug.StateErrors["power"]["code"] != "ENDPOINT_UNREACHABLE" {
+		t.Errorf("plug %+v, want no state and why", plug)
+	}
+	if len(document.Errors) != 1 || document.Errors[0]["location"] != "endpoints/"+plugID || document.Errors[0]["code"] != "PROVIDER_UNAVAILABLE" {
+		t.Errorf("errors %v, want the failed live read", document.Errors)
+	}
+
+	stdout, _ = run()
+	if !strings.Contains(stdout, "power: The plug is gone. (ENDPOINT_UNREACHABLE)") {
+		t.Errorf("output does not say why the plug has no state:\n%s", stdout)
+	}
+}
+
 func TestEndpointQueryRefusesAnUnclearQuery(t *testing.T) {
 	for _, args := range [][]string{
+		{lampID}, {lampID, plugID},
 		{`{"match":{"key":"type","value":"LIGHT"}}`, "--type", "LIGHT"}, {`{"mach":{}}`}, {"lights"}, {"--group", "g/short"}, {"--max-results", "-1"},
 	} {
 		fake := &fakeAPI{}

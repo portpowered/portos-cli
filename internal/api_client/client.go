@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -206,12 +207,12 @@ func (c *ClientImpl) doRequest(ctx context.Context, method, path string, body io
 		req.Header.Set(key, value)
 	}
 
-	// Perform request — redact sensitive headers to avoid token leaks in verbose output
+	// Perform request — redact sensitive headers and credential fields to avoid token leaks in verbose output
 	safeReqHeaders := logging.RedactSensitiveHeaders(req.Header)
 	if hasSecretBody(ctx) {
 		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders), zap.String("body", "[redacted]"))
 	} else if len(payload) > 0 {
-		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders), zap.ByteString("body", payload))
+		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders), zap.Stringer("body", logging.JSONBody(payload)))
 	} else {
 		c.logger.Logger().Debug("Request", zap.String("method", method), zap.String("path", path), zap.Any("headers", safeReqHeaders))
 	}
@@ -255,13 +256,32 @@ func wrapConnectionError(err error) error {
 	return fmt.Errorf("request failed: %w", err)
 }
 
+// fetch sends one request and decodes the response as a T.
+func fetch[T any](ctx context.Context, c *ClientImpl, method, path string, body io.Reader, headers map[string]string) (*T, error) {
+	resp, err := c.doRequest(ctx, method, path, body, headers)
+	if err != nil {
+		return nil, err
+	}
+	var result T
+	if err := c.handleResponse(resp, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// maxResponseBody bounds one JSON answer, far above any the API gives. Media never travels this way.
+const maxResponseBody = 64 << 20
+
 // handleResponse handles HTTP response, parsing JSON or error responses
 func (c *ClientImpl) handleResponse(resp *http.Response, result interface{}) error {
 	defer resp.Body.Close()
 
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxResponseBody+1))
 	if err != nil {
 		return fmt.Errorf("failed to read response body: %w", err)
+	}
+	if len(body) > maxResponseBody {
+		return fmt.Errorf("the server's response (status: %d) is larger than %d MB", resp.StatusCode, maxResponseBody>>20)
 	}
 
 	// Check for error status codes
@@ -287,8 +307,13 @@ func (c *ClientImpl) handleResponse(resp *http.Response, result interface{}) err
 			}
 		}
 
-		// Not a JSON error, return generic error
-		return fmt.Errorf("API request failed with status %d: %s", resp.StatusCode, string(body))
+		// Not a JSON error: a proxy answered. A 4xx is a refusal like any other. After a 5xx nobody knows
+		// whether Port OS handled the request, so it stays a plain error and Send adds how to recover it.
+		plain := fmt.Errorf("API request failed with status %d: %s", resp.StatusCode, excerpt(body))
+		if resp.StatusCode >= 400 && resp.StatusCode < 500 {
+			return &APIError{StatusCode: resp.StatusCode, Err: plain}
+		}
+		return plain
 	}
 
 	// Parse successful response
@@ -299,4 +324,15 @@ func (c *ClientImpl) handleResponse(resp *http.Response, result interface{}) err
 	}
 
 	return nil
+}
+
+const maxExcerptBytes = 200
+
+// excerpt returns the start of a response body on one line, quoted so it cannot control the terminal.
+func excerpt(body []byte) string {
+	text := strings.Join(strings.Fields(string(body)), " ")
+	if len(text) > maxExcerptBytes {
+		text = text[:maxExcerptBytes] + "..."
+	}
+	return strconv.Quote(text)
 }

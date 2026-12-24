@@ -39,19 +39,7 @@ func (e *EndpointsClientImpl) Enumerate(ctx context.Context, owner string, nextT
 	// Build path with query parameters
 	path := "/endpoints?" + params.Encode()
 
-	// Perform request
-	resp, err := e.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	// Parse response
-	var result api.EndpointQueryResponse
-	if err := e.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-
-	return &result, nil
+	return fetch[api.EndpointQueryResponse](ctx, e.client, http.MethodGet, path, nil, nil)
 }
 
 // GetByID queries for an endpoint by its full ID
@@ -78,19 +66,7 @@ func (e *EndpointsClientImpl) GetByIDWithExpand(ctx context.Context, id string, 
 	// Build path with query parameters
 	path := "/endpoints?" + params.Encode()
 
-	// Perform request
-	resp, err := e.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	// Parse response
-	var result api.EndpointQueryResponse
-	if err := e.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-
-	return &result, nil
+	return fetch[api.EndpointQueryResponse](ctx, e.client, http.MethodGet, path, nil, nil)
 }
 
 // Query lists the endpoints a query expression matches (POST /endpoint-query).

@@ -2,7 +2,9 @@ package api
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -55,9 +57,17 @@ func (ws *WebSocketClientImpl) Connect(ctx context.Context) error {
 		HandshakeTimeout: 10 * time.Second,
 	}
 
-	conn, _, err := dialer.DialContext(ctx, wsURL, nil)
+	conn, resp, err := dialer.DialContext(ctx, wsURL, nil)
 	if err != nil {
-		return fmt.Errorf("websocket connection failed: %w", err)
+		switch {
+		case resp == nil:
+			return fmt.Errorf("websocket connection failed: %w", err)
+		case resp.StatusCode == http.StatusUnauthorized:
+			return &APIError{StatusCode: resp.StatusCode, Err: errors.New("the server refused the access token (status: 401)")}
+		default:
+			// The handshake error alone says only "bad handshake".
+			return fmt.Errorf("websocket connection failed (status: %d): %w", resp.StatusCode, err)
+		}
 	}
 
 	ws.mu.Lock()
@@ -158,10 +168,4 @@ func (ws *WebSocketClientImpl) Close() error {
 		return err
 	}
 	return conn.Close()
-}
-
-// IsUnexpectedCloseError returns true if the error is an unexpected WebSocket close
-// (not a normal closure or going-away).
-func IsUnexpectedCloseError(err error) bool {
-	return websocket.IsUnexpectedCloseError(err, websocket.CloseGoingAway, websocket.CloseNormalClosure)
 }

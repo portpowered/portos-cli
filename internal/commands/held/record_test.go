@@ -1,7 +1,6 @@
 package held
 
 import (
-	"os"
 	"os/exec"
 	"path/filepath"
 	"testing"
@@ -11,6 +10,7 @@ import (
 )
 
 func TestHeldCameraRecordsWithoutANewSession(t *testing.T) {
+	t.Parallel()
 	held, camera := holdTestCamera(t, 8)
 	clip, err := held.Record(t.Context(), 3*time.Second)
 	if err != nil {
@@ -57,6 +57,10 @@ func TestHeldCameraRecordRefusals(t *testing.T) {
 	if _, err := held.Record(t.Context(), HeldClipMax+time.Second); err == nil {
 		t.Fatal("a recording over the limit was accepted")
 	}
+	// A private temp directory: other tests and processes on the machine record clips too.
+	temp := t.TempDir()
+	t.Setenv("TMPDIR", temp)
+	t.Setenv("TMP", temp)
 	go func() {
 		time.Sleep(time.Second)
 		_ = held.Close(t.Context())
@@ -66,10 +70,7 @@ func TestHeldCameraRecordRefusals(t *testing.T) {
 		clip.Remove()
 		t.Fatal("a recording survived the camera closing")
 	}
-	matches, _ := filepath.Glob(filepath.Join(os.TempDir(), "portos-held-record-*"))
-	for _, m := range matches {
-		if info, statErr := os.Stat(m); statErr == nil && time.Since(info.ModTime()) < 10*time.Second {
-			t.Fatalf("a failed recording left %s behind", m)
-		}
+	if left, err := filepath.Glob(filepath.Join(temp, "portos-held-record-*")); err != nil || len(left) != 0 {
+		t.Fatalf("a failed recording left %v behind (%v)", left, err)
 	}
 }

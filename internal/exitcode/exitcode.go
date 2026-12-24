@@ -2,6 +2,7 @@
 package exitcode
 
 import (
+	"context"
 	"errors"
 	"net/http"
 
@@ -22,6 +23,7 @@ const (
 	ExitBusy             = 12
 	ExitHold             = 13
 	ExitCamera           = 14
+	ExitInterrupted      = 130
 )
 
 var providerCodeExits = map[string]int{
@@ -66,10 +68,30 @@ func NewInvalidArgument(err error) error {
 func (e *InvalidArgumentError) Error() string { return e.Err.Error() }
 func (e *InvalidArgumentError) Unwrap() error { return e.Err }
 
+// interruptedError is the failure of a command the user stopped. It keeps only the text of the cause: a
+// request cut short by the interrupt is not an unreachable server.
+type interruptedError struct{ cause error }
+
+func (e *interruptedError) Error() string { return "interrupted: " + e.cause.Error() }
+
+// Interrupted marks err as the result of an interrupt when ctx, the process's signal context, has ended.
+// A command that ends cleanly on an interrupt, such as `port serve`, returns nil and stays a success.
+func Interrupted(ctx context.Context, err error) error {
+	if err == nil || ctx.Err() == nil {
+		return err
+	}
+	return &interruptedError{cause: err}
+}
+
 // Code returns the process exit code for err.
 func Code(err error) int {
 	if err == nil {
 		return ExitOK
+	}
+
+	var interrupted *interruptedError
+	if errors.As(err, &interrupted) {
+		return ExitInterrupted
 	}
 
 	var invalid *InvalidArgumentError

@@ -4030,7 +4030,7 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		Type:            "message",
 		Directionality:  "in",
 		Title:           "",
-		Description:     "Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.",
+		Description:     "Drive ordered moves back to back with no pause. One move out of bounds refuses the whole batch, naming its index. A newer move or move-batch takes over; stop-session halts and drops the rest.",
 		FuncName:        "RemoteControlInterfaceMoveBatch",
 		PayloadTypeName: "RemoteControlInterfaceMoveBatchMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_REMOTE_CONTROL",

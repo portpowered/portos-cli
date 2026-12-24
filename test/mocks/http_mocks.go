@@ -68,13 +68,6 @@ func (r *RoutingRoundTripper) GetHTTPCallCount() int {
 	return r.CallCount
 }
 
-// NewMockHTTPClient creates a new HTTP client with the specified mock round tripper
-func NewMockHTTPClient(rt http.RoundTripper) *http.Client {
-	return &http.Client{
-		Transport: rt,
-	}
-}
-
 // NewRoutingMockClient creates a new HTTP client with URL-based routing
 func NewRoutingMockClient(routes map[string]http.RoundTripper) *http.Client {
 	return &http.Client{

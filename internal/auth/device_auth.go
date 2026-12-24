@@ -80,7 +80,7 @@ func (c *deviceAuthClient) RequestDeviceAuthorization(ctx context.Context, req D
 	defer resp.Body.Close()
 
 	// Read response body
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxTokenBody))
 	if err != nil {
 		return nil, fmt.Errorf("failed to read response: %w", err)
 	}
@@ -212,7 +212,7 @@ func (c *deviceAuthClient) requestToken(ctx context.Context, reqURL string, priv
 		return nil, nil, fmt.Errorf("failed to execute request: %w", err)
 	}
 
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxTokenBody))
 	resp.Body.Close()
 	if err != nil {
 		return nil, nil, fmt.Errorf("failed to read response: %w", err)

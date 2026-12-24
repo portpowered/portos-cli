@@ -51,7 +51,7 @@ cp -rn "portos-cli-${VERSION#v}/skills/robot-navigation/tricks" ~/robot/
 | `port endpoint attribute <robot> spatial/pose --force` | Reads the pose from the robot |
 | `port message snapshot <robot> --output frame.jpg` | Saves the camera's current frame (from the held camera when your hold has one) |
 | `port message record <robot> --output clip.mp4 --duration 30 --json` | Records the camera, with sound when it opens its own session. Under a `--camera` hold it records the held camera instead, at most 600 seconds, and it needs the lease; the clip has sound only when the hold was opened with `--listen`. `--audio-only --output room.wav` writes just the sound |
-| `port message play-audio <robot> --file hi.ogg --json` | Plays a clip of up to 60 seconds on the robot's speaker and returns once it starts; `seconds` says how long it plays. Under a `--camera` hold it goes through the held camera (other formats are converted to Ogg/Opus with ffmpeg). A second clip while one plays exits 12. `--text` speaks text through a speech endpoint, and under a `--listen` hold `--listen 10 --output reply.wav` records what the camera hears until 10 s after the clip. Before 09:00 local time it refuses unless `--allow-quiet-hours` |
+| `port message play-audio <robot> --file hi.ogg --json` | Plays a clip of up to 60 seconds on the robot's speaker and returns once it starts; `seconds` says how long it plays. Under a `--camera` hold it goes through the held camera (other formats are converted to Ogg/Opus with ffmpeg). A second clip while one plays exits 12. `--text` speaks text through a speech endpoint, and under a `--listen` hold `--listen 10 --output reply.wav` records what the camera hears until 10 s after the clip. |
 | `port group list --expand interfaces.attributes --json` | Your groups; each room's `spatial/geometry` attribute holds its shape and map frame. Follow `next_token` for more pages |
 
 A move: `velocity` in m/s (negative reverses), `omega` in rad/s (positive turns left), `duration` in whole seconds as milliseconds (1000 to 5000 on the S8). Distance is velocity times duration; the turn is omega times duration. The robot may ignore a move near an obstacle or its dock and still accept it, so only the pose says whether it moved; the helper counts a drive under 5 cm or a turn in place under 5 degrees as not carried out. The pose is metres in the map's frame with heading 0 along +x, growing counter-clockwise.
@@ -78,7 +78,7 @@ import sys; sys.path.insert(0, "/home/you/robot/tricks/lib")
 from portos_tricks import Robot, NotCarriedOut
 
 with Robot("<robot endpoint id>") as robot:   # holds; leaving the block releases (docks)
-    start = robot.pose()
+    start = robot.start()                      # the pose, after driving off the dock if docked
     robot.drive_to(start.x + 1.0, start.y)     # aim, drive a metre at most, re-aim, repeat
     robot.turn_to(90)                          # face +y
     frames = robot.look_around(45, "frames")   # 8 frames, each with its heading
@@ -89,6 +89,7 @@ with Robot("<robot endpoint id>") as robot:   # holds; leaving the block release
 - `turn_by(degrees)` and `turn_to(heading)` turn in whole seconds with a scaled omega (73 degrees is omega 0.637 for 2000 ms) and correct until within 5 degrees. A turn that measures under 5 degrees counts as not carried out, and the robot turns a little short, so a correction under 10 degrees that comes back short counts as close enough.
 - `forward(metres)`, `drive_to(x, y, tolerance=0.10, leg=1.0)`: `drive_to` re-aims from the measured pose before a leg when driving on would miss the point by more than half the tolerance, raises `NotCarriedOut` on a stall and `NotArrived` when it runs out of moves.
 - `go_to(x, y)` sends the robot across the house by its own route and returns the arrival pose, or `None` when the robot reports none; see Crossing rooms below.
+- `start()` is `pose()` for the beginning of a run: a docked robot reports no heading, so it first sends a move of no speed, which starts remote control and drives the robot off its dock.
 - `pose()` reads from the robot (a forced read, a few seconds); `where()` is the newest pose read. `trail` is every pose seen.
 - `snapshot(path)`, `look_around(step_degrees, directory)`, `checkpoint(name, **data)`.
 - `rooms()` is the rooms of the robot's map (`id`, `name`, `shape`), chosen by the pose's frame; `scene(places)` adds the trail and the robot for `render_map.py`. Neither needs a hold.

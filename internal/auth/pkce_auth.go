@@ -13,11 +13,14 @@ import (
 	"os/exec"
 	"runtime"
 	"strings"
+	"time"
 )
 
 // CLIOAuthCallbackPort is the fixed port used by the CLI OAuth callback server.
 // This port must match the redirect URI registered on the backend for the CLI OAuth client.
 const CLIOAuthCallbackPort = 11778
+
+const callbackHeaderTimeout = 10 * time.Second
 
 // PKCEParams holds the PKCE code verifier and challenge for the OAuth authorization flow.
 type PKCEParams struct {
@@ -48,14 +51,15 @@ func GeneratePKCE() (PKCEParams, error) {
 // CallbackServer is a local HTTP server that listens for the OAuth callback.
 type CallbackServer struct {
 	Port   int
+	state  string
 	server *http.Server
 	codeCh chan string
 	errCh  chan error
 }
 
 // StartCallbackServer starts a local HTTP server on the fixed CLI OAuth callback port
-// to receive the OAuth authorization code callback.
-func StartCallbackServer() (*CallbackServer, error) {
+// to receive the OAuth authorization code callback of the login that carries state.
+func StartCallbackServer(state string) (*CallbackServer, error) {
 	addr := fmt.Sprintf("127.0.0.1:%d", CLIOAuthCallbackPort)
 	listener, err := net.Listen("tcp", addr)
 	if err != nil {
@@ -70,6 +74,7 @@ func StartCallbackServer() (*CallbackServer, error) {
 
 	cs := &CallbackServer{
 		Port:   port,
+		state:  state,
 		codeCh: make(chan string, 1),
 		errCh:  make(chan error, 1),
 	}
@@ -77,7 +82,7 @@ func StartCallbackServer() (*CallbackServer, error) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/callback", cs.handleCallback)
 
-	cs.server = &http.Server{Handler: mux}
+	cs.server = &http.Server{Handler: mux, ReadHeaderTimeout: callbackHeaderTimeout}
 
 	go func() {
 		// Serve returns when Shutdown is called — ignore the expected ErrServerClosed
@@ -95,13 +100,19 @@ func StartCallbackServer() (*CallbackServer, error) {
 func (cs *CallbackServer) handleCallback(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 
+	// Any page or program on this computer can call the fixed port. Only the browser this login opened knows
+	// the state, so anything else is answered and forgotten: the login goes on waiting.
+	if q.Get("state") != cs.state {
+		http.Error(w, "This page does not belong to the current sign-in. You can close this window.", http.StatusBadRequest)
+		return
+	}
+
 	if errParam := q.Get("error"); errParam != "" {
 		errDesc := q.Get("error_description")
 		if errDesc == "" {
 			errDesc = errParam
 		}
-		http.Error(w, fmt.Sprintf(`<html><body><h2>Authentication Error</h2><p>%s</p><p>You can close this window.</p></body></html>`, errDesc), http.StatusBadRequest)
-		w.Header().Set("Content-Type", "text/html")
+		http.Error(w, "Authentication error: "+errDesc+"\n\nYou can close this window.", http.StatusBadRequest)
 		select {
 		case cs.errCh <- fmt.Errorf("authorization error: %s", errDesc):
 		default:
@@ -153,7 +164,7 @@ func (cs *CallbackServer) RedirectURI() string {
 }
 
 // BuildAuthURL builds the OAuth 2.0 authorization URL with PKCE parameters.
-func BuildAuthURL(baseURL, clientID, redirectURI, codeChallenge string) string {
+func BuildAuthURL(baseURL, clientID, redirectURI, codeChallenge, state string) string {
 	baseURL = strings.TrimSuffix(baseURL, "/")
 	params := url.Values{}
 	params.Set("client_id", clientID)
@@ -161,6 +172,7 @@ func BuildAuthURL(baseURL, clientID, redirectURI, codeChallenge string) string {
 	params.Set("response_type", "code")
 	params.Set("code_challenge", codeChallenge)
 	params.Set("code_challenge_method", "S256")
+	params.Set("state", state)
 	return baseURL + "/oauth/authorize?" + params.Encode()
 }
 

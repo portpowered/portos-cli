@@ -3,12 +3,15 @@ package serve
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
+	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/commands/commandtest"
 )
 
@@ -123,6 +126,20 @@ func TestServeCommand_ContextCancellation(t *testing.T) {
 		}
 	case <-time.After(3 * time.Second):
 		t.Fatal("timeout waiting for serve to stop")
+	}
+}
+
+// `port serve` runs under systemd: without a login the server takes it must fail, not retry in silence for ever.
+func TestServeCommand_NoLoginIsAnError(t *testing.T) {
+	for _, want := range []error{auth.ErrNoCredentials, auth.ErrTokenExpired, auth.ErrTokenInvalid, apiclient.ErrUnauthorized} {
+		ws := &mockWebSocketClient{connectErr: fmt.Errorf("failed to get access token: %w", want)}
+		cmd := NewServeCommand(&mockAPIClient{ws: ws}, &commandtest.LockedFormatter{}, &commandtest.SignedInAuth{}, commandtest.NewLogger())
+		ctx, cancel := context.WithTimeout(t.Context(), 500*time.Millisecond)
+		err := cmd.Serve(ctx, ServeParams{})
+		cancel()
+		if !errors.Is(err, want) || ws.connectCount != 1 {
+			t.Fatalf("Serve = %v after %d attempts, want %v after 1", err, ws.connectCount, want)
+		}
 	}
 }
 
@@ -312,5 +329,23 @@ func TestServeEvent_JSON(t *testing.T) {
 	}
 	if msg["type"] != "test" {
 		t.Errorf("expected message.type 'test', got %q", msg["type"])
+	}
+}
+
+func TestServeCommand_SaysWhyItReconnects(t *testing.T) {
+	ws := &mockWebSocketClient{connectErr: errors.New("websocket connection failed (status: 503)")}
+	formatter := &commandtest.LockedFormatter{}
+	cmd := NewServeCommand(&mockAPIClient{ws: ws}, formatter, &commandtest.SignedInAuth{}, commandtest.NewLogger())
+
+	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	defer cancel()
+	if err := cmd.Serve(ctx, ServeParams{}); err != nil {
+		t.Fatalf("Serve = %v, want nil when stopped while retrying", err)
+	}
+
+	formatter.Mu.Lock()
+	defer formatter.Mu.Unlock()
+	if out := fmt.Sprint(formatter.Outputs...); !strings.Contains(out, "status: 503") {
+		t.Errorf("the reconnect notice does not say why: %q", out)
 	}
 }

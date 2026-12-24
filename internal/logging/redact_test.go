@@ -106,38 +106,27 @@ func TestRedactSensitiveHeaders_Cookie(t *testing.T) {
 	}
 }
 
-func TestIsSensitiveHeader(t *testing.T) {
-	if !IsSensitiveHeader("Authorization") {
-		t.Error("expected Authorization to be sensitive")
-	}
-	if !IsSensitiveHeader("set-cookie") {
-		t.Error("expected set-cookie to be sensitive (case-insensitive)")
-	}
-	if IsSensitiveHeader("Content-Type") {
-		t.Error("expected Content-Type to NOT be sensitive")
-	}
-}
-
-func TestRedactMapValues(t *testing.T) {
-	m := map[string]string{
-		"AccessToken":    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.longtoken",
-		"RefreshToken":   "refresh-token-value-that-is-long",
-		"DPoPPrivateKey": "private-key-material-here-long",
-		"Username":       "testuser",
-	}
-
-	result := RedactMapValues(m, []string{"AccessToken", "RefreshToken", "DPoPPrivateKey"})
-
-	if got := result["AccessToken"]; got != "eyJhbGciOiJSUzI..." {
-		t.Errorf("AccessToken = %q, want truncated form", got)
-	}
-	if got := result["RefreshToken"]; got != "refresh-token-v..." {
-		t.Errorf("RefreshToken = %q, want truncated form", got)
-	}
-	if got := result["DPoPPrivateKey"]; got != "private-key-mat..." {
-		t.Errorf("DPoPPrivateKey = %q, want truncated form", got)
-	}
-	if got := result["Username"]; got != "testuser" {
-		t.Errorf("Username = %q, want %q", got, "testuser")
+func TestJSONBodyLeavesOutCredentialFields(t *testing.T) {
+	for name, tc := range map[string]struct{ body, want string }{
+		"no credential keeps the body as sent": {body: `{"b": 1, "a": "<x>"}`, want: `{"b": 1, "a": "<x>"}`},
+		"snake, kebab and camel case": {
+			body: `{"client_secret":"s1","Api-Key":"s2","refreshToken":"s3"}`,
+			want: `{"Api-Key":"[redacted]","client_secret":"[redacted]","refreshToken":"[redacted]"}`,
+		},
+		"a credential object":  {body: `{"credentials":{"user":"me"}}`, want: `{"credentials":"[redacted]"}`},
+		"nested in lists":      {body: `[[{"pin":1234}]]`, want: `[[{"pin":"[redacted]"}]]`},
+		"an absent credential": {body: `{"pin":null}`, want: `{"pin":null}`},
+		"look-alikes stay": {
+			body: `{"nextToken":"n","correlationToken":"c","secretId":"i","maxPins":4}`,
+			want: `{"nextToken":"n","correlationToken":"c","secretId":"i","maxPins":4}`,
+		},
+		"large numbers beside one": {body: `{"at":12345678901234567890,"pin":"1"}`, want: `{"at":12345678901234567890,"pin":"[redacted]"}`},
+		"not JSON":                 {body: `pin=1234`, want: `[redacted]`},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if got := JSONBody(tc.body).String(); got != tc.want {
+				t.Fatalf("got %s, want %s", got, tc.want)
+			}
+		})
 	}
 }

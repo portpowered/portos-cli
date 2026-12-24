@@ -5,8 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/portpowered/portos-cli/internal/api"
 )
 
 // errorTransport is an http.RoundTripper that always returns the configured error.
@@ -116,5 +119,36 @@ func TestDoRequest_PreservesOriginalErrorMessage(t *testing.T) {
 	// and our wrapConnectionError preserves that full message.
 	if got := err.Error(); !strings.Contains(got, originalSubstring) {
 		t.Errorf("expected error message to contain %q, got %q", originalSubstring, got)
+	}
+}
+
+// A proxy in front of Port OS answers in HTML or plain text. A refusal keeps its status, so it exits like any
+// other; a 5xx leaves the outcome unknown, so Send still says how to recover the request.
+func TestNonJSONErrorKeepsItsStatus(t *testing.T) {
+	page := "<html>\n<h1>Refused</h1>" + strings.Repeat("<p>padding</p>\n", 500)
+	send := func(status int) error {
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			w.WriteHeader(status)
+			_, _ = w.Write([]byte(page))
+		}))
+		defer server.Close()
+		client, _ := newTestClient(t, server.URL)
+		_, err := (&MessagesClientImpl{client: client}).Send(t.Context(), &api.CreateMessageRequest{}, "key-1")
+		return err
+	}
+
+	refused := send(http.StatusUnauthorized)
+	var apiErr *APIError
+	if !errors.As(refused, &apiErr) || apiErr.StatusCode != http.StatusUnauthorized || !errors.Is(refused, ErrUnauthorized) {
+		t.Errorf("401 = %.200v, want an APIError with its status", refused)
+	}
+	unknown := send(http.StatusBadGateway)
+	if errors.As(unknown, &apiErr) || !strings.Contains(unknown.Error(), `--idempotency-key "key-1"`) || !strings.Contains(unknown.Error(), "502") {
+		t.Errorf("502 = %.200v, want the recovery key and the status", unknown)
+	}
+	for _, err := range []error{refused, unknown} {
+		if len(err.Error()) > 500 || !strings.Contains(err.Error(), "Refused") {
+			t.Errorf("error text has %d characters, want a short excerpt of the page", len(err.Error()))
+		}
 	}
 }

@@ -128,7 +128,7 @@ func TestWrapError_ConnectionErrors(t *testing.T) {
 			name:       "ErrConnectionFailed with different base URL",
 			inputErr:   apiclient.NewConnectionError(`dial tcp: lookup badhost: no such host`, apiclient.ErrConnectionFailed),
 			apiBaseURL: "http://badhost:3000",
-			wantSubstr: []string{"connection failed", "http://badhost:3000", "PORTOS_API_BASE_URL", "port init"},
+			wantSubstr: []string{"connection failed", "http://badhost:3000", "Cause: dial tcp: lookup badhost: no such host", "PORTOS_API_BASE_URL", "port init"},
 		},
 		{
 			name:       "empty URL shows not configured placeholder",
@@ -376,5 +376,18 @@ func TestFormatUnsupportedCapabilityError(t *testing.T) {
 				t.Errorf("got:  %s\nwant: %s", got.Error(), tt.want)
 			}
 		})
+	}
+}
+
+func TestWrapError_403KeepsTheServersReason(t *testing.T) {
+	for said, want := range map[string]string{
+		"endpoint:write scope is required": "access denied: endpoint:write scope is required. If",
+		"forbidden":                        "access denied: you do not have permission to perform this action. If",
+		"":                                 "access denied: you do not have permission to perform this action. If",
+	} {
+		err := WrapError(&apiclient.APIError{StatusCode: 403, Message: &said, Err: errors.New("403")}, "")
+		if !strings.HasPrefix(err.Error(), want) {
+			t.Errorf("server said %q: got %q", said, err)
+		}
 	}
 }

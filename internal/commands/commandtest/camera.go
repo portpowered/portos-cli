@@ -33,6 +33,8 @@ type clipSource struct {
 
 var startCode = []byte{0, 0, 0, 1}
 
+const opusFrame = 20 * time.Millisecond
+
 func NAL(header byte, payload ...byte) []byte {
 	return append(append(append([]byte{}, startCode...), header), payload...)
 }
@@ -229,15 +231,16 @@ func (c *PionCamera) Hold(ctx context.Context, _ string) (*api.MessageRequestHol
 	return nil, ctx.Err()
 }
 
+// pump sends each sample at its own time from the start, so the RTP clock keeps up with the wall
+// clock. A ticker drops the ticks a loaded machine misses, which shortened the recorded clip.
 func (c *PionCamera) pump(started <-chan struct{}, video, audio *webrtc.TrackLocalStaticSample) {
 	<-started
 	frame := time.Second / time.Duration(c.Source.fps)
 	go func() {
-		tick := time.NewTicker(frame)
-		defer tick.Stop()
+		start := time.Now()
 		pending := time.Duration(0)
 		for i, unit := range c.Source.Video {
-			<-tick.C
+			time.Sleep(time.Until(start.Add(time.Duration(i+1) * frame)))
 			pending += frame
 			if c.DropEvery > 0 && i%c.DropEvery == c.DropEvery-1 {
 				continue
@@ -252,11 +255,10 @@ func (c *PionCamera) pump(started <-chan struct{}, video, audio *webrtc.TrackLoc
 		return
 	}
 	time.Sleep(c.AudioDelay)
-	tick := time.NewTicker(20 * time.Millisecond)
-	defer tick.Stop()
-	for _, packet := range c.Source.audio {
-		<-tick.C
-		if audio.WriteSample(media.Sample{Data: packet, Duration: 20 * time.Millisecond}) != nil {
+	start := time.Now()
+	for i, packet := range c.Source.audio {
+		time.Sleep(time.Until(start.Add(time.Duration(i+1) * opusFrame)))
+		if audio.WriteSample(media.Sample{Data: packet, Duration: opusFrame}) != nil {
 			return
 		}
 	}

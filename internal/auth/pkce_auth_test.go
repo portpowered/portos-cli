@@ -6,6 +6,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"strings"
@@ -17,7 +18,7 @@ import (
 )
 
 func TestStartCallbackServer_UsesFixedPortAndRedirectURI(t *testing.T) {
-	cs, err := StartCallbackServer()
+	cs, err := StartCallbackServer("state")
 	if err != nil {
 		t.Fatalf("StartCallbackServer() error = %v", err)
 	}
@@ -34,7 +35,7 @@ func TestStartCallbackServer_UsesFixedPortAndRedirectURI(t *testing.T) {
 
 	// Also test that a second StartCallbackServer returns a user-friendly error
 	// while the first one holds the port.
-	_, csErr := StartCallbackServer()
+	_, csErr := StartCallbackServer("state")
 	if csErr == nil {
 		t.Fatal("expected error when port is in use, got nil")
 	}
@@ -53,7 +54,7 @@ func TestStartCallbackServer_PortInUse_ExternalBlocker(t *testing.T) {
 	}
 	t.Cleanup(func() { blocker.Close() })
 
-	_, csErr := StartCallbackServer()
+	_, csErr := StartCallbackServer("state")
 	if csErr == nil {
 		t.Fatal("expected error when port is in use, got nil")
 	}
@@ -98,9 +99,39 @@ func TestCallbackServer_WaitForCode_ReceivesCode(t *testing.T) {
 	}
 }
 
+// Any local page can open the callback address. Without this login's state it must not end the login.
+func TestCallbackIgnoresRequestsFromOutsideTheLogin(t *testing.T) {
+	authURL, err := url.Parse(BuildAuthURL("https://example.com", "my-client", "http://localhost/callback", "challenge", "this-login"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cs := &CallbackServer{state: authURL.Query().Get("state"), codeCh: make(chan string, 1), errCh: make(chan error, 1)}
+	call := func(query string) int {
+		recorder := httptest.NewRecorder()
+		cs.handleCallback(recorder, httptest.NewRequest(http.MethodGet, "/callback?"+query, nil))
+		return recorder.Code
+	}
+
+	for _, query := range []string{"error=access_denied&error_description=call+this+number", "code=foreign", "", "code=foreign&state=other"} {
+		if status := call(query); status != http.StatusBadRequest || len(cs.codeCh) != 0 || len(cs.errCh) != 0 {
+			t.Fatalf("%q: status %d ended the login", query, status)
+		}
+	}
+	if status := call("code=real&state=this-login"); status != http.StatusOK {
+		t.Fatalf("status = %d", status)
+	}
+	if code, err := cs.WaitForCode(t.Context()); err != nil || code != "real" {
+		t.Fatalf("code = %q, err = %v", code, err)
+	}
+	call("error=access_denied&state=this-login")
+	if _, err := cs.WaitForCode(t.Context()); err == nil || !strings.Contains(err.Error(), "access_denied") {
+		t.Fatalf("err = %v, want the refusal of this login", err)
+	}
+}
+
 func TestBuildAuthURL_ContainsRedirectURI(t *testing.T) {
 	redirectURI := fmt.Sprintf("http://localhost:%d/callback", CLIOAuthCallbackPort)
-	authURL := BuildAuthURL("https://example.com", "my-client", redirectURI, "challenge123")
+	authURL := BuildAuthURL("https://example.com", "my-client", redirectURI, "challenge123", "state")
 
 	if !strings.Contains(authURL, "redirect_uri=http%3A%2F%2Flocalhost%3A11778%2Fcallback") {
 		t.Errorf("auth URL does not contain properly encoded redirect URI: %s", authURL)
@@ -141,7 +172,7 @@ func TestBrowserNavigationOverrideKeepsTokenExchangeOnAuthOrigin(t *testing.T) {
 		t.Fatal(err)
 	}
 	callback := "http://localhost:11778/callback"
-	openingURL, err := url.Parse(BuildAuthURL(baseURL, defaultCLIClientID, callback, pkce.CodeChallenge))
+	openingURL, err := url.Parse(BuildAuthURL(baseURL, defaultCLIClientID, callback, pkce.CodeChallenge, "state"))
 	if err != nil {
 		t.Fatal(err)
 	}

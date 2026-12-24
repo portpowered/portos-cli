@@ -302,10 +302,6 @@ func TestFreshOperationalTokenIsUsableWithoutRefresh(t *testing.T) {
 	if err != nil || got != token {
 		t.Fatalf("a fresh 300 s token without refresh must be usable: %v", err)
 	}
-	ok, _ := svc.IsAuthenticated(context.Background())
-	if !ok {
-		t.Fatal("IsAuthenticated must be true for a fresh operational token")
-	}
 	expiring := generateTestJWTWithExpiry(t, time.Now().Add(3*time.Second))
 	svc = newTestService(&mockTokenStorage{creds: &Credentials{AccessToken: expiring}})
 	if _, err := svc.GetAccessToken(context.Background()); err == nil {

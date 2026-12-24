@@ -320,6 +320,25 @@ class Robot:
         value = self.port.json(["endpoint", "attribute", self.endpoint, "spatial/pose", "--force"])
         return self._seen(Pose.from_attribute(value.get("value", value)))
 
+    def start(self) -> Pose:
+        """The pose to start a run from. A hold sends the robot nothing and a docked robot reports no
+        heading (or no pose at all), so then one move of no speed starts remote control, which drives
+        it off its dock."""
+        try:
+            pose = self.pose()
+            if pose.heading is not None:
+                return pose
+        except RobotError as failure:
+            if type(failure) is not RobotError:  # a hold or session problem a move cannot fix
+                raise
+        body = json.dumps({"velocity": 0, "omega": 0, "duration": self.bounds.min_duration_ms})
+        self.port.json(["message", "remote-control/move", self.endpoint, "--wait", "--body", body])
+        self._sleep(self.bounds.min_duration_ms / 1000.0 + SETTLE_SECONDS)
+        pose = self.pose()
+        if pose.heading is None:
+            raise SessionNotActive(EXIT_SESSION_NOT_ACTIVE, "the robot reports no heading after a move; is it still docked?", pose=pose)
+        return pose
+
     def where(self) -> Pose:
         """The newest pose read (after a move, a trip or pose()), or a fresh read when there is none."""
         return self.last_pose if self.last_pose is not None else self.pose()

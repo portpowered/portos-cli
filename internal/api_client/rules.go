@@ -44,17 +44,7 @@ func (r *RulesClientImpl) List(ctx context.Context, params *api.GetAccessControl
 		path += "?" + strings.Join(queryParams, "&")
 	}
 
-	resp, err := r.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-
-	var result api.GetAccessControlRulesResponse
-	if err := r.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-
-	return &result, nil
+	return fetch[api.GetAccessControlRulesResponse](ctx, r.client, http.MethodGet, path, nil, nil)
 }
 
 // Create creates a new access control rule
@@ -75,17 +65,7 @@ func (r *RulesClientImpl) Create(ctx context.Context, request *api.UpsertAccessC
 		return nil, fmt.Errorf("failed to marshal request: %w", err)
 	}
 
-	resp, err := r.client.doRequest(ctx, http.MethodPost, "/access-control-rules", strings.NewReader(string(body)), headers)
-	if err != nil {
-		return nil, err
-	}
-
-	var result api.AccessControlRule
-	if err := r.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-
-	return &result, nil
+	return fetch[api.AccessControlRule](ctx, r.client, http.MethodPost, "/access-control-rules", strings.NewReader(string(body)), headers)
 }
 
 // Delete deletes an access control rule by its full ID.

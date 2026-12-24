@@ -191,3 +191,20 @@ func TestDoRequest_MultipleSecrets_NoneLeaked(t *testing.T) {
 		}
 	}
 }
+
+// A lock's PIN and a camera's PIN travel in message bodies, which --verbose prints.
+func TestDoRequest_RedactsCredentialFieldsOfTheBody(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) }))
+	defer srv.Close()
+	client, logs := newTestClient(t, srv.URL)
+
+	body := `{"message":{"name":"front door","pin":"48213"},"authorization":[{"type":"ROBOROCK_PIN","pin":"1.2.3.4"}]}`
+	if _, err := client.doRequest(t.Context(), http.MethodPost, "/message-requests", strings.NewReader(body), nil); err != nil {
+		t.Fatal(err)
+	}
+
+	logged, _ := logs.FilterMessage("Request").All()[0].ContextMap()["body"].(string)
+	if want := `{"authorization":[{"pin":"[redacted]","type":"ROBOROCK_PIN"}],"message":{"name":"front door","pin":"[redacted]"}}`; logged != want {
+		t.Fatalf("logged body = %s, want %s", logged, want)
+	}
+}

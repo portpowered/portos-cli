@@ -25,6 +25,7 @@ import (
 	servecli "github.com/portpowered/portos-cli/internal/cli/serve"
 	sessioncli "github.com/portpowered/portos-cli/internal/cli/session"
 	simulatorcli "github.com/portpowered/portos-cli/internal/cli/simulator"
+	upgradecli "github.com/portpowered/portos-cli/internal/cli/upgrade"
 	accesscommands "github.com/portpowered/portos-cli/internal/commands/access"
 	accountcommands "github.com/portpowered/portos-cli/internal/commands/account"
 	avatarcommands "github.com/portpowered/portos-cli/internal/commands/avatar"
@@ -41,13 +42,13 @@ import (
 	servecommands "github.com/portpowered/portos-cli/internal/commands/serve"
 	sessioncommands "github.com/portpowered/portos-cli/internal/commands/session"
 	simulatorcommands "github.com/portpowered/portos-cli/internal/commands/simulator"
+	upgradecommands "github.com/portpowered/portos-cli/internal/commands/upgrade"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/http_client"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/portpowered/portos-cli/internal/output"
 	"github.com/portpowered/portos-cli/internal/transport"
-	"github.com/portpowered/portos-cli/test/mocks"
 )
 
 // ConfigSet provides configuration-related dependencies.
@@ -82,6 +83,8 @@ var CommandsSet = wire.NewSet(
 	capturecommands.NewRecorder,
 	accountcommands.NewInitCommand,
 	accountcommands.NewStatusCommand,
+	upgradecommands.NewUpgradeCommand,
+	upgradecommands.NewNotifier,
 	accountcommands.NewAuthCommand,
 	endpointcommands.NewEndpointCommand,
 	groupcommands.NewGroupCommand,
@@ -110,6 +113,7 @@ var CliSet = wire.NewSet(
 	wire.Struct(new(cli.Router), "*"),
 	accountcli.NewInitCommand,
 	accountcli.NewStatusCommand,
+	upgradecli.NewUpgradeCommand,
 	accountcli.NewAuthCommand,
 	accountcli.NewAuthSetTokenCommand,
 	accountcli.NewAuthLoginCommand,
@@ -176,10 +180,6 @@ var APISet = wire.NewSet(
 
 var HTTPClientSet = wire.NewSet(
 	http_client.ProvideHTTPClient,
-)
-
-var MockHTTPClientSet = wire.NewSet(
-	mocks.NewMockHTTPClient,
 )
 
 var CliWriterSet = wire.NewSet(

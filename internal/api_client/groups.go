@@ -32,13 +32,5 @@ func (g *GroupsClientImpl) Enumerate(ctx context.Context, nextToken *string, max
 		path += "?" + encoded
 	}
 
-	resp, err := g.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	var result api.EnumerateEndpointGroupsResponse
-	if err := g.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-	return &result, nil
+	return fetch[api.EnumerateEndpointGroupsResponse](ctx, g.client, http.MethodGet, path, nil, nil)
 }

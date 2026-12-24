@@ -10704,7 +10704,7 @@ type OauthTokenSecret struct {
 	// OwnerId The owner ID of the secret
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the token, this is meant specifically for the plugin to use.
+	// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the token, this is meant specifically for the plugin to use. It can hold credentials, so reads never return it. An update that omits it keeps the stored metadata, and an empty object clears it.
 	PluginCustomMetadata *map[string]interface{} `json:"pluginCustomMetadata,omitempty"`
 
 	// RefreshToken The OAuth refresh token
@@ -12689,7 +12689,7 @@ type RemoteControlBatchMove struct {
 	Velocity float32 `json:"velocity"`
 }
 
-// RemoteControlInterfaceConfiguration Movement bounds the device accepts in move and move-batch messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.
+// RemoteControlInterfaceConfiguration Movement bounds for move and move-batch messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded.
 type RemoteControlInterfaceConfiguration struct {
 	// DurationIncrement Granularity of move durations in milliseconds. A move duration must be a whole multiple of it.
 	DurationIncrement *int `json:"durationIncrement,omitempty"`
@@ -12737,7 +12737,7 @@ type RemoteControlInterfaceEndSessionMessageEnvelope struct {
 // RemoteControlInterfaceEndSessionMessageHeader Identifies this capability message.
 type RemoteControlInterfaceEndSessionMessageHeader = MessageHeader
 
-// RemoteControlInterfaceMoveBatchMessage Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.
+// RemoteControlInterfaceMoveBatchMessage Drive ordered moves back to back with no pause. One move out of bounds refuses the whole batch, naming its index. A newer move or move-batch takes over; stop-session halts and drops the rest.
 type RemoteControlInterfaceMoveBatchMessage struct {
 	// Moves The moves in the order to drive them. At most maxBatchMoves, lasting at most maxBatchDuration in all, from the route's remote-control configuration.
 	Moves []RemoteControlBatchMove `json:"moves"`
@@ -12748,7 +12748,7 @@ type RemoteControlInterfaceMoveBatchMessage struct {
 
 // RemoteControlInterfaceMoveBatchMessageEnvelope The `move-batch` message (version 1.0) of the `port1/systems/zero/capability-interfaces/remote-control` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
 type RemoteControlInterfaceMoveBatchMessageEnvelope struct {
-	// Body Drive an ordered list of moves back to back, with no pause between them, so a path comes out as drawn. A move out of bounds refuses the whole batch before the device moves, naming its index. Answers with no message once the device has taken the last move; a newer move or move-batch takes over, and stop-session halts at once and drops the rest.
+	// Body Drive ordered moves back to back with no pause. One move out of bounds refuses the whole batch, naming its index. A newer move or move-batch takes over; stop-session halts and drops the rest.
 	Body RemoteControlInterfaceMoveBatchMessage `json:"body"`
 
 	// CorrelationToken Token used for correlating related messages

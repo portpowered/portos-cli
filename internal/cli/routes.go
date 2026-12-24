@@ -15,6 +15,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/cli/serve"
 	"github.com/portpowered/portos-cli/internal/cli/session"
 	"github.com/portpowered/portos-cli/internal/cli/simulator"
+	"github.com/portpowered/portos-cli/internal/cli/upgrade"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/spf13/cobra"
@@ -35,6 +36,8 @@ type Router struct {
 	AuthTokenCommand    *account.AuthTokenCommand
 
 	StatusCommand *account.StatusCommand
+
+	UpgradeCommand *upgrade.UpgradeCommand
 
 	EndpointCommand          *endpoint.EndpointCommand
 	EndpointListCommand      *endpoint.EndpointListCommand
@@ -92,6 +95,7 @@ func (c Router) BuildRoot() *cobra.Command {
 
 	root.AddCommand(commandtree.NewPath("init", c.InitCommand.Generate()))
 	root.AddCommand(commandtree.NewPath("status", c.StatusCommand.Generate()))
+	root.AddCommand(commandtree.NewPath("upgrade [version]", c.UpgradeCommand.Generate()))
 	root.AddCommand(commandtree.NewPath("serve", c.ServeCommand.Generate()))
 	root.AddCommand(commandtree.NewPath("__host", c.HostCommand.Generate()))
 

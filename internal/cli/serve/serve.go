@@ -1,10 +1,6 @@
 package serve
 
 import (
-	"os"
-	"os/signal"
-	"syscall"
-
 	commands "github.com/portpowered/portos-cli/internal/commands/serve"
 	"github.com/spf13/cobra"
 )
@@ -37,13 +33,10 @@ to reconnect on connection drops with exponential backoff.
 
 Use Ctrl+C (SIGINT) or SIGTERM to gracefully shut down.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
-			defer stop()
-
 			params := commands.ServeParams{
 				EndpointID: endpointID,
 			}
-			return c.command.Serve(ctx, params)
+			return c.command.Serve(cmd.Context(), params)
 		},
 	}
 

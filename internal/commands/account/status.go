@@ -2,6 +2,7 @@ package account
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -65,59 +66,40 @@ func (c *StatusCommand) Run(ctx context.Context) error {
 		return fmt.Errorf("failed to create request: %w", err)
 	}
 
+	result := StatusResult{APIURL: apiURL}
 	resp, err := c.httpClient.Do(req)
 	if err != nil {
-		// Server unreachable
-		result := StatusResult{
-			APIURL:    apiURL,
-			Reachable: false,
-			IsPortOS:  false,
-			Message:   fmt.Sprintf("Cannot reach PortOS backend at %s", apiURL),
-		}
-		if c.formatter.IsJSON() {
-			return c.formatter.Print(result)
-		}
-		return fmt.Errorf("%s", result.Message)
+		result.Message = fmt.Sprintf("Cannot reach PortOS backend at %s", apiURL)
+		return c.report(result)
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode == http.StatusOK {
-		// /ping returned 200 — this is a PortOS backend
-		result := StatusResult{
-			APIURL:    apiURL,
-			Reachable: true,
-			IsPortOS:  true,
-			Message:   fmt.Sprintf("Connected to PortOS backend at %s", apiURL),
-		}
-		if c.formatter.IsJSON() {
-			return c.formatter.Print(result)
-		}
-		return c.formatter.Print(result.Message)
+	result.Reachable = true
+	switch resp.StatusCode {
+	case http.StatusOK:
+		result.IsPortOS = true
+		result.Message = fmt.Sprintf("Connected to PortOS backend at %s", apiURL)
+	case http.StatusNotFound:
+		result.Message = fmt.Sprintf("Server at %s is not a PortOS backend", apiURL)
+	default:
+		result.Message = fmt.Sprintf("Server at %s returned unexpected status %d from /ping", apiURL, resp.StatusCode)
 	}
+	return c.report(result)
+}
 
-	if resp.StatusCode == http.StatusNotFound {
-		// Server is reachable but /ping returns 404 — not a PortOS backend
-		result := StatusResult{
-			APIURL:    apiURL,
-			Reachable: true,
-			IsPortOS:  false,
-			Message:   fmt.Sprintf("Server at %s is not a PortOS backend", apiURL),
+// report prints the result and fails unless a PortOS backend answered, so the exit code gives the same
+// answer with and without --json.
+func (c *StatusCommand) report(result StatusResult) error {
+	if c.formatter.IsJSON() {
+		if err := c.formatter.Print(result); err != nil {
+			return err
 		}
-		if c.formatter.IsJSON() {
-			return c.formatter.Print(result)
-		}
-		return fmt.Errorf("%s", result.Message)
 	}
-
-	// Other non-200 status codes — reachable but unexpected response
-	result := StatusResult{
-		APIURL:    apiURL,
-		Reachable: true,
-		IsPortOS:  false,
-		Message:   fmt.Sprintf("Server at %s returned unexpected status %d from /ping", apiURL, resp.StatusCode),
+	if !result.IsPortOS {
+		return errors.New(result.Message)
 	}
 	if c.formatter.IsJSON() {
-		return c.formatter.Print(result)
+		return nil
 	}
-	return fmt.Errorf("%s", result.Message)
+	return c.formatter.Print(result.Message)
 }

@@ -45,6 +45,7 @@ func rawH264(t *testing.T, seconds int) string {
 }
 
 func TestRecordUnderAHoldTapsTheHeldCamera(t *testing.T) {
+	t.Parallel()
 	host := &recordingHost{clip: hostclient.Recording{Path: rawH264(t, 3), Codec: mediafile.VideoCodecH264, FrameRate: 15}}
 	formatter := &commandtest.RecordingFormatter{JSON: true}
 	cmd := NewRecordCommand(nil, commandtest.FixedResolver{Sender: host}, formatter, logging.NewLoggerRef(), nil)
@@ -111,6 +112,7 @@ func (h *listeningRecordingHost) Capture(_ context.Context, _ string, from time.
 }
 
 func TestRecordUnderAListeningHoldAddsTheMicrophone(t *testing.T) {
+	t.Parallel()
 	ogg := commandtest.WriteFile(t, "mic.ogg", commandtest.OggClip(t, 3))
 	host := &listeningRecordingHost{
 		recordingHost: recordingHost{clip: hostclient.Recording{Path: rawH264(t, 3), Codec: mediafile.VideoCodecH264, FrameRate: 15, StartedAt: time.Now()}},
@@ -132,6 +134,7 @@ func TestRecordUnderAListeningHoldAddsTheMicrophone(t *testing.T) {
 }
 
 func TestRecordUnderADeafHoldIsVideoOnly(t *testing.T) {
+	t.Parallel()
 	host := &listeningRecordingHost{
 		recordingHost: recordingHost{clip: hostclient.Recording{Path: rawH264(t, 2), Codec: mediafile.VideoCodecH264, FrameRate: 15, StartedAt: time.Now()}},
 		captureErr:    &apiclient.MessageRequestFailed{Request: messages.Refusal(time.Now(), "ep/1", "hold_not_listening", "hold it with --listen")},
@@ -148,6 +151,7 @@ func TestRecordUnderADeafHoldIsVideoOnly(t *testing.T) {
 }
 
 func TestRecordAudioOnlyUnderAHold(t *testing.T) {
+	t.Parallel()
 	host := &listeningRecordingHost{ogg: commandtest.WriteFile(t, "mic.ogg", commandtest.OggClip(t, 2))}
 	formatter := &commandtest.RecordingFormatter{JSON: true}
 	cmd := NewRecordCommand(nil, commandtest.FixedResolver{Sender: host}, formatter, logging.NewLoggerRef(), nil)

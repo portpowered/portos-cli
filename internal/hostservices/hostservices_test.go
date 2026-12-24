@@ -26,9 +26,11 @@ type storage struct {
 	err   error
 }
 
-func (s storage) SaveCredentials(*auth.Credentials) error     { return nil }
-func (s storage) LoadCredentials() (*auth.Credentials, error) { return s.creds, s.err }
-func (s storage) DeleteCredentials() error                    { return nil }
+func (s storage) SaveCredentials(*auth.Credentials) error                  { return nil }
+func (s storage) LoadCredentials() (*auth.Credentials, error)              { return s.creds, s.err }
+func (s storage) SaveRefreshedCredentials(string, *auth.Credentials) error { return nil }
+func (s storage) ReloadCredentials() (*auth.Credentials, error)            { return s.creds, s.err }
+func (s storage) DeleteCredentials() (*auth.Credentials, error)            { return s.creds, nil }
 
 func TestLoginCheckNeedsRefreshToken(t *testing.T) {
 	for name, st := range map[string]storage{

@@ -100,7 +100,15 @@ func (s *ConfigStorage) Save(cfg *Config) error {
 		return fmt.Errorf("failed to marshal config: %w", err)
 	}
 
-	if err := os.WriteFile(s.configPath, data, 0644); err != nil {
+	// Replace the file as an in-place write would: keep its mode, and write through a symlink to it.
+	path, perm := s.configPath, os.FileMode(0644)
+	if target, err := filepath.EvalSymlinks(path); err == nil {
+		path = target
+	}
+	if info, err := os.Stat(path); err == nil {
+		perm = info.Mode().Perm()
+	}
+	if err := writeFileAtomic(path, data, perm); err != nil {
 		return fmt.Errorf("failed to write config file %s: %w", s.configPath, err)
 	}
 

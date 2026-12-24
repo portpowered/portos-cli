@@ -99,21 +99,19 @@ func AddGeneratedStringFlag(cmd *cobra.Command, doc clidocs.CommandDoc, name str
 	cmd.Flags().String(flag.Name, flag.Default, flag.Description)
 }
 
+// FormatGeneratedExamples leaves out each example's output, which the CLI reference shows.
 func FormatGeneratedExamples(examples []clidocs.ExampleDoc) string {
 	if len(examples) == 0 {
 		return ""
 	}
 
-	lines := make([]string, 0, len(examples)*3)
+	lines := make([]string, 0, len(examples)*2)
 	for _, example := range examples {
 		if example.Description != "" {
 			lines = append(lines, "  # "+example.Description)
 		}
 		if example.Invocation != "" {
 			lines = append(lines, "  "+example.Invocation)
-		}
-		if example.Output != "" {
-			lines = append(lines, example.Output)
 		}
 	}
 	return strings.Join(lines, "\n")

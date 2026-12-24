@@ -89,7 +89,7 @@ func (c *browserAuthClient) postTokenForm(ctx context.Context, data url.Values, 
 	}
 	defer resp.Body.Close()
 
-	body, err := io.ReadAll(resp.Body)
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxTokenBody))
 	if err != nil {
 		return nil, fmt.Errorf("failed to read token response: %w", err)
 	}

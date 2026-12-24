@@ -27,7 +27,15 @@ func (m *memCredentials) LoadCredentials() (*auth.Credentials, error) {
 	cp := m.creds
 	return &cp, nil
 }
-func (m *memCredentials) DeleteCredentials() error { m.creds = auth.Credentials{}; return nil }
+func (m *memCredentials) ReloadCredentials() (*auth.Credentials, error) { return m.LoadCredentials() }
+func (m *memCredentials) SaveRefreshedCredentials(_ string, c *auth.Credentials) error {
+	return m.SaveCredentials(c)
+}
+func (m *memCredentials) DeleteCredentials() (*auth.Credentials, error) {
+	stored := m.creds
+	m.creds = auth.Credentials{}
+	return &stored, nil
+}
 
 type roundTripFunc func(*http.Request) (*http.Response, error)
 

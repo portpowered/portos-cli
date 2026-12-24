@@ -1,0 +1,2705 @@
+{
+  "api": {
+    "POST /auth/device-authorization": {
+      "device_code": "GmRhmhcxhwAzkoEqiMEg",
+      "user_code": "WDJB-MJHT",
+      "verification_uri": "https://portoperatingsystem.com/device",
+      "verification_uri_complete": "https://portoperatingsystem.com/device?user_code=WDJB-MJHT",
+      "expires_in": 1800,
+      "interval": 5
+    },
+    "POST /auth/token": {
+      "access_token": "{{token}}",
+      "token_type": "Bearer",
+      "expires_in": 3600
+    },
+    "GET /ping": {
+      "status": "ok"
+    },
+    "GET /endpoints?owner=~caller": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Hall light"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LWA017"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "GET /endpoints?owner=~caller&type=camera": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-00000000000c",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Front door"
+          },
+          "type": "CAMERA",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Ring"
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "Doorbell Pro"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/camera",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "start-stream"
+                }
+              ],
+              "attributes": []
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/snapshot",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "get-snapshot"
+                }
+              ],
+              "attributes": []
+            }
+          ]
+        }
+      ]
+    },
+    "GET /endpoints/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "name": {
+        "type": "PLAIN",
+        "value": "Desk lamp"
+      },
+      "type": "LIGHT",
+      "enablement": "ENABLED",
+      "etag": "3",
+      "manufacturer": {
+        "type": "PLAIN",
+        "value": "Signify Netherlands B.V."
+      },
+      "model": {
+        "type": "PLAIN",
+        "value": "LCA001"
+      },
+      "interfaces": [
+        {
+          "name": "port1/systems/zero/capability-interfaces/power",
+          "version": "1.0",
+          "messages": [
+            {
+              "name": "turn-on"
+            },
+            {
+              "name": "turn-off"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "power"
+            }
+          ]
+        },
+        {
+          "name": "port1/systems/zero/capability-interfaces/brightness",
+          "version": "1.0",
+          "messages": [
+            {
+              "name": "set-brightness"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brightness"
+            }
+          ]
+        },
+        {
+          "name": "port1/systems/zero/capability-interfaces/color",
+          "version": "1.0",
+          "messages": [
+            {
+              "name": "set-color"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "color"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /endpoints/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "name": {
+        "type": "PLAIN",
+        "value": "Hall light"
+      },
+      "type": "LIGHT",
+      "enablement": "ENABLED",
+      "etag": "3",
+      "manufacturer": {
+        "type": "PLAIN",
+        "value": "Signify Netherlands B.V."
+      },
+      "model": {
+        "type": "PLAIN",
+        "value": "LWA017"
+      },
+      "interfaces": [
+        {
+          "name": "port1/systems/zero/capability-interfaces/power",
+          "version": "1.0",
+          "messages": [
+            {
+              "name": "turn-on"
+            },
+            {
+              "name": "turn-off"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "power"
+            }
+          ]
+        },
+        {
+          "name": "port1/systems/zero/capability-interfaces/brightness",
+          "version": "1.0",
+          "messages": [
+            {
+              "name": "set-brightness"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brightness"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /endpoints?expand=interfaces.attributes&id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoints%2F01900000-0000-7000-8000-000000000001": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "namespace": "port1/systems/zero/capability-interfaces/power",
+              "name": "power",
+              "version": "1.0",
+              "value": {
+                "value": "ON"
+              },
+              "freshness": "FRESH",
+              "sampledAt": "2026-12-24T09:30:00Z",
+              "autoUpdateFrequency": "REALTIME",
+              "retrievability": "RETRIEVABLE"
+            },
+            {
+              "namespace": "port1/systems/zero/capability-interfaces/brightness",
+              "name": "brightness",
+              "version": "1.0",
+              "value": {
+                "value": 60
+              },
+              "freshness": "FRESH",
+              "sampledAt": "2026-12-24T09:30:00Z",
+              "autoUpdateFrequency": "REALTIME",
+              "retrievability": "RETRIEVABLE"
+            }
+          ]
+        }
+      ]
+    },
+    "GET /endpoints?id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoints%2F01900000-0000-7000-8000-000000000001": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "DELETE /endpoints/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001": {},
+    "GET /endpoint-groups": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Living room"
+          },
+          "enablement": "ENABLED",
+          "etag": "7",
+          "interfaces": [],
+          "memberEndpointIds": [
+            "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+            "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002"
+          ],
+          "controllers": []
+        },
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Study"
+          },
+          "enablement": "ENABLED",
+          "etag": "7",
+          "interfaces": [],
+          "memberEndpointIds": [],
+          "controllers": []
+        }
+      ]
+    },
+    "GET /endpoint-groups?id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoint-groups%2F01900000-0000-7000-8000-000000000003": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Living room"
+          },
+          "enablement": "ENABLED",
+          "etag": "7",
+          "interfaces": [],
+          "memberEndpointIds": [
+            "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+            "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002"
+          ],
+          "controllers": []
+        }
+      ]
+    },
+    "GET /endpoint-groups?id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoint-groups%2F01900000-0000-7000-8000-000000000004": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Study"
+          },
+          "enablement": "ENABLED",
+          "etag": "7",
+          "interfaces": [],
+          "memberEndpointIds": [],
+          "controllers": []
+        }
+      ]
+    },
+    "GET /group-routes": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-group-routes/kitchen",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": "Kitchen",
+          "enablement": "ENABLED",
+          "etag": "4",
+          "interfaces": [],
+          "associatedGroupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+          "associatedPluginId": "port1/systems/zero/plugins/hue",
+          "associatedAuthLinkId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/auth-links/01900000-0000-7000-8000-00000000000d",
+          "associatedPluginRouteId": "room-3"
+        }
+      ]
+    },
+    "GET /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/group-routes/kitchen": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-group-routes/kitchen",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "name": "Kitchen",
+      "enablement": "ENABLED",
+      "etag": "4",
+      "interfaces": [],
+      "associatedGroupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+      "associatedPluginId": "port1/systems/zero/plugins/hue",
+      "associatedAuthLinkId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/auth-links/01900000-0000-7000-8000-00000000000d",
+      "associatedPluginRouteId": "room-3"
+    },
+    "DELETE /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/group-routes/kitchen": {},
+    "GET /routes": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+          "etag": "2",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "associatedPluginId": "port1/systems/zero/plugins/hue",
+          "associatedAuthLinkId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/auth-links/01900000-0000-7000-8000-00000000000d",
+          "associatedPluginRouteId": "light-7",
+          "externalId": "light-7",
+          "interfaces": [],
+          "ontologicalTypes": [
+            "LIGHT"
+          ],
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          }
+        },
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-00000000000f",
+          "etag": "2",
+          "name": {
+            "type": "PLAIN",
+            "value": "Hall light"
+          },
+          "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+          "associatedPluginId": "port1/systems/zero/plugins/hue",
+          "associatedAuthLinkId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/auth-links/01900000-0000-7000-8000-00000000000d",
+          "associatedPluginRouteId": "light-7",
+          "externalId": "light-7",
+          "interfaces": [],
+          "ontologicalTypes": [
+            "LIGHT"
+          ],
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          }
+        }
+      ]
+    },
+    "GET /routes/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+      "etag": "2",
+      "name": {
+        "type": "PLAIN",
+        "value": "Desk lamp"
+      },
+      "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+      "associatedPluginId": "port1/systems/zero/plugins/hue",
+      "associatedAuthLinkId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/auth-links/01900000-0000-7000-8000-00000000000d",
+      "associatedPluginRouteId": "light-7",
+      "externalId": "light-7",
+      "interfaces": [],
+      "ontologicalTypes": [
+        "LIGHT"
+      ],
+      "manufacturer": {
+        "type": "PLAIN",
+        "value": "Signify Netherlands B.V."
+      },
+      "model": {
+        "type": "PLAIN",
+        "value": "LCA001"
+      }
+    },
+    "DELETE /routes/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005": {},
+    "GET /relationships?groupId=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoint-groups%2F01900000-0000-7000-8000-000000000003&type=MEMBER_OF": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/relationships/01900000-0000-7000-8000-000000000011",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "etag": "1",
+          "type": "MEMBER_OF",
+          "source": {
+            "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+            "kind": "ENDPOINT"
+          },
+          "target": {
+            "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+            "kind": "GROUP"
+          }
+        },
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/relationships/01900000-0000-7000-8000-000000000012",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "etag": "1",
+          "type": "MEMBER_OF",
+          "source": {
+            "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+            "kind": "ENDPOINT"
+          },
+          "target": {
+            "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+            "kind": "GROUP"
+          }
+        }
+      ]
+    },
+    "GET /endpoint-simulators": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-simulators/01900000-0000-7000-8000-000000000006",
+          "name": {
+            "type": "PLAIN",
+            "value": "Test lamp"
+          },
+          "device_type": "LIGHT",
+          "etag": "1",
+          "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-00000000000e"
+        }
+      ]
+    },
+    "POST /endpoint-simulators": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-simulators/01900000-0000-7000-8000-000000000006",
+      "name": {
+        "type": "PLAIN",
+        "value": "Test lamp"
+      },
+      "device_type": "LIGHT",
+      "etag": "1",
+      "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-00000000000e"
+    },
+    "GET /endpoint-simulators/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-simulators/01900000-0000-7000-8000-000000000006": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-simulators/01900000-0000-7000-8000-000000000006",
+      "name": {
+        "type": "PLAIN",
+        "value": "Test lamp"
+      },
+      "device_type": "LIGHT",
+      "etag": "1",
+      "associatedEndpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-00000000000e"
+    },
+    "DELETE /endpoint-simulators/port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-simulators/01900000-0000-7000-8000-000000000006": {},
+    "GET /tokens": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001",
+          "label": "backup-script",
+          "purpose": "API",
+          "scope": "endpoint:read",
+          "etag": "1",
+          "created_at": "2026-12-24T09:30:00Z",
+          "expires_at": "2026-12-25T09:30:00Z",
+          "subject": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6"
+        }
+      ]
+    },
+    "POST /tokens": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001",
+      "label": "backup-script",
+      "purpose": "API",
+      "scope": "endpoint:read",
+      "etag": "1",
+      "created_at": "2026-12-24T09:30:00Z",
+      "expires_at": "2026-12-25T09:30:00Z",
+      "subject": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "token": "eyJhbGciOiJSUzI1NiIs..."
+    },
+    "GET /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001",
+      "label": "backup-script",
+      "purpose": "API",
+      "scope": "endpoint:read",
+      "etag": "1",
+      "created_at": "2026-12-24T09:30:00Z",
+      "expires_at": "2026-12-25T09:30:00Z",
+      "subject": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6"
+    },
+    "DELETE /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001": {},
+    "GET /oauth-clients": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+          "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+          "clientName": "My app",
+          "etag": "1",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "redirectUris": [
+            "https://app.example.com/callback"
+          ],
+          "grantTypes": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "tokenEndpointAuthMethod": "none",
+          "scopes": [
+            "endpoint:read",
+            "message:send"
+          ]
+        }
+      ]
+    },
+    "POST /oauth-clients": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "clientName": "My app",
+      "etag": "1",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "redirectUris": [
+        "https://app.example.com/callback"
+      ],
+      "grantTypes": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "tokenEndpointAuthMethod": "none",
+      "scopes": [
+        "endpoint:read",
+        "message:send"
+      ]
+    },
+    "GET /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "clientName": "My app",
+      "etag": "1",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "redirectUris": [
+        "https://app.example.com/callback"
+      ],
+      "grantTypes": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "tokenEndpointAuthMethod": "none",
+      "scopes": [
+        "endpoint:read",
+        "message:send"
+      ]
+    },
+    "DELETE /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001": {},
+    "GET /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001/secrets": {
+      "results": [
+        {
+          "id": "0190abcd",
+          "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+          "createdAt": "2026-12-24T09:30:00Z",
+          "etag": "1",
+          "maskedPreview": "pos_...x4Qz"
+        }
+      ]
+    },
+    "POST /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001/secrets": {
+      "id": "0190abcd",
+      "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "createdAt": "2026-12-24T09:30:00Z",
+      "etag": "1",
+      "maskedPreview": "pos_...x4Qz",
+      "clientSecret": "pos_example_x4Qz"
+    },
+    "GET /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001/secrets/0190abcd": {
+      "id": "0190abcd",
+      "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+      "createdAt": "2026-12-24T09:30:00Z",
+      "etag": "1",
+      "maskedPreview": "pos_...x4Qz"
+    },
+    "DELETE /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001/secrets/0190abcd": {},
+    "GET /secrets": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/secrets/01900000-0000-7000-8000-000000000001",
+          "type": "API_KEY",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "etag": "1",
+          "endpointUrl": "https://api.example.com"
+        }
+      ]
+    },
+    "GET /secrets?id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fsecrets%2F01900000-0000-7000-8000-000000000001": {
+      "results": [
+        {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/secrets/01900000-0000-7000-8000-000000000001",
+          "type": "API_KEY",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "etag": "1",
+          "endpointUrl": "https://api.example.com"
+        }
+      ]
+    },
+    "POST /secrets": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/secrets/01900000-0000-7000-8000-000000000001",
+      "type": "API_KEY",
+      "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+      "etag": "1",
+      "endpointUrl": "https://api.example.com"
+    },
+    "DELETE /port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/secrets/01900000-0000-7000-8000-000000000001": {},
+    "POST /message-requests": {
+      "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+      "status": "QUEUED",
+      "deadline": "2026-12-24T09:30:10Z",
+      "syncDeadlineSeconds": 10,
+      "results": [],
+      "errors": []
+    }
+  },
+  "host": {
+    "GET /holds": {
+      "holds": []
+    }
+  },
+  "examples": {
+    "port endpoint attribute ep/AZAAAAAAcACAAAAAAAAAAQ spatial/pose --force": {
+      "api": {
+        "GET /endpoints?expand=interfaces.attributes&forceDeviceAttributeQuery=true&id=port1%2Fprincipals%2F5b1d0c6e-0000-4000-8000-0000000000a6%2Fendpoints%2F01900000-0000-7000-8000-000000000001": {
+          "results": [
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Desk lamp"
+              },
+              "type": "LIGHT",
+              "enablement": "ENABLED",
+              "etag": "3",
+              "manufacturer": {
+                "type": "PLAIN",
+                "value": "Signify Netherlands B.V."
+              },
+              "model": {
+                "type": "PLAIN",
+                "value": "LCA001"
+              },
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/power",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "turn-on"
+                    },
+                    {
+                      "name": "turn-off"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/brightness",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-brightness"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "brightness"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/color",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-color"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "color"
+                    }
+                  ]
+                }
+              ],
+              "attributes": [
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/spatial",
+                  "name": "pose",
+                  "version": "1.0",
+                  "value": {
+                    "point": {
+                      "type": "Point",
+                      "coordinates": [
+                        1.498,
+                        0.012
+                      ]
+                    },
+                    "heading": 90,
+                    "observedAt": "2026-12-24T09:30:00Z",
+                    "relativeToGroupRouteId": "12345/map:0"
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint enable me/ep/AZAAAAAAcACAAAAAAAAAAQ": {
+      "api": {
+        "POST /endpoints": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint disable me/ep/AZAAAAAAcACAAAAAAAAAAQ": {
+      "api": {
+        "POST /endpoints": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "DISABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint rename me/ep/AZAAAAAAcACAAAAAAAAAAQ \"Desk lamp\"": {
+      "api": {
+        "POST /endpoints": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "name": {
+            "type": "PLAIN",
+            "value": "Desk lamp"
+          },
+          "type": "LIGHT",
+          "enablement": "ENABLED",
+          "etag": "3",
+          "manufacturer": {
+            "type": "PLAIN",
+            "value": "Signify Netherlands B.V."
+          },
+          "model": {
+            "type": "PLAIN",
+            "value": "LCA001"
+          },
+          "interfaces": [
+            {
+              "name": "port1/systems/zero/capability-interfaces/power",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "turn-on"
+                },
+                {
+                  "name": "turn-off"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "power"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/brightness",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-brightness"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "brightness"
+                }
+              ]
+            },
+            {
+              "name": "port1/systems/zero/capability-interfaces/color",
+              "version": "1.0",
+              "messages": [
+                {
+                  "name": "set-color"
+                }
+              ],
+              "attributes": [
+                {
+                  "name": "color"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint merge me/ep/AZAAAAAAcACAAAAAAAAAAQ me/ep/AZAAAAAAcACAAAAAAAAAAg --yes": {
+      "api": {
+        "POST /endpoints-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": []
+        }
+      }
+    },
+    "port endpoint query --type LIGHT --interface color": {
+      "api": {
+        "POST /endpoint-query": {
+          "results": [
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Desk lamp"
+              },
+              "type": "LIGHT",
+              "enablement": "ENABLED",
+              "etag": "3",
+              "manufacturer": {
+                "type": "PLAIN",
+                "value": "Signify Netherlands B.V."
+              },
+              "model": {
+                "type": "PLAIN",
+                "value": "LCA001"
+              },
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/power",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "turn-on"
+                    },
+                    {
+                      "name": "turn-off"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/brightness",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-brightness"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "brightness"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/color",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-color"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "color"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint query '{\"or\":[{\"match\":{\"key\":\"id\",\"value\":\"me/ep/AZAAAAAAcACAAAAAAAAAAQ\"}},{\"match\":{\"key\":\"id\",\"value\":\"me/ep/AZAAAAAAcACAAAAAAAAAAg\"}}]}' --force --json": {
+      "api": {
+        "POST /endpoint-query": {
+          "results": [
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Desk lamp"
+              },
+              "type": "LIGHT",
+              "enablement": "ENABLED",
+              "etag": "3",
+              "manufacturer": {
+                "type": "PLAIN",
+                "value": "Signify Netherlands B.V."
+              },
+              "model": {
+                "type": "PLAIN",
+                "value": "LCA001"
+              },
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/power",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "turn-on"
+                    },
+                    {
+                      "name": "turn-off"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/brightness",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-brightness"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "brightness"
+                    }
+                  ]
+                }
+              ],
+              "attributes": [
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/power",
+                  "name": "power",
+                  "version": "1.0",
+                  "value": {
+                    "value": "ON"
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                },
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/brightness",
+                  "name": "brightness",
+                  "version": "1.0",
+                  "value": {
+                    "value": 60
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                }
+              ]
+            },
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Hall light"
+              },
+              "type": "LIGHT",
+              "enablement": "ENABLED",
+              "etag": "3",
+              "manufacturer": {
+                "type": "PLAIN",
+                "value": "Signify Netherlands B.V."
+              },
+              "model": {
+                "type": "PLAIN",
+                "value": "LWA017"
+              },
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/power",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "turn-on"
+                    },
+                    {
+                      "name": "turn-off"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/brightness",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-brightness"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "brightness"
+                    }
+                  ]
+                }
+              ],
+              "attributes": [
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/power",
+                  "name": "power",
+                  "version": "1.0",
+                  "value": {
+                    "value": "OFF"
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                },
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/brightness",
+                  "name": "brightness",
+                  "version": "1.0",
+                  "value": {
+                    "value": 0
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port endpoint query --group me/g/AZAAAAAAcACAAAAAAAAAAw --force --json": {
+      "api": {
+        "POST /endpoint-query": {
+          "results": [
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Desk lamp"
+              },
+              "type": "LIGHT",
+              "enablement": "ENABLED",
+              "etag": "3",
+              "manufacturer": {
+                "type": "PLAIN",
+                "value": "Signify Netherlands B.V."
+              },
+              "model": {
+                "type": "PLAIN",
+                "value": "LCA001"
+              },
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/power",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "turn-on"
+                    },
+                    {
+                      "name": "turn-off"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "power"
+                    }
+                  ]
+                },
+                {
+                  "name": "port1/systems/zero/capability-interfaces/brightness",
+                  "version": "1.0",
+                  "messages": [
+                    {
+                      "name": "set-brightness"
+                    }
+                  ],
+                  "attributes": [
+                    {
+                      "name": "brightness"
+                    }
+                  ]
+                }
+              ],
+              "attributes": [
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/power",
+                  "name": "power",
+                  "version": "1.0",
+                  "value": {
+                    "value": "ON"
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                },
+                {
+                  "namespace": "port1/systems/zero/capability-interfaces/brightness",
+                  "name": "brightness",
+                  "version": "1.0",
+                  "value": {
+                    "value": 60
+                  },
+                  "freshness": "FRESH",
+                  "sampledAt": "2026-12-24T09:30:00Z",
+                  "autoUpdateFrequency": "REALTIME",
+                  "retrievability": "RETRIEVABLE"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "port group list --expand interfaces.attributes --json": {
+      "api": {
+        "GET /endpoint-groups?expand=interfaces.attributes": {
+          "results": [
+            {
+              "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+              "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+              "name": {
+                "type": "PLAIN",
+                "value": "Living room"
+              },
+              "enablement": "ENABLED",
+              "etag": "7",
+              "interfaces": [
+                {
+                  "name": "port1/systems/zero/capability-interfaces/group-volume",
+                  "version": "1.0",
+                  "messages": [],
+                  "attributes": [
+                    {
+                      "name": "volume"
+                    }
+                  ]
+                }
+              ],
+              "memberEndpointIds": [
+                "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+                "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002"
+              ],
+              "controllers": []
+            }
+          ]
+        }
+      }
+    },
+    "port group create Reading me/ep/AZAAAAAAcACAAAAAAAAAAQ me/ep/AZAAAAAAcACAAAAAAAAAAg": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "CREATE_GROUP",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000008",
+                "etag": "1"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group rename me/g/AZAAAAAAcACAAAAAAAAAAw Study": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "SET_NAME",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group add-members me/g/AZAAAAAAcACAAAAAAAAAAw me/ep/AZAAAAAAcACAAAAAAAAAAQ": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "ADD_MEMBERS",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group remove-members me/g/AZAAAAAAcACAAAAAAAAAAw me/ep/AZAAAAAAcACAAAAAAAAAAQ": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "REMOVE_MEMBERS",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group move-member me/ep/AZAAAAAAcACAAAAAAAAAAQ me/g/AZAAAAAAcACAAAAAAAAAAw me/g/AZAAAAAAcACAAAAAAAAABA": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "MOVE_MEMBER",
+              "status": "APPLIED",
+              "source": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "target": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group merge me/g/AZAAAAAAcACAAAAAAAAAAw me/g/AZAAAAAAcACAAAAAAAAABA --dry-run": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "MERGE_INTO",
+              "status": "APPLIED",
+              "target": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group merge me/g/AZAAAAAAcACAAAAAAAAAAw me/g/AZAAAAAAcACAAAAAAAAABA --yes": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "MERGE_INTO",
+              "status": "APPLIED",
+              "target": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group enable me/g/AZAAAAAAcACAAAAAAAAAAw": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "SET_ENABLEMENT",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group disable me/g/AZAAAAAAcACAAAAAAAAAAw": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "SET_ENABLEMENT",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group delete me/g/AZAAAAAAcACAAAAAAAAAAw --yes": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "change-group",
+              "operation": "DELETE_GROUP",
+              "status": "APPLIED",
+              "deletedGroupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000003",
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group routes disable port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-group-routes/kitchen": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "set-group-route-enablement",
+              "operation": "SET_GROUP_ROUTE_ENABLEMENT",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port group routes enable port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-group-routes/kitchen": {
+      "api": {
+        "POST /endpoint-groups-manage": {
+          "status": "COMMITTED",
+          "errors": [],
+          "results": [
+            {
+              "requestId": "set-group-route-enablement",
+              "operation": "SET_GROUP_ROUTE_ENABLEMENT",
+              "status": "APPLIED",
+              "group": {
+                "groupId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoint-groups/01900000-0000-7000-8000-000000000004",
+                "etag": "8"
+              },
+              "providerDispatches": []
+            }
+          ]
+        }
+      }
+    },
+    "port token rename port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001 nightly-backup": {
+      "api": {
+        "POST /tokens": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/tokens/01900000-0000-7000-8000-000000000001",
+          "label": "nightly-backup",
+          "purpose": "API",
+          "scope": "endpoint:read",
+          "etag": "1",
+          "created_at": "2026-12-24T09:30:00Z",
+          "expires_at": "2026-12-25T09:30:00Z",
+          "subject": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6"
+        }
+      }
+    },
+    "port oauth-client update port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001 --redirect-uris https://app.example.com/signed-in": {
+      "api": {
+        "POST /oauth-clients": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+          "clientId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/oauth-clients/01900000-0000-7000-8000-000000000001",
+          "clientName": "My app",
+          "etag": "1",
+          "ownerId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6",
+          "redirectUris": [
+            "https://app.example.com/signed-in"
+          ],
+          "grantTypes": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "tokenEndpointAuthMethod": "none",
+          "scopes": [
+            "endpoint:read",
+            "message:send"
+          ]
+        }
+      }
+    },
+    "port message query set-brightness '{\"match\":{\"key\":\"groupId\",\"value\":\"<group-id>\"}}' brightness=40 --wait --json": {
+      "api": {
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005"
+            },
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000002",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-00000000000f"
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port session hold ep/AZAAAAAAcACAAAAAAAAAAQ --motion --dead-man 10m": {
+      "host": {
+        "POST /holds": {
+          "id": "hold-1",
+          "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "kinds": [
+            "motion"
+          ],
+          "state": "live",
+          "openedAt": "2026-12-24T09:30:00Z",
+          "lastCommandAt": "2026-12-24T09:30:00Z",
+          "deadManSeconds": 600,
+          "motion": {
+            "seqNum": 2,
+            "lastMoveAt": "2026-12-24T09:30:00Z",
+            "pose": null,
+            "keepaliveMode": "cloud",
+            "pending": 0
+          },
+          "lease": "2f6c1a7e9b"
+        }
+      }
+    },
+    "port session hold ep/AZAAAAAAcACAAAAAAAAAAQ --motion --camera && port message snapshot ep/AZAAAAAAcACAAAAAAAAAAQ frame.jpg --lease <lease>": {
+      "host": {
+        "POST /holds": {
+          "id": "hold-1",
+          "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "kinds": [
+            "motion",
+            "camera"
+          ],
+          "state": "live",
+          "openedAt": "2026-12-24T09:30:00Z",
+          "lastCommandAt": "2026-12-24T09:30:00Z",
+          "deadManSeconds": 600,
+          "camera": {
+            "live": true,
+            "openedAt": "2026-12-24T09:30:00Z",
+            "renewsAt": "2026-12-24T09:40:00Z",
+            "renewals": 0
+          },
+          "motion": {
+            "seqNum": 2,
+            "lastMoveAt": "2026-12-24T09:30:00Z",
+            "pose": null,
+            "keepaliveMode": "cloud",
+            "pending": 0
+          },
+          "lease": "2f6c1a7e9b"
+        },
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/snapshot/get-snapshot-response",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/snapshot",
+                  "name": "get-snapshot-response",
+                  "version": "1.0"
+                },
+                "body": {
+                  "image": {
+                    "data": "/9j/4AAQSkZJRg=="
+                  },
+                  "timeOfSample": "{{now}}"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port session hold ep/AZAAAAAAcACAAAAAAAAAAQ --camera --listen": {
+      "host": {
+        "POST /holds": {
+          "id": "hold-1",
+          "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "kinds": [
+            "camera"
+          ],
+          "state": "live",
+          "openedAt": "2026-12-24T09:30:00Z",
+          "lastCommandAt": "2026-12-24T09:30:00Z",
+          "deadManSeconds": 600,
+          "camera": {
+            "live": true,
+            "openedAt": "2026-12-24T09:30:00Z",
+            "renewsAt": "2026-12-24T09:40:00Z",
+            "renewals": 0,
+            "listening": true
+          },
+          "lease": "2f6c1a7e9b"
+        }
+      }
+    },
+    "port session status": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        }
+      }
+    },
+    "port session release hold-1": {
+      "host": {
+        "DELETE /holds/hold-1": {
+          "id": "hold-1",
+          "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+          "kinds": [
+            "motion",
+            "camera"
+          ],
+          "state": "ended",
+          "openedAt": "2026-12-24T09:30:00Z",
+          "lastCommandAt": "2026-12-24T09:30:00Z",
+          "deadManSeconds": 600,
+          "camera": {
+            "live": true,
+            "openedAt": "2026-12-24T09:30:00Z",
+            "renewsAt": "2026-12-24T09:40:00Z",
+            "renewals": 0
+          },
+          "motion": {
+            "seqNum": 2,
+            "lastMoveAt": "2026-12-24T09:30:00Z",
+            "pose": null,
+            "keepaliveMode": "cloud",
+            "pending": 0
+          },
+          "ending": {
+            "reason": "released"
+          }
+        }
+      }
+    },
+    "port message go-to-point ep/AZAAAAAAcACAAAAAAAAAAQ 1.5 0 --lease \"$PORTOS_LEASE\" --json": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/spatial/pose",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/spatial",
+                  "name": "pose",
+                  "version": "1.0"
+                },
+                "body": {
+                  "pose": {
+                    "point": {
+                      "type": "Point",
+                      "coordinates": [
+                        1.498,
+                        0.012
+                      ]
+                    },
+                    "heading": 90,
+                    "observedAt": "2026-12-24T09:30:00Z",
+                    "relativeToGroupRouteId": "12345/map:0"
+                  },
+                  "operationalState": "IDLE"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message go-to-point ep/AZAAAAAAcACAAAAAAAAAAQ --frame 12345/map:0 --lease \"$PORTOS_LEASE\" -- -2 3.25": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/spatial/pose",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/spatial",
+                  "name": "pose",
+                  "version": "1.0"
+                },
+                "body": {
+                  "pose": {
+                    "point": {
+                      "type": "Point",
+                      "coordinates": [
+                        -2.004,
+                        3.247
+                      ]
+                    },
+                    "heading": 90,
+                    "observedAt": "2026-12-24T09:30:00Z",
+                    "relativeToGroupRouteId": "12345/map:0"
+                  },
+                  "operationalState": "IDLE"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message step-ptz ep/AZAAAAAAcACAAAAAAAAAAQ UP --degrees 30 --lease \"$PORTOS_LEASE\" --json": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 30,
+                  "panDegrees": 120,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 75,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message move-ptz ep/AZAAAAAAcACAAAAAAAAAAQ RIGHT --seconds 0.5 --lease \"$PORTOS_LEASE\" --json": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 18,
+                  "panDegrees": 138,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 45,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message step-ptz ep/AZAAAAAAcACAAAAAAAAAAQ LEFT --degrees 360 --lease \"$PORTOS_LEASE\" && port message snapshot ep/AZAAAAAAcACAAAAAAAAAAQ view.jpg --lease \"$PORTOS_LEASE\"": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 120,
+                  "panDegrees": 0,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 45,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            },
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/snapshot/get-snapshot-response",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/snapshot",
+                  "name": "get-snapshot-response",
+                  "version": "1.0"
+                },
+                "body": {
+                  "image": {
+                    "data": "/9j/4AAQSkZJRg=="
+                  },
+                  "timeOfSample": "{{now}}"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message move-ptz ep/AZAAAAAAcACAAAAAAAAAAQ LEFT --seconds 60 --lease \"$PORTOS_LEASE\" && port message snapshot ep/AZAAAAAAcACAAAAAAAAAAQ view.jpg --lease \"$PORTOS_LEASE\"": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 120,
+                  "panDegrees": 0,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 45,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            },
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/snapshot/get-snapshot-response",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/snapshot",
+                  "name": "get-snapshot-response",
+                  "version": "1.0"
+                },
+                "body": {
+                  "image": {
+                    "data": "/9j/4AAQSkZJRg=="
+                  },
+                  "timeOfSample": "{{now}}"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message move-ptz ep/AZAAAAAAcACAAAAAAAAAAQ UP --speed 0.3 --lease \"$PORTOS_LEASE\" && port message stop-ptz ep/AZAAAAAAcACAAAAAAAAAAQ --axis TILT --lease \"$PORTOS_LEASE\"": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 12,
+                  "panDegrees": 120,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 57,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message set-brightness ep/AZAAAAAAcACAAAAAAAAAAQ --wait --body '{\"brightness\":50}'": {
+      "api": {
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005"
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message stop-ptz ep/AZAAAAAAcACAAAAAAAAAAQ --lease \"$PORTOS_LEASE\"": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 42,
+                  "panDegrees": 162,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 45,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    },
+    "port message stop-ptz ep/AZAAAAAAcACAAAAAAAAAAQ --axis PAN --lease \"$PORTOS_LEASE\"": {
+      "host": {
+        "GET /holds": {
+          "holds": [
+            {
+              "id": "hold-1",
+              "endpointId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "kinds": [
+                "motion",
+                "camera"
+              ],
+              "state": "live",
+              "openedAt": "2026-12-24T09:30:00Z",
+              "lastCommandAt": "2026-12-24T09:30:00Z",
+              "deadManSeconds": 600,
+              "camera": {
+                "live": true,
+                "openedAt": "2026-12-24T09:30:00Z",
+                "renewsAt": "2026-12-24T09:40:00Z",
+                "renewals": 0
+              },
+              "motion": {
+                "seqNum": 2,
+                "lastMoveAt": "2026-12-24T09:30:00Z",
+                "pose": null,
+                "keepaliveMode": "cloud",
+                "pending": 0
+              }
+            }
+          ]
+        },
+        "POST /message-requests": {
+          "id": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/message-requests/01900000-0000-7000-8000-0000000000b1",
+          "status": "SUCCEEDED",
+          "deadline": "2026-12-24T09:30:10Z",
+          "syncDeadlineSeconds": 10,
+          "results": [
+            {
+              "targetId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/endpoints/01900000-0000-7000-8000-000000000001",
+              "routeId": "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6/routes/01900000-0000-7000-8000-000000000005",
+              "message": {
+                "type": "port1/systems/zero/capability-interfaces/camera/ptz-position",
+                "header": {
+                  "namespace": "port1/systems/zero/capability-interfaces/camera",
+                  "name": "ptz-position",
+                  "version": "1.0"
+                },
+                "body": {
+                  "movedDegrees": 42,
+                  "panDegrees": 162,
+                  "panMoving": false,
+                  "panRangeDegrees": 360,
+                  "panReference": "LEFT_END",
+                  "tiltDegrees": 45,
+                  "tiltMoving": false,
+                  "tiltRangeDegrees": 110,
+                  "tiltReference": "BOTTOM_END"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      }
+    }
+  }
+}

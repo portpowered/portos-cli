@@ -3,6 +3,7 @@ package serve
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"time"
 
@@ -49,7 +50,7 @@ type ServeEvent struct {
 
 // Serve connects to the backend WebSocket and reads incoming events.
 // It automatically reconnects with exponential backoff on connection drops.
-// It blocks until the context is cancelled (SIGINT/SIGTERM).
+// It blocks until the context is cancelled (SIGINT/SIGTERM) or the login is missing or refused.
 func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
 	backoff := initialBackoff
 	attempt := 0
@@ -64,6 +65,11 @@ func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
 				c.formatter.Print("Disconnected.\n")
 			}
 			return nil
+		}
+
+		// Signing in again is the user's to do; retrying cannot.
+		if errors.Is(err, auth.ErrNoCredentials) || errors.Is(err, auth.ErrTokenExpired) || errors.Is(err, auth.ErrTokenInvalid) || errors.Is(err, apiclient.ErrUnauthorized) {
+			return err
 		}
 
 		// Reset backoff after a successful connection that ran for a while
@@ -81,7 +87,7 @@ func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
 				zap.Int("attempt", attempt),
 				zap.Duration("backoff", backoff))
 			if !c.formatter.IsJSON() && !c.formatter.IsQuiet() {
-				c.formatter.Print(fmt.Sprintf("Connection lost. Reconnecting in %s (attempt %d)...\n", backoff, attempt))
+				c.formatter.Print(fmt.Sprintf("Connection lost: %v. Reconnecting in %s (attempt %d)...\n", err, backoff, attempt))
 			}
 		} else {
 			c.logger.Logger().Info("WebSocket connection closed, will reconnect",

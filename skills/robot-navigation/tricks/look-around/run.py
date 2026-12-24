@@ -30,7 +30,7 @@ def main(argv=None) -> int:
 
     try:
         with Robot(args.endpoint, Port(args.cli, args.config_dir), pace=not args.no_pace) as robot:
-            robot.pose()
+            robot.start()
             frames = robot.look_around(args.step, args.out)
             robot.checkpoint("look-around", frames=frames)
     except RobotError as failure:

@@ -35,15 +35,7 @@ func (g *GroupsClientImpl) ListRoutes(ctx context.Context, params api.ListGroupR
 	if encoded := query.Encode(); encoded != "" {
 		path += "?" + encoded
 	}
-	resp, err := g.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	var result api.EnumerateGroupRoutesResponse
-	if err := g.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-	return &result, nil
+	return fetch[api.EnumerateGroupRoutesResponse](ctx, g.client, http.MethodGet, path, nil, nil)
 }
 
 // GetRoute reads one group route (GET /{namespace}/{principalType}/{principalId}/group-routes/{key}).
@@ -56,15 +48,7 @@ func (g *GroupsClientImpl) GetRoute(ctx context.Context, id string) (*api.Endpoi
 	if err != nil {
 		return nil, err
 	}
-	resp, err := g.client.doRequest(ctx, http.MethodGet, path, nil, nil)
-	if err != nil {
-		return nil, err
-	}
-	var result api.EndpointGroupRoute
-	if err := g.client.handleResponse(resp, &result); err != nil {
-		return nil, err
-	}
-	return &result, nil
+	return fetch[api.EndpointGroupRoute](ctx, g.client, http.MethodGet, path, nil, nil)
 }
 
 // Get reads one group by its exact ID (GET /endpoint-groups?id=), whatever its enablement.

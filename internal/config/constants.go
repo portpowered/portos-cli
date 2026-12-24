@@ -25,6 +25,9 @@ const (
 	EnvBrowserAuthorizationBaseURL = "PORTOS_BROWSER_AUTHORIZATION_BASE_URL"
 )
 
+// EnvNoUpdateCheck turns off the daily look for a newer release when it is set.
+const EnvNoUpdateCheck = "PORTOS_NO_UPDATE_CHECK"
+
 // Environment variable names for credentials
 const (
 	EnvAccessToken  = "PORTOS_ACCESS_TOKEN"

@@ -60,6 +60,7 @@ func holdTestCamera(t *testing.T, seconds int) (*HeldCamera, *countingCamera) {
 func isJPEG(data []byte) bool { return bytes.HasPrefix(data, []byte{0xff, 0xd8}) }
 
 func TestHeldCameraServesTheNewestFrameAcrossSegments(t *testing.T) {
+	// Not parallel: it bounds how old or late a frame is, so this package's other cameras must not load it.
 	held, camera := holdTestCamera(t, 8)
 	if got := camera.lifetime.Load(); got != 1800 {
 		t.Fatalf("asked for a %d s camera session, want 1800", got)
@@ -93,6 +94,7 @@ func TestHeldCameraServesTheNewestFrameAcrossSegments(t *testing.T) {
 }
 
 func TestHeldCameraCloseDisconnectsAndEndsTheStream(t *testing.T) {
+	t.Parallel()
 	held, camera := holdTestCamera(t, 3)
 	if err := held.Close(t.Context()); err != nil {
 		t.Fatalf("Close: %v", err)

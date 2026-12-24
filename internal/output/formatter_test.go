@@ -236,8 +236,8 @@ func TestJSONFormatter_PrintError_404HintField(t *testing.T) {
 	if !ok {
 		t.Fatal("Expected error.hint to be a string")
 	}
-	if !strings.Contains(hint, "list-filesystems") {
-		t.Errorf("Expected hint to mention list-filesystems, got: %s", hint)
+	if hint != NotFoundHint || strings.Contains(hint, "filesystem") {
+		t.Errorf("Expected the hint to fit any resource, got: %s", hint)
 	}
 
 	// Status preserved

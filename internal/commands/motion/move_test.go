@@ -250,6 +250,7 @@ func TestMoveGrammarUnderHoldSkipsSession(t *testing.T) {
 	messages := &commandtest.ScriptedMessages{Responses: []*api.MessageRequest{moveOK(), moveOK()}}
 	formatter := &commandtest.RecordingFormatter{JSON: true}
 	cmd := NewMoveCommand(commandtest.FixedResolver{Sender: &commandtest.HeldSender{Script: messages}}, formatter, logging.NewLoggerRef(), nil)
+	(&pacedMove{}).install(cmd)
 	if err := cmd.Run(t.Context(), MoveParams{EndpointID: "ep/1", Instructions: []string{"forward 1m, rotate 90"}}); err != nil {
 		t.Fatal(err)
 	}
