@@ -48,7 +48,8 @@ type LoginParams struct {
 	// Device selects the device authorization flow (RFC 8628): the CLI prints a
 	// code to approve on any signed-in browser, so it works where no browser can
 	// open on this machine, such as a remote agent sandbox.
-	Device bool
+	Device            bool
+	Events, AllowSend bool
 }
 
 const postAuthNextSteps = "\nNext: try 'port endpoint list' to see your devices\n"
@@ -93,9 +94,12 @@ func (c *AuthCommand) Login(ctx context.Context, params LoginParams) error {
 
 	var err error
 	if params.Device {
-		err = c.authService.Login(ctx, params.ClientID, messageHandler)
+		err = c.authService.Login(ctx, auth.DeviceLogin{ClientID: params.ClientID, Events: params.Events, AllowSend: params.AllowSend}, messageHandler)
 	} else {
 		err = c.authService.BrowserLogin(ctx, messageHandler)
+	}
+	if err != nil && params.Events {
+		return fmt.Errorf("listener login failed: %w", err)
 	}
 	if err != nil {
 		return fmt.Errorf("login failed: %w\n\nIf login is not working, you can also use:\n  port auth set-token <token>", err)
@@ -115,6 +119,9 @@ func (c *AuthCommand) Login(ctx context.Context, params LoginParams) error {
 	}
 
 	// Human-readable output - messages were already printed via messageHandler
+	if params.Events {
+		return c.formatter.Print("\nNext: choose what to listen for, then listen:\n  " + c.configProvider.Command() + " subscriptions create <endpoint-id> --event power.changed\n  " + c.configProvider.Command() + " serve\n")
+	}
 	return c.formatter.Print(postAuthNextSteps)
 }
 

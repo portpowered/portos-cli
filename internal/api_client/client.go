@@ -303,6 +303,7 @@ func (c *ClientImpl) handleResponse(resp *http.Response, result interface{}) err
 				Code:       apiError.Code,
 				Family:     apiError.Family,
 				Message:    apiError.Message,
+				Details:    apiError.Details,
 				Err:        fmt.Errorf("%s (status: %d)", errorMsg, resp.StatusCode),
 			}
 		}

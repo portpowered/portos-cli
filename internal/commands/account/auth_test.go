@@ -8,6 +8,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/commands/commandtest"
 	"github.com/portpowered/portos-cli/internal/config"
+	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/logging"
 	"github.com/portpowered/portos-cli/internal/output"
 )
@@ -20,7 +21,7 @@ type mockAuthService struct {
 
 func (m *mockAuthService) SetToken(_ context.Context, _ string) error { return nil }
 
-func (m *mockAuthService) Login(_ context.Context, _ string, handler auth.LoginMessageHandler) error {
+func (m *mockAuthService) Login(_ context.Context, _ auth.DeviceLogin, handler auth.LoginMessageHandler) error {
 	if handler != nil {
 		handler("Visit http://example.com and enter code: ABCD-1234")
 	}
@@ -94,6 +95,22 @@ func TestLogin_HumanOutput_ContainsNextSteps(t *testing.T) {
 	got := w.Out.String()
 	if !strings.Contains(got, "port endpoint list") {
 		t.Errorf("Login human output should contain next-step suggestion mentioning 'port endpoint list'.\nGot:\n%s", got)
+	}
+}
+
+func TestLogin_EventsNamesTheListenerSteps(t *testing.T) {
+	w := commandtest.NewWriter()
+	logger := logging.NewLoggerRef()
+	dir := t.TempDir()
+	profile := config.NewManagerProvider(&flags.GlobalFlags{ConfigDirPath: dir})
+	cmd := NewAuthCommand(&mockAuthService{}, profile, output.NewHumanFormatter(w, logger), logger)
+	if err := cmd.Login(context.Background(), LoginParams{Device: true, Events: true}); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`port --config-dir "` + dir + `" subscriptions create`, `port --config-dir "` + dir + `" serve`} {
+		if got := w.Out.String(); !strings.Contains(got, want) {
+			t.Errorf("missing %q in:\n%s", want, got)
+		}
 	}
 }
 

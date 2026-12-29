@@ -1,16 +1,23 @@
 package api
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
+	"net/url"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/gorilla/websocket"
 	"github.com/portpowered/portos-cli/internal/auth"
+	"github.com/portpowered/portos-cli/internal/config"
+	"github.com/portpowered/portos-cli/internal/endpointid"
 	"go.uber.org/zap"
 )
 
@@ -23,23 +30,46 @@ const (
 	pingPeriod = (pongWait * 9) / 10
 	// maxMessageSize is the maximum message size allowed from the peer (8 MB).
 	maxMessageSize = 8000000
+	// MaxRecordSize mirrors the port.messages.v1 server limit.
+	MaxRecordSize = 256 << 10
 )
 
 // WebSocketClientImpl provides a WebSocket connection to the Port OS backend.
 type WebSocketClientImpl struct {
 	client *ClientImpl
 
-	mu   sync.Mutex
-	conn *websocket.Conn
+	mu      sync.Mutex
+	writeMu sync.Mutex
+	conn    *websocket.Conn
+}
+
+const MessagesProtocol = "port.messages.v1"
+
+var ErrMessageProtocol = errors.New("server did not negotiate " + MessagesProtocol)
+
+// ConnectMessages authenticates the upgrade without putting credentials in the URL.
+func (ws *WebSocketClientImpl) ConnectMessages(ctx context.Context, listenerID string) error {
+	if !endpointid.FullListener(listenerID) {
+		return NewSetupError("a full listener endpoint ID is required")
+	}
+	return ws.dial(ctx, listenerID)
 }
 
 // Connect establishes a WebSocket connection to the backend's /websockets endpoint.
 // The auth token is passed as a query parameter as required by the backend.
 func (ws *WebSocketClientImpl) Connect(ctx context.Context) error {
+	return ws.dial(ctx, "")
+}
+
+func (ws *WebSocketClientImpl) dial(ctx context.Context, listenerID string) error {
+	messages := listenerID != ""
 	if err := ws.client.ensureInited(); err != nil {
 		return fmt.Errorf("failed to load config: %w", err)
 	}
 
+	if messages && !config.SecureListenerURL(ws.client.baseURL) {
+		return NewSetupError("listener connections require HTTPS")
+	}
 	token, err := ws.client.authService.GetAccessToken(ctx)
 	if err != nil {
 		return fmt.Errorf("failed to get access token: %w", err)
@@ -49,33 +79,48 @@ func (ws *WebSocketClientImpl) Connect(ctx context.Context) error {
 	}
 
 	// Convert http(s) URL to ws(s) URL
-	wsURL := "ws" + strings.TrimPrefix(ws.client.baseURL, "http") + "/websockets?token=" + token
+	wsURL := "ws" + strings.TrimPrefix(ws.client.baseURL, "http") + "/websockets"
 
 	ws.client.logger.Logger().Debug("WebSocket connecting", zap.String("url", ws.client.baseURL+"/websockets"))
 
 	dialer := websocket.Dialer{
 		HandshakeTimeout: 10 * time.Second,
+		Proxy:            http.ProxyFromEnvironment,
 	}
 
-	conn, resp, err := dialer.DialContext(ctx, wsURL, nil)
+	headers := http.Header{}
+	if messages {
+		headers.Set("Authorization", "Bearer "+token)
+		headers.Set("X-Portos-Listener", listenerID)
+		dialer.Subprotocols = []string{MessagesProtocol}
+	} else {
+		wsURL += "?token=" + url.QueryEscape(token)
+	}
+	conn, resp, err := dialer.DialContext(ctx, wsURL, headers)
+	if resp != nil && resp.Body != nil {
+		defer func() { _ = resp.Body.Close() }()
+	}
 	if err != nil {
-		switch {
-		case resp == nil:
+		if resp == nil {
 			return fmt.Errorf("websocket connection failed: %w", err)
-		case resp.StatusCode == http.StatusUnauthorized:
-			return &APIError{StatusCode: resp.StatusCode, Err: errors.New("the server refused the access token (status: 401)")}
-		default:
-			// The handshake error alone says only "bad handshake".
-			return fmt.Errorf("websocket connection failed (status: %d): %w", resp.StatusCode, err)
 		}
+		return refusedHandshake(resp, err)
 	}
 
+	if messages && conn.Subprotocol() != MessagesProtocol {
+		_ = conn.Close()
+		return ErrMessageProtocol
+	}
 	ws.mu.Lock()
 	ws.conn = conn
 	ws.mu.Unlock()
 
 	// Configure the connection
-	conn.SetReadLimit(maxMessageSize)
+	if messages {
+		conn.SetReadLimit(MaxRecordSize)
+	} else {
+		conn.SetReadLimit(maxMessageSize)
+	}
 	conn.SetReadDeadline(time.Now().Add(pongWait))
 	conn.SetPongHandler(func(string) error {
 		conn.SetReadDeadline(time.Now().Add(pongWait))
@@ -84,6 +129,36 @@ func (ws *WebSocketClientImpl) Connect(ctx context.Context) error {
 
 	ws.client.logger.Logger().Debug("WebSocket connection established")
 	return nil
+}
+
+// refusedHandshake keeps what the server says about a refusal. The handshake error alone says only "bad handshake".
+func refusedHandshake(resp *http.Response, err error) error {
+	body, _ := io.ReadAll(resp.Body)
+	var said APIError
+	if json.Unmarshal(body, &said) == nil && said.Message != nil && *said.Message != "" {
+		err = errors.New(*said.Message)
+	}
+	refusal := &APIError{StatusCode: resp.StatusCode, Message: said.Message, RetryAfter: retryAfter(resp.Header.Get("Retry-After"), time.Now())}
+	switch {
+	case resp.StatusCode == http.StatusUnauthorized:
+		refusal.Err = errors.New("the server refused the access token (status: 401)")
+	case resp.StatusCode == http.StatusForbidden && (len(bytes.TrimSpace(body)) == 0 || err.Error() == ErrForbidden.Error()):
+		refusal.Err = ErrNoReason
+	default:
+		refusal.Err = fmt.Errorf("websocket connection failed (status: %d): %w", resp.StatusCode, err)
+	}
+	return refusal
+}
+
+// retryAfter reads both forms of the header, whole seconds and an HTTP date. Anything else counts as absent.
+func retryAfter(value string, now time.Time) time.Duration {
+	if seconds, err := strconv.ParseUint(value, 10, 31); err == nil {
+		return time.Duration(seconds) * time.Second
+	}
+	if at, err := http.ParseTime(value); err == nil {
+		return max(0, at.Sub(now))
+	}
+	return 0
 }
 
 // ReadMessage reads the next message from the WebSocket connection.
@@ -97,7 +172,10 @@ func (ws *WebSocketClientImpl) ReadMessage() ([]byte, error) {
 		return nil, fmt.Errorf("websocket not connected")
 	}
 
-	_, message, err := conn.ReadMessage()
+	kind, message, err := conn.ReadMessage()
+	if err == nil && conn.Subprotocol() == MessagesProtocol && kind != websocket.TextMessage {
+		return nil, fmt.Errorf("%w: expected a text message", ErrMessageProtocol)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -114,6 +192,8 @@ func (ws *WebSocketClientImpl) WriteMessage(message []byte) error {
 		return fmt.Errorf("websocket not connected")
 	}
 
+	ws.writeMu.Lock()
+	defer ws.writeMu.Unlock()
 	conn.SetWriteDeadline(time.Now().Add(writeWait))
 	return conn.WriteMessage(websocket.TextMessage, message)
 }
@@ -138,8 +218,7 @@ func (ws *WebSocketClientImpl) StartPingLoop(ctx context.Context) error {
 				return fmt.Errorf("websocket not connected")
 			}
 
-			conn.SetWriteDeadline(time.Now().Add(writeWait))
-			if err := conn.WriteMessage(websocket.PingMessage, nil); err != nil {
+			if err := conn.WriteControl(websocket.PingMessage, nil, time.Now().Add(writeWait)); err != nil {
 				return fmt.Errorf("ping failed: %w", err)
 			}
 		}
@@ -164,7 +243,7 @@ func (ws *WebSocketClientImpl) Close() error {
 		time.Now().Add(writeWait),
 	)
 	if err != nil {
-		conn.Close()
+		_ = conn.Close()
 		return err
 	}
 	return conn.Close()

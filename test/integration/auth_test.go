@@ -22,7 +22,7 @@ type mockAuthService struct {
 }
 
 func (m *mockAuthService) SetToken(_ context.Context, _ string) error { return nil }
-func (m *mockAuthService) Login(_ context.Context, _ string, _ auth.LoginMessageHandler) error {
+func (m *mockAuthService) Login(_ context.Context, _ auth.DeviceLogin, _ auth.LoginMessageHandler) error {
 	return nil
 }
 func (m *mockAuthService) Logout(context.Context) (bool, error) { return false, nil }

@@ -5,6 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
+	"math/rand/v2"
+	"net/http"
 	"time"
 
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
@@ -17,6 +20,8 @@ import (
 const (
 	initialBackoff = 1 * time.Second
 	maxBackoff     = 30 * time.Second
+	// maxServerWait bounds the wait that a server can ask for, so a wrong value cannot silence a listener.
+	maxServerWait = 10 * time.Minute
 )
 
 // ServeCommand handles the serve command business logic
@@ -25,6 +30,8 @@ type ServeCommand struct {
 	formatter   output.Formatter
 	authService auth.Service
 	logger      *logging.LoggerRef
+	// firstRetry is the wait before the first reconnect; it doubles up to maxBackoff.
+	firstRetry time.Duration
 }
 
 // NewServeCommand creates a new serve command
@@ -34,12 +41,21 @@ func NewServeCommand(apiClient apiclient.Client, formatter output.Formatter, aut
 		formatter:   formatter,
 		authService: authService,
 		logger:      logger,
+		firstRetry:  initialBackoff,
 	}
 }
 
 // ServeParams contains parameters for the serve command
 type ServeParams struct {
 	EndpointID string
+	ReadOnly   bool
+	Input      io.Reader
+	Output     io.Writer
+	// Notices receives connection changes of a paired listener, so Output carries messages only.
+	Notices io.Writer
+	// PairCommand is the login command that pairs a listener, for notices that tell the user to run it.
+	PairCommand string
+	input       <-chan inputLine
 }
 
 // ServeEvent represents a received WebSocket event for output
@@ -50,21 +66,36 @@ type ServeEvent struct {
 
 // Serve connects to the backend WebSocket and reads incoming events.
 // It automatically reconnects with exponential backoff on connection drops.
-// It blocks until the context is cancelled (SIGINT/SIGTERM) or the login is missing or refused.
+// It blocks until the context is cancelled (SIGINT/SIGTERM) the login is missing or refused with
+// 401, or the output closes.
 func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
-	backoff := initialBackoff
+	if params.EndpointID != "" {
+		return c.listen(ctx, params)
+	}
+	if params.Notices != nil && !c.formatter.IsQuiet() {
+		_, _ = fmt.Fprintf(params.Notices, "Note: this login is not paired for events, so device changes do not appear here. To pair one, run:\n  %s\n", params.PairCommand)
+	}
+	backoff := c.firstRetry
 	attempt := 0
 
 	for {
-		connected, err := c.runConnection(ctx, params)
+		started := time.Now()
+		connected, err := c.runConnection(ctx, params, func() {})
 
 		// Context cancelled — clean shutdown
 		if ctx.Err() != nil {
 			c.logger.Logger().Info("shutting down WebSocket connection")
 			if !c.formatter.IsJSON() && !c.formatter.IsQuiet() {
-				c.formatter.Print("Disconnected.\n")
+				return c.formatter.Print("Disconnected.\n")
 			}
 			return nil
+		}
+
+		// A closed output ends the stream. Nothing else the server does is final here: it also uses a policy
+		// close and most refusals for passing faults.
+		var output streamError
+		if errors.As(err, &output) {
+			return err
 		}
 
 		// Signing in again is the user's to do; retrying cannot.
@@ -73,33 +104,36 @@ func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
 		}
 
 		// Reset backoff after a successful connection that ran for a while
-		if connected {
-			backoff = initialBackoff
+		if connected && time.Since(started) >= maxBackoff {
+			backoff = c.firstRetry
 			attempt = 0
 		}
 
 		attempt++
+		wait := retryWait(backoff, err)
 
 		// Connection dropped — attempt reconnection
 		if err != nil {
 			c.logger.Logger().Warn("WebSocket connection lost, will reconnect",
 				zap.Error(err),
 				zap.Int("attempt", attempt),
-				zap.Duration("backoff", backoff))
+				zap.Duration("backoff", wait))
 			if !c.formatter.IsJSON() && !c.formatter.IsQuiet() {
-				c.formatter.Print(fmt.Sprintf("Connection lost: %v. Reconnecting in %s (attempt %d)...\n", err, backoff, attempt))
+				if printErr := c.formatter.Print(fmt.Sprintf("Connection lost: %v. Reconnecting in %s (attempt %d)...\n", err, wait.Round(time.Millisecond), attempt)); printErr != nil {
+					return printErr
+				}
 			}
 		} else {
 			c.logger.Logger().Info("WebSocket connection closed, will reconnect",
 				zap.Int("attempt", attempt),
-				zap.Duration("backoff", backoff))
+				zap.Duration("backoff", wait))
 		}
 
 		// Wait for backoff or context cancellation
 		select {
 		case <-ctx.Done():
 			return nil
-		case <-time.After(backoff):
+		case <-time.After(wait):
 		}
 
 		// Exponential backoff
@@ -110,23 +144,48 @@ func (c *ServeCommand) Serve(ctx context.Context, params ServeParams) error {
 	}
 }
 
+// retryWait is how long to wait before the next attempt. A server that asks for a pause gets at least that, up to
+// maxServerWait. The random extra keeps listeners that were turned away together from returning together.
+func retryWait(backoff time.Duration, err error) time.Duration {
+	var refused *apiclient.APIError
+	if !errors.As(err, &refused) || refused.RetryAfter <= 0 && refused.StatusCode != http.StatusTooManyRequests {
+		return backoff
+	}
+	wait := max(backoff, min(refused.RetryAfter, maxServerWait))
+	return wait + rand.N(wait/4+1)
+}
+
 // runConnection establishes a single WebSocket connection and reads events
 // until the connection drops or the context is cancelled. Returns whether
-// a connection was successfully established and any error.
-func (c *ServeCommand) runConnection(ctx context.Context, params ServeParams) (connected bool, err error) {
+// a connection was successfully established and any error. onConnect runs once it is.
+func (c *ServeCommand) runConnection(ctx context.Context, params ServeParams, onConnect func()) (connected bool, err error) {
 	wsClient := c.apiClient.WebSocket()
 
 	c.logger.Logger().Info("connecting to Port OS WebSocket")
 
-	if err := wsClient.Connect(ctx); err != nil {
+	if params.EndpointID != "" {
+		dialCtx, cancel := context.WithTimeout(ctx, connectTimeout)
+		defer cancel()
+		err = wsClient.ConnectMessages(dialCtx, params.EndpointID)
+	} else {
+		err = wsClient.Connect(ctx)
+	}
+	if err != nil {
 		return false, fmt.Errorf("failed to connect: %w", err)
 	}
-	defer wsClient.Close()
+	defer func() {
+		if closeErr := wsClient.Close(); closeErr != nil {
+			c.logger.Logger().Debug("closing WebSocket", zap.Error(closeErr))
+		}
+	}()
 
-	if !c.formatter.IsJSON() && !c.formatter.IsQuiet() {
-		c.formatter.Print("Connected to Port OS. Listening for events...\n")
+	if params.EndpointID == "" && !c.formatter.IsJSON() && !c.formatter.IsQuiet() {
+		if printErr := c.formatter.Print("Connected to Port OS. Listening for events...\n"); printErr != nil {
+			return true, streamError{printErr}
+		}
 	}
 	c.logger.Logger().Info("WebSocket connection established")
+	onConnect()
 
 	// Start ping loop in background
 	pingCtx, pingCancel := context.WithCancel(ctx)
@@ -136,6 +195,9 @@ func (c *ServeCommand) runConnection(ctx context.Context, params ServeParams) (c
 		pingErrCh <- wsClient.StartPingLoop(pingCtx)
 	}()
 
+	if params.EndpointID != "" {
+		return true, exchange(pingCtx, wsClient, params, pingErrCh)
+	}
 	// Read loop
 	readErrCh := make(chan error, 1)
 	go func() {
@@ -145,7 +207,10 @@ func (c *ServeCommand) runConnection(ctx context.Context, params ServeParams) (c
 				readErrCh <- err
 				return
 			}
-			c.handleMessage(message)
+			if err := c.handleMessage(message); err != nil {
+				readErrCh <- streamError{err}
+				return
+			}
 		}
 	}()
 
@@ -166,14 +231,13 @@ func (c *ServeCommand) runConnection(ctx context.Context, params ServeParams) (c
 	}
 }
 
-func (c *ServeCommand) handleMessage(message []byte) {
+func (c *ServeCommand) handleMessage(message []byte) error {
 	if c.formatter.IsJSON() {
 		event := ServeEvent{
 			Timestamp: time.Now().UTC().Format(time.RFC3339),
 			Message:   json.RawMessage(message),
 		}
-		c.formatter.Print(event)
-	} else {
-		c.formatter.Print(string(message) + "\n")
+		return c.formatter.Print(event)
 	}
+	return c.formatter.Print(string(message) + "\n")
 }

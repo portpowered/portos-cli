@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/portpowered/portos-cli/internal/api"
@@ -17,6 +18,13 @@ const (
 	simulatorsPath = "/endpoint-simulators"
 	simulatorNoun  = "simulated device"
 )
+
+// poweredTypes are the simulated device types that take turn-on and turn-off.
+var poweredTypes = []api.SimulatorDeviceType{
+	api.SimulatorDeviceTypeLight, api.SimulatorDeviceTypeColoredLight, api.SimulatorDeviceTypeSwitch,
+	api.SimulatorDeviceTypePlug, api.SimulatorDeviceTypeFan, api.SimulatorDeviceTypeTelevision,
+	api.SimulatorDeviceTypeVacuum, api.SimulatorDeviceTypeSensor,
+}
 
 // SimulatorCommand manages simulated devices, which behave as endpoints without any hardware.
 type SimulatorCommand struct {
@@ -80,7 +88,7 @@ func (c *SimulatorCommand) Create(ctx context.Context, params SimulatorCreatePar
 	if err := c.apiClient.Resources().Write(ctx, simulatorsPath, request, options, &simulator); err != nil {
 		return fmt.Errorf("failed to create the simulated device: %w", err)
 	}
-	return apiresource.PrintDocument(c.formatter, simulator, "Created "+simulatorText(simulator)+"\n")
+	return apiresource.PrintDocument(c.formatter, simulator, "Created "+simulatorText(simulator)+"\n"+c.turnOnText(ctx, simulator))
 }
 
 // Delete deletes a simulated device and its endpoint. Without Yes it sends nothing.
@@ -94,6 +102,14 @@ func (c *SimulatorCommand) Delete(ctx context.Context, params apiresource.Delete
 		What: simulatorNoun, ID: id, Path: path, Etag: params.Etag, ReadEtag: apiresource.EtagAt(c.apiClient, path),
 		Yes: params.Yes, IdempotencyKey: params.IdempotencyKey,
 	})
+}
+
+// turnOnText returns the command that turns a new device on, or nothing for a device without power.
+func (c *SimulatorCommand) turnOnText(ctx context.Context, simulator api.Simulator) string {
+	if simulator.AssociatedEndpointId == nil || !slices.Contains(poweredTypes, simulator.DeviceType) {
+		return ""
+	}
+	return fmt.Sprintf("Turn it on: port message turn-on %s\n", c.apiClient.Resources().ShortID(ctx, *simulator.AssociatedEndpointId))
 }
 
 func simulatorText(simulator api.Simulator) string {

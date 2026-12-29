@@ -7,7 +7,7 @@ import unittest
 
 from portos_tricks import (
     Bounds, NotArrived, NotCarriedOut, HoldProblem, Port, Pose, Robot, RobotError, angle_diff, bearing, drive_plan,
-    turn_plan,
+    turn_plan, _error,
 )
 
 
@@ -133,6 +133,51 @@ class Starting(unittest.TestCase):
         port = FakePort()
         Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None).start()
         self.assertEqual([call[:2] for call in port.calls], [["endpoint", "attribute"]])
+
+
+class UnreadablePort(Port):
+    """The real Port in front of a robot that has never reported a pose: every read fails the way
+    `port --json` prints it, and moves are accepted."""
+
+    def run(self, args):
+        if args[:2] != ["endpoint", "attribute"]:
+            return 0, "{}", ""
+        message = "attribute spatial/pose could not be read: the provider answered but reported no value"
+        return 1, "", json.dumps({"error": {"message": message, "type": "cli_error"}}, indent=2) + "\n"
+
+
+class NoPose(unittest.TestCase):
+    def robot(self, port):
+        return Robot("vacuum", port=port, log=io.StringIO(), sleep=lambda _: None)
+
+    def test_reads_and_start_say_the_robot_has_not_reported_a_pose(self):
+        for name in ("pose", "where", "start"):
+            with self.subTest(name), self.assertRaises(RobotError) as failed:
+                getattr(self.robot(UnreadablePort()), name)()
+            self.assertIn("has not reported a pose", failed.exception.detail)
+            self.assertIn("reported no value", failed.exception.detail)
+
+    def test_a_reply_without_a_position_says_so_too(self):
+        port = FakePort()
+        port.json = lambda args: {"value": None}
+        with self.assertRaises(RobotError) as failed:
+            self.robot(port).pose()
+        self.assertIn("has not reported a pose", failed.exception.detail)
+
+
+class CliErrors(unittest.TestCase):
+    def test_an_indented_json_error_on_stderr_gives_its_message_and_code(self):
+        body = json.dumps({"error": {"message": "device is offline", "type": "api_error",
+                                     "code": "DEVICE_OFFLINE", "status": 409}}, indent=2)
+        cases = {
+            "alone": ("", body, "device is offline (DEVICE_OFFLINE)"),
+            "after a log line": ("", "warning: retrying\n" + body + "\n", "device is offline (DEVICE_OFFLINE)"),
+            "beside a reply without a message": ('{"accepted": 0}', body, "device is offline (DEVICE_OFFLINE)"),
+            "not JSON": ("", "starting\nport: no such endpoint\n", "port: no such endpoint"),
+        }
+        for name, (out, err, want) in cases.items():
+            with self.subTest(name):
+                self.assertEqual(_error(1, out, err).detail, want)
 
 
 class Correction(unittest.TestCase):
@@ -343,7 +388,6 @@ class Holding(unittest.TestCase):
         self.assertEqual(record["pose"]["x"], 1.0)
 
     def test_errors_map_from_exit_codes(self):
-        from portos_tricks import _error
         failure = _error(13, json.dumps({"error": {"message": "hold_lease_required: no lease"}}), "")
         self.assertIsInstance(failure, HoldProblem)
         self.assertEqual(failure.detail, "hold_lease_required: no lease")

@@ -18,6 +18,18 @@ import (
 	"github.com/portpowered/portos-cli/internal/output"
 )
 
+// callerOwner is the owner that stands for the signed-in principal.
+const callerOwner = "~caller"
+
+// noDevicesText is what an empty account prints: the first steps that give it a device.
+const noDevicesText = `No enabled devices yet.
+
+Try one without hardware:
+  port simulator create "Desk lamp" LIGHT
+
+Or connect yours at ` + config.DefaultWebsiteBaseURL + `/plugins/
+`
+
 // EndpointCommand handles endpoint-related commands
 type EndpointCommand struct {
 	apiClient      apiclient.Client
@@ -102,6 +114,12 @@ type ListParams struct {
 	SerialNumber *string
 }
 
+// isWholeAccount reports whether the list has no filter. The API still leaves out disabled devices, so an
+// empty one means the caller has no enabled device.
+func (p ListParams) isWholeAccount() bool {
+	return (p.Owner == "" || p.Owner == callerOwner) && p.NextToken == nil && p.Type == nil && p.SerialNumber == nil
+}
+
 // ShowParams contains parameters for the Show command
 type ShowParams struct {
 	EndpointID string
@@ -113,7 +131,7 @@ func (c *EndpointCommand) List(ctx context.Context, params ListParams) error {
 	// Use default owner if not provided
 	owner := params.Owner
 	if owner == "" {
-		owner = "~caller"
+		owner = callerOwner
 	}
 
 	// Call API
@@ -150,6 +168,10 @@ func (c *EndpointCommand) List(ctx context.Context, params ListParams) error {
 	}
 
 	// Human-readable output
+	if len(endpoints) == 0 && nextTokenStr == nil && params.isWholeAccount() {
+		printServerHint(c.configProvider)
+		return c.formatter.Print(noDevicesText)
+	}
 	return c.printListHumanReadable(result)
 }
 

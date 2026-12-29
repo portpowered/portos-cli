@@ -84,6 +84,8 @@ type Credentials struct {
 	ExpiresAt      int64  `koanf:"expires_at" yaml:"expires_at"` // milliseconds since epoch
 	TokenType      string `koanf:"token_type" yaml:"token_type,omitempty"`
 	DPoPPrivateKey string `koanf:"dpop_private_key" yaml:"dpop_private_key,omitempty"` // Base64-encoded Ed25519 private key for DPoP
+	ListenerID     string `koanf:"listener_id" yaml:"listener_id,omitempty"`
+	AllowSend      bool   `koanf:"allow_send" yaml:"allow_send,omitempty"`
 }
 
 // Manager manages configuration and credentials storage
@@ -146,7 +148,7 @@ func (m *Manager) LoadConfig() (*Config, error) {
 		cfg.BrowserAuthorizationBaseURL = cfg.AuthBaseURL
 		// The hosted browser owns device consent; the auth origin owns token exchange.
 		if strings.TrimRight(cfg.APIBaseURL, "/") == "https://api.portoperatingsystem.com" && strings.TrimRight(cfg.AuthBaseURL, "/") == "https://auth.portoperatingsystem.com" {
-			cfg.BrowserAuthorizationBaseURL = "https://portoperatingsystem.com"
+			cfg.BrowserAuthorizationBaseURL = DefaultWebsiteBaseURL
 		}
 	} else if err := validateBrowserAuthorizationBaseURL(cfg.BrowserAuthorizationBaseURL); err != nil {
 		return nil, err
@@ -234,12 +236,22 @@ func validateBrowserAuthorizationBaseURL(rawURL string) error {
 	if err != nil || parsed.Hostname() == "" || parsed.User != nil || (parsed.Path != "" && parsed.Path != "/") || parsed.RawQuery != "" || parsed.Fragment != "" || parsed.ForceQuery {
 		return fmt.Errorf("browser authorization base URL must be an HTTPS origin or an HTTP loopback origin without user information, query or fragment")
 	}
-	ip := net.ParseIP(parsed.Hostname())
-	loopback := strings.EqualFold(parsed.Hostname(), "localhost") || (ip != nil && ip.IsLoopback())
-	if parsed.Scheme != "https" && !(parsed.Scheme == "http" && loopback) {
+	if !secureOrigin(parsed) {
 		return fmt.Errorf("browser authorization base URL requires HTTPS; HTTP is permitted only for loopback development")
 	}
 	return nil
+}
+
+// SecureListenerURL permits cleartext only for local fixture servers.
+func SecureListenerURL(raw string) bool {
+	parsed, err := url.Parse(raw)
+	return err == nil && parsed.Hostname() != "" && parsed.User == nil && parsed.RawQuery == "" && parsed.Fragment == "" && !parsed.ForceQuery && secureOrigin(parsed)
+}
+
+func secureOrigin(parsed *url.URL) bool {
+	ip := net.ParseIP(parsed.Hostname())
+	loopback := strings.EqualFold(parsed.Hostname(), "localhost") || (ip != nil && ip.IsLoopback())
+	return parsed.Scheme == "https" || (parsed.Scheme == "http" && loopback)
 }
 
 // validateBaseURL checks that a base URL has a valid http or https scheme.
@@ -252,4 +264,55 @@ func validateBaseURL(rawURL, label string) error {
 		return fmt.Errorf("invalid %s base URL '%s': must start with http:// or https://", label, rawURL)
 	}
 	return nil
+}
+
+// separateEventsDir is where the documentation keeps the paired login, away from the normal one.
+const separateEventsDir = "~/.portos-events"
+
+// Command returns how to run port with this profile, such as port --config-dir "/home/me/.portos-events".
+func (p *ManagerProvider) Command() string {
+	if p.resolver == nil || p.resolver.ConfigDir() == "" {
+		return "port"
+	}
+	manager, err := p.GetManager()
+	if err != nil {
+		return "port"
+	}
+	return `port --config-dir "` + manager.ConfigDir() + `"`
+}
+
+// PairCommand returns the login command that pairs a listener. It names this profile's folder, unless
+// the folder is the default one or holds a normal login, which pairing would replace.
+func (p *ManagerProvider) PairCommand() string {
+	const login = " auth login --device --events"
+	if manager, err := p.GetManager(); err == nil {
+		stored, err := manager.StoredCredentials()
+		signedIn := err == nil && stored != nil && stored.AccessToken != ""
+		if err == nil && signedIn && stored.ListenerID != "" || !signedIn && p.Command() != "port" {
+			return p.Command() + login
+		}
+	}
+	return "port --config-dir " + separateEventsDir + login
+}
+
+// ListenerProfile reports the receiver and whether this stored login
+// omitted message:send. With an external bearer token only the server
+// can determine permissions. The server checks every action either way.
+func (p *ManagerProvider) ListenerProfile() (id string, readOnly bool, err error) {
+	manager, err := p.GetManager()
+	if err != nil {
+		return "", false, err
+	}
+	creds, err := manager.LoadCredentials()
+	if err != nil {
+		return "", false, err
+	}
+	if creds.ListenerID == "" && envLogin() {
+		// The environment's token replaces the stored login, so the pairing in this profile would be ignored
+		// without a word: a watch would have no target and serve would fall back to the unpaired output.
+		if stored, err := manager.StoredCredentials(); err == nil && stored.ListenerID != "" {
+			return "", false, fmt.Errorf("%s is set, so the paired login in %s is not used. Unset it for this command", EnvAccessToken, manager.ConfigDir())
+		}
+	}
+	return creds.ListenerID, creds.ListenerID != "" && creds.DPoPPrivateKey != "" && !creds.AllowSend, nil
 }

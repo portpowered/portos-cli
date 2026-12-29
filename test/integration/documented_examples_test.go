@@ -23,6 +23,13 @@ import (
 	"github.com/portpowered/portos-cli/internal/wire"
 )
 
+// The documented examples print in the reader's zone. Set it once before
+// any test starts an HTTP server that reads the global clock location.
+func TestMain(m *testing.M) {
+	time.Local = time.UTC
+	os.Exit(m.Run())
+}
+
 const (
 	docsPrincipal = "port1/principals/5b1d0c6e-0000-4000-8000-0000000000a6"
 	docsLease     = "2f6c1a7e9b"
@@ -31,7 +38,7 @@ const (
 )
 
 // docsHiddenCategories are the categories the CLI reference leaves out or shows without examples.
-var docsHiddenCategories = map[string]bool{"global": true, "rules": true, "principals": true}
+var docsHiddenCategories = map[string]bool{"global": true, "rules": true, "principals": true, "droids": true}
 
 // docsNotReplayed are the examples a stand-in API cannot run; their output is kept by hand from the
 // command that prints it.
@@ -148,9 +155,6 @@ func runDocsExample(t *testing.T, responses docsResponses, invocation string) (s
 	}
 	t.Setenv(config.EnvAccessToken, token)
 	t.Setenv(config.EnvAPIBaseURL, "https://api.portoperatingsystem.com")
-	local := time.Local
-	time.Local = time.UTC // times print in the reader's zone
-	t.Cleanup(func() { time.Local = local })
 	t.Chdir(t.TempDir())
 	if err := os.WriteFile("key.txt", []byte("example"), 0o600); err != nil {
 		t.Fatal(err)

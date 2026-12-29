@@ -15,11 +15,11 @@ import (
 const (
 	// pluginResourcePrefix addresses a plugin by ID the way establishment rules do.
 	pluginResourcePrefix = "port1/systems/zero/plugins/"
-	// unconstrainedRegionalization given to --regionalization means no REGIONALIZATION condition.
+	// unconstrainedRegionalization given to --regionalization means no regionalization condition.
 	unconstrainedRegionalization = "*"
 	// probeRegionalization is the regionalization an evaluate request carries when none is given:
 	// the server requires a concrete value for plugin-establish-link, and a rule without a
-	// REGIONALIZATION condition applies to every region.
+	// regionalization condition applies to every region.
 	probeRegionalization = "global"
 	// pluginEstablishLinkOperation is the operation the public API carries as a plain string; the
 	// public projection does not publish the AccessControlOperation enum.
@@ -95,11 +95,11 @@ func (p EstablishParams) region() string {
 	return p.Regionalization
 }
 
-// conditions returns the rule conditions: AUTH_VARIANT, plus REGIONALIZATION only when given.
+// conditions returns the rule conditions: auth-variant, plus regionalization only when given.
 func (p EstablishParams) conditions() []api.AccessControlRuleCondition {
-	conds := []api.AccessControlRuleCondition{{Key: api.AUTHVARIANT, Comparator: api.EQUALS, Value: p.AuthVariant}}
+	conds := []api.AccessControlRuleCondition{{Key: api.AccessControlConditionKeyAuthVariant, Comparator: api.EQUALS, Value: p.AuthVariant}}
 	if p.region() != "" {
-		conds = append(conds, api.AccessControlRuleCondition{Key: api.REGIONALIZATION, Comparator: api.EQUALS, Value: p.region()})
+		conds = append(conds, api.AccessControlRuleCondition{Key: api.AccessControlConditionKeyRegionalization, Comparator: api.EQUALS, Value: p.region()})
 	}
 	return conds
 }
@@ -278,6 +278,7 @@ func ruleMatches(r api.AccessControlRule, p EstablishParams) bool {
 	for _, w := range want {
 		found := false
 		for _, got := range r.Conditions {
+			got.Key = conditionKey(string(got.Key))
 			found = found || got == w
 		}
 		if !found {
@@ -287,7 +288,7 @@ func ruleMatches(r api.AccessControlRule, p EstablishParams) bool {
 	return true
 }
 
-// permitsProbe reports whether an ALLOW rule with only AUTH_VARIANT and REGIONALIZATION conditions would
+// permitsProbe reports whether an ALLOW rule with only auth-variant and regionalization conditions would
 // permit the evaluated context (the auth variant and the requested or probe region).
 func permitsProbe(r api.AccessControlRule, p EstablishParams) bool {
 	if r.Effect != api.AccessControlRuleEffectALLOW {
@@ -299,10 +300,11 @@ func permitsProbe(r api.AccessControlRule, p EstablishParams) bool {
 	}
 	variantOK := false
 	for _, cond := range r.Conditions {
+		key := conditionKey(string(cond.Key))
 		switch {
-		case cond.Key == api.AUTHVARIANT && cond.Comparator == api.EQUALS:
+		case key == api.AccessControlConditionKeyAuthVariant && cond.Comparator == api.EQUALS:
 			variantOK = cond.Value == p.AuthVariant
-		case cond.Key == api.REGIONALIZATION && cond.Comparator == api.EQUALS:
+		case key == api.AccessControlConditionKeyRegionalization && cond.Comparator == api.EQUALS:
 			if cond.Value != region {
 				return false
 			}

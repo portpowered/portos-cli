@@ -41,7 +41,7 @@ func TestParseOggOpusRefusesWhatItCannotPlay(t *testing.T) {
 
 func TestHeldCameraPlaysAClipOnTheTalkbackTrack(t *testing.T) {
 	t.Parallel()
-	held, camera := holdTestCamera(t, 6)
+	held, camera := holdTestCamera(t, 8)
 	clip := commandtest.OggClip(t, 1)
 	length, err := held.Play(t.Context(), clip)
 	if err != nil {
@@ -60,8 +60,18 @@ func TestHeldCameraPlaysAClipOnTheTalkbackTrack(t *testing.T) {
 	if got := camera.Heard.Load(); got < 40 {
 		t.Fatalf("the camera heard %d talkback packets, want the clip", got)
 	}
-	// Once the clip has played out, the track takes the next one.
-	time.Sleep(length + talkbackDrain)
+	// Once the clip has played out, the track takes the next one. The test waits for the end itself: a
+	// sleep of the clip's length can end first, because the clip's own timers may fire late.
+	held.mu.Lock()
+	playing := held.playing
+	held.mu.Unlock()
+	if playing != nil {
+		select {
+		case <-playing:
+		case <-time.After(length + talkbackDrain + 5*time.Second):
+			t.Fatal("the first clip never stopped playing")
+		}
+	}
 	if _, err := held.Play(t.Context(), clip); err != nil {
 		t.Fatalf("Play after the first clip ended: %v", err)
 	}

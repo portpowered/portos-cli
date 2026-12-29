@@ -5,9 +5,11 @@ import (
 	"github.com/portpowered/portos-cli/internal/cli/account"
 	"github.com/portpowered/portos-cli/internal/cli/commandtree"
 	"github.com/portpowered/portos-cli/internal/cli/credential"
+	"github.com/portpowered/portos-cli/internal/cli/droid"
 	"github.com/portpowered/portos-cli/internal/cli/endpoint"
 	"github.com/portpowered/portos-cli/internal/cli/group"
 	"github.com/portpowered/portos-cli/internal/cli/host"
+	"github.com/portpowered/portos-cli/internal/cli/linkedaccount"
 	"github.com/portpowered/portos-cli/internal/cli/media"
 	"github.com/portpowered/portos-cli/internal/cli/message"
 	"github.com/portpowered/portos-cli/internal/cli/motion"
@@ -15,6 +17,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/cli/serve"
 	"github.com/portpowered/portos-cli/internal/cli/session"
 	"github.com/portpowered/portos-cli/internal/cli/simulator"
+	"github.com/portpowered/portos-cli/internal/cli/subscriptions"
 	"github.com/portpowered/portos-cli/internal/cli/upgrade"
 	"github.com/portpowered/portos-cli/internal/flags"
 	"github.com/portpowered/portos-cli/internal/logging"
@@ -80,7 +83,10 @@ type Router struct {
 	EndpointManage *endpoint.EndpointManageCommands
 	GroupManage    *group.GroupManageCommands
 	Routes         *route.RouteCommands
+	Subscriptions  *subscriptions.Commands
+	LinkedAccounts *linkedaccount.Commands
 	Simulators     *simulator.SimulatorCommands
+	Droids         *droid.DroidCommands
 	Tokens         *credential.TokenCommands
 	OAuthClients   *credential.OAuthClientCommands
 	Secrets        *credential.SecretCommands
@@ -103,8 +109,11 @@ func (c Router) BuildRoot() *cobra.Command {
 	c.addEndpoints(root)
 	c.addGroups(root)
 	c.addRoutesAndSimulators(root)
+	root.AddCommand(c.LinkedAccounts.Group())
+	root.AddCommand(c.Subscriptions.Group())
 	c.addMessages(root)
 	c.addSessions(root)
+	c.addDroids(root)
 	c.addRules(root)
 	c.addCredentials(root)
 
@@ -214,6 +223,16 @@ func (c Router) addSessions(root commandtree.CommandPath) {
 	sessionGroup.AddCommand(commandtree.NewPath("status [hold-id]", c.SessionStatusCommand.Generate()))
 	sessionGroup.AddCommand(commandtree.NewPath("release <hold-id>", c.SessionReleaseCommand.Generate()))
 	root.AddCommand(sessionGroup)
+}
+
+// addDroids adds the droid group.
+func (c Router) addDroids(root commandtree.CommandPath) {
+	droidGroup := commandtree.NewPath("droid", commandtree.Documented("port.droid", nil))
+	droidGroup.AddCommand(commandtree.NewPath("start <endpoint-id>", c.Droids.Start()))
+	droidGroup.AddCommand(commandtree.NewPath("status [session-id]", c.Droids.Status()))
+	droidGroup.AddCommand(commandtree.NewPath("tell <session-id> <instruction>", c.Droids.Tell()))
+	droidGroup.AddCommand(commandtree.NewPath("stop <session-id>", c.Droids.Stop()))
+	root.AddCommand(droidGroup)
 }
 
 // addRules adds the rules and principals groups.

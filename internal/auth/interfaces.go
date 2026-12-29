@@ -3,6 +3,7 @@ package auth
 import (
 	"context"
 	"crypto/ed25519"
+	"time"
 )
 
 // LoginMessageHandler is a function type for handling login messages
@@ -18,7 +19,7 @@ type Service interface {
 	// Login initiates the device authorization flow (OAuth 2.0 Device Code Grant)
 	// It handles the complete flow: registration, polling, and credential storage
 	// messageHandler is an optional callback for displaying messages during the flow
-	Login(ctx context.Context, clientID string, messageHandler LoginMessageHandler) error
+	Login(ctx context.Context, login DeviceLogin, messageHandler LoginMessageHandler) error
 
 	// BrowserLogin initiates the browser-based OAuth 2.0 Authorization Code + PKCE flow.
 	// It starts a local callback server, opens the system browser, and waits for the
@@ -65,6 +66,8 @@ type TokenStorage interface {
 
 // Credentials represents stored authentication credentials
 type Credentials struct {
+	AllowSend      bool   `yaml:"allow_send,omitempty"`
+	ListenerID     string `yaml:"listener_id,omitempty"`
 	AccessToken    string `yaml:"access_token"`
 	RefreshToken   string `yaml:"refresh_token"`
 	TokenType      string `yaml:"token_type,omitempty"`
@@ -130,12 +133,15 @@ type DeviceAuthorizationResponse struct {
 type TokenPollRequest struct {
 	DeviceCode     string
 	ClientID       string
-	DPoPPrivateKey []byte // Ed25519 private key for generating DPoP tokens (each request needs unique jti)
-	TokenEndpoint  string // Full URL of the token endpoint for DPoP generation
+	DPoPPrivateKey []byte        // Ed25519 private key for generating DPoP tokens (each request needs unique jti)
+	TokenEndpoint  string        // Full URL of the token endpoint for DPoP generation
+	Interval       time.Duration // Wait between polls, as the server asked
+	Lifetime       time.Duration // How long the device code works
 }
 
 // TokenResponse represents the response from token endpoint
 type TokenResponse struct {
+	ListenerID   string `json:"listener_endpoint_id,omitempty"`
 	AccessToken  string `json:"access_token"`
 	RefreshToken string `json:"refresh_token,omitempty"`
 	TokenType    string `json:"token_type"`

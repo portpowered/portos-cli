@@ -5,11 +5,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/gorilla/websocket"
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/auth"
 	"github.com/portpowered/portos-cli/internal/commands/commandtest"
@@ -347,5 +349,61 @@ func TestServeCommand_SaysWhyItReconnects(t *testing.T) {
 	defer formatter.Mu.Unlock()
 	if out := fmt.Sprint(formatter.Outputs...); !strings.Contains(out, "status: 503") {
 		t.Errorf("the reconnect notice does not say why: %q", out)
+	}
+}
+
+func (m *mockWebSocketClient) ConnectMessages(ctx context.Context, listenerID string) error {
+	return m.Connect(ctx)
+}
+
+// The server sends a policy close when an authorization lookup fails for a moment, not only for a revoked login.
+func TestUnpairedServeRetriesEverythingButARefusedLogin(t *testing.T) {
+	ws := &scriptedSocket{attempts: []attempt{
+		{messages: []string{`{"type":"event"}`}, end: policyClose},
+		{refuse: status(http.StatusBadRequest)}, {refuse: status(http.StatusForbidden)}, {refuse: status(http.StatusNotFound)},
+		{end: &websocket.CloseError{Code: websocket.CloseMessageTooBig}},
+		{refuse: status(http.StatusUnauthorized)},
+	}}
+	formatter := &commandtest.LockedFormatter{}
+	cmd := NewServeCommand(&mockAPIClient{ws: ws}, formatter, &commandtest.SignedInAuth{}, commandtest.NewLogger())
+	cmd.firstRetry = time.Millisecond
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+	if err := cmd.Serve(ctx, ServeParams{}); !errors.Is(err, apiclient.ErrUnauthorized) || ws.dials != len(ws.attempts) {
+		t.Fatalf("stopped after %d of %d attempts: %v", ws.dials, len(ws.attempts), err)
+	}
+	formatter.Mu.Lock()
+	defer formatter.Mu.Unlock()
+	if out := fmt.Sprint(formatter.Outputs...); !strings.Contains(out, "message not authorized") {
+		t.Errorf("the reconnect notice does not say why: %q", out)
+	}
+}
+
+func TestRetryWaitFollowsTheServer(t *testing.T) {
+	asked := func(code int, after time.Duration) error {
+		return fmt.Errorf("failed to connect: %w", &apiclient.APIError{StatusCode: code, RetryAfter: after, Err: errors.New("refused")})
+	}
+	for name, tc := range map[string]struct {
+		err      error
+		min, max time.Duration
+	}{
+		"no answer":              {errors.New("reset"), time.Second, time.Second},
+		"other failure":          {asked(502, 0), time.Second, time.Second},
+		"as told":                {asked(429, time.Minute), time.Minute, 75 * time.Second},
+		"told while unavailable": {asked(503, time.Minute), time.Minute, 75 * time.Second},
+		"shorter than backoff":   {asked(429, time.Millisecond), time.Second, 1250 * time.Millisecond},
+		"429 without a time":     {asked(429, 0), time.Second, 1250 * time.Millisecond},
+		"bounded":                {asked(429, 24*time.Hour), maxServerWait, maxServerWait * 5 / 4},
+	} {
+		seen := map[time.Duration]bool{}
+		for range 50 {
+			wait := retryWait(time.Second, tc.err)
+			if seen[wait] = true; wait < tc.min || wait > tc.max {
+				t.Fatalf("%s: waits %s, want %s to %s", name, wait, tc.min, tc.max)
+			}
+		}
+		if spread := len(seen) > 1; spread != (tc.min != tc.max) {
+			t.Errorf("%s: spread out %t", name, spread)
+		}
 	}
 }

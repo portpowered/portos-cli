@@ -6,6 +6,9 @@ const DefaultAPIBaseURL = "https://api.portoperatingsystem.com"
 // Default Auth base URL (where OAuth/auth endpoints live)
 const DefaultAuthBaseURL = "https://auth.portoperatingsystem.com"
 
+// DefaultWebsiteBaseURL is the hosted Port OS website.
+const DefaultWebsiteBaseURL = "https://portoperatingsystem.com"
+
 // Configuration file names
 const (
 	ConfigFileName      = "config.yaml"

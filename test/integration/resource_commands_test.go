@@ -208,7 +208,7 @@ func ruleCases() []requestCase {
 	return []requestCase{
 		{"rules create with a condition", []string{"rules", "create", "--resource", lampShort, "--operation", "endpoint-read", "--identity", "port1/principals/guest", "--conditions", "auth_variant=x", "--reason", "guest"},
 			map[string]string{"POST /access-control-rules": rule},
-			"POST", "/access-control-rules", "", `{"resource":"` + lampID + `","operation":"port1/systems/zero/operations/endpoint-read","identity":"port1/principals/guest","effect":"ALLOW","reason":"guest","conditions":[{"key":"AUTH_VARIANT","comparator":"EQUALS","value":"x"}]}`},
+			"POST", "/access-control-rules", "", `{"resource":"` + lampID + `","operation":"port1/systems/zero/operations/endpoint-read","identity":"port1/principals/guest","effect":"ALLOW","reason":"guest","conditions":[{"key":"port1/systems/zero/condition-keys/auth-variant","comparator":"EQUALS","value":"x"}]}`},
 		{"rules update keeps the rest", []string{"rules", "update", ruleShort, "--identity", "port1/principals/other"},
 			map[string]string{"GET /access-control-rules?id=" + strings.ReplaceAll(ruleID, "/", "%2F"): `{"results":[` + rule + `]}`, "POST /access-control-rules": rule},
 			"POST", "/access-control-rules", "r1", `{"id":"` + ruleID + `","resource":"` + lampID + `","operation":"port1/systems/zero/operations/endpoint-read","identity":"port1/principals/other","effect":"ALLOW","conditions":[{"key":"AUTH_VARIANT","comparator":"EQUALS","value":"a"}]}`},
@@ -247,7 +247,7 @@ func oauthAndSecretCases(t *testing.T) []requestCase {
 // TestResourceCommandsSendTheDocumentedRequest runs each changing command and checks the request it
 // ends with: full IDs, the version read first, a key, and the whole body.
 func TestResourceCommandsSendTheDocumentedRequest(t *testing.T) {
-	for _, tc := range slices.Concat(endpointCases(), groupCases(), routeAndSimulatorCases(), tokenCases(), ruleCases(), oauthAndSecretCases(t)) {
+	for _, tc := range slices.Concat(endpointCases(), groupCases(), routeAndSimulatorCases(), tokenCases(), ruleCases(), droidCases(), oauthAndSecretCases(t)) {
 		t.Run(tc.name, func(t *testing.T) {
 			fake := &fakeAPI{responses: tc.responses}
 			if _, stderr, err := runCLI(t, fake, tc.args...); err != nil {
@@ -429,6 +429,56 @@ func TestListsSendTheirFiltersAndPrintThePage(t *testing.T) {
 		}
 		if items, ok := page[tc.key].([]any); !ok || len(items) != 0 || page["next_token"] != "more" {
 			t.Errorf("%v printed %s", tc.args, stdout)
+		}
+	}
+}
+
+func TestAnEmptyAccountPrintsTheFirstSteps(t *testing.T) {
+	const firstStep = `port simulator create "Desk lamp" LIGHT`
+	for _, tc := range []struct {
+		name  string
+		args  []string
+		query string
+		page  string
+		guide bool
+	}{
+		{"whole account", nil, "owner=~caller", `{"results":[]}`, true},
+		{"page size is no filter", []string{"--max-results", "5"}, "maxResults=5&owner=~caller", `{"results":[]}`, true},
+		{"type filter", []string{"--type", "camera"}, "owner=~caller&type=camera", `{"results":[]}`, false},
+		{"later page", []string{"--next-token", "n"}, "nextToken=n&owner=~caller", `{"results":[]}`, false},
+		{"empty page before more", nil, "owner=~caller", `{"results":[],"paginationContext":{"nextToken":"more"}}`, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fake := &fakeAPI{responses: map[string]string{"GET /endpoints?" + tc.query: tc.page}}
+			stdout, _, err := runCLI(t, fake, append([]string{"endpoint", "list"}, tc.args...)...)
+			if err != nil {
+				t.Fatalf("%v (sent %v)", err, fake.calls)
+			}
+			guided := strings.Contains(stdout, firstStep) && strings.Contains(stdout, "https://portoperatingsystem.com/plugins/")
+			if guided != tc.guide || strings.Contains(stdout, "No endpoints found.") == tc.guide {
+				t.Errorf("first steps wanted: %v, printed:\n%s", tc.guide, stdout)
+			}
+		})
+	}
+
+	fake := &fakeAPI{responses: map[string]string{"GET /endpoints?owner=~caller": `{"results":[]}`}}
+	stdout, _, err := runCLI(t, fake, "endpoint", "list", "--json")
+	if err != nil || !sameJSON(t, stdout, `{"endpoints":[]}`) {
+		t.Errorf("err %v, JSON output %s", err, stdout)
+	}
+}
+
+func TestSimulatorCreatePrintsTheTurnOnCommandForPoweredDevices(t *testing.T) {
+	for deviceType, want := range map[string]bool{"LIGHT": true, "PLUG": true, "VACUUM": true, "SENSOR": true, "LOCK": false} {
+		fake := &fakeAPI{responses: map[string]string{
+			"POST /endpoint-simulators": `{"id":"` + simID + `","etag":"s1","device_type":"` + deviceType + `","name":{"type":"PLAIN","value":"Test"},"associatedEndpointId":"` + lampID + `"}`,
+		}}
+		stdout, _, err := runCLI(t, fake, "simulator", "create", "Test", deviceType)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := strings.Contains(stdout, "Turn it on: port message turn-on "+lampShort+"\n"); got != want {
+			t.Errorf("%s: turn-on command printed: %v, want %v\n%s", deviceType, got, want, stdout)
 		}
 	}
 }

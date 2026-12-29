@@ -29,7 +29,7 @@ type stubAuthService struct {
 }
 
 func (s *stubAuthService) SetToken(context.Context, string) error { return nil }
-func (s *stubAuthService) Login(context.Context, string, auth.LoginMessageHandler) error {
+func (s *stubAuthService) Login(context.Context, auth.DeviceLogin, auth.LoginMessageHandler) error {
 	return nil
 }
 func (s *stubAuthService) Logout(context.Context) (bool, error)                         { return false, nil }

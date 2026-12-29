@@ -121,7 +121,7 @@ func (c *establishSubcommand) Generate() *cobra.Command {
 	flags.String("plugin", "", "Plugin ID whose access is being established (required)")
 	flags.String("auth-variant", "", "Auth variant the rule applies to (required)")
 	flags.String("principal", "", "Principal the rule applies to (required)")
-	flags.String("regionalization", "", "Regionalization the rule applies to; * means unconstrained (no REGIONALIZATION condition), the same as omitting it")
+	flags.String("regionalization", "", "Regionalization the rule applies to; * means unconstrained (no regionalization condition), the same as omitting it")
 	if c.write {
 		flags.Bool("dry-run", false, "Print the exact rule JSON and the evaluate request without writing")
 		flags.String("reason", "", "Reason recorded in the audit log for this change")

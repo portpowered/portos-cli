@@ -67,6 +67,9 @@ const (
 	// INTERFACE_PORTOS_BRIGHTNESS represents the port1/systems/zero/capability-interfaces/brightness namespace
 	INTERFACE_PORTOS_BRIGHTNESS = "port1/systems/zero/capability-interfaces/brightness"
 
+	// INTERFACE_PORTOS_BUTTON represents the port1/systems/zero/capability-interfaces/button namespace
+	INTERFACE_PORTOS_BUTTON = "port1/systems/zero/capability-interfaces/button"
+
 	// INTERFACE_PORTOS_CALENDAR_PROVIDER represents the port1/systems/zero/capability-interfaces/calendar-provider namespace
 	INTERFACE_PORTOS_CALENDAR_PROVIDER = "port1/systems/zero/capability-interfaces/calendar-provider"
 
@@ -381,6 +384,7 @@ const (
 	INTERFACE_PORTOS_BARRIER_CONTROL_OPEN                               = "open"
 	INTERFACE_PORTOS_BRIGHTNESS_ADJUST_BRIGHTNESS                       = "adjust-brightness"
 	INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS                          = "set-brightness"
+	INTERFACE_PORTOS_BUTTON_PRESSED                                     = "pressed"
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS                   = "list-calendars"
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_RESPONSE          = "list-calendars-response"
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_EVENTS                      = "list-events"
@@ -683,6 +687,8 @@ const (
 	INTERFACE_PORTOS_BRIGHTNESS_ADJUST_BRIGHTNESS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/brightness/adjust-brightness"
 
 	INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/brightness/set-brightness"
+
+	INTERFACE_PORTOS_BUTTON_PRESSED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/button/pressed"
 
 	INTERFACE_PORTOS_CALENDAR_PROVIDER_LIST_CALENDARS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/calendar-provider/list-calendars"
 
@@ -1514,6 +1520,20 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "BrightnessInterfaceSetBrightness",
 		PayloadTypeName: "BrightnessInterfaceSetBrightnessMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_BRIGHTNESS",
+	},
+
+	"port1/systems/zero/capability-interfaces/button/pressed": {
+		ConstName:       "INTERFACE_PORTOS_BUTTON_PRESSED",
+		Namespace:       "port1/systems/zero/capability-interfaces/button",
+		Name:            "pressed",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "A distinct press of one button. Each press is a separate event, also when it repeats the one before it.",
+		FuncName:        "ButtonInterfacePressed",
+		PayloadTypeName: "ButtonInterfacePressedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_BUTTON",
 	},
 
 	"port1/systems/zero/capability-interfaces/calendar-provider/list-calendars": {
@@ -5446,6 +5466,23 @@ func NewBrightnessInterfaceSetBrightnessMessage(payload BrightnessInterfaceSetBr
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_BRIGHTNESS,
 			Name:      INTERFACE_PORTOS_BRIGHTNESS_SET_BRIGHTNESS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewButtonInterfacePressedMessage creates a new pressed message
+func NewButtonInterfacePressedMessage(payload ButtonInterfacePressedMessage) Message {
+	messageType := INTERFACE_PORTOS_BUTTON_PRESSED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_BUTTON,
+			Name:      INTERFACE_PORTOS_BUTTON_PRESSED,
 			Version:   "1.0",
 		},
 		Body: body,

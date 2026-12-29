@@ -189,16 +189,29 @@ func operationID(operation string) string {
 	return "port1/systems/zero/operations/" + operation
 }
 
+// conditionKeyPrefix starts the ID of every condition key.
+const conditionKeyPrefix = "port1/systems/zero/condition-keys/"
+
+// conditionKey returns the full ID of a condition key given by that ID, by its bare name, such as
+// auth-variant, or by the name it had before keys were port1 IDs, such as AUTH_VARIANT. A server from
+// before that change returns the old names, so keys that are read are converted too.
+func conditionKey(key string) api.AccessControlConditionKey {
+	if strings.Contains(key, "/") {
+		return api.AccessControlConditionKey(key)
+	}
+	return api.AccessControlConditionKey(conditionKeyPrefix + strings.ReplaceAll(strings.ToLower(key), "_", "-"))
+}
+
 // parseConditions reads KEY=VALUE rule conditions.
 func parseConditions(raw []string) ([]api.AccessControlRuleCondition, error) {
 	conditions := make([]api.AccessControlRuleCondition, 0, len(raw))
 	for _, item := range raw {
 		key, value, ok := strings.Cut(item, "=")
 		if !ok || key == "" || value == "" {
-			return nil, exitcode.NewInvalidArgument(fmt.Errorf("a condition must be KEY=VALUE, such as AUTH_VARIANT=customer-oauth (got %q)", item))
+			return nil, exitcode.NewInvalidArgument(fmt.Errorf("a condition must be KEY=VALUE, such as auth-variant=customer-oauth (got %q)", item))
 		}
 		conditions = append(conditions, api.AccessControlRuleCondition{
-			Key: api.AccessControlConditionKey(strings.ToUpper(key)), Comparator: api.EQUALS, Value: value,
+			Key: conditionKey(key), Comparator: api.EQUALS, Value: value,
 		})
 	}
 	return conditions, nil
@@ -214,13 +227,13 @@ func checkContext(raw []string) (*api.AccessControlOperationContext, error) {
 	for _, condition := range conditions {
 		value := condition.Value
 		switch condition.Key {
-		case api.AUTHVARIANT:
+		case api.AccessControlConditionKeyAuthVariant:
 			operationContext.AuthVariant = &value
-		case api.REGIONALIZATION:
+		case api.AccessControlConditionKeyRegionalization:
 			operationContext.Regionalization = &value
-		case api.TARGETOPERATION:
+		case api.AccessControlConditionKeyTargetOperation:
 			operationContext.TargetOperation = &value
-		case api.TARGETIDENTITYKIND:
+		case api.AccessControlConditionKeyTargetIdentityKind:
 			kind := api.AccessControlOperationContextTargetIdentityKind(value)
 			operationContext.TargetIdentityKind = &kind
 		default:

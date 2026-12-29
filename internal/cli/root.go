@@ -42,19 +42,19 @@ func (c *RootCommand) makeRootCommand() *cobra.Command {
 Use port to control devices and manage device automation flows.
 
 Getting started:
-  1. port init              Initialize configuration
-  2. port auth set-token    Authenticate (or use port auth login)
-  3. port endpoint list     Start using the API
+  1. port auth login                             Sign in
+  2. port simulator create "Desk lamp" LIGHT     Make a simulated light
+  3. port message turn-on <endpoint-id>          Turn it on
 
 Alternatively, set the PORTOS_ACCESS_TOKEN environment variable to skip
 auth setup entirely.`,
 		SilenceErrors: true,
 		SilenceUsage:  true,
 		Example: `  # Getting started
-  port init --api-url http://localhost:8080   # Initialize configuration
-  port auth set-token <your-token>            # Set your access token
-  port endpoint list                          # List your devices
-  port message turn-on ep/AZAAAAAAcACAAAAAAAAAAQ            # Send a command to a device`,
+  port auth login                             # Sign in
+  port simulator create "Desk lamp" LIGHT     # Make a simulated light
+  port message turn-on <endpoint-id>          # Turn it on
+  port endpoint list                          # List your devices`,
 		PersistentPreRun: func(cmd *cobra.Command, args []string) {
 			c.LoggerRef.Set(logging.ProvideLogger(c.Flags))
 		},

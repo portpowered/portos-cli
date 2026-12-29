@@ -114,7 +114,7 @@ func formatLoginSuccess() string {
 }
 
 // requestDeviceAuthorization signs a DPoP token and requests device authorization from the auth server.
-func (s *ServiceImpl) requestDeviceAuthorization(ctx context.Context, clientID, authBaseURL string, privKey ed25519.PrivateKey, pubKeyBase64 string) (*DeviceAuthorizationResponse, error) {
+func (s *ServiceImpl) requestDeviceAuthorization(ctx context.Context, clientID, authBaseURL string, privKey ed25519.PrivateKey, pubKeyBase64 string, scopes []string) (*DeviceAuthorizationResponse, error) {
 	deviceAuthEndpointURL := strings.TrimSuffix(authBaseURL, "/") + deviceAuthorizationPath
 	dpopToken, err := generateDPoPToken(privKey, "POST", deviceAuthEndpointURL)
 	if err != nil {
@@ -124,7 +124,7 @@ func (s *ServiceImpl) requestDeviceAuthorization(ctx context.Context, clientID, 
 	deviceAuthReq := DeviceAuthorizationRequest{
 		ClientID:     clientID,
 		DevicePubkey: pubKeyBase64,
-		Scope:        []string{}, // Default scope - can be made configurable
+		Scope:        scopes,
 		DPoPToken:    dpopToken,
 	}
 
@@ -137,12 +137,14 @@ func (s *ServiceImpl) requestDeviceAuthorization(ctx context.Context, clientID, 
 
 // pollAndStoreDeviceCredentials polls for the device token (DPoP tokens are generated fresh per attempt) and
 // saves the resulting credentials. The token expiry is extracted from the JWT when needed.
-func (s *ServiceImpl) pollAndStoreDeviceCredentials(ctx context.Context, clientID, authBaseURL string, privKey ed25519.PrivateKey, deviceCode string) (*TokenResponse, error) {
+func (s *ServiceImpl) pollAndStoreDeviceCredentials(ctx context.Context, clientID, authBaseURL string, privKey ed25519.PrivateKey, device *DeviceAuthorizationResponse, login DeviceLogin) (*TokenResponse, error) {
 	pollReq := TokenPollRequest{
-		DeviceCode:     deviceCode,
+		DeviceCode:     device.DeviceCode,
 		ClientID:       clientID,
 		DPoPPrivateKey: []byte(privKey), // Convert to []byte for transmission
 		TokenEndpoint:  strings.TrimSuffix(authBaseURL, "/") + tokenPath,
+		Interval:       time.Duration(device.Interval) * time.Second,
+		Lifetime:       time.Duration(device.ExpiresIn) * time.Second,
 	}
 
 	tokenResp, err := s.deviceClient.PollForToken(ctx, pollReq)
@@ -150,12 +152,21 @@ func (s *ServiceImpl) pollAndStoreDeviceCredentials(ctx context.Context, clientI
 		return nil, fmt.Errorf("failed to obtain token: %w", err)
 	}
 
+	if login.Events {
+		if err := login.validateGrant(tokenResp); err != nil {
+			return nil, err
+		}
+	}
 	creds := &Credentials{
 		AccessToken:    tokenResp.AccessToken,
 		RefreshToken:   tokenResp.RefreshToken,
 		TokenType:      tokenResp.TokenType,
 		DPoPPrivateKey: base64.StdEncoding.EncodeToString(privKey),
 		ExpiresAt:      expiresAtFromNow(tokenResp.ExpiresIn),
+	}
+	if login.Events {
+		creds.ListenerID = tokenResp.ListenerID
+		creds.AllowSend = login.AllowSend
 	}
 	if err := s.tokenStorage.SaveCredentials(creds); err != nil {
 		return nil, fmt.Errorf("failed to save credentials: %w", err)
@@ -166,7 +177,8 @@ func (s *ServiceImpl) pollAndStoreDeviceCredentials(ctx context.Context, clientI
 // Login initiates the device authorization flow (OAuth 2.0 Device Code Grant)
 // It handles the complete flow: registration, polling, and credential storage
 // messageHandler is an optional callback for displaying messages during the flow
-func (s *ServiceImpl) Login(ctx context.Context, clientID string, messageHandler LoginMessageHandler) error {
+func (s *ServiceImpl) Login(ctx context.Context, login DeviceLogin, messageHandler LoginMessageHandler) error {
+	clientID := login.ClientID
 	if clientID == "" {
 		clientID = defaultCLIClientID
 	}
@@ -187,15 +199,16 @@ func (s *ServiceImpl) Login(ctx context.Context, clientID string, messageHandler
 	if err != nil {
 		return fmt.Errorf("failed to load config: %w", err)
 	}
-	deviceAuthResp, err := s.requestDeviceAuthorization(ctx, clientID, authBaseURL, privKey, pubKeyBase64)
+	if login.Events && !config.SecureListenerURL(authBaseURL) {
+		return errors.New("listener sign-in requires HTTPS")
+	}
+	deviceAuthResp, err := s.requestDeviceAuthorization(ctx, clientID, authBaseURL, privKey, pubKeyBase64, login.scopes())
 	if err != nil {
 		return err
 	}
 
 	// Step 5: Display user code and verification URI to the user via message handler
-	s.logger.Logger().Info("Device authorization requested",
-		zap.String("userCode", deviceAuthResp.UserCode),
-		zap.String("verificationURI", deviceAuthResp.VerificationURIComplete))
+	s.logger.Logger().Info("Device authorization requested")
 
 	if messageHandler != nil {
 		instructions := formatLoginInstructions(deviceAuthResp)
@@ -203,7 +216,7 @@ func (s *ServiceImpl) Login(ctx context.Context, clientID string, messageHandler
 	}
 
 	// Steps 6-7: Poll for the token and store credentials
-	tokenResp, err := s.pollAndStoreDeviceCredentials(ctx, clientID, authBaseURL, privKey, deviceAuthResp.DeviceCode)
+	tokenResp, err := s.pollAndStoreDeviceCredentials(ctx, clientID, authBaseURL, privKey, deviceAuthResp, login)
 	if err != nil {
 		return err
 	}
@@ -506,7 +519,7 @@ func (s *ServiceImpl) RefreshToken(ctx context.Context) error {
 // redeemRefreshToken redeems creds' refresh token and stores what the server returns.
 func (s *ServiceImpl) redeemRefreshToken(ctx context.Context, creds *Credentials) error {
 	if creds.RefreshToken == "" {
-		return fmt.Errorf("no refresh token available")
+		return newAuthError(fmt.Sprintf("this login has no refresh token — %s", AuthRemediationHint), ErrTokenExpired)
 	}
 
 	if s.browserClient == nil {
@@ -531,6 +544,12 @@ func (s *ServiceImpl) redeemRefreshToken(ctx context.Context, creds *Credentials
 		return fmt.Errorf("failed to refresh token: %w", err)
 	}
 
+	if creds.ListenerID != "" {
+		login := DeviceLogin{Events: true, AllowSend: creds.AllowSend}
+		if tokenResp.ListenerID != creds.ListenerID || login.validateGrant(tokenResp) != nil {
+			return newAuthError("listener pairing or permissions changed, run port auth login --device --events", ErrTokenInvalid)
+		}
+	}
 	updated := *creds
 	updated.AccessToken = tokenResp.AccessToken
 	if tokenResp.RefreshToken != "" {

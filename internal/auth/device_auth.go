@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -103,7 +104,16 @@ func (c *deviceAuthClient) RequestDeviceAuthorization(ctx context.Context, req D
 	return &deviceResp, nil
 }
 
-// PollForToken polls the token endpoint with device code until authorization completes
+const (
+	// defaultPollInterval is the interval RFC 8628 sets for a server that names none.
+	defaultPollInterval = 5 * time.Second
+	// defaultCodeLifetime is how long to poll when the server does not say how long the code works.
+	defaultCodeLifetime = 5 * time.Minute
+)
+
+var errSignInLinkExpired = errors.New("the sign-in link expired before it was approved; run the login command again to get a new one")
+
+// PollForToken polls the token endpoint with device code until authorization completes or the code expires
 // Implements RFC 8628 polling mechanism with proper error handling
 // Generates a fresh DPoP token for each polling request to ensure unique jti
 func (c *deviceAuthClient) PollForToken(ctx context.Context, req TokenPollRequest) (*TokenResponse, error) {
@@ -122,12 +132,17 @@ func (c *deviceAuthClient) PollForToken(ctx context.Context, req TokenPollReques
 	}
 	privateKey := ed25519.PrivateKey(req.DPoPPrivateKey)
 
-	// Poll with exponential backoff (starting with interval from device authorization response)
-	// For now, use a fixed 5 second interval - this should come from DeviceAuthorizationResponse
-	pollInterval := 5 * time.Second
-	maxAttempts := 60 // Maximum number of polling attempts (5 minutes total with 5s interval)
+	pollInterval := req.Interval
+	if pollInterval <= 0 {
+		pollInterval = defaultPollInterval
+	}
+	lifetime := req.Lifetime
+	if lifetime <= 0 {
+		lifetime = defaultCodeLifetime
+	}
+	deadline := time.Now().Add(lifetime)
 
-	for attempt := 0; attempt < maxAttempts; attempt++ {
+	for {
 		tokenResp, oauthErr, err := c.requestToken(ctx, reqURL, privateKey, req)
 		if err != nil {
 			return nil, err
@@ -139,38 +154,25 @@ func (c *deviceAuthClient) PollForToken(ctx context.Context, req TokenPollReques
 		// Handle OAuth error codes per RFC 8628
 		switch oauthErr.ErrorCode {
 		case "authorization_pending":
-			// User hasn't completed authorization yet - continue polling
-			if attempt < maxAttempts-1 {
-				if err := waitPollInterval(ctx, pollInterval); err != nil {
-					return nil, err
-				}
-				continue
-			}
-			return nil, fmt.Errorf("authorization pending: user has not completed authorization")
-
+			// The user has not answered yet: keep polling.
 		case "slow_down":
 			// Increase polling interval by 5 seconds as per RFC 8628
 			pollInterval += 5 * time.Second
-			if attempt < maxAttempts-1 {
-				if err := waitPollInterval(ctx, pollInterval); err != nil {
-					return nil, err
-				}
-				continue
-			}
-			return nil, fmt.Errorf("authorization pending: slow_down received")
-
 		case "expired_token":
-			return nil, fmt.Errorf("device code expired: %s", oauthErr.ErrorDescription)
-
+			return nil, errSignInLinkExpired
 		case "access_denied":
-			return nil, fmt.Errorf("user denied authorization: %s", oauthErr.ErrorDescription)
-
+			return nil, errors.New("sign-in was denied in the browser; run the login command again to get a new code")
 		default:
 			return nil, fmt.Errorf("token request failed: %s - %s", oauthErr.ErrorCode, oauthErr.ErrorDescription)
 		}
-	}
 
-	return nil, fmt.Errorf("polling timeout: maximum attempts exceeded")
+		if !time.Now().Add(pollInterval).Before(deadline) {
+			return nil, errSignInLinkExpired
+		}
+		if err := waitPollInterval(ctx, pollInterval); err != nil {
+			return nil, err
+		}
+	}
 }
 
 // waitPollInterval sleeps for d or until the context is cancelled.

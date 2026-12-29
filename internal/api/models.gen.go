@@ -25,10 +25,10 @@ const (
 
 // Defines values for AccessControlConditionKey.
 const (
-	AUTHVARIANT        AccessControlConditionKey = "AUTH_VARIANT"
-	REGIONALIZATION    AccessControlConditionKey = "REGIONALIZATION"
-	TARGETIDENTITYKIND AccessControlConditionKey = "TARGET_IDENTITY_KIND"
-	TARGETOPERATION    AccessControlConditionKey = "TARGET_OPERATION"
+	AccessControlConditionKeyAuthVariant        AccessControlConditionKey = "port1/systems/zero/condition-keys/auth-variant"
+	AccessControlConditionKeyRegionalization    AccessControlConditionKey = "port1/systems/zero/condition-keys/regionalization"
+	AccessControlConditionKeyTargetIdentityKind AccessControlConditionKey = "port1/systems/zero/condition-keys/target-identity-kind"
+	AccessControlConditionKeyTargetOperation    AccessControlConditionKey = "port1/systems/zero/condition-keys/target-operation"
 )
 
 // Defines values for AccessControlOperationContextTargetIdentityKind.
@@ -224,6 +224,8 @@ const (
 const (
 	AccessControlRules    AuthResourceType = "access-control-rules"
 	Accounts              AuthResourceType = "accounts"
+	AgentSessions         AuthResourceType = "agent-sessions"
+	Agents                AuthResourceType = "agents"
 	ApplicationInterfaces AuthResourceType = "application-interfaces"
 	AuthLinks             AuthResourceType = "auth-links"
 	DeviceInterfaces      AuthResourceType = "device-interfaces"
@@ -302,6 +304,13 @@ const (
 const (
 	BinaryResponseFormatBase64 BinaryResponseFormat = "BASE64"
 	BinaryResponseFormatUrl    BinaryResponseFormat = "URL"
+)
+
+// Defines values for ButtonInterfacePressedMessageValue.
+const (
+	ButtonPressDouble ButtonInterfacePressedMessageValue = "DOUBLE_PRESS"
+	ButtonPressLong   ButtonInterfacePressedMessageValue = "LONG_PRESS"
+	ButtonPressSingle ButtonInterfacePressedMessageValue = "SINGLE_PRESS"
 )
 
 // Defines values for CameraInterfaceConfigurationSupportedPtzMoveDirections.
@@ -466,7 +475,9 @@ const (
 
 // Defines values for DynamicClientMetadataTokenEndpointAuthMethod.
 const (
-	DynamicClientMetadataTokenEndpointAuthMethodNone DynamicClientMetadataTokenEndpointAuthMethod = "none"
+	DynamicClientMetadataTokenEndpointAuthMethodClientSecretBasic DynamicClientMetadataTokenEndpointAuthMethod = "client_secret_basic"
+	DynamicClientMetadataTokenEndpointAuthMethodClientSecretPost  DynamicClientMetadataTokenEndpointAuthMethod = "client_secret_post"
+	DynamicClientMetadataTokenEndpointAuthMethodNone              DynamicClientMetadataTokenEndpointAuthMethod = "none"
 )
 
 // Defines values for Enablement.
@@ -607,12 +618,20 @@ const (
 
 // Defines values for ErrorCode.
 const (
+	ErrorCodeAGENTCAPACITYREACHED             ErrorCode = "AGENT_CAPACITY_REACHED"
+	ErrorCodeAGENTNOTENABLED                  ErrorCode = "AGENT_NOT_ENABLED"
+	ErrorCodeAGENTSESSIONCONFLICT             ErrorCode = "AGENT_SESSION_CONFLICT"
+	ErrorCodeAGENTSESSIONENDED                ErrorCode = "AGENT_SESSION_ENDED"
+	ErrorCodeAGENTSESSIONNOTRUNNING           ErrorCode = "AGENT_SESSION_NOT_RUNNING"
+	ErrorCodeAGENTSESSIONPAUSED               ErrorCode = "AGENT_SESSION_PAUSED"
 	ErrorCodeAUTHLINKNOTDISCONNECTABLE        ErrorCode = "AUTH_LINK_NOT_DISCONNECTABLE"
 	ErrorCodeAUTHLINKNOTREADY                 ErrorCode = "AUTH_LINK_NOT_READY"
+	ErrorCodeAUTHLINKREQUIRED                 ErrorCode = "AUTH_LINK_REQUIRED"
 	ErrorCodeAUTHORIZATIONACCESSREVOKED       ErrorCode = "AUTHORIZATION_ACCESS_REVOKED"
 	ErrorCodeAUTHORIZATIONACCOUNTMISMATCH     ErrorCode = "AUTHORIZATION_ACCOUNT_MISMATCH"
 	ErrorCodeAUTHORIZATIONCREDENTIALEXPIRED   ErrorCode = "AUTHORIZATION_CREDENTIAL_EXPIRED"
 	ErrorCodeAUTHORIZATIONCREDENTIALINVALID   ErrorCode = "AUTHORIZATION_CREDENTIAL_INVALID"
+	ErrorCodeAUTHORIZATIONPENDING             ErrorCode = "AUTHORIZATION_PENDING"
 	ErrorCodeBADREQUEST                       ErrorCode = "BAD_REQUEST"
 	ErrorCodeBRIDGEUNREACHABLE                ErrorCode = "BRIDGE_UNREACHABLE"
 	ErrorCodeCHECKSUMMISMATCH                 ErrorCode = "CHECKSUM_MISMATCH"
@@ -620,6 +639,7 @@ const (
 	ErrorCodeCONCURRENTMODIFICATION           ErrorCode = "CONCURRENT_MODIFICATION"
 	ErrorCodeCONFLICT                         ErrorCode = "CONFLICT"
 	ErrorCodeDEEPQUERYFAILED                  ErrorCode = "DEEP_QUERY_FAILED"
+	ErrorCodeDEVICESETUPREQUIRED              ErrorCode = "DEVICE_SETUP_REQUIRED"
 	ErrorCodeDUPLICATETARGETGROUP             ErrorCode = "DUPLICATE_TARGET_GROUP"
 	ErrorCodeENDPOINTBUSY                     ErrorCode = "ENDPOINT_BUSY"
 	ErrorCodeENDPOINTCOMMITTEDCLEANUPPENDING  ErrorCode = "ENDPOINT_COMMITTED_CLEANUP_PENDING"
@@ -680,6 +700,7 @@ const (
 	ErrorCodeRATELIMITEXCEEDED                ErrorCode = "RATE_LIMIT_EXCEEDED"
 	ErrorCodeRECEIPTCONTEXTEXPIRED            ErrorCode = "RECEIPT_CONTEXT_EXPIRED"
 	ErrorCodeRELATIONSHIPCYCLE                ErrorCode = "RELATIONSHIP_CYCLE"
+	ErrorCodeREMOTEUNLOCKDISABLED             ErrorCode = "REMOTE_UNLOCK_DISABLED"
 	ErrorCodeREQUESTBODYTOOLARGE              ErrorCode = "REQUEST_BODY_TOO_LARGE"
 	ErrorCodeSERVICEUNAVAILABLE               ErrorCode = "SERVICE_UNAVAILABLE"
 	ErrorCodeSTORAGEUNAVAILABLE               ErrorCode = "STORAGE_UNAVAILABLE"
@@ -2486,10 +2507,10 @@ const (
 	BeginOAuthAuthorizationParamsCodeChallengeMethodS256 BeginOAuthAuthorizationParamsCodeChallengeMethod = "S256"
 )
 
-// AccessControlConditionComparator How a rule condition compares the context attribute with its value.
+// AccessControlConditionComparator How the condition compares the attribute with its value.
 type AccessControlConditionComparator string
 
-// AccessControlConditionKey The operation-context attribute a rule condition compares against.
+// AccessControlConditionKey The ID of the condition key, which names the attribute of the requested operation that the condition checks.
 type AccessControlConditionKey string
 
 // AccessControlEntity defines model for AccessControlEntity.
@@ -2497,128 +2518,128 @@ type AccessControlEntity struct {
 	// Context Additional context for the entity
 	Context *map[string]interface{} `json:"context,omitempty"`
 
-	// Id The ID of the entity
+	// Id The ID of the resource.
 	Id string `json:"id"`
 
 	// Owner The owner of the entity
 	Owner string `json:"owner"`
 
-	// Type The type of the entity
+	// Type The type of the resource.
 	Type AuthResourceType `json:"type"`
 }
 
-// AccessControlOperationContext Attributes of the requested operation that rule conditions are evaluated against.
+// AccessControlOperationContext Details of the requested operation. Rule conditions are checked against them.
 type AccessControlOperationContext struct {
-	// AuthVariant The plugin authorization variant ID being established.
+	// AuthVariant The ID of the plugin authorization variant used to connect the account.
 	AuthVariant *string `json:"authVariant,omitempty"`
 
-	// Regionalization The plugin regionalization ID being established.
+	// Regionalization The ID of the plugin region used to connect the account.
 	Regionalization *string `json:"regionalization,omitempty"`
 
-	// TargetIdentityKind Whether the identity of a rule being created or changed is an exact identity or a wildcard.
+	// TargetIdentityKind When the request writes or deletes a rule, whether the rule's identity is one exact identity or a wildcard.
 	TargetIdentityKind *AccessControlOperationContextTargetIdentityKind `json:"targetIdentityKind,omitempty"`
 
-	// TargetOperation The operation a rule being created or changed grants.
+	// TargetOperation When the request writes or deletes a rule, the operation that the rule grants.
 	TargetOperation *string `json:"targetOperation,omitempty"`
 }
 
-// AccessControlOperationContextTargetIdentityKind Whether the identity of a rule being created or changed is an exact identity or a wildcard.
+// AccessControlOperationContextTargetIdentityKind When the request writes or deletes a rule, whether the rule's identity is one exact identity or a wildcard.
 type AccessControlOperationContextTargetIdentityKind string
 
 // AccessControlRequesterContext defines model for AccessControlRequesterContext.
 type AccessControlRequesterContext struct {
-	// RequesterId The ID of the requester
+	// RequesterId The ID of the principal whose access is checked.
 	RequesterId string `json:"requesterId"`
 }
 
 // AccessControlResourceContext defines model for AccessControlResourceContext.
 type AccessControlResourceContext struct {
-	// ResourceId The ID of the resource
+	// ResourceId The ID of the resource to check access to.
 	ResourceId string `json:"resourceId"`
 }
 
 // AccessControlRule defines model for AccessControlRule.
 type AccessControlRule struct {
-	// Conditions Conditions on the operation context that must all match for the rule to apply. Always returned, possibly empty.
+	// Conditions The conditions on the requested operation. The rule applies only when all of them match. The list is empty when the rule has no conditions.
 	Conditions []AccessControlRuleCondition `json:"conditions"`
 	Effect     AccessControlRuleEffect      `json:"effect"`
 
-	// Etag The quoted strong entity tag of the access control rule, for If-Match
+	// Etag The version of the access control rule. Send it in `If-Match` when you replace or delete the access control rule.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id The ID of the access control rule
+	// Id The ID of the access control rule.
 	Id string `json:"id"`
 
-	// Identity The identity permissions are granted to
+	// Identity The identity that the rule gives access to.
 	Identity string `json:"identity"`
 
-	// Operation The operation that the identity is granted to perform on a resource. A Universal resource identifier namespaced under port1/systems/zero/operations/
+	// Operation The ID of the operation that the rule allows. It starts with `port1/systems/zero/operations/`.
 	Operation string `json:"operation"`
 
-	// Owner The owner of the access control rule
+	// Owner The ID of the principal that owns the access control rule.
 	Owner string `json:"owner"`
 
-	// Resource The resource permissions are granted to
+	// Resource The resource that the rule gives access to.
 	Resource string `json:"resource"`
 }
 
-// AccessControlRuleAuditAction What an access-control rule audit entry records. UPSERT: the rule was created or updated. DELETE: the rule was deleted.
+// AccessControlRuleAuditAction The kind of change to the access control rule. `UPSERT` means the rule was created or updated. `DELETE` means the rule was deleted.
 type AccessControlRuleAuditAction string
 
-// AccessControlRuleAuditEntry One recorded access-control rule change. Holds identifiers and the rule's shape only, never token text.
+// AccessControlRuleAuditEntry A record of one change to an access control rule. It never contains access tokens.
 type AccessControlRuleAuditEntry struct {
-	// Action What an access-control rule audit entry records. UPSERT: the rule was created or updated. DELETE: the rule was deleted.
+	// Action The kind of change to the access control rule. `UPSERT` means the rule was created or updated. `DELETE` means the rule was deleted.
 	Action AccessControlRuleAuditAction `json:"action"`
 
-	// ActorClient The OAuth client the actor's token was issued to; absent when unknown.
+	// ActorClient The OAuth client that the access token was issued to. Absent when unknown.
 	ActorClient *string `json:"actorClient,omitempty"`
 
-	// ActorPrincipal The principal that made the change.
+	// ActorPrincipal The ID of the principal that made the change.
 	ActorPrincipal string `json:"actorPrincipal"`
 
 	// At When the change was recorded.
 	At time.Time `json:"at"`
 
-	// Conditions The rule's conditions as written, normalized.
+	// Conditions The conditions in the rule at the time of the change, in a standard form.
 	Conditions []AccessControlRuleCondition `json:"conditions"`
 
-	// CorrelationId The request ID of the request that made the change; absent for startup work.
+	// CorrelationId The ID of the request that made the change. Absent when Port OS made the change at startup.
 	CorrelationId *string `json:"correlationId,omitempty"`
 
-	// Id The unique ID of the audit entry.
+	// Id The ID of the audit entry.
 	Id string `json:"id"`
 
-	// Identity The identity of the rule as it was written.
+	// Identity The identity in the rule at the time of the change.
 	Identity string `json:"identity"`
 
-	// Operation The operation of the rule as it was written.
+	// Operation The operation in the rule at the time of the change.
 	Operation string `json:"operation"`
 
-	// Reason The operator-supplied explanation; absent when none was given.
+	// Reason The reason given for the change. Absent when none was given.
 	Reason *string `json:"reason,omitempty"`
 
-	// Resource The resource of the rule as it was written.
+	// Resource The resource in the rule at the time of the change.
 	Resource string `json:"resource"`
 
-	// Result The outcome an access-control rule audit entry records. COMMITTED: the change was written. UNCHANGED: an upsert matched an existing equivalent rule and wrote nothing.
+	// Result The result of the change. `COMMITTED` means the change was saved. `UNCHANGED` means an equivalent rule already existed, so nothing was saved.
 	Result AccessControlRuleAuditResult `json:"result"`
 
-	// RuleId The access-control rule the change was about.
+	// RuleId The ID of the access control rule that was changed.
 	RuleId string `json:"ruleId"`
 }
 
-// AccessControlRuleAuditResult The outcome an access-control rule audit entry records. COMMITTED: the change was written. UNCHANGED: an upsert matched an existing equivalent rule and wrote nothing.
+// AccessControlRuleAuditResult The result of the change. `COMMITTED` means the change was saved. `UNCHANGED` means an equivalent rule already existed, so nothing was saved.
 type AccessControlRuleAuditResult string
 
-// AccessControlRuleCondition A condition that must hold on the operation context for the rule to apply. A rule applies only when all of its conditions match.
+// AccessControlRuleCondition A condition on the requested operation. A rule applies only when all of its conditions match.
 type AccessControlRuleCondition struct {
-	// Comparator How a rule condition compares the context attribute with its value.
+	// Comparator How the condition compares the attribute with its value.
 	Comparator AccessControlConditionComparator `json:"comparator"`
 
-	// Key The operation-context attribute a rule condition compares against.
+	// Key The ID of the condition key, which names the attribute of the requested operation that the condition checks.
 	Key AccessControlConditionKey `json:"key"`
 
-	// Value The value the context attribute is compared with.
+	// Value The value that the attribute is compared with.
 	Value string `json:"value"`
 }
 
@@ -2739,127 +2760,148 @@ type Album struct {
 	Name string `json:"name"`
 }
 
+// AlexaSignIn What Alexa needs to finish a sign-in that a linking code started.
+type AlexaSignIn struct {
+	// SessionId The `sessionId` that `/plugin-auth-code-links` returned.
+	SessionId string `json:"sessionId"`
+}
+
+// AndroidTvSignIn What the Port OS app on an Android TV sends to pair.
+type AndroidTvSignIn struct {
+	// DeviceId The ID of the app installation.
+	DeviceId string `json:"deviceId"`
+
+	// DeviceName The name of the TV.
+	DeviceName string `json:"deviceName"`
+
+	// FcmToken The Firebase Cloud Messaging token of the app installation.
+	FcmToken string `json:"fcmToken"`
+
+	// Model The model of the TV.
+	Model string `json:"model"`
+}
+
 // ApiKeySecret defines model for ApiKeySecret.
 type ApiKeySecret struct {
-	// ApiKey The API key value (e.g. for OpenRouter, Anthropic, OpenAI, or other API-key-based services)
+	// ApiKey The API key for a service such as OpenRouter, Anthropic or OpenAI.
 	ApiKey string `json:"apiKey,omitempty"`
 
-	// EndpointUrl Optional endpoint URL for an API-compatible provider
+	// EndpointUrl The endpoint URL of an API-compatible provider.
 	EndpointUrl *string `json:"endpointUrl,omitempty"`
 
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Type The canonical secret discriminator
+	// Type The type of the secret.
 	Type string `json:"type"`
 }
 
 // ApplePushNotificationAuthTokenSecret defines model for ApplePushNotificationAuthTokenSecret.
 type ApplePushNotificationAuthTokenSecret struct {
-	// AuthKey The Apple Push Notification private key (P8 file)
+	// AuthKey The Apple Push Notification service private key, as the contents of the `.p8` file.
 	AuthKey *string `json:"authKey,omitempty"`
 
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id string `json:"id,omitempty"`
 
-	// KeyId The Apple Push Notification key ID
+	// KeyId The ID of the Apple Push Notification service key.
 	KeyId string     `json:"keyId"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Type The canonical secret discriminator
+	// Type The type of this secret.
 	Type string `json:"type"`
 }
 
 // ApplePushNotificationPlugin defines model for ApplePushNotificationPlugin.
 type ApplePushNotificationPlugin struct {
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *ApplePushNotificationPluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// BundleId The bundle ID of the application receiving notifications
+	// BundleId The bundle ID of the app that receives notifications.
 	BundleId string `json:"bundleId"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 	Description          *TypeValue                   `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Environment The environment to push against
+	// Environment The Apple environment that notifications are sent to.
 	Environment ApplePushNotificationPluginEnvironment `json:"environment"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// KeyId The key ID of the application receiving notifications
+	// KeyId The ID of the key that signs the notifications.
 	KeyId string `json:"keyId"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 	Owner            *Principal                 `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool `json:"supportsEventSubscription,omitempty"`
 
-	// TeamId The team ID of the application receiving notifications
+	// TeamId The Apple team ID of the app that receives notifications.
 	TeamId string `json:"teamId"`
 
-	// Topic The topic for the notification (usually the app's bundle ID)
+	// Topic The topic of the notifications, usually the bundle ID of the app.
 	Topic string `json:"topic"`
 	Type  string `json:"type"`
 }
 
-// ApplePushNotificationPluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// ApplePushNotificationPluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type ApplePushNotificationPluginAuthType string
 
-// ApplePushNotificationPluginEnvironment The environment to push against
+// ApplePushNotificationPluginEnvironment The Apple environment that notifications are sent to.
 type ApplePushNotificationPluginEnvironment string
 
-// ApplePushNotificationPluginInputConstraint Requires the complete Apple push registration settings within the closed plugin write document.
+// ApplePushNotificationPluginInputConstraint An Apple Push Notification plugin must include all of these settings.
 type ApplePushNotificationPluginInputConstraint struct {
 	Type *PluginType `json:"type,omitempty"`
 }
 
-// ApplePushNotificationSecret APNS authentication token secret (required when creating an APPLE_PUSH_NOTIFICATION plugin with new credentials)
+// ApplePushNotificationSecret The Apple Push Notification service (APNs) credentials. Required when you create an `APPLE_PUSH_NOTIFICATION` plugin with new credentials.
 type ApplePushNotificationSecret struct {
-	// AuthKey The Apple Push Notification private key (P8 file contents)
+	// AuthKey The APNs private key. Send the contents of the P8 file.
 	AuthKey *string `json:"authKey,omitempty"`
 }
 
@@ -2874,34 +2916,34 @@ type ApplicationInfo struct {
 
 // ApplicationInterface defines model for ApplicationInterface.
 type ApplicationInterface struct {
-	// Attributes Supported attribute subset. An omitted or empty list declares no supported attributes.
+	// Attributes The attributes that the interface supports. If the list is omitted or empty, there are no supported attributes.
 	Attributes *[]ApplicationInterfaceAttribute `json:"attributes,omitempty"`
 
-	// Configuration Interface-specific configuration published for discovery and enumeration.
+	// Configuration The settings of the interface. Their structure depends on the interface.
 	Configuration *map[string]interface{} `json:"configuration,omitempty"`
 
-	// Messages Supported message subset. An omitted or empty list declares no supported messages.
+	// Messages The messages that the interface supports. If the list is omitted or empty, there are no supported messages.
 	Messages *[]ApplicationInterfaceMessage `json:"messages,omitempty"`
 
-	// Name The name of the interface
+	// Name The name of the interface.
 	Name string `json:"name"`
 
-	// Version The version of the interface
+	// Version The version of the interface.
 	Version *string `json:"version,omitempty"`
 }
 
 // ApplicationInterfaceAttribute defines model for ApplicationInterfaceAttribute.
 type ApplicationInterfaceAttribute struct {
-	// Name The name of the attribute
+	// Name The name of the attribute.
 	Name string `json:"name"`
 
-	// Value the value of the attribute, this is an opaque resource object, so it can be any type of struct.
+	// Value The value of the attribute. Its structure depends on the attribute.
 	Value *map[string]interface{} `json:"value,omitempty"`
 }
 
 // ApplicationInterfaceMessage defines model for ApplicationInterfaceMessage.
 type ApplicationInterfaceMessage struct {
-	// Name The name of the command
+	// Name The name of the message.
 	Name string `json:"name"`
 }
 
@@ -3146,33 +3188,27 @@ type AssistantSessionInterfaceStateAttribute struct {
 // AssistantSessionInterfaceStateAttributeValue defines model for AssistantSessionInterfaceStateAttribute.Value.
 type AssistantSessionInterfaceStateAttributeValue string
 
-// AttributeAutoUpdateFrequency Declared frequency at which the serving route automatically updates this attribute.
+// AttributeAutoUpdateFrequency How often the provider updates this attribute without being asked.
 type AttributeAutoUpdateFrequency string
 
-// AttributeFreshness Whether the value is current enough to present as the device's present state.
+// AttributeFreshness Whether the value is recent enough to show as the current state of the device.
 //
-// `FRESH`: the provider reported a sample within the last 30 seconds, or a
-// forced refresh (`forceDeviceAttributeQuery=true` or `forceDeviceQuery`) read the
-// provider during this request and the provider reported no sample time.
+// - `FRESH`: the provider sampled the value within the last 30 seconds. A value without a sample time is also `FRESH` when this request read it from the provider with `forceDeviceAttributeQuery=true` or `forceDeviceQuery`.
+// - `STALE`: the value is older than 30 seconds, was saved earlier, or is the last value the provider knows. Show it together with `sampledAt`, not as the current reading.
 //
-// `STALE`: the value is older than 30 seconds, came from stored state, or is a
-// provider's own last known value. A forced refresh cannot make a provider's old
-// sample newer: when the provider (for example a thermostat reached through a
-// voice-assistant account) answers with the sample it already holds, the value
-// keeps its original `sampledAt` and is `STALE`. Report the value together with
-// `sampledAt`, never as the present reading.
+// A forced refresh can still return `STALE`, because some providers answer with an old sample. The value then keeps its original `sampledAt`.
 type AttributeFreshness string
 
 // AttributeReportError Why a provider that answered gives no value for one requested attribute; NOT_SUPPORTED_IN_CURRENT_MODE marks a reading the device's present mode leaves without a value.
 type AttributeReportError struct {
-	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
+	// Error An error from a plugin when a third-party service, bridge or device could not handle a message.
 	Error     PluginDispatchError `json:"error"`
 	Name      string              `json:"name"`
 	Namespace string              `json:"namespace"`
 	Version   string              `json:"version"`
 }
 
-// AttributeRetrievability Whether the serving route supports retrieving this attribute.
+// AttributeRetrievability Whether you can read the value of this attribute.
 type AttributeRetrievability string
 
 // AttributeSchema defines model for AttributeSchema.
@@ -3202,42 +3238,36 @@ type AttributeSelection struct {
 
 // AttributeState defines model for AttributeState.
 type AttributeState struct {
-	// AutoUpdateFrequency Declared frequency at which the serving route automatically updates this attribute.
+	// AutoUpdateFrequency How often the provider updates this attribute without being asked.
 	AutoUpdateFrequency AttributeAutoUpdateFrequency `json:"autoUpdateFrequency"`
 
-	// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+	// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 	Error *Error `json:"error,omitempty"`
 
-	// Freshness Whether the value is current enough to present as the device's present state.
+	// Freshness Whether the value is recent enough to show as the current state of the device.
 	//
-	// `FRESH`: the provider reported a sample within the last 30 seconds, or a
-	// forced refresh (`forceDeviceAttributeQuery=true` or `forceDeviceQuery`) read the
-	// provider during this request and the provider reported no sample time.
+	// - `FRESH`: the provider sampled the value within the last 30 seconds. A value without a sample time is also `FRESH` when this request read it from the provider with `forceDeviceAttributeQuery=true` or `forceDeviceQuery`.
+	// - `STALE`: the value is older than 30 seconds, was saved earlier, or is the last value the provider knows. Show it together with `sampledAt`, not as the current reading.
 	//
-	// `STALE`: the value is older than 30 seconds, came from stored state, or is a
-	// provider's own last known value. A forced refresh cannot make a provider's old
-	// sample newer: when the provider (for example a thermostat reached through a
-	// voice-assistant account) answers with the sample it already holds, the value
-	// keeps its original `sampledAt` and is `STALE`. Report the value together with
-	// `sampledAt`, never as the present reading.
+	// A forced refresh can still return `STALE`, because some providers answer with an old sample. The value then keeps its original `sampledAt`.
 	Freshness *AttributeFreshness `json:"freshness,omitempty"`
 
-	// Name The name of the attribute within the namespace
+	// Name The name of the attribute in its namespace.
 	Name string `json:"name"`
 
-	// Namespace The capability interface namespace for this attribute
+	// Namespace The capability interface that defines the attribute.
 	Namespace string `json:"namespace"`
 
-	// Retrievability Whether the serving route supports retrieving this attribute.
+	// Retrievability Whether you can read the value of this attribute.
 	Retrievability AttributeRetrievability `json:"retrievability"`
 
-	// SampledAt Device or provider reported sample time in UTC. Omitted when the source did not report a sample time; fetching the value does not make an unknown or old sample fresh. Compare with `freshness`, which says whether the sample is recent enough to treat as current.
+	// SampledAt When the device or provider sampled the value, in UTC. It is omitted when the provider gave no sample time. Use `freshness` to see whether the value is recent enough to treat as current.
 	SampledAt *time.Time `json:"sampledAt,omitempty"`
 
-	// Value The attribute value payload, structure depends on the attribute schema
+	// Value The value of the attribute. Its structure depends on the attribute.
 	Value *map[string]interface{} `json:"value,omitempty"`
 
-	// Version Version of the capability attribute schema used for this value.
+	// Version The version of the attribute schema that the value follows.
 	Version *string `json:"version,omitempty"`
 }
 
@@ -3276,33 +3306,36 @@ type AudioUriSourceType string
 
 // AuthLink defines model for AuthLink.
 type AuthLink struct {
-	// AssociatedPluginId The ID of the associated plugin
+	// AssociatedPluginId The ID of the plugin that the auth link connects to.
 	AssociatedPluginId *string `json:"associatedPluginId,omitempty"`
 
-	// AssociatedPrincipalId The ID of the associated principal that the auth link is established against
+	// AssociatedPrincipalId The ID of the principal that the auth link connects to the plugin.
 	AssociatedPrincipalId *string `json:"associatedPrincipalId,omitempty"`
 
-	// AssociatedSecrets List of associated secrets that are relevant to the auth link
+	// AssociatedSecrets The secrets that the auth link uses.
 	AssociatedSecrets *[]AuthLinkSecret `json:"associatedSecrets,omitempty"`
 
-	// AuthorizationVariantId The plugin authorization variant the link uses
+	// AuthorizationVariantId The authorization variant of the plugin that the link uses.
 	AuthorizationVariantId *string `json:"authorizationVariantId,omitempty"`
 
-	// Etag The quoted strong entity tag of the auth link, for If-Match
+	// Etag The version of the auth link. Send it in `If-Match` when you replace or delete the auth link.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id The unique identifier for the auth link
+	// EventsEnabled Allow Port OS to listen for updates on this account when there is an authorized subscription. Off for new links. Omit this field on replacement to keep the current setting.
+	EventsEnabled *bool `json:"eventsEnabled,omitempty"`
+
+	// Id The ID of the auth link.
 	Id    *string    `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the auth link
+	// OwnerId The ID of the principal that owns the auth link.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// ProviderConfiguration Provider-specific, non-secret configuration of an auth link.
+	// ProviderConfiguration Settings that a specific provider needs. They are not secret.
 	ProviderConfiguration *AuthLinkProviderConfiguration `json:"providerConfiguration,omitempty"`
 	Readiness             *AuthLinkReadiness             `json:"readiness,omitempty"`
 
-	// RegionalizationId The plugin regionalization the link targets
+	// RegionalizationId The provider region the link uses.
 	RegionalizationId *string         `json:"regionalizationId,omitempty"`
 	Status            *AuthLinkStatus `json:"status,omitempty"`
 }
@@ -3313,38 +3346,52 @@ type AuthLinkClientCredentialSummaries struct {
 	Results           []AuthLinkClientCredentialSummary `json:"results"`
 }
 
-// AuthLinkClientCredentialSummary A reusable customer OAuth client, without its secret.
+// AuthLinkClientCredentialSummary An OAuth client that you own and can reuse. The client secret is not included.
 type AuthLinkClientCredentialSummary struct {
 	// ClientId The OAuth client ID.
 	ClientId string `json:"clientId"`
 
-	// Etag The quoted strong entity tag of the credential.
+	// Etag The version of the client credential.
 	Etag string `json:"etag"`
 
-	// Id The secret ID of the client credential.
+	// Id The ID of the secret that stores the client.
 	Id string `json:"id"`
 
-	// Type The secret type.
+	// Type The type of the secret.
 	Type      string    `json:"type"`
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
-// AuthLinkCredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
+// AuthLinkCredentialRejection Set when the provider rejects the account credentials of an auth link. Port OS records the first rejection that a command, read or discovery reports, and does not change it while it stands.
+//
+// The link reports `NEEDS_REPAIR` with the `repairReason` `CREDENTIAL_REJECTED` until you authorize it again. Nothing else clears it. The link stays `CONNECTED`, so Port OS keeps sending requests through it.
 type AuthLinkCredentialRejection struct {
-	// FirstSeenAt When the host first saw the rejection.
+	// FirstSeenAt When Port OS first saw the rejection.
 	FirstSeenAt time.Time `json:"firstSeenAt"`
 
-	// Message The plugin's own message for the rejection, for example "The Roborock authorization was rejected; relink the account".
+	// Message The message from the plugin about the rejection, for example "The Roborock authorization was rejected; relink the account".
 	Message string `json:"message"`
 
-	// Type The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential. AUTHORIZATION_ACCESS_REVOKED: the provider still accepts the sign-in but no longer grants this connection access to the account's resources (for example, a Sonos account that shares no household with Port OS); the person grants access again in the provider's app, then relinks.
+	// Type The plugin error that caused the rejection.
+	//
+	// - `AUTHORIZATION_CREDENTIAL_EXPIRED`: the provider no longer accepts the stored credential.
+	// - `AUTHORIZATION_CREDENTIAL_INVALID`: the provider never accepted the credential.
+	// - `AUTHORIZATION_ACCESS_REVOKED`: the provider accepts the sign-in but no longer gives access to the resources of
+	//   the account. Grant access again in the app of the provider, then relink. An example is a Sonos account that
+	//   shares no household with Port OS.
 	Type AuthLinkCredentialRejectionType `json:"type"`
 }
 
-// AuthLinkCredentialRejectionType The plugin error that recorded the rejection (a PluginDispatchErrorType). AUTHORIZATION_CREDENTIAL_EXPIRED: the provider no longer accepts the stored credential. AUTHORIZATION_CREDENTIAL_INVALID: the provider never accepted the credential. AUTHORIZATION_ACCESS_REVOKED: the provider still accepts the sign-in but no longer grants this connection access to the account's resources (for example, a Sonos account that shares no household with Port OS); the person grants access again in the provider's app, then relinks.
+// AuthLinkCredentialRejectionType The plugin error that caused the rejection.
+//
+//   - `AUTHORIZATION_CREDENTIAL_EXPIRED`: the provider no longer accepts the stored credential.
+//   - `AUTHORIZATION_CREDENTIAL_INVALID`: the provider never accepted the credential.
+//   - `AUTHORIZATION_ACCESS_REVOKED`: the provider accepts the sign-in but no longer gives access to the resources of
+//     the account. Grant access again in the app of the provider, then relink. An example is a Sonos account that
+//     shares no household with Port OS.
 type AuthLinkCredentialRejectionType string
 
-// AuthLinkCredentials Write-only credential input. Supply exactly one credential kind; omitted material is retained on replacement.
+// AuthLinkCredentials The credentials to save with the auth link. Send exactly one kind. Port OS never returns them. When you replace a link, credentials you leave out stay as they are.
 type AuthLinkCredentials struct {
 	ApiKey              *string              `json:"apiKey,omitempty"`
 	EndpointUrl         *string              `json:"endpointUrl,omitempty"`
@@ -3352,43 +3399,56 @@ type AuthLinkCredentials struct {
 	PersonalAccessToken *string              `json:"personalAccessToken,omitempty"`
 }
 
-// AuthLinkOAuthTokens OAuth token credentials
+// AuthLinkOAuthTokens The OAuth tokens that a provider issued for an account.
 type AuthLinkOAuthTokens struct {
 	AccessToken *string `json:"accessToken,omitempty"`
 
-	// CustomMetadata Opaque provider-owned credential metadata, such as the Tuya endpoint and account identifiers.
+	// CustomMetadata Extra values that the provider needs with the tokens, such as the Tuya endpoint and account identifiers.
 	CustomMetadata *map[string]interface{} `json:"customMetadata,omitempty"`
 	ExpiresIn      *int                    `json:"expiresIn,omitempty"`
 	RefreshToken   *string                 `json:"refreshToken,omitempty"`
 
-	// Scopes Granted provider scopes, preserved with the OAuth credentials.
+	// Scopes The scopes that the provider granted.
 	Scopes *string `json:"scopes,omitempty"`
 
-	// Type Native OAuth token secret discriminator.
+	// Type The type of these credentials.
 	Type *AuthLinkOAuthTokensType `json:"type,omitempty"`
 }
 
-// AuthLinkOAuthTokensType Native OAuth token secret discriminator.
+// AuthLinkOAuthTokensType The type of these credentials.
 type AuthLinkOAuthTokensType string
 
-// AuthLinkProviderConfiguration Provider-specific, non-secret configuration of an auth link.
+// AuthLinkProviderConfiguration Settings that a specific provider needs. They are not secret.
 type AuthLinkProviderConfiguration struct {
-	// NestDeviceAccess Google Nest Device Access configuration.
+	// NestDeviceAccess The settings for Google Nest Device Access.
 	NestDeviceAccess *NestDeviceAccessConfiguration `json:"nestDeviceAccess,omitempty"`
 }
 
-// AuthLinkReadiness Whether an auth link has everything its authorization variant requires.
+// AuthLinkReadiness Whether the auth link has everything that its authorization variant needs.
 type AuthLinkReadiness struct {
-	// CredentialRejection The provider rejected the account credentials of an auth link. The host records it the first time a plugin reports AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED for the link, on a command, a read or a discovery, and does not rewrite it while it stands. The link reports NEEDS_REPAIR with repairReason CREDENTIAL_REJECTED until the link is authorized again (a new token exchange or a relink); no other success clears it. The link stays CONNECTED, so dispatch keeps going through it.
+	// CredentialRejection Set when the provider rejects the account credentials of an auth link. Port OS records the first rejection that a command, read or discovery reports, and does not change it while it stands.
+	//
+	// The link reports `NEEDS_REPAIR` with the `repairReason` `CREDENTIAL_REJECTED` until you authorize it again. Nothing else clears it. The link stays `CONNECTED`, so Port OS keeps sending requests through it.
 	CredentialRejection *AuthLinkCredentialRejection `json:"credentialRejection,omitempty"`
 
-	// MissingConfiguration Names of required provider configuration fields that are not set.
+	// MissingConfiguration The names of the required provider settings that are not set.
 	MissingConfiguration []string `json:"missingConfiguration"`
 
-	// MissingSecretRoles Secret roles the variant requires that the link does not have.
+	// MissingSecretRoles The roles of the secrets that the link still needs.
 	MissingSecretRoles []AuthLinkSecretRole `json:"missingSecretRoles"`
 
-	// RepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
+	// RepairReason Why the auth link needs repair. The link reports `NEEDS_REPAIR` until you authorize it again, or delete it and
+	// connect a new one.
+	//
+	// - `CREDENTIAL_REJECTED`: the provider rejected the account credentials. See `credentialRejection` for the error,
+	//   the time and the message. Only a new successful authorization clears it.
+	// - `UNRESOLVABLE_PLUGIN`: the plugin of the link is unknown.
+	// - `AMBIGUOUS_VARIANT`: the secrets of the link do not match exactly one authorization variant of the plugin.
+	// - `AMBIGUOUS_REGION`: the variant has several regions and the link has none of them saved.
+	// - `UNCLASSIFIED_SECRET`: a secret has no role, a missing or unknown type, or the same role as another secret.
+	// - `CORRUPT_FIELDS`: the saved fields of the link cannot be read.
+	//
+	// Every reason except `CREDENTIAL_REJECTED` applies to links saved by an earlier version of Port OS.
 	RepairReason *AuthLinkRepairReason  `json:"repairReason,omitempty"`
 	State        AuthLinkReadinessState `json:"state"`
 }
@@ -3396,28 +3456,39 @@ type AuthLinkReadiness struct {
 // AuthLinkReadinessState defines model for AuthLinkReadiness.State.
 type AuthLinkReadinessState string
 
-// AuthLinkRepairReason Why an auth link needs repair. A link with a repair reason reports NEEDS_REPAIR until its owner renews it through establish-link (or deletes and reconnects it), which clears the reason. CREDENTIAL_REJECTED: the provider rejected the account credentials the link holds (a plugin reported AUTHORIZATION_CREDENTIAL_EXPIRED, AUTHORIZATION_CREDENTIAL_INVALID or AUTHORIZATION_ACCESS_REVOKED on a command, a read or a discovery); the readiness credentialRejection says which error, when it was first seen and the plugin's message. Only a new successful authorization of the link clears it. The remaining reasons are why the auth link migration could not repair a link stored by an earlier version. UNRESOLVABLE_PLUGIN: the link's plugin is unknown. AMBIGUOUS_VARIANT: no single authorization variant of the plugin matches the secrets the link holds. AMBIGUOUS_REGION: the variant offers several regionalizations and the link stored none of them. UNCLASSIFIED_SECRET: a secret has no role, a missing or unknown type, or the same role as another secret. CORRUPT_FIELDS: the stored link fields cannot be read.
+// AuthLinkRepairReason Why the auth link needs repair. The link reports `NEEDS_REPAIR` until you authorize it again, or delete it and
+// connect a new one.
+//
+//   - `CREDENTIAL_REJECTED`: the provider rejected the account credentials. See `credentialRejection` for the error,
+//     the time and the message. Only a new successful authorization clears it.
+//   - `UNRESOLVABLE_PLUGIN`: the plugin of the link is unknown.
+//   - `AMBIGUOUS_VARIANT`: the secrets of the link do not match exactly one authorization variant of the plugin.
+//   - `AMBIGUOUS_REGION`: the variant has several regions and the link has none of them saved.
+//   - `UNCLASSIFIED_SECRET`: a secret has no role, a missing or unknown type, or the same role as another secret.
+//   - `CORRUPT_FIELDS`: the saved fields of the link cannot be read.
+//
+// Every reason except `CREDENTIAL_REJECTED` applies to links saved by an earlier version of Port OS.
 type AuthLinkRepairReason string
 
 // AuthLinkSecret defines model for AuthLinkSecret.
 type AuthLinkSecret struct {
-	// Id The unique identifier for the secret
+	// Id The ID of the secret.
 	Id string `json:"id"`
 
-	// Role The role a secret plays within an auth link.
+	// Role What the auth link uses the secret for.
 	Role AuthLinkSecretRole `json:"role"`
 }
 
-// AuthLinkSecretRole The role a secret plays within an auth link.
+// AuthLinkSecretRole What the auth link uses the secret for.
 type AuthLinkSecretRole string
 
-// AuthLinkStatus Lifecycle state of an auth link. A DRAFT is incomplete and not yet usable by endpoints.
+// AuthLinkStatus The state of the auth link. A `DRAFT` is not complete, so endpoints cannot use it yet.
 type AuthLinkStatus string
 
 // AuthLinksList defines model for AuthLinksList.
 type AuthLinksList = []AuthLink
 
-// AuthResourceType Port OS resource types that can be used for permission evaluation, scoped authorization, OAuth grants, and access-control resources.
+// AuthResourceType A type of Port OS resource that access can be granted to.
 type AuthResourceType string
 
 // AuthorizationInterfaceAuthorizationEstablishedMessage The authorization established message is sent to a plugin to indicate that the plugin has been installed and authorized for a principal
@@ -3597,7 +3668,7 @@ type AuthorizationRequirementsInterfaceSetAuthorizationMessageEnvelope struct {
 // AuthorizationRequirementsInterfaceSetAuthorizationMessageHeader Identifies this capability message.
 type AuthorizationRequirementsInterfaceSetAuthorizationMessageHeader = MessageHeader
 
-// AuthorizationVariantEvents Whether links of this variant deliver proactive events.
+// AuthorizationVariantEvents Whether auth links of this variant send events when something changes.
 type AuthorizationVariantEvents string
 
 // BarrierControlInterfaceBarrierPositionAttribute How far a barrier, such as a garage door or gate, is open, as a percentage from 0 to 100.
@@ -3676,92 +3747,92 @@ type BarrierControlInterfaceOpenMessageHeader = MessageHeader
 
 // BasePlugin defines model for BasePlugin.
 type BasePlugin struct {
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *BasePluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 	Description          *TypeValue                   `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 	Owner            *Principal                 `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool  `json:"supportsEventSubscription,omitempty"`
 	Type                      string `json:"type"`
 }
 
-// BasePluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// BasePluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type BasePluginAuthType string
 
 // BaseSecret defines model for BaseSecret.
 type BaseSecret struct {
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Type The secret type
+	// Type The type of the secret.
 	Type string `json:"type"`
 }
 
-// BatchItemError Error for one operation of an atomic batch, correlated by the operation's `requestId`. `status` is the HTTP status the operation would have returned on its own.
+// BatchItemError The error of one operation in a batch. Match it to the operation by `requestId`.
 type BatchItemError struct {
-	// Code The specific error, one of a closed set of Port OS codes. Every REST error body, MCP tool error, batch item error and discovery item error uses this enum; each code belongs to an `ErrorFamily` that decides its HTTP status. Provider-specific codes are never codes: they travel in `details.providerCode`. New failure kinds are added here, never as free strings.
+	// Code The specific error. Each code belongs to an `ErrorFamily`, which decides the HTTP status. The provider's own error code is in `details.providerCode`.
 	Code ErrorCode `json:"code"`
 
-	// Errors Typed validation failures inside this operation when one report contains several rejected routes, interfaces or relationships.
+	// Errors The validation errors in this operation, when it contains several rejected routes, interfaces or relationships.
 	Errors *[]SynchronizationItemError `json:"errors,omitempty"`
 
-	// Family The broad class of an error. The family decides the HTTP status of a REST error, so clients can handle every code of a family alike.
+	// Family The broad kind of error. It decides the HTTP status, so you can handle all codes of a family the same way.
 	Family ErrorFamily `json:"family"`
 
-	// Message Plain-language description of the failure and the suggested next action.
+	// Message What went wrong and what to do next.
 	Message string `json:"message"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 
-	// ResourceId The resource the failure applies to, when it is not the operation's primary target.
+	// ResourceId The ID of the resource that caused the error, when it is not the main target of the operation.
 	ResourceId *string `json:"resourceId,omitempty"`
 
-	// Status HTTP-equivalent status code of the item failure.
+	// Status The HTTP status the operation would have returned on its own.
 	Status int `json:"status"`
 }
 
@@ -3781,10 +3852,14 @@ type BatchMessageItem struct {
 	Target ProviderBatchTarget `json:"target"`
 }
 
-// BatchOperationRequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+// BatchOperationRequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 type BatchOperationRequestId = string
 
-// BatchResponseStatus COMMITTED means all customer operations applied. PARTIALLY_SUCCEEDED means they applied with a reported provider fallback. FAILED means customer intent did not commit; operation-specific contracts state whether already received provider observations are retained.
+// BatchResponseStatus The result of the whole batch.
+//
+// - `COMMITTED`: every operation was applied.
+// - `PARTIALLY_SUCCEEDED`: every operation was applied in Port OS, but a provider did not apply some of them.
+// - `FAILED`: no operation was applied in Port OS. The operation's description says whether changes that a provider already reported are kept.
 type BatchResponseStatus string
 
 // BatteryInterfaceBatteryAttribute The battery level of the device and a report of its condition.
@@ -3864,6 +3939,39 @@ type BrightnessInterfaceSetBrightnessMessageEnvelope struct {
 
 // BrightnessInterfaceSetBrightnessMessageHeader Identifies this capability message.
 type BrightnessInterfaceSetBrightnessMessageHeader = MessageHeader
+
+// ButtonInterfaceConfiguration Configuration of a wireless button, remote or scene switch that reports presses.
+type ButtonInterfaceConfiguration struct {
+	// ButtonCount Number of buttons on the device. Buttons are numbered from 1.
+	ButtonCount *int `json:"buttonCount,omitempty"`
+}
+
+// ButtonInterfacePressedMessage A distinct press of one button. Each press is a separate event, also when it repeats the one before it.
+type ButtonInterfacePressedMessage struct {
+	// Button The button that was pressed, numbered from 1.
+	Button int `json:"button"`
+
+	// Value How the button was pressed.
+	Value ButtonInterfacePressedMessageValue `json:"value"`
+}
+
+// ButtonInterfacePressedMessageValue How the button was pressed.
+type ButtonInterfacePressedMessageValue string
+
+// ButtonInterfacePressedMessageEnvelope The `pressed` message (version 1.0) of the `port1/systems/zero/capability-interfaces/button` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ButtonInterfacePressedMessageEnvelope struct {
+	// Body A distinct press of one button. Each press is a separate event, also when it repeats the one before it.
+	Body ButtonInterfacePressedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ButtonInterfacePressedMessageHeader `json:"header"`
+}
+
+// ButtonInterfacePressedMessageHeader Identifies this capability message.
+type ButtonInterfacePressedMessageHeader = MessageHeader
 
 // Calendar A calendar available from a calendar provider.
 type Calendar struct {
@@ -4437,9 +4545,9 @@ type CleaningModeInterfaceWaterFlowAttribute struct {
 // CleaningType What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.
 type CleaningType string
 
-// ClientIdentity Identifies a plugin client by its type and unique identifier.
+// ClientIdentity The type and ID of a plugin client.
 type ClientIdentity struct {
-	// PluginId The ID of the plugin
+	// PluginId The ID of the plugin.
 	PluginId   string     `json:"pluginId"`
 	PluginType PluginType `json:"pluginType"`
 }
@@ -4573,12 +4681,16 @@ type ConductivityInterfaceMeasuredValueAttribute struct {
 	Value MeasurementValue `json:"value"`
 }
 
-// ConnectionPluginRegistrationRequest Admits an external connection provider before it connects or reports routes. The plugin identity is derived from the authenticated principal, client identity and transport. The server assigns the scoped identity. An existing id selects replacement with If-Match. A caller cannot set an owner, connection ID, active state, deployment configuration or executable handlers. This host requires auth.type NONE and no application, authorizationVariants or regionalizations for connection providers; unsupported hosted authorization declarations return 400 INVALID_PLUGIN_MANIFEST.
+// ConnectionPluginRegistrationRequest Registers a provider that connects to Port OS from outside. Register it before it connects or reports routes. Port OS sets the ID from your principal, your client and the transport.
+//
+// The manifest must use the `auth.type` `NONE` and must not have `application`, `authorizationVariants` or `regionalizations`. Otherwise the request returns 400 `INVALID_PLUGIN_MANIFEST`. You cannot set the owner, connection ID, active state, deployment settings or code.
 type ConnectionPluginRegistrationRequest struct {
-	// Id Existing host-assigned plugin identifier to replace. Omit to create the principal/client/transport registration; an occupied scope returns 409.
+	// Id The ID of the plugin to replace. Send its `etag` in `If-Match`. Omit the ID to create a registration. If one already exists for your principal, client and transport, the request returns 409.
 	Id *string `json:"id,omitempty"`
 
-	// ManifestDocument One public V2 plugin manifest document, encoded as strict YAML or JSON. The canonical declaration model and validation are owned by the public plugin-contract package. Unknown fields, extra documents, undeclared canonical identities, executable handlers, host deployment fields and credential values are rejected with INVALID_PLUGIN_MANIFEST. Capability support lists and profiles must be explicit, including empty lists.
+	// ManifestDocument One public V2 plugin manifest, as a YAML or JSON string. List the supported capabilities and `profiles` even when they are empty.
+	//
+	// The request returns `INVALID_PLUGIN_MANIFEST` if the manifest has unknown fields, more than one document, undeclared IDs, code, deployment settings or credentials.
 	ManifestDocument PluginManifestDocument `json:"manifestDocument"`
 	Type             PluginType             `json:"type"`
 	union            json.RawMessage
@@ -4820,7 +4932,7 @@ type ControlRouteItem struct {
 	AttributeErrors *[]AttributeReportError `json:"attributeErrors,omitempty"`
 	Attributes      []AttributeSchema       `json:"attributes"`
 
-	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
+	// Error An error from a plugin when a third-party service, bridge or device could not handle a message.
 	Error *PluginDispatchError `json:"error,omitempty"`
 
 	// UnavailableAttributes Attributes freshly found unavailable by a correlated native-group report-attributes read. Unsupported for other report kinds.
@@ -5001,28 +5113,28 @@ type CooktopInterfaceOperationalStateAttribute struct {
 	Value OperationalState `json:"value"`
 }
 
-// CreateAuthLinkDraftRequest Full writable draft representation. Omitted write-only OAuth credentials retain their encrypted stored value on replacement.
+// CreateAuthLinkDraftRequest A draft auth link. A replacement must include every field you want to keep. The exception is `oauthClient`: if you leave it out, the saved client stays.
 type CreateAuthLinkDraftRequest struct {
-	// AuthorizationVariantId The plugin authorization variant the link uses.
+	// AuthorizationVariantId The authorization variant of the plugin that the link uses.
 	AuthorizationVariantId string `json:"authorizationVariantId"`
 
-	// Id Existing draft ID for full replacement. Omit to create a server-assigned draft.
+	// Id The ID of the draft to replace. Omit it to create a draft.
 	Id *string `json:"id,omitempty"`
 
-	// OauthClient The customer OAuth client, either an existing secret or new client credentials.
+	// OauthClient Your OAuth client. Send the ID of a saved secret or new client credentials.
 	OauthClient *CreateAuthLinkDraftRequest_OauthClient `json:"oauthClient,omitempty"`
 
-	// PluginId The plugin the link is for.
+	// PluginId The ID of the plugin the link is for.
 	PluginId string `json:"pluginId"`
 
-	// ProviderConfiguration Provider-specific, non-secret configuration of an auth link.
+	// ProviderConfiguration Settings that a specific provider needs. They are not secret.
 	ProviderConfiguration *AuthLinkProviderConfiguration `json:"providerConfiguration,omitempty"`
 
-	// RegionalizationId The plugin regionalization the link targets.
+	// RegionalizationId The provider region the link uses.
 	RegionalizationId string `json:"regionalizationId"`
 }
 
-// CreateAuthLinkDraftRequest_OauthClient The customer OAuth client, either an existing secret or new client credentials.
+// CreateAuthLinkDraftRequest_OauthClient Your OAuth client. Send the ID of a saved secret or new client credentials.
 type CreateAuthLinkDraftRequest_OauthClient struct {
 	union json.RawMessage
 }
@@ -5032,25 +5144,37 @@ type CreateMessageRequest struct {
 	// Message A capability message to send to an endpoint: exactly one of the inbound capability messages. The header namespace, name and version select the variant and the body schema.
 	Message CapabilityRequestMessage `json:"message"`
 
-	// ResponseType How long creation waits for the durable request. SYNC waits until every selected delivery is final; a plugin declaring FIRE_FORGET completes on its delivery acknowledgment without inventing a response message. AUTO follows each selected route's current plugin declaration. FIRE_FORGET returns after storage, before delivery completes. Omission defaults to FIRE_FORGET. A successful delivery alone does not prove physical state.
+	// ResponseType How long to wait before the response is returned. The default is `FIRE_FORGET`.
+	//
+	// - `SYNC`: waits until every delivery is finished. A plugin that declares `FIRE_FORGET` finishes when it acknowledges the message, without a reply.
+	// - `FIRE_FORGET`: returns when the request is saved, before delivery finishes.
+	// - `AUTO`: uses what the plugin of each selected route declares.
+	//
+	// A successful delivery does not prove that the device changed.
 	ResponseType *CreateMessageRequestResponseType `json:"responseType,omitempty"`
 
-	// Target Exactly one explicit endpoint, group, plugin or system id, or an endpoint query. Resolution is authorized and frozen once at creation; at most 100 recipients.
+	// Target Where to send the message: one endpoint, group, plugin or system by `type` and `id`, or every endpoint that matches `query`. The recipients are chosen once, when the request is created, from what you have permission to use. A request can have at most 100 recipients.
 	Target CreateMessageTarget `json:"target"`
 }
 
-// CreateMessageRequestResponseType How long creation waits for the durable request. SYNC waits until every selected delivery is final; a plugin declaring FIRE_FORGET completes on its delivery acknowledgment without inventing a response message. AUTO follows each selected route's current plugin declaration. FIRE_FORGET returns after storage, before delivery completes. Omission defaults to FIRE_FORGET. A successful delivery alone does not prove physical state.
+// CreateMessageRequestResponseType How long to wait before the response is returned. The default is `FIRE_FORGET`.
+//
+// - `SYNC`: waits until every delivery is finished. A plugin that declares `FIRE_FORGET` finishes when it acknowledges the message, without a reply.
+// - `FIRE_FORGET`: returns when the request is saved, before delivery finishes.
+// - `AUTO`: uses what the plugin of each selected route declares.
+//
+// A successful delivery does not prove that the device changed.
 type CreateMessageRequestResponseType string
 
-// CreateMessageTarget Exactly one explicit endpoint, group, plugin or system id, or an endpoint query. Resolution is authorized and frozen once at creation; at most 100 recipients.
+// CreateMessageTarget Where to send the message: one endpoint, group, plugin or system by `type` and `id`, or every endpoint that matches `query`. The recipients are chosen once, when the request is created, from what you have permission to use. A request can have at most 100 recipients.
 type CreateMessageTarget struct {
-	// Id Full target identifier.
+	// Id The full ID of the target.
 	Id string `json:"id,omitempty"`
 
 	// Query Shared Port OS query AST modeled as a recursive JSON graph supporting match, comparison, pattern, freeform, and boolean operators.
 	Query *Query `json:"query,omitempty"`
 
-	// RouteId Optional full route or group-route ID belonging to the explicit target.
+	// RouteId The full ID of the route or group route to use. It must belong to the target.
 	RouteId *string                 `json:"routeId,omitempty"`
 	Type    CreateMessageTargetType `json:"type,omitempty"`
 	union   json.RawMessage
@@ -5065,79 +5189,79 @@ type CreateMessageTarget1 = interface{}
 // CreateMessageTargetType The type of target. `GROUP` addresses an endpoint group and carries only group-route-native capabilities (for example media playback on a speaker group); spatial cleaning is always sent to the robot endpoint.
 type CreateMessageTargetType string
 
-// CreateOAuthClientSecretRequest Creates a secret with a server-assigned ID and generated value. Secret resources cannot be replaced.
+// CreateOAuthClientSecretRequest An empty object. Port OS chooses the ID and the value of the new secret. You cannot replace a secret after you create it.
 type CreateOAuthClientSecretRequest = map[string]interface{}
 
-// CreateTokenRequest Create a revocable credential or fully replace its writable label. Credential identity, scope, purpose and expiry are immutable after creation.
+// CreateTokenRequest Creates a token, or replaces the label of an existing one. You cannot change the subject, scopes, purpose or expiry of a token after you create it.
 type CreateTokenRequest struct {
-	// ExpiresIn Lifetime in seconds, default 3600. Website sign-in keys allow 1 to 7776000 seconds (90 days).
+	// ExpiresIn How long the token is valid, in seconds. The default is 3600. A `WEBSITE_LOGIN` token can last at most 7776000 seconds (90 days).
 	ExpiresIn *int `json:"expires_in,omitempty"`
 
-	// Id Existing server-assigned token identifier for a label-only full replacement. On replacement only id and label may be supplied.
+	// Id The ID of an existing token. Send it only to replace the label of that token, and send no other field except `label`.
 	Id *string `json:"id,omitempty"`
 
-	// Label Optional human-readable label for the token (e.g. "CLI token").
+	// Label A name that helps you recognize the token, such as `CLI token`.
 	Label *string `json:"label,omitempty"`
 
-	// Purpose API keys authenticate automation. WEBSITE_LOGIN keys grant full account website sign-in and explicit OAuth consent, cannot have restricted scopes, and must be created through an existing account sign-in. Keys expire and can be revoked; OAuth connections approved with a website key are revoked separately.
+	// Purpose What the token is for. API keys authenticate automation. `WEBSITE_LOGIN` keys can sign in to the website with full account access and approve OAuth connections, so they cannot have limited scopes and can only be created from an existing account sign-in. Keys expire and can be revoked, but OAuth connections approved with a website key must be revoked separately.
 	Purpose *TokenPurpose `json:"purpose,omitempty"`
 
-	// Scope Space-separated scopes. Optional; default no scopes. See scopes documentation for allowed values and semantics.
+	// Scope The scopes to grant, separated by spaces. A token without a scope acts as your account. Most REST routes do not check this scope, so do not rely on it to restrict a token.
 	Scope *string `json:"scope,omitempty"`
 
-	// Subject Identity for the token. Use ~self for the current user (resolved to the authenticated principal at create time), or that same principal's full path. Other principals are rejected.
+	// Subject The principal that the token acts as. Send `~self` or the full path of the signed-in principal. Any other principal is rejected.
 	Subject *string `json:"subject,omitempty"`
 }
 
-// CreateTokenResponse Response when a token is created. The raw JWT (token) is returned only once; store it securely. Use id for list/delete and in the DELETE URL.
+// CreateTokenResponse The token that was created or updated. Store `token` securely, because later reads do not return it.
 type CreateTokenResponse struct {
-	// ClientId OAuth client ID for the token (e.g. custom-access-token client).
+	// ClientId The ID of the OAuth client that the token was issued for.
 	ClientId *string `json:"client_id,omitempty"`
 
-	// CreatedAt When the token was created (ISO 8601).
+	// CreatedAt When the token was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// Etag Opaque strong resource version.
+	// Etag The version of the token. Send it in `If-Match` when you replace or delete the token.
 	Etag string `json:"etag"`
 
-	// ExpiresAt When the token expires (ISO 8601).
+	// ExpiresAt When the token expires.
 	ExpiresAt time.Time `json:"expires_at"`
 
-	// Id Token identifier (same as JWT jti). Use for list/delete and in the DELETE URL.
+	// Id The ID of the token. Use it to read, update or delete the token. It is also the `jti` claim of the JWT.
 	Id string `json:"id"`
 
-	// Label Human-readable label, if set.
+	// Label The name you gave the token.
 	Label *string `json:"label,omitempty"`
 
-	// Purpose API keys authenticate automation. WEBSITE_LOGIN keys grant full account website sign-in and explicit OAuth consent, cannot have restricted scopes, and must be created through an existing account sign-in. Keys expire and can be revoked; OAuth connections approved with a website key are revoked separately.
+	// Purpose What the token is for. API keys authenticate automation. `WEBSITE_LOGIN` keys can sign in to the website with full account access and approve OAuth connections, so they cannot have limited scopes and can only be created from an existing account sign-in. Keys expire and can be revoked, but OAuth connections approved with a website key must be revoked separately.
 	Purpose *TokenPurpose `json:"purpose,omitempty"`
 
-	// Scope Space-separated scopes, if any.
+	// Scope The scopes of the token, separated by spaces.
 	Scope *string `json:"scope,omitempty"`
 
-	// Subject Principal path that is the subject of the token.
+	// Subject The path of the principal that the token acts as.
 	Subject *string `json:"subject,omitempty"`
 
-	// Token Raw bearer returned on create and its authorized idempotent replay only. Never returned by reads or replacements.
+	// Token The bearer token. It is returned only when you create the token or retry that request with the same `Idempotency-Key`.
 	Token *string `json:"token,omitempty"`
 }
 
 // CustomPluginSecret defines model for CustomPluginSecret.
 type CustomPluginSecret struct {
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
 	// SecretPluginId The ID of the plugin that the secret is associated with, all custom secrets must be associated with a plugin.
 	SecretPluginId string `json:"secretPluginId"`
 
-	// Type The canonical secret discriminator
+	// Type The type of the secret.
 	Type                 string                 `json:"type"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
@@ -5168,43 +5292,43 @@ type DeduplicateNodeConfiguration struct {
 
 // DeviceAuthorizationRequest defines model for DeviceAuthorizationRequest.
 type DeviceAuthorizationRequest struct {
-	// ClientId The OAuth client identifier
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"client_id"`
 
-	// Resource The protected resource the token is for (RFC 8707), such as this server's MCP endpoint. A device authorization with a resource redeems for the same resource-bound access token the authorization code grant mints. It must name a protected resource of this server, or the request fails with invalid_target.
+	// Resource The API that the token is for (RFC 8707), such as the MCP endpoint of this server. The token that the device receives works only for this resource. The request fails with `invalid_target` if this server does not protect the resource.
 	Resource *string `json:"resource,omitempty"`
 
-	// Scope Space-separated list of scopes requested by the client
+	// Scope Permissions requested from the owner, separated by spaces. For a Port OS CLI event listener, request the four scopes in the example. Add `message:send` only to send messages. The server binds this grant to its REST API and the installation's DPoP key. Omitting scope keeps the ordinary CLI login.
 	Scope *string `json:"scope,omitempty"`
 }
 
 // DeviceAuthorizationResponse defines model for DeviceAuthorizationResponse.
 type DeviceAuthorizationResponse struct {
-	// DeviceCode The device verification code used to poll the token endpoint
+	// DeviceCode The code that the device sends to the token endpoint while it waits for approval.
 	DeviceCode string `json:"device_code"`
 
-	// ExpiresIn The lifetime in seconds of the device_code and user_code
+	// ExpiresIn How long `device_code` and `user_code` are valid, in seconds.
 	ExpiresIn int `json:"expires_in"`
 
-	// Interval The minimum amount of time in seconds that the client should wait between polling requests
+	// Interval The shortest time to wait between requests to the token endpoint, in seconds.
 	Interval int `json:"interval"`
 
-	// UserCode The user verification code displayed to the user
+	// UserCode The code that the device shows to the user.
 	UserCode string `json:"user_code"`
 
-	// VerificationUri The URI where the user should enter the user code
+	// VerificationUri The page where the user enters `user_code`.
 	VerificationUri string `json:"verification_uri"`
 
-	// VerificationUriComplete The complete URI including the user code (optional, for convenience)
+	// VerificationUriComplete The same page with `user_code` already filled in.
 	VerificationUriComplete *string `json:"verification_uri_complete,omitempty"`
 }
 
 // DeviceInterface defines model for DeviceInterface.
 type DeviceInterface struct {
-	// Id The unique identifier for the device interface
+	// Id The ID of the device interface.
 	Id string `json:"id"`
 
-	// Name The name of the interface
+	// Name The name of the device interface.
 	Name string `json:"name"`
 }
 
@@ -5264,38 +5388,46 @@ type DoorbellInterfaceChimeMessageHeader = MessageHeader
 // DoorbellInterfaceConfiguration Doorbell press detection capability configuration.
 type DoorbellInterfaceConfiguration = map[string]interface{}
 
-// DynamicClientIdentity The identifier the registration endpoint issued for the new public client.
+// DynamicClientIdentity The ID that Port OS gave to the new client, and its secret if it registered to use one.
 type DynamicClientIdentity struct {
 	ClientId         string `json:"client_id"`
 	ClientIdIssuedAt int64  `json:"client_id_issued_at"`
+
+	// ClientSecret The secret of the client. It is returned only here, only once, and only when `token_endpoint_auth_method` is `client_secret_basic` or `client_secret_post`. Port OS stores a hash and cannot show it again.
+	ClientSecret *string `json:"client_secret,omitempty"`
+
+	// ClientSecretExpiresAt Returned with `client_secret`. The value is `0`, which means that the secret does not expire.
+	ClientSecretExpiresAt *int64 `json:"client_secret_expires_at,omitempty"`
 }
 
 // DynamicClientMetadata defines model for DynamicClientMetadata.
 type DynamicClientMetadata struct {
-	// ClientName Unverified display name.
+	// ClientName The name of the client. Port OS does not verify it.
 	ClientName *string `json:"client_name,omitempty"`
 
-	// ClientUri Unverified descriptive URL; never fetched as evidence.
+	// ClientUri The HTTP or HTTPS URL of a web page about the client. Port OS does not verify or open it.
 	ClientUri *string `json:"client_uri,omitempty"`
 
-	// GrantTypes authorization_code, optionally with refresh_token, each at most once. Omitted, the server registers authorization_code and refresh_token and returns them. A list naming urn:ietf:params:oauth:grant-type:device_code registers a device client (RFC 8628) instead, which may add only refresh_token and cannot add authorization_code. Device authorization and the device_code token request each need a DPoP proof (RFC 9449), and the refresh token is bound to that key.
+	// GrantTypes The grant types that the client uses. The default is `authorization_code` and `refresh_token`. To register a device client (RFC 8628), send `urn:ietf:params:oauth:grant-type:device_code`. You can add `refresh_token` to either kind of client, but you cannot combine `authorization_code` with the device grant. A device client must send a DPoP proof (RFC 9449) with the device authorization request and with the token request. Its refresh token works only with the same key.
 	GrantTypes *[]DynamicClientMetadataGrantTypes `json:"grant_types,omitempty"`
 
-	// RedirectUris Required, with one to eight entries, for an authorization_code client. Exact callbacks must form either an entirely localhost/loopback set or an entirely remote HTTPS set. HTTP is allowed only for localhost or literal loopback IPs. Local and remote callbacks cannot be mixed; user information and fragments are forbidden. A device_code client lists none (omitted or empty) and gets an empty list back.
+	// RedirectUris The exact callback URLs of the client. An `authorization_code` client must send between one and eight. One client can list both local URLs (localhost or a loopback IP address) and remote URLs. Remote URLs must use HTTPS, and only local URLs can use HTTP. URLs cannot contain user information, a fragment or a wildcard (`*`) in the host or path. A device client must leave this out or send an empty list, and gets an empty list back.
 	RedirectUris *[]string `json:"redirect_uris,omitempty"`
 
-	// ResponseTypes [code] for an authorization_code client (the default when omitted). A device_code client lists none (omitted or empty) and gets an empty list back.
+	// ResponseTypes The response types that the client uses. The default for an `authorization_code` client is `code`. A device client must leave this out or send an empty list, and gets an empty list back.
 	ResponseTypes *[]DynamicClientMetadataResponseTypes `json:"response_types,omitempty"`
 
-	// Scope Space-separated OAuthScope values accepted by the deployment DCR allowed_scopes policy. Omission selects every DCR-allowed scope; the user's consent at authorization still decides what a token gets.
+	// Scope The scopes that the client can request, separated by spaces. Each one must be allowed for dynamic registration. The default is every allowed scope. The user still chooses what to grant when they authorize the client.
 	Scope *string `json:"scope,omitempty"`
 
-	// SoftwareId Unverified software claim.
+	// SoftwareId An ID for the client software. Port OS does not verify it.
 	SoftwareId *string `json:"software_id,omitempty"`
 
-	// SoftwareStatement Unsupported; rejected if supplied.
-	SoftwareStatement       *string                                      `json:"software_statement,omitempty"`
-	SoftwareVersion         *string                                      `json:"software_version,omitempty"`
+	// SoftwareStatement Not supported. A request that includes it is rejected.
+	SoftwareStatement *string `json:"software_statement,omitempty"`
+	SoftwareVersion   *string `json:"software_version,omitempty"`
+
+	// TokenEndpointAuthMethod How the client authenticates when it requests tokens. `none` registers a public client with no secret. `client_secret_basic` and `client_secret_post` return a `client_secret`, which the client sends in an HTTP Basic header or in the form body. Every client also needs PKCE. A device client must use `none`.
 	TokenEndpointAuthMethod DynamicClientMetadataTokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
 }
 
@@ -5305,8 +5437,20 @@ type DynamicClientMetadataGrantTypes string
 // DynamicClientMetadataResponseTypes defines model for DynamicClientMetadata.ResponseTypes.
 type DynamicClientMetadataResponseTypes string
 
-// DynamicClientMetadataTokenEndpointAuthMethod defines model for DynamicClientMetadata.TokenEndpointAuthMethod.
+// DynamicClientMetadataTokenEndpointAuthMethod How the client authenticates when it requests tokens. `none` registers a public client with no secret. `client_secret_basic` and `client_secret_post` return a `client_secret`, which the client sends in an HTTP Basic header or in the form body. Every client also needs PKCE. A device client must use `none`.
 type DynamicClientMetadataTokenEndpointAuthMethod string
+
+// EchoShowSignIn What the Port OS app on an Echo Show sends to pair.
+type EchoShowSignIn struct {
+	// DeviceId The UUID of the installation.
+	DeviceId string `json:"deviceId"`
+
+	// DeviceName The name of the device. Port OS picks a name when it is absent.
+	DeviceName *string `json:"deviceName,omitempty"`
+
+	// Model The model of the device.
+	Model *string `json:"model,omitempty"`
+}
 
 // ElectricalConductivitySensorInterfaceConfiguration defines model for ElectricalConductivitySensorInterfaceConfiguration.
 type ElectricalConductivitySensorInterfaceConfiguration = map[string]interface{}
@@ -5365,62 +5509,60 @@ type EmbeddingGenerationInterfaceGenerateEmbeddingMessageEnvelope struct {
 // EmbeddingGenerationInterfaceGenerateEmbeddingMessageHeader Identifies this capability message.
 type EmbeddingGenerationInterfaceGenerateEmbeddingMessageHeader = MessageHeader
 
-// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 type Enablement string
 
-// EnablementFilter Which resources a collection returns by enablement. ENABLED returns resources
-// Port OS is using, DISABLED returns the ones the customer turned off, and '*'
-// returns both.
+// EnablementFilter Which resources a list returns. `ENABLED` returns those Port OS is using, `DISABLED` returns those the user turned off, and `*` returns both.
 type EnablementFilter string
 
 // Endpoint defines model for Endpoint.
 type Endpoint struct {
-	// Attributes Device state attributes for this endpoint. Query responses populate this array when `GET /endpoints` is called with `expand=interfaces.attributes`; otherwise it remains the default shallow shape.
+	// Attributes The state of the device. Filled only when you send `expand=interfaces.attributes`.
 	Attributes *[]AttributeState `json:"attributes,omitempty"`
 
-	// ChildEndpointIds The IDs of the endpoints that are part of this endpoint, sorted. Absent when the endpoint has no children.
+	// ChildEndpointIds The IDs of the endpoints that are part of this one, sorted. Left out when there are none.
 	ChildEndpointIds *[]string `json:"childEndpointIds,omitempty"`
 
-	// Description The description of the route as a human readable string or a localizable asset.
+	// Description A description of the endpoint, as plain text or a localizable asset.
 	Description *TypeValue `json:"description,omitempty"`
 
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Etag Opaque strong version of the writable endpoint document. Send it in If-Match when replacing or deleting.
+	// Etag The version of the endpoint. Send it in `If-Match` when you replace or delete the endpoint.
 	Etag string `json:"etag"`
 
-	// Id The unique identifier for the endpoint
+	// Id The ID of the endpoint.
 	Id string `json:"id"`
 
-	// Interfaces List of interfaces supported by the endpoint
+	// Interfaces The interfaces the endpoint supports.
 	Interfaces []ApplicationInterface `json:"interfaces"`
 
-	// Manufacturer The manufacturer of the route as a human readable string or a localizable asset.
+	// Manufacturer The manufacturer of the endpoint, as plain text or a localizable asset.
 	Manufacturer *TypeValue `json:"manufacturer,omitempty"`
 
-	// Model The model of the route as a human readable string or a localizable asset.
+	// Model The model of the endpoint, as plain text or a localizable asset.
 	Model *TypeValue `json:"model,omitempty"`
 
-	// Name The name of the endpoint
+	// Name The name of the endpoint.
 	Name TypeValue `json:"name"`
 
-	// OwnerId The ID of the owner of the endpoint
+	// OwnerId The ID of the principal that owns the endpoint.
 	OwnerId string `json:"ownerId"`
 
-	// ParentEndpointId The endpoint this endpoint is part of, when a provider reports it as a component of another endpoint (for example a SmartThings oven cavity of its range). Derived from `IS_PART_OF` relationships between routes; when routes disagree the lowest parent endpoint ID is returned. Absent when the endpoint has no parent. Endpoint lists leave such endpoints out unless `includeChildEndpoints` is true; read one by its ID.
+	// ParentEndpointId The ID of the endpoint that this one is part of, such as the range that an oven belongs to. Left out when there is none. If providers report different parents, the lowest ID is returned. Endpoint lists leave out such parts unless `includeChildEndpoints` is true, but you can always read one by its ID.
 	ParentEndpointId *string `json:"parentEndpointId,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups the endpoint belongs to.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// Routes List of associated routes
+	// Routes The routes of the endpoint.
 	Routes *[]Route `json:"routes,omitempty"`
 
-	// SerialNumber The serial number of the route as a human readable string or a localizable asset.
+	// SerialNumber The serial number of the endpoint, as plain text or a localizable asset.
 	SerialNumber *TypeValue `json:"serialNumber,omitempty"`
 
-	// Type The type of endpoint
+	// Type The type of endpoint.
 	Type string `json:"type"`
 }
 
@@ -5446,489 +5588,493 @@ type EndpointDispatchNodeConfiguration struct {
 	// EndpointId The ID of the endpoint to dispatch messages to
 	EndpointId string `json:"endpointId"`
 
-	// Message A message is an object that can be received and sent to endpoints.
+	// Message A message that is sent to an endpoint or received from one.
 	Message *Message `json:"message,omitempty"`
 }
 
-// EndpointGroup A logical grouping of endpoints that share common interfaces and ownership.
+// EndpointGroup A named set of endpoints, such as a room, with the interfaces it supports.
 type EndpointGroup struct {
-	// Attributes The group's state: every attribute value stored for its group routes, one entry per group route and attribute, tagged with the group route and provider. Populated only when the read is called with `expand=interfaces.attributes`.
+	// Attributes The stored state of the group, with one entry for each group route and attribute. Returned only with `expand=interfaces.attributes`.
 	Attributes *[]GroupRouteAttributeState `json:"attributes,omitempty"`
 
-	// ChildGroupIds Canonical child groups derived from `IS_PART_OF` relationships.
+	// ChildGroupIds The IDs of the groups that are part of this group, taken from `IS_PART_OF` relationships.
 	ChildGroupIds *[]string `json:"childGroupIds,omitempty"`
 
-	// Controllers Endpoints that declare `CAN_CONTROL` on one of this group's group routes, with the messages they support on it.
+	// Controllers Endpoints that can control this group through a `CAN_CONTROL` relationship, with the messages they support on it.
 	Controllers *[]EndpointGroupController `json:"controllers,omitempty"`
 
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Etag Opaque strong entity tag of this group version, for example `"12"`. It changes once per transaction when meaningful customer intent, provider contributions, membership, interfaces, names, association or enablement changes. Identical rediscovery leaves it unchanged. Send it as `If-Match` (or as the operation `etag` in `/endpoint-groups-manage`) when mutating the group.
+	// Etag The version of the endpoint group, for example `"12"`. Send it in `If-Match`, or as the operation `etag` in `/endpoint-groups-manage`, when you change or delete the group. It changes only when the group's content changes, not each time a provider reports the same data.
 	Etag string `json:"etag"`
 
-	// GroupRoutes Native provider contributions, populated only under expand=groupRoutes.
+	// GroupRoutes The provider groups that make up this group. Returned only with `expand=groupRoutes`.
 	GroupRoutes *[]EndpointGroupRoute `json:"groupRoutes,omitempty"`
 
-	// Id The unique identifier for the endpoint group
+	// Id The ID of the endpoint group.
 	Id string `json:"id"`
 
-	// Interfaces List of interfaces supported by the endpoint group
+	// Interfaces The interfaces the group supports.
 	Interfaces []ApplicationInterface `json:"interfaces"`
 
-	// MemberEndpointIds List of member endpoint IDs of the endpoint group
+	// MemberEndpointIds The IDs of the endpoints in the group.
 	MemberEndpointIds *[]string `json:"memberEndpointIds,omitempty"`
 
-	// Name The name of the endpoint group
+	// Name The name of the endpoint group.
 	Name TypeValue `json:"name"`
 
-	// OwnerId The ID of the owner of the endpoint group
+	// OwnerId The ID of the principal that owns the endpoint group.
 	OwnerId string `json:"ownerId"`
 
-	// ParentGroupId The canonical parent group derived from `IS_PART_OF` relationships, when the group has one.
+	// ParentGroupId The ID of the group that this group is part of, taken from `IS_PART_OF` relationships.
 	ParentGroupId *string `json:"parentGroupId,omitempty"`
 
-	// PortosRoute Stored customer membership intent, populated only under expand=groupRoutes.
+	// PortosRoute The membership choices saved in Port OS, separate from what providers report. Returned only with `expand=groupRoutes`.
 	PortosRoute *EndpointGroupPortosRoute `json:"portosRoute,omitempty"`
 
-	// RedirectedFrom Set when the group was read through a merged-away ID: the ID that was requested, which now redirects to this group. Mutations must use this group's `id`.
+	// RedirectedFrom The ID you asked for, when that group was merged into this one. Use this group's `id` to make changes.
 	RedirectedFrom *string `json:"redirectedFrom,omitempty"`
 }
 
-// EndpointGroupController An endpoint able to act on a group through a `CAN_CONTROL` relationship, with the interface messages it supports there. Being a controller does not grant authorization.
+// EndpointGroupController An endpoint that can act on a group through a `CAN_CONTROL` relationship, with the messages it supports there. This does not give the caller permission to use it.
 type EndpointGroupController struct {
-	// EndpointId The controlling endpoint.
+	// EndpointId The ID of the controlling endpoint.
 	EndpointId string `json:"endpointId"`
 
-	// Interfaces Interfaces and messages the endpoint supports on the group.
+	// Interfaces The interfaces and messages the endpoint supports on the group.
 	Interfaces []RelationshipInterface `json:"interfaces"`
 }
 
-// EndpointGroupEtagReference A group addressed together with the etag the client last read, validated inside the management transaction.
+// EndpointGroupEtagReference A group and the `etag` you last read for it. The operation fails if the group has changed since.
 type EndpointGroupEtagReference struct {
-	// Etag The group's `etag` as last read by the client.
+	// Etag The group's `etag` as you last read it.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group ID.
+	// GroupId The ID of the endpoint group.
 	GroupId string `json:"groupId"`
 }
 
-// EndpointGroupImpliedRemoval In-scope membership removals implied by an exclusive provider move.
+// EndpointGroupImpliedRemoval Endpoints that a move also removes from another group route, because the provider lets an endpoint be in only one.
 type EndpointGroupImpliedRemoval struct {
-	// GroupRouteId The Port OS group route affected by the removal.
+	// GroupRouteId The Port OS ID of the group route that loses the endpoints.
 	GroupRouteId string `json:"groupRouteId"`
 
-	// MemberEndpointIds Endpoint members removed from this route.
+	// MemberEndpointIds The IDs of the endpoints removed from this group route.
 	MemberEndpointIds []string `json:"memberEndpointIds"`
 }
 
-// EndpointGroupMutationResponse Evaluated single-group mutation. HTTP 200 can carry NOT_APPLIED and errors after a provider attempt; inspect status. Request-level failures use the standard HTTP error. Failed customer intent is not committed, but valid provider truth and this terminal response are retained.
+// EndpointGroupMutationResponse The result of changing one group. Check `status`, because HTTP 200 can carry `NOT_APPLIED` and `errors` when a provider call failed. A failed change is not saved, but Port OS keeps what the provider reported and returns this response again on a retry.
 type EndpointGroupMutationResponse struct {
-	// DeletedGroupId Deleted group ID on an applied delete.
+	// DeletedGroupId The ID of the deleted group, when the delete was applied.
 	DeletedGroupId *string `json:"deletedGroupId,omitempty"`
 	Errors         []Error `json:"errors"`
 
-	// Group A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Group A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Group              *EndpointGroupEtagReference     `json:"group,omitempty"`
 	ProviderDispatches []EndpointGroupProviderDispatch `json:"providerDispatches"`
 
-	// Status APPLIED commits without a failed-dispatch fallback; PARTIALLY_APPLIED commits with one. NOT_APPLIED reports provider attempts from a failed customer batch and carries no group etag.
+	// Status `APPLIED` means the change was saved and no provider message failed. `PARTIALLY_APPLIED` means it was saved in Port OS, but a provider message failed. `NOT_APPLIED` means the batch failed and the change was not saved.
 	Status EndpointGroupsManageResultStatus `json:"status"`
 }
 
-// EndpointGroupPortosRoute Stored customer membership intent, populated only under expand=groupRoutes.
+// EndpointGroupPortosRoute The membership choices saved in Port OS, separate from what providers report. Returned only with `expand=groupRoutes`.
 type EndpointGroupPortosRoute struct {
-	// ExcludedEndpointIds Members hidden while an enabled provider route still holds them.
+	// ExcludedEndpointIds Endpoints removed in Port OS that an enabled provider route still lists. They are hidden from the group.
 	ExcludedEndpointIds []string `json:"excludedEndpointIds"`
 
-	// IncludedEndpointIds Explicit local members retained independently of provider observations.
+	// IncludedEndpointIds Endpoints added in Port OS. They stay in the group whatever the provider reports.
 	IncludedEndpointIds []string `json:"includedEndpointIds"`
 
-	// PreserveWhenEmpty True for explicitly created groups or real customer intent mutations; preserves intentional empty groups.
+	// PreserveWhenEmpty Whether the group is kept when it has no members. True for groups that a user created or changed.
 	PreserveWhenEmpty bool `json:"preserveWhenEmpty"`
 }
 
-// EndpointGroupProviderDispatch One provider message for this operation. SUCCEEDED requires a valid read-back reply establishing the requested condition. Provider identities are present only with the same native-route or account read visibility required by the public query projection. An authorized write can still return a redacted dispatch outcome; its namespace, name, status, reason and error code remain. Errors for hidden metadata use a generic message and omit details.
+// EndpointGroupProviderDispatch One message sent to a provider for this operation. `SUCCEEDED` means the provider's reply confirmed the change. If you cannot read the provider route or account, its IDs and error details are left out, and the error message is generic.
 type EndpointGroupProviderDispatch struct {
-	// AuthLinkId The provider account authorization link ID; omitted without metadata read visibility, empty for a readable account without a link.
+	// AuthLinkId The ID of the auth link for the provider account. Empty when the account has no auth link, and left out when you cannot read the provider's details.
 	AuthLinkId *string `json:"authLinkId,omitempty"`
 
-	// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+	// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 	Error *Error `json:"error,omitempty"`
 
-	// GroupRouteId The provider-native group route ID within this plugin and account, omitted without native-route read visibility.
+	// GroupRouteId The provider's own ID for the group route, within this plugin and account. Left out when you cannot read the route.
 	GroupRouteId *string `json:"groupRouteId,omitempty"`
 
-	// ImpliedRemovals Authorized native memberships displaced by an explicit move.
+	// ImpliedRemovals Memberships in other groups that the move also removed. Only those you can read are listed.
 	ImpliedRemovals *[]EndpointGroupImpliedRemoval `json:"impliedRemovals,omitempty"`
 
-	// Name The canonical message name.
+	// Name The name of the message.
 	Name string `json:"name"`
 
-	// Namespace The message capability namespace.
+	// Namespace The capability namespace of the message.
 	Namespace string `json:"namespace"`
 
-	// PluginId The admitted provider plugin ID, omitted when provider metadata is not readable.
+	// PluginId The ID of the provider plugin. Left out when you cannot read the provider's details.
 	PluginId *string `json:"pluginId,omitempty"`
 
-	// Reason Why no provider dispatch was sent. NOT_DECLARED means the provider does not declare the message. OUTSIDE_PRINCIPAL means native mutations are limited to accounts owned by the original caller; sharing a group or endpoint does not grant native account-management authority. Local intent can still apply without dispatching to the foreign account.
+	// Reason Why no message was sent to the provider. `NOT_DECLARED` means the provider does not support the message. `OUTSIDE_PRINCIPAL` means the provider account belongs to someone else, and sharing a group or endpoint does not let you change their account. The change can still be saved in Port OS.
 	Reason *EndpointGroupProviderDispatchReason `json:"reason,omitempty"`
 
-	// Status A planned, verified, failed or undeclared provider dispatch; a timeout is FAILED.
+	// Status The state of a provider message: planned, confirmed, failed or not supported. A timeout is `FAILED`.
 	Status EndpointGroupProviderDispatchStatus `json:"status"`
 }
 
-// EndpointGroupProviderDispatchReason Why no provider dispatch was sent. NOT_DECLARED means the provider does not declare the message. OUTSIDE_PRINCIPAL means native mutations are limited to accounts owned by the original caller; sharing a group or endpoint does not grant native account-management authority. Local intent can still apply without dispatching to the foreign account.
+// EndpointGroupProviderDispatchReason Why no message was sent to the provider. `NOT_DECLARED` means the provider does not support the message. `OUTSIDE_PRINCIPAL` means the provider account belongs to someone else, and sharing a group or endpoint does not let you change their account. The change can still be saved in Port OS.
 type EndpointGroupProviderDispatchReason string
 
-// EndpointGroupProviderDispatchStatus A planned, verified, failed or undeclared provider dispatch; a timeout is FAILED.
+// EndpointGroupProviderDispatchStatus The state of a provider message: planned, confirmed, failed or not supported. A timeout is `FAILED`.
 type EndpointGroupProviderDispatchStatus string
 
-// EndpointGroupProviderSync Provider synchronization policy. BEST_EFFORT asks declared providers first and saves local fallback intent on failure. FAIL_ON_PROVIDER_ERROR fails the customer batch on a failed supported dispatch while retaining received provider truth. PORTOS_ONLY changes local intent. Undeclared messages are reported as NOT_SUPPORTED and do not prevent local changes.
+// EndpointGroupProviderSync How a group change is sent to providers. `BEST_EFFORT` asks the provider first and saves the change in Port OS even if the provider fails. `FAIL_ON_PROVIDER_ERROR` fails the whole batch when a supported provider message fails, but keeps what the provider reported. `PORTOS_ONLY` changes Port OS only. Messages the provider does not support are reported as `NOT_SUPPORTED` and do not stop the change.
 type EndpointGroupProviderSync string
 
-// EndpointGroupRedirect A merged-away group ID and the group it now redirects to. Reads and control follow redirects; mutations fail with GROUP_MERGED.
+// EndpointGroupRedirect The ID of a merged group and the group that replaced it. Reads and control messages follow the redirect. Changes sent to the old ID fail with `GROUP_MERGED`.
 type EndpointGroupRedirect struct {
-	// From The merged-away group ID.
+	// From The ID of the group that was merged.
 	From string `json:"from"`
 
-	// To The group it redirects to.
+	// To The ID of the group that replaced it.
 	To string `json:"to"`
 }
 
-// EndpointGroupRoute A route within an endpoint group linking a plugin route to a group with interface metadata.
+// EndpointGroupRoute A group as one provider reports it, such as a Philips Hue room, linked to a Port OS endpoint group.
 type EndpointGroupRoute struct {
-	// AssociatedAuthLinkId Associated auth link ID.
+	// AssociatedAuthLinkId The ID of the auth link for the provider account.
 	AssociatedAuthLinkId string `json:"associatedAuthLinkId"`
 
-	// AssociatedGroupId The associated endpoint group ID; omitted for an orphaned route.
+	// AssociatedGroupId The ID of the endpoint group this route belongs to. Left out when it belongs to none.
 	AssociatedGroupId *string `json:"associatedGroupId,omitempty"`
 
-	// AssociatedPluginId Associated plugin ID.
+	// AssociatedPluginId The ID of the plugin that reported the route.
 	AssociatedPluginId string `json:"associatedPluginId"`
 
-	// AssociatedPluginRouteId Stable plugin-owned route ID. Match synchronized plugin or fixture membership with this value, not the Port OS group route `id`.
+	// AssociatedPluginRouteId The plugin's own ID for the route. Use this value, not the Port OS `id`, to match routes with the plugin's data.
 	AssociatedPluginRouteId string `json:"associatedPluginRouteId"`
 
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Etag Opaque strong version of the stored native route. Send as If-Match when deleting.
+	// Etag The version of the group route. Send it in `If-Match` when you delete the group route.
 	Etag string `json:"etag"`
 
-	// Id Unique group route ID.
+	// Id The ID of the group route.
 	Id string `json:"id"`
 
-	// Interfaces Supported interfaces.
+	// Interfaces The interfaces the group route supports.
 	Interfaces []RouteInterface `json:"interfaces"`
 
-	// MemberEndpointIds Resolved Port OS endpoint IDs in this native route.
+	// MemberEndpointIds The IDs of the Port OS endpoints in this group route.
 	MemberEndpointIds *[]string `json:"memberEndpointIds,omitempty"`
 
-	// MemberPluginRouteIds Member plugin route IDs.
+	// MemberPluginRouteIds The plugin's own IDs for the member routes.
 	MemberPluginRouteIds *[]string `json:"memberPluginRouteIds,omitempty"`
 
-	// Name The provider-native group name, which can differ from the customer aggregate name.
+	// Name The group's name at the provider. It can differ from the name of the endpoint group.
 	Name *string `json:"name,omitempty"`
 
-	// OntologicalTypes Actual native group route classifications.
+	// OntologicalTypes What kind of group this is, as the provider reports it.
 	OntologicalTypes *[]string `json:"ontologicalTypes,omitempty"`
 
-	// OwnerId Group route owner's ID.
+	// OwnerId The ID of the principal that owns the group route.
 	OwnerId string `json:"ownerId"`
 
-	// PluginCustomMetadata Provider-defined route metadata for plugin use.
+	// PluginCustomMetadata Extra data that the plugin stores for its own use.
 	PluginCustomMetadata *map[string]interface{} `json:"pluginCustomMetadata,omitempty"`
 
-	// PluginProfileId Stable profile ID from the registered plugin declaration.
+	// PluginProfileId The ID of the profile that the plugin declares for this kind of group.
 	PluginProfileId *string `json:"pluginProfileId,omitempty"`
 }
 
-// EndpointGroupsAddMembersOperation Adds endpoint members to a group. Each added member must be the ID of an existing endpoint the caller can read; a malformed ID is BAD_REQUEST, and a missing or unreadable endpoint is NOT_FOUND.
+// EndpointGroupsAddMembersOperation Adds endpoints to a group. You must be able to read each endpoint. A malformed ID returns `BAD_REQUEST`, and an endpoint that does not exist or that you cannot read returns `NOT_FOUND`.
 type EndpointGroupsAddMembersOperation struct {
-	// Etag The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.
+	// Etag The group's `etag` as you last read it. Use the same value everywhere this batch names the group. The result holds the group's new `etag`.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group to modify.
+	// GroupId The ID of the group to change.
 	GroupId string `json:"groupId"`
 
-	// MemberEndpointIds Endpoint IDs.
+	// MemberEndpointIds The IDs of the endpoints to add.
 	MemberEndpointIds []string `json:"memberEndpointIds"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsAddMembersOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsAddMembersOperationOperation Operation discriminator.
+// EndpointGroupsAddMembersOperationOperation The operation to run.
 type EndpointGroupsAddMembersOperationOperation string
 
-// EndpointGroupsCreateGroupOperation Creates a user group. Its new ID and etag are returned in the result; later operations in the same batch cannot reference it. A user group name is `{"type": "PLAIN", "value": ...}` whose value is non-blank UTF-8 text of at most 256 bytes with no control characters; anything else is rejected with BAD_REQUEST. Each added member must be the ID of an existing endpoint the caller can read; a malformed ID is BAD_REQUEST, and a missing or unreadable endpoint is NOT_FOUND.
+// EndpointGroupsCreateGroupOperation Creates a group. The result holds its new ID and `etag`, and later operations in the same batch cannot use them. The name must be `{"type": "PLAIN", "value": ...}` with non-blank UTF-8 text of at most 256 bytes and no control characters, or the operation returns `BAD_REQUEST`. You must be able to read each endpoint you add. A malformed ID returns `BAD_REQUEST`, and an endpoint that does not exist or that you cannot read returns `NOT_FOUND`.
 type EndpointGroupsCreateGroupOperation struct {
-	// MemberEndpointIds Endpoint IDs.
+	// MemberEndpointIds The IDs of the endpoints to put in the group.
 	MemberEndpointIds *[]string `json:"memberEndpointIds,omitempty"`
 	Name              TypeValue `json:"name"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsCreateGroupOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsCreateGroupOperationOperation Operation discriminator.
+// EndpointGroupsCreateGroupOperationOperation The operation to run.
 type EndpointGroupsCreateGroupOperationOperation string
 
 // EndpointGroupsDeleteGroupOperation Deletes a group.
 type EndpointGroupsDeleteGroupOperation struct {
-	// Etag The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.
+	// Etag The group's `etag` as you last read it. Use the same value everywhere this batch names the group.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group to modify.
+	// GroupId The ID of the group to delete.
 	GroupId string `json:"groupId"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsDeleteGroupOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsDeleteGroupOperationOperation Operation discriminator.
+// EndpointGroupsDeleteGroupOperationOperation The operation to run.
 type EndpointGroupsDeleteGroupOperationOperation string
 
 // EndpointGroupsList defines model for EndpointGroupsList.
 type EndpointGroupsList = []EndpointGroup
 
-// EndpointGroupsManageOperation One endpoint group management operation, discriminated by `operation`. Unknown operations are rejected with 400.
+// EndpointGroupsManageOperation One change to an endpoint group. The `operation` field selects the kind of change. An unknown operation returns 400.
 type EndpointGroupsManageOperation struct {
 	union json.RawMessage
 }
 
-// EndpointGroupsManageOperationType Discriminator of an endpoint group management operation.
+// EndpointGroupsManageOperationType The kind of change to make to an endpoint group.
 type EndpointGroupsManageOperationType string
 
-// EndpointGroupsManageRequest One bounded batch of intended group changes. Contradictory edits return 400 before provider dispatch; list position does not turn the batch into a procedural program. requestId values must be unique. Every reference to a group uses the same starting etag. Provider messages run before one final transaction reconciles received truth and commits permitted customer intent, advancing each meaningfully changed group once. Results use final committed etags.
+// EndpointGroupsManageRequest A batch of group changes that are saved together. Each `requestId` must be unique. Send the `etag` you read before the batch everywhere a group is named, because the order of operations does not matter. Changes that contradict each other return 400 before anything is sent to a provider.
 type EndpointGroupsManageRequest struct {
 	Operations []EndpointGroupsManageOperation `json:"operations"`
 
-	// ValidateOnly When true, runs authorization and validation and returns what would happen, writing nothing and sending no provider messages. Dispatches are PLANNED or NOT_SUPPORTED. A validate-only request neither requires nor consumes an `Idempotency-Key`.
+	// ValidateOnly When true, checks permissions and the request and returns what would happen. Nothing is saved or sent to a provider, and each provider message is reported as `PLANNED` or `NOT_SUPPORTED`. A validate-only request does not need an `Idempotency-Key`.
 	ValidateOnly *bool `json:"validateOnly,omitempty"`
 }
 
-// EndpointGroupsManageResponse Evaluated batch envelope. COMMITTED and PARTIALLY_SUCCEEDED save all customer operations; PARTIALLY_SUCCEEDED includes at least one PARTIALLY_APPLIED fallback. FAILED saves no rejected customer intent, but retains valid provider truth and the terminal failed receipt after any provider attempt. Failed results list attempted operations as NOT_APPLIED without group etags; errors contains one item per failing operation. Items correlate by requestId, never position.
+// EndpointGroupsManageResponse The result of a batch of group changes. `COMMITTED` means all changes were saved. `PARTIALLY_SUCCEEDED` means all changes were saved in Port OS, but at least one provider message failed. `FAILED` means none were saved. In that case `errors` has one item for each failed operation, and `results` lists operations that reached a provider as `NOT_APPLIED`. If a provider was called, Port OS keeps what it reported and returns this response again on a retry. Match items by `requestId`, not by position.
 type EndpointGroupsManageResponse struct {
 	Errors  []BatchItemError             `json:"errors"`
 	Results []EndpointGroupsManageResult `json:"results"`
 
-	// Status COMMITTED means all customer operations applied. PARTIALLY_SUCCEEDED means they applied with a reported provider fallback. FAILED means customer intent did not commit; operation-specific contracts state whether already received provider observations are retained.
+	// Status The result of the whole batch.
+	//
+	// - `COMMITTED`: every operation was applied.
+	// - `PARTIALLY_SUCCEEDED`: every operation was applied in Port OS, but a provider did not apply some of them.
+	// - `FAILED`: no operation was applied in Port OS. The operation's description says whether changes that a provider already reported are kept.
 	Status BatchResponseStatus `json:"status"`
 }
 
-// EndpointGroupsManageResult One operation outcome correlated by requestId. Applied results use final committed group etags; MOVE_MEMBER returns source and target. NOT_APPLIED reports attempted provider dispatches from a failed customer batch without group, source or target etags. Dispatch errors remain attached to their entries. Operations that reached no provider are omitted from failed batch results.
+// EndpointGroupsManageResult The result of one operation, matched by `requestId`. An applied operation returns the new `etag` of each group, and `MOVE_MEMBER` returns both source and target. `NOT_APPLIED` lists the provider messages sent for a batch that failed, without group versions. A failed batch leaves out operations that reached no provider.
 type EndpointGroupsManageResult struct {
-	// DeletedGroupId The deleted group ID (`DELETE_GROUP`).
+	// DeletedGroupId The ID of the deleted group. Set for `DELETE_GROUP`.
 	DeletedGroupId *string `json:"deletedGroupId,omitempty"`
 
-	// Group A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Group A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Group *EndpointGroupEtagReference `json:"group,omitempty"`
 
-	// Operation Discriminator of an endpoint group management operation.
+	// Operation The kind of change to make to an endpoint group.
 	Operation EndpointGroupsManageOperationType `json:"operation"`
 
-	// ProviderDispatches This operation's provider messages; an empty array is explicit.
+	// ProviderDispatches The provider messages for this operation. Empty when there were none.
 	ProviderDispatches []EndpointGroupProviderDispatch `json:"providerDispatches"`
 
-	// Redirects Redirects written by `MERGE_INTO`.
+	// Redirects The merged group IDs and the group that replaced them. Set for `MERGE_INTO`.
 	Redirects *[]EndpointGroupRedirect `json:"redirects,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 
-	// Source A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Source A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Source *EndpointGroupEtagReference `json:"source,omitempty"`
 
-	// Status APPLIED commits without a failed-dispatch fallback; PARTIALLY_APPLIED commits with one. NOT_APPLIED reports provider attempts from a failed customer batch and carries no group etag.
+	// Status `APPLIED` means the change was saved and no provider message failed. `PARTIALLY_APPLIED` means it was saved in Port OS, but a provider message failed. `NOT_APPLIED` means the batch failed and the change was not saved.
 	Status EndpointGroupsManageResultStatus `json:"status"`
 
-	// Target A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Target A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Target *EndpointGroupEtagReference `json:"target,omitempty"`
 }
 
-// EndpointGroupsManageResultStatus APPLIED commits without a failed-dispatch fallback; PARTIALLY_APPLIED commits with one. NOT_APPLIED reports provider attempts from a failed customer batch and carries no group etag.
+// EndpointGroupsManageResultStatus `APPLIED` means the change was saved and no provider message failed. `PARTIALLY_APPLIED` means it was saved in Port OS, but a provider message failed. `NOT_APPLIED` means the batch failed and the change was not saved.
 type EndpointGroupsManageResultStatus string
 
-// EndpointGroupsMergeIntoOperation Merges source groups into a target group. Source group routes are rehomed to the target, memberships are unioned, and each source ID becomes a redirect to the target. Identity decision that requires explicit user confirmation.
+// EndpointGroupsMergeIntoOperation Merges source groups into a target group. The target gets the members and group routes of every source, and each source ID then redirects to the target. Ask the user to confirm before you merge.
 type EndpointGroupsMergeIntoOperation struct {
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsMergeIntoOperationOperation `json:"operation"`
 
-	// ProviderSync Only PORTOS_ONLY is supported; another mode returns 422 PROVIDER_SYNC_UNSUPPORTED.
+	// ProviderSync Must be `PORTOS_ONLY`. Any other value returns 422 `PROVIDER_SYNC_UNSUPPORTED`.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 
-	// Sources Groups merged into the target; each must be distinct from the target and from each other.
+	// Sources The groups to merge into the target. Each must be different from the target and from the others.
 	Sources []EndpointGroupEtagReference `json:"sources"`
 
-	// Target A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Target A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Target EndpointGroupEtagReference `json:"target"`
 }
 
-// EndpointGroupsMergeIntoOperationOperation Operation discriminator.
+// EndpointGroupsMergeIntoOperationOperation The operation to run.
 type EndpointGroupsMergeIntoOperationOperation string
 
-// EndpointGroupsMoveMemberOperation Moves one endpoint between distinct groups. Both references use their starting etags, shared with every other reference to these groups in this batch. The caller must be authorized to remove the member from the source, add it to the target and read the endpoint. Provider removal precedes addition. An exclusive add that would displace another group requires this operation rather than an implicit move.
+// EndpointGroupsMoveMemberOperation Moves one endpoint from one group to another. You need permission to remove it from the source, add it to the target and read the endpoint. The provider removes it before adding it. Use this operation when the provider allows an endpoint in only one group, because adding it to a second group does not move it.
 type EndpointGroupsMoveMemberOperation struct {
-	// MemberEndpointId The existing endpoint to move.
+	// MemberEndpointId The ID of the endpoint to move.
 	MemberEndpointId string `json:"memberEndpointId"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsMoveMemberOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 
-	// Source A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Source A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Source EndpointGroupEtagReference `json:"source"`
 
-	// Target A group addressed together with the etag the client last read, validated inside the management transaction.
+	// Target A group and the `etag` you last read for it. The operation fails if the group has changed since.
 	Target EndpointGroupEtagReference `json:"target"`
 }
 
-// EndpointGroupsMoveMemberOperationOperation Operation discriminator.
+// EndpointGroupsMoveMemberOperationOperation The operation to run.
 type EndpointGroupsMoveMemberOperationOperation string
 
-// EndpointGroupsRemoveMembersOperation Removes endpoint members from a group. IDs that are not members are ignored.
+// EndpointGroupsRemoveMembersOperation Removes endpoints from a group. IDs that are not in the group are ignored.
 type EndpointGroupsRemoveMembersOperation struct {
-	// Etag The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.
+	// Etag The group's `etag` as you last read it. Use the same value everywhere this batch names the group. The result holds the group's new `etag`.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group to modify.
+	// GroupId The ID of the group to change.
 	GroupId string `json:"groupId"`
 
-	// MemberEndpointIds Endpoint IDs.
+	// MemberEndpointIds The IDs of the endpoints to remove.
 	MemberEndpointIds []string `json:"memberEndpointIds"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsRemoveMembersOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsRemoveMembersOperationOperation Operation discriminator.
+// EndpointGroupsRemoveMembersOperationOperation The operation to run.
 type EndpointGroupsRemoveMembersOperationOperation string
 
-// EndpointGroupsSetEnablementOperation Enables or disables a group. A disabled group is hidden from group lists by default and cannot be targeted by messages such as clean-room. Rediscovery never re-enables it, so disabling (not deleting) is how a user hides a discovered group, such as a robot's room, for good.
+// EndpointGroupsSetEnablementOperation Enables or disables a group. A disabled group is hidden from group lists by default and cannot be the target of messages such as clean-room. Disable a group that a provider reports, such as a robot's room, to hide it for good. Unlike a deleted group, it does not come back when the provider reports it again.
 type EndpointGroupsSetEnablementOperation struct {
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Etag The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.
+	// Etag The group's `etag` as you last read it. Use the same value everywhere this batch names the group. The result holds the group's new `etag`.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group to modify.
+	// GroupId The ID of the group to change.
 	GroupId string `json:"groupId"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsSetEnablementOperationOperation `json:"operation"`
 
-	// ProviderSync Only PORTOS_ONLY is supported; another mode returns 422 PROVIDER_SYNC_UNSUPPORTED.
+	// ProviderSync Must be `PORTOS_ONLY`. Any other value returns 422 `PROVIDER_SYNC_UNSUPPORTED`.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsSetEnablementOperationOperation Operation discriminator.
+// EndpointGroupsSetEnablementOperationOperation The operation to run.
 type EndpointGroupsSetEnablementOperationOperation string
 
-// EndpointGroupsSetGroupRouteEnablementOperation Enables or disables one stored provider group route. Disabling retains its observations but removes its membership and interfaces from resolution. Enabling an orphan can create or attach a group. The route starting etag is always required. groupEtag is required when the route has an associated group. Only PORTOS_ONLY is supported; another mode returns 422 PROVIDER_SYNC_UNSUPPORTED.
+// EndpointGroupsSetGroupRouteEnablementOperation Enables or disables one provider group route. A disabled route keeps its data but no longer adds members or interfaces to its group. Enabling a route that has no group can create a group or attach the route to one. Only `PORTOS_ONLY` is supported, and any other `providerSync` returns 422 `PROVIDER_SYNC_UNSUPPORTED`.
 type EndpointGroupsSetGroupRouteEnablementOperation struct {
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Etag The native route's starting etag from a group-route read.
+	// Etag The group route's `etag` as you last read it. Always required.
 	Etag string `json:"etag"`
 
-	// GroupEtag The associated group's starting etag; required when the route has a group.
+	// GroupEtag The `etag` of the group the route belongs to, as you last read it. Required when the route has a group.
 	GroupEtag *string `json:"groupEtag,omitempty"`
 
-	// GroupRouteId The Port OS group route ID.
+	// GroupRouteId The ID of the group route.
 	GroupRouteId string `json:"groupRouteId"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsSetGroupRouteEnablementOperationOperation `json:"operation"`
 
-	// ProviderSync Only PORTOS_ONLY is supported, and it is the default.
+	// ProviderSync Must be `PORTOS_ONLY`, which is the default.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsSetGroupRouteEnablementOperationOperation Operation discriminator.
+// EndpointGroupsSetGroupRouteEnablementOperationOperation The operation to run.
 type EndpointGroupsSetGroupRouteEnablementOperationOperation string
 
-// EndpointGroupsSetNameOperation Renames a group. The name is a user override that survives rediscovery. A user group name is `{"type": "PLAIN", "value": ...}` whose value is non-blank UTF-8 text of at most 256 bytes with no control characters; anything else is rejected with BAD_REQUEST.
+// EndpointGroupsSetNameOperation Renames a group. The new name stays when the provider reports the group again. It must be `{"type": "PLAIN", "value": ...}` with non-blank UTF-8 text of at most 256 bytes and no control characters, or the operation returns `BAD_REQUEST`.
 type EndpointGroupsSetNameOperation struct {
-	// Etag The group starting etag the client last read, shared by all references in this batch. A meaningful change advances the group once at final commit; results use its final etag.
+	// Etag The group's `etag` as you last read it. Use the same value everywhere this batch names the group. The result holds the group's new `etag`.
 	Etag string `json:"etag"`
 
-	// GroupId The endpoint group to modify.
+	// GroupId The ID of the group to change.
 	GroupId string    `json:"groupId"`
 	Name    TypeValue `json:"name"`
 
-	// Operation Operation discriminator.
+	// Operation The operation to run.
 	Operation EndpointGroupsSetNameOperationOperation `json:"operation"`
 
-	// ProviderSync Provider synchronization policy; defaults to BEST_EFFORT.
+	// ProviderSync How the change is sent to the provider.
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointGroupsSetNameOperationOperation Operation discriminator.
+// EndpointGroupsSetNameOperationOperation The operation to run.
 type EndpointGroupsSetNameOperationOperation string
 
-// EndpointManageOperation One caller-correlated endpoint merge in an atomic management batch.
+// EndpointManageOperation One endpoint merge in a batch. Its result carries the same `requestId`.
 type EndpointManageOperation struct {
-	// Merge Source and target identities with their versions observed at the start of the atomic merge batch.
+	// Merge The source and target endpoints of a merge, with the version you last read for each.
 	Merge EndpointMerge `json:"merge"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointManageResult The stored target endpoint for one committed, caller-correlated merge operation.
+// EndpointManageResult The target endpoint after one merge, matched by `requestId`.
 type EndpointManageResult struct {
 	Endpoint Endpoint `json:"endpoint"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// EndpointMerge Source and target identities with their versions observed at the start of the atomic merge batch.
+// EndpointMerge The source and target endpoints of a merge, with the version you last read for each.
 type EndpointMerge struct {
 	Etag       string `json:"etag"`
 	Id         string `json:"id"`
@@ -5938,17 +6084,31 @@ type EndpointMerge struct {
 
 // EndpointQueryRequest defines model for EndpointQueryRequest.
 type EndpointQueryRequest struct {
-	// Expand Optional reported state expansion; only interfaces.attributes is supported.
+	// Expand Extra data to return for each endpoint. Only `interfaces.attributes` is supported, which returns the device state.
 	Expand *[]EndpointQueryRequestExpand `json:"expand,omitempty"`
 
-	// ForceDeviceQuery Refresh reported device attributes for the selected page. Requires expand to contain interfaces.attributes. An accepted command is not proof of device state; inspect each attribute's sampledAt and freshness and the partial errors. A provider can answer with its own last known sample, which is returned as STALE. Disabled endpoints cannot be forcibly refreshed.
+	// ForceDeviceQuery Set to true to refresh the device state for this page. Requires `expand` with `interfaces.attributes`. A provider can answer with an old value, which is marked `STALE`, so check `sampledAt`, `freshness` and `errors`. An accepted command does not prove the device changed. Disabled endpoints cannot be refreshed.
 	ForceDeviceQuery *bool `json:"forceDeviceQuery,omitempty"`
 
-	// IncludeChildEndpoints A query returns root endpoints only: an endpoint that is part of another endpoint (for example an oven cavity of its range, which reports `parentEndpointId`) is left out, and the parent lists its parts in `childEndpointIds`. Send true to match those parts too. A query that selects endpoints by exact id or by groupId returns them either way. Repeat the same setting when following nextToken. A part whose parent the caller cannot read is still returned.
+	// IncludeChildEndpoints Set to true to also return endpoints that are part of another endpoint, such as the oven of a range. By default they are left out and listed in the parent's `childEndpointIds`. They are always returned when the query selects by exact ID or `groupId`, or when you cannot read the parent. Send the same value with `nextToken`.
 	IncludeChildEndpoints *bool                     `json:"includeChildEndpoints,omitempty"`
 	PaginationContext     *PaginationRequestContext `json:"paginationContext,omitempty"`
 
-	// Query A bounded shared Query expression. By default, an empty object and filters such as type or interfaces select enabled endpoints owned by the caller. An explicit ownerId, groupId, or required exact id selector can include readable endpoints owned by others; endpoint-read permission is still required for every result. This endpoint supports match, and, or, and not. Scalar match keys are id, name, type, ownerId, manufacturer, model, serialNumber, and enablement. interfaces matches membership in the endpoint's declared interface names; groupId matches membership in a readable endpoint group. Comparisons, patterns, freeform search, unknown keys, ambiguous nodes, expressions deeper than eight levels, or more than 64 nodes return 400. Values are exact strings. Collections exclude disabled endpoints unless the expression filters enablement. A query that requires specific exact endpoint IDs can also return disabled endpoint metadata without an enablement filter, subject to endpoint-read permission. A groupId predicate additionally requires group:read for delegated OAuth and read permission on that group.
+	// Query The filter to apply. Supports `match`, `and`, `or` and `not`. An empty object selects your
+	// enabled endpoints.
+	//
+	// - `match` keys that compare one exact string: `id`, `name`, `type`, `ownerId`, `manufacturer`,
+	//   `model`, `serialNumber` and `enablement`.
+	// - `interfaces` matches endpoints that declare the interface.
+	// - `groupId` matches endpoints in a group. You need read permission on the group, and OAuth
+	//   tokens also need the `group:read` scope.
+	//
+	// Results are limited to endpoints you own unless the query sets `ownerId`, `groupId` or an
+	// exact `id`. You need read permission for every endpoint returned. Disabled endpoints are left
+	// out unless the query filters on `enablement` or requires exact IDs.
+	//
+	// Comparisons, patterns, free-text search, unknown keys, ambiguous nodes, more than eight levels
+	// or more than 64 nodes return 400.
 	Query Query `json:"query"`
 }
 
@@ -5957,24 +6117,24 @@ type EndpointQueryRequestExpand string
 
 // EndpointQueryResponse defines model for EndpointQueryResponse.
 type EndpointQueryResponse struct {
-	// Errors Partial deep-query failures collected while building expanded endpoint state. This field is present only when endpoint enumeration succeeded but one or more live attribute refresh items failed; request-level failures still use HTTP error responses.
+	// Errors Errors from refreshing the state of some endpoints. Present only when the endpoints were found but one or more refreshes failed. If the whole request fails, you get an HTTP error instead.
 	Errors            *[]EndpointQueryResponseError `json:"errors,omitempty"`
 	PaginationContext *PaginationContext            `json:"paginationContext,omitempty"`
 	Results           EndpointsList                 `json:"results"`
 }
 
-// EndpointQueryResponseError Response-level error describing a partial deep endpoint-state query failure. These errors report deep-query item failures after endpoint enumeration has succeeded; they do not replace HTTP error responses for request-level failures.
+// EndpointQueryResponseError An error from refreshing the state of one part of the results. The rest of the response is still valid. If the whole request fails, you get an HTTP error instead.
 type EndpointQueryResponseError struct {
-	// Code The specific error, one of a closed set of Port OS codes. Every REST error body, MCP tool error, batch item error and discovery item error uses this enum; each code belongs to an `ErrorFamily` that decides its HTTP status. Provider-specific codes are never codes: they travel in `details.providerCode`. New failure kinds are added here, never as free strings.
+	// Code The specific error. Each code belongs to an `ErrorFamily`, which decides the HTTP status. The provider's own error code is in `details.providerCode`.
 	Code ErrorCode `json:"code"`
 
-	// Family The broad class of an error. The family decides the HTTP status of a REST error, so clients can handle every code of a family alike.
+	// Family The broad kind of error. It decides the HTTP status, so you can handle all codes of a family the same way.
 	Family ErrorFamily `json:"family"`
 
-	// Location Approximate response location affected by the partial deep-query failure.
+	// Location The approximate part of the response that the error affects.
 	Location string `json:"location"`
 
-	// Message Human-readable failure message.
+	// Message A readable message that explains the error.
 	Message string `json:"message"`
 }
 
@@ -6017,50 +6177,54 @@ type EndpointRegistryInterfaceEndpointUpdatedMessageHeader = MessageHeader
 // EndpointsList defines model for EndpointsList.
 type EndpointsList = []Endpoint
 
-// EndpointsManageRequest Atomic endpoint merges with source and target starting versions and caller correlation IDs.
+// EndpointsManageRequest A batch of endpoint merges. Either all are saved or none are.
 type EndpointsManageRequest struct {
 	Operations []EndpointManageOperation `json:"operations"`
 }
 
-// EndpointsManageResponse Committed endpoint results or every rejected operation; a failed batch commits no customer changes.
+// EndpointsManageResponse The merged endpoints, or an error for every rejected operation. If any operation fails, no changes are saved.
 type EndpointsManageResponse struct {
 	Errors  []BatchItemError       `json:"errors"`
 	Results []EndpointManageResult `json:"results"`
 
-	// Status COMMITTED means all customer operations applied. PARTIALLY_SUCCEEDED means they applied with a reported provider fallback. FAILED means customer intent did not commit; operation-specific contracts state whether already received provider observations are retained.
+	// Status The result of the whole batch.
+	//
+	// - `COMMITTED`: every operation was applied.
+	// - `PARTIALLY_SUCCEEDED`: every operation was applied in Port OS, but a provider did not apply some of them.
+	// - `FAILED`: no operation was applied in Port OS. The operation's description says whether changes that a provider already reported are kept.
 	Status BatchResponseStatus `json:"status"`
 }
 
-// EntityTagCondition Quoted strong entity tag read from the resource. The wildcard is accepted only when the owning operation explicitly permits it.
+// EntityTagCondition The `etag` of a resource, including its quotes. The wildcard `*` is refused unless the operation says that it accepts it.
 type EntityTagCondition = string
 
 // EnumerateAuthLinksResponse defines model for EnumerateAuthLinksResponse.
 type EnumerateAuthLinksResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           AuthLinksList      `json:"results"`
 }
 
-// EnumerateEndpointGroupsResponse Paginated response containing a list of endpoint groups.
+// EnumerateEndpointGroupsResponse A page of endpoint groups.
 type EnumerateEndpointGroupsResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           EndpointGroupsList `json:"results"`
 }
 
-// EnumerateGroupRoutesResponse Paginated response containing a list of endpoint group routes.
+// EnumerateGroupRoutesResponse A page of group routes.
 type EnumerateGroupRoutesResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           GroupRoutesList    `json:"results"`
 }
 
-// EnumerateOAuthClientsResponse Paginated response containing a list of registered OAuth clients.
+// EnumerateOAuthClientsResponse One page of OAuth clients.
 type EnumerateOAuthClientsResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors from parts of the query that failed. `results` still contains everything that was found.
 	Errors            *[]Error          `json:"errors,omitempty"`
 	PaginationContext PaginationContext `json:"paginationContext"`
 
@@ -6070,7 +6234,7 @@ type EnumerateOAuthClientsResponse struct {
 
 // EnumeratePluginsResponse defines model for EnumeratePluginsResponse.
 type EnumeratePluginsResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           PluginsList        `json:"results"`
@@ -6084,9 +6248,9 @@ type EnumeratePrincipalsResponse struct {
 	Results           PrincipalsList     `json:"results"`
 }
 
-// EnumerateRelationshipsResponse Paginated response containing relationships visible to the caller.
+// EnumerateRelationshipsResponse A page of the relationships you can read.
 type EnumerateRelationshipsResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           []Relationship     `json:"results"`
@@ -6094,7 +6258,7 @@ type EnumerateRelationshipsResponse struct {
 
 // EnumerateRoutesResponse defines model for EnumerateRoutesResponse.
 type EnumerateRoutesResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors The errors that happened during the query. `results` still holds what was found.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           RoutesList         `json:"results"`
@@ -6110,7 +6274,7 @@ type EnumerateSecretsResponse struct {
 
 // EnumerateSubscriptionsResponse defines model for EnumerateSubscriptionsResponse.
 type EnumerateSubscriptionsResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors The errors that happened during the query. `results` still holds what was found.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           []Subscription     `json:"results"`
@@ -6118,7 +6282,7 @@ type EnumerateSubscriptionsResponse struct {
 
 // EnumerateTokensResponse defines model for EnumerateTokensResponse.
 type EnumerateTokensResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors from parts of the query that failed. `results` still contains everything that was found.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 	Results           TokenList          `json:"results"`
@@ -6221,96 +6385,99 @@ type EqualizerInterfaceSetModeMessageEnvelope struct {
 // EqualizerInterfaceSetModeMessageHeader Identifies this capability message.
 type EqualizerInterfaceSetModeMessageHeader = MessageHeader
 
-// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 type Error struct {
-	// Code The specific error, one of a closed set of Port OS codes. Every REST error body, MCP tool error, batch item error and discovery item error uses this enum; each code belongs to an `ErrorFamily` that decides its HTTP status. Provider-specific codes are never codes: they travel in `details.providerCode`. New failure kinds are added here, never as free strings.
+	// Code The specific error. Each code belongs to an `ErrorFamily`, which decides the HTTP status. The provider's own error code is in `details.providerCode`.
 	Code ErrorCode `json:"code"`
 
-	// Details Optional typed context for an error. Fields are additive and only populated when the error can safely expose that context to API clients.
+	// Details More information about an error. A field is present only when it applies and is safe to share.
 	Details *ErrorDetails `json:"details,omitempty"`
 
-	// Errors Every rejected item when a request that is validated item by item and applied atomically fails, such as a discovery `SynchronizationRequest` whose routes, group routes or relationships are rejected. Omitted for single-item failures.
+	// Errors Every rejected item, when a request is checked item by item and applied as a whole. For example, the rejected routes, group routes or relationships of a `SynchronizationRequest`. It is omitted when a single item failed.
 	Errors *[]SynchronizationItemError `json:"errors,omitempty"`
 
-	// Family The broad class of an error. The family decides the HTTP status of a REST error, so clients can handle every code of a family alike.
+	// Family The broad kind of error. It decides the HTTP status, so you can handle all codes of a family the same way.
 	Family ErrorFamily `json:"family"`
 
-	// Message Plain-language description of the failure and the suggested next action.
+	// Message What went wrong and what to do next.
 	Message string `json:"message"`
 }
 
-// ErrorCode The specific error, one of a closed set of Port OS codes. Every REST error body, MCP tool error, batch item error and discovery item error uses this enum; each code belongs to an `ErrorFamily` that decides its HTTP status. Provider-specific codes are never codes: they travel in `details.providerCode`. New failure kinds are added here, never as free strings.
+// ErrorCode The specific error. Each code belongs to an `ErrorFamily`, which decides the HTTP status. The provider's own error code is in `details.providerCode`.
 type ErrorCode string
 
-// ErrorDetails Optional typed context for an error. Fields are additive and only populated when the error can safely expose that context to API clients.
+// ErrorDetails More information about an error. A field is present only when it applies and is safe to share.
 type ErrorDetails struct {
-	// Actual String representation of the submitted value when the plugin can safely report it.
+	// Actual The value you sent, as text, when the plugin can safely report it.
 	Actual *string `json:"actual,omitempty"`
 
-	// CorrelationId Provider or plugin correlation ID useful for support.
+	// AgentSessionId The open agent session that caused the conflict.
+	AgentSessionId *string `json:"agentSessionId,omitempty"`
+
+	// CorrelationId The provider's or plugin's ID for the failed call. Give it to support.
 	CorrelationId *string `json:"correlationId,omitempty"`
 
-	// CorrelationToken Token that correlates an outcome-unknown dispatch with its eventual result.
+	// CorrelationToken A token that links a message with an unknown outcome to its later result.
 	CorrelationToken *string `json:"correlationToken,omitempty"`
 
-	// CurrentMode Current endpoint mode when `code` is `NOT_SUPPORTED_IN_CURRENT_MODE`.
+	// CurrentMode The current mode of the endpoint, when `code` is `NOT_SUPPORTED_IN_CURRENT_MODE`.
 	CurrentMode *string `json:"currentMode,omitempty"`
 
-	// Directive Message namespace and name or provider directive that failed.
+	// Directive The namespace and name of the message that failed, or the provider's name for it.
 	Directive *string `json:"directive,omitempty"`
 
-	// DiscoveryEndpointId Port OS provider endpoint (type ENDPOINT_PLUGIN) of the connection to send `discover-routes` to when `code` is `TARGET_UNSUPPORTED` because the route must be rediscovered.
+	// DiscoveryEndpointId The ID of the `ENDPOINT_PLUGIN` endpoint to send `discover-routes` to. It is present when `code` is `TARGET_UNSUPPORTED` because the route must be discovered again.
 	DiscoveryEndpointId *string `json:"discoveryEndpointId,omitempty"`
 
-	// EndpointId Port OS endpoint ID involved in the failed dispatch.
+	// EndpointId The ID of the endpoint that the message was for.
 	EndpointId *string `json:"endpointId,omitempty"`
 
-	// FieldErrors The request fields that were rejected, when the error is about the request's content.
+	// FieldErrors The request fields that were rejected.
 	FieldErrors *[]ErrorFieldError `json:"fieldErrors,omitempty"`
 
-	// Maximum Maximum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+	// Maximum The highest accepted value, when `code` is `VALUE_OUT_OF_RANGE`.
 	Maximum *float32 `json:"maximum,omitempty"`
 
-	// Minimum Minimum accepted value when `code` is `VALUE_OUT_OF_RANGE`.
+	// Minimum The lowest accepted value, when `code` is `VALUE_OUT_OF_RANGE`.
 	Minimum *float32 `json:"minimum,omitempty"`
 
-	// Parameter Request parameter or capability value that caused the failure.
+	// Parameter The request parameter or capability value that caused the error.
 	Parameter *string `json:"parameter,omitempty"`
 
-	// PluginId Port OS plugin ID that reported the failure.
+	// PluginId The ID of the plugin that reported the error.
 	PluginId *string `json:"pluginId,omitempty"`
 
-	// PluginRouteId Plugin-owned route identifier involved in the failed dispatch.
+	// PluginRouteId The plugin's own ID for the route that failed.
 	PluginRouteId *string `json:"pluginRouteId,omitempty"`
 
-	// Provider Third-party provider or bridge name that reported the failure.
+	// Provider The name of the provider or bridge that reported the error.
 	Provider *string `json:"provider,omitempty"`
 
-	// ProviderCode The third-party provider's own error code, for support. It is opaque and provider-specific; branch on `code` and `family` instead.
+	// ProviderCode The provider's own error code, for support. Its values differ by provider, so use `code` and `family` in your code.
 	ProviderCode *string `json:"providerCode,omitempty"`
 
-	// RetryAfterSeconds Suggested retry delay for rate-limit or provider-unavailable failures.
+	// RetryAfterSeconds How many seconds to wait before you retry, when a rate limit was reached or the provider is unavailable.
 	RetryAfterSeconds *int `json:"retryAfterSeconds,omitempty"`
 }
 
-// ErrorFamily The broad class of an error. The family decides the HTTP status of a REST error, so clients can handle every code of a family alike.
+// ErrorFamily The broad kind of error. It decides the HTTP status, so you can handle all codes of a family the same way.
 type ErrorFamily string
 
-// ErrorFieldError One rejected request field of an error.
+// ErrorFieldError A request field that was rejected.
 type ErrorFieldError struct {
-	// Field Name or JSON path of the rejected field.
+	// Field The name or JSON path of the field.
 	Field string `json:"field"`
 
-	// Reason Why the field was rejected and what an accepted value looks like.
+	// Reason Why the field was rejected and what value is accepted.
 	Reason string `json:"reason"`
 }
 
-// EvaluateAccessControlRuleRequest Evaluate whether or not a request is allowed to be performed.
+// EvaluateAccessControlRuleRequest The operation to check, who requests it, and the resource it acts on.
 type EvaluateAccessControlRuleRequest struct {
 	Entities  []AccessControlEntity `json:"entities"`
 	Operation string                `json:"operation"`
 
-	// OperationContext Attributes of the requested operation that rule conditions are evaluated against.
+	// OperationContext Details of the requested operation. Rule conditions are checked against them.
 	OperationContext *AccessControlOperationContext `json:"operationContext,omitempty"`
 	RequesterContext AccessControlRequesterContext  `json:"requesterContext"`
 	ResourceContext  AccessControlResourceContext   `json:"resourceContext"`
@@ -6318,7 +6485,7 @@ type EvaluateAccessControlRuleRequest struct {
 
 // EvaluateAccessControlRuleResponse defines model for EvaluateAccessControlRuleResponse.
 type EvaluateAccessControlRuleResponse struct {
-	// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+	// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 	Error  *Error                           `json:"error,omitempty"`
 	Result *EvaluateAccessControlRuleResult `json:"result,omitempty"`
 }
@@ -6372,7 +6539,7 @@ type EventDetectionSensorInterfacePersonDetectedMessageHeader = MessageHeader
 
 // ExistingOAuthClient defines model for ExistingOAuthClient.
 type ExistingOAuthClient struct {
-	// SecretId An existing OAuth client secret owned by the caller.
+	// SecretId The ID of a saved OAuth client secret that you own.
 	SecretId string `json:"secretId"`
 }
 
@@ -7198,22 +7365,22 @@ type FormaldehydeConcMeasInterfaceMeasuredValueAttribute struct {
 
 // GenerateOAuthClientSecretResponse defines model for GenerateOAuthClientSecretResponse.
 type GenerateOAuthClientSecretResponse struct {
-	// ClientId Full OAuth client identifier.
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"clientId"`
 
-	// ClientSecret Plaintext secret; never included in list or GET responses.
+	// ClientSecret The secret value. Store it securely, because later reads and lists do not return it.
 	ClientSecret string `json:"clientSecret"`
 
-	// CreatedAt Creation timestamp, or an empty string when not recorded.
+	// CreatedAt When the secret was created. It is an empty string if the time was not recorded.
 	CreatedAt string `json:"createdAt"`
 
-	// Etag Strong entity tag of this immutable secret metadata.
+	// Etag The version of the secret. Send it in `If-Match` when you delete the secret.
 	Etag string `json:"etag"`
 
-	// Id Opaque child identifier scoped to the selected OAuth client.
+	// Id The ID of the secret. It is unique only within the OAuth client.
 	Id string `json:"id"`
 
-	// MaskedPreview Masked preview that cannot be used to authenticate.
+	// MaskedPreview A partly hidden form of the secret that helps you recognize it. You cannot use it to authenticate.
 	MaskedPreview string `json:"maskedPreview"`
 }
 
@@ -7222,34 +7389,34 @@ type GenerateTokenRequest struct {
 	// Audience Target audience for identity token exchange.
 	Audience *string `json:"audience,omitempty"`
 
-	// ClientAssertion Signed JWT proving client identity (RFC 7523); required with client_assertion_type for private_key_jwt clients using the client_credentials grant.
+	// ClientAssertion A signed JWT that proves the identity of the client (RFC 7523). Clients that use `private_key_jwt` must send it, with `client_assertion_type`, for the `client_credentials` grant.
 	ClientAssertion *string `json:"client_assertion,omitempty"`
 
-	// ClientAssertionType Must be urn:ietf:params:oauth:client-assertion-type:jwt-bearer when client_assertion is set.
+	// ClientAssertionType The type of `client_assertion`. Required when you send `client_assertion`.
 	ClientAssertionType *GenerateTokenRequestClientAssertionType `json:"client_assertion_type,omitempty"`
 
-	// ClientId The client ID.
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"client_id"`
 
-	// ClientSecret Required for confidential clients. Public DCR/CIMD clients omit this field and use PKCE.
+	// ClientSecret The client secret. Required for clients that authenticate with a secret. Public clients leave it out and use PKCE.
 	ClientSecret *string `json:"client_secret,omitempty"`
 
-	// Code Authorization code; required when grant_type is authorization_code.
+	// Code The authorization code. Required when `grant_type` is `authorization_code`.
 	Code *string `json:"code,omitempty"`
 
-	// CodeVerifier Original PKCE verifier; required for public-client code exchange.
+	// CodeVerifier The PKCE code verifier that matches the code challenge in the authorization request. Required when a public client exchanges an authorization code.
 	CodeVerifier *string `json:"code_verifier,omitempty"`
 
-	// DeviceCode Device code; required for urn:ietf:params:oauth:grant-type:device_code.
+	// DeviceCode The device code from the device authorization response. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:device_code`.
 	DeviceCode *string `json:"device_code,omitempty"`
 
-	// GrantType The OAuth grant type. Use authorization_code for code exchange, or refresh_token to exchange a refresh token for an access token.
+	// GrantType The kind of credential to exchange for an access token. Use `authorization_code`, `refresh_token`, `client_credentials`, `urn:ietf:params:oauth:grant-type:device_code` or `urn:ietf:params:oauth:grant-type:token-exchange`.
 	GrantType string `json:"grant_type"`
 
-	// RedirectUri Redirect URI; required when grant_type is authorization_code.
+	// RedirectUri The redirect URI from the authorization request. Required when `grant_type` is `authorization_code`.
 	RedirectUri *string `json:"redirect_uri,omitempty"`
 
-	// RefreshToken The refresh token; required when grant_type is refresh_token.
+	// RefreshToken The refresh token. Required when `grant_type` is `refresh_token`.
 	RefreshToken *string `json:"refresh_token,omitempty"`
 
 	// RequestedTokenType Requested token type for identity token exchange.
@@ -7258,34 +7425,37 @@ type GenerateTokenRequest struct {
 	// Resource Exact resource from authorization; canonical issuer for REST or issuer/mcp for MCP. Required for DCR and CIMD.
 	Resource *string `json:"resource,omitempty"`
 
-	// Scope Optional narrower subset during refresh; cannot add scopes.
+	// Scope Optional narrower subset during refresh. A CLI event listener can drop `message:send` during refresh. Adding it requires a new authorization.
 	Scope *string `json:"scope,omitempty"`
 
-	// SubjectToken Identity token to exchange; required for urn:ietf:params:oauth:grant-type:token-exchange.
+	// SubjectToken The identity token to exchange. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`.
 	SubjectToken *string `json:"subject_token,omitempty"`
 
-	// SubjectTokenType Subject token type; use urn:ietf:params:oauth:token-type:id_token for identity token exchange.
+	// SubjectTokenType The type of `subject_token`. For an identity token, use `urn:ietf:params:oauth:token-type:id_token`.
 	SubjectTokenType *string `json:"subject_token_type,omitempty"`
 }
 
-// GenerateTokenRequestClientAssertionType Must be urn:ietf:params:oauth:client-assertion-type:jwt-bearer when client_assertion is set.
+// GenerateTokenRequestClientAssertionType The type of `client_assertion`. Required when you send `client_assertion`.
 type GenerateTokenRequestClientAssertionType string
 
 // GenerateTokenResponse defines model for GenerateTokenResponse.
 type GenerateTokenResponse struct {
-	// AccessToken The access token
+	// AccessToken The access token.
 	AccessToken string `json:"access_token"`
 
-	// ExpiresIn The token expiration time in seconds
+	// ExpiresIn How long the access token is valid, in seconds.
 	ExpiresIn int `json:"expires_in"`
 
-	// RefreshToken Rotating refresh credential for resource-bound grants; store privately.
+	// ListenerEndpointId The subscription target for this owner's CLI event listener. The server derives it from the verified DPoP installation. It stays the same when the token is refreshed. A new installation receives a new ID. Other grants omit this field.
+	ListenerEndpointId *string `json:"listener_endpoint_id,omitempty"`
+
+	// RefreshToken A token that you can exchange for a new access token. Each refresh returns a new refresh token to use next time. Store it securely.
 	RefreshToken *string `json:"refresh_token,omitempty"`
 
-	// Scope Granted space-separated scopes.
+	// Scope The scopes granted to this access token, separated by spaces. Check for `message:send` before sending a message.
 	Scope *string `json:"scope,omitempty"`
 
-	// TokenType The token type
+	// TokenType The type of the access token.
 	TokenType string `json:"token_type"`
 }
 
@@ -7598,7 +7768,7 @@ type GeoCoordinate struct {
 type GetAccessControlRuleAuditResponse struct {
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 
-	// Results Audit entries, newest first.
+	// Results The audit entries, newest first.
 	Results []AccessControlRuleAuditEntry `json:"results"`
 }
 
@@ -7633,33 +7803,33 @@ type GroupRoute struct {
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
-// GroupRouteAttributeState One attribute value reported for one group route of an endpoint group. A group's state is the set of its group routes' values; values from different providers are never aggregated, so each entry names the group route and the provider that reported it. When a forced read reaches the provider and the provider answers without a value for a declared attribute, the entry carries no `value` and an `error` with code `PROVIDER_NO_STATE` instead of being omitted.
+// GroupRouteAttributeState One attribute value for one group route of an endpoint group. Values from different providers are never combined, so each entry names its group route and provider. If a forced read gets an answer without a value for a declared attribute, the entry has no `value` and its `error` has the code `PROVIDER_NO_STATE`.
 type GroupRouteAttributeState struct {
-	// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+	// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 	Error *Error `json:"error,omitempty"`
 
-	// GroupRouteId The typed ID of the group route the value was reported for.
+	// GroupRouteId The ID of the group route that the value belongs to.
 	GroupRouteId string `json:"groupRouteId"`
 
-	// Name The name of the attribute within the namespace
+	// Name The name of the attribute.
 	Name string `json:"name"`
 
-	// Namespace The capability interface namespace for this attribute
+	// Namespace The capability namespace of the attribute.
 	Namespace string `json:"namespace"`
 
-	// PluginId The plugin that owns the group route and reported the value.
+	// PluginId The ID of the plugin that reported the value.
 	PluginId string `json:"pluginId"`
 
-	// Provider The display name of that plugin.
+	// Provider The display name of the plugin.
 	Provider string `json:"provider"`
 
-	// SampledAt When the provider observed the value. Omitted when the provider did not say.
+	// SampledAt When the provider read the value. Left out when the provider did not say.
 	SampledAt *time.Time `json:"sampledAt,omitempty"`
 
-	// Value The attribute value payload, structure depends on the attribute schema. Omitted when `error` is present.
+	// Value The value of the attribute. Its structure depends on the attribute. Left out when `error` is present.
 	Value *map[string]interface{} `json:"value,omitempty"`
 
-	// Version The capability interface version the value conforms to.
+	// Version The version of the capability interface that defines the value.
 	Version string `json:"version"`
 }
 
@@ -7668,59 +7838,59 @@ type GroupRoutesList = []EndpointGroupRoute
 
 // HostedComputePlugin defines model for HostedComputePlugin.
 type HostedComputePlugin struct {
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *HostedComputePluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 
-	// ComputationId The ID of the hosted computation
+	// ComputationId The ID of the hosted computation.
 	ComputationId string     `json:"computationId"`
 	Description   *TypeValue `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 
-	// Oauth2ConnectionData OAuth2 connection data for the hosted compute plugin
+	// Oauth2ConnectionData The OAuth settings of the plugin.
 	Oauth2ConnectionData OAuth2ConnectionData `json:"oauth2ConnectionData"`
 	Owner                *Principal           `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool  `json:"supportsEventSubscription,omitempty"`
 	Type                      string `json:"type"`
 }
 
-// HostedComputePluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// HostedComputePluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type HostedComputePluginAuthType string
 
 // HsbColor A color in HSB (Hue, Saturation, Brightness) color space
@@ -7735,63 +7905,63 @@ type HsbColor struct {
 	Saturation float32 `json:"saturation"`
 }
 
-// HttpConnectionPluginConstraint Restricts a connection registration to the canonical HTTP transport; the enclosing request defines its complete writable fields.
+// HttpConnectionPluginConstraint A registration for a provider that connects over HTTP.
 type HttpConnectionPluginConstraint struct {
 	Type *PluginType `json:"type,omitempty"`
 }
 
 // HttpPlugin defines model for HttpPlugin.
 type HttpPlugin struct {
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *HttpPluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 	Description          *TypeValue                   `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 
-	// OauthConnectionData OAuth2 connection data for the HTTP plugin
+	// OauthConnectionData The OAuth settings of the plugin.
 	OauthConnectionData OAuth2ConnectionData `json:"oauthConnectionData"`
 	Owner               *Principal           `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool  `json:"supportsEventSubscription,omitempty"`
 	Type                      string `json:"type"`
 }
 
-// HttpPluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// HttpPluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type HttpPluginAuthType string
 
 // HumiditySensorInterfaceConfiguration defines model for HumiditySensorInterfaceConfiguration.
@@ -7802,7 +7972,19 @@ type HumiditySensorInterfaceRelativeHumidityAttribute struct {
 	Value float32 `json:"value"`
 }
 
-// IdempotencyKeyValue Client-chosen identifier for replaying the same operation and payload safely.
+// ICloudSignIn What Apple iCloud needs to finish a sign-in that a code request started.
+type ICloudSignIn struct {
+	// Code The verification code from Apple. Required when Apple asks for one.
+	Code *string `json:"code,omitempty"`
+
+	// Email The Apple ID of the code request.
+	Email string `json:"email"`
+
+	// Password Accepted and ignored. Port OS keeps the password of the code request, encrypted, until the sign-in ends.
+	Password *string `json:"password,omitempty"`
+}
+
+// IdempotencyKeyValue A unique value for one request, such as a UUID. Send the same value to retry that request.
 type IdempotencyKeyValue = string
 
 // ImageGenerationInterfaceConfiguration defines model for ImageGenerationInterfaceConfiguration.
@@ -7940,22 +8122,22 @@ type InputInterfaceSelectInputMessageHeader = MessageHeader
 
 // JsonWebKey defines model for JsonWebKey.
 type JsonWebKey struct {
-	// Alg Algorithm
+	// Alg The algorithm the key is used with.
 	Alg *string `json:"alg,omitempty"`
 
-	// E RSA exponent (Base64url encoded)
+	// E The RSA exponent, Base64url-encoded.
 	E *string `json:"e,omitempty"`
 
-	// Kid Key ID
+	// Kid The ID of the key.
 	Kid *string `json:"kid,omitempty"`
 
-	// Kty Key type
+	// Kty The key type.
 	Kty *string `json:"kty,omitempty"`
 
-	// N RSA modulus (Base64url encoded)
+	// N The RSA modulus, Base64url-encoded.
 	N *string `json:"n,omitempty"`
 
-	// Use Public key use
+	// Use What the public key is used for.
 	Use *string `json:"use,omitempty"`
 }
 
@@ -8099,7 +8281,7 @@ type LightSensorInterfaceIlluminanceAttribute struct {
 	Value float32 `json:"value"`
 }
 
-// ListOAuthClientSecretsResponse One cursor page of immutable masked OAuth client secret metadata. Plaintext and hashes are never included; pass paginationContext.nextToken unchanged to read another page.
+// ListOAuthClientSecretsResponse One page of the secrets of an OAuth client. Secret values are never included. To get the next page, send `paginationContext.nextToken` unchanged.
 type ListOAuthClientSecretsResponse struct {
 	PaginationContext PaginationContext       `json:"paginationContext"`
 	Results           []OAuthClientSecretInfo `json:"results"`
@@ -9538,74 +9720,74 @@ type MediaSonosNativeIdentity struct {
 // MediaSonosNativeIdentityIntegration Integration defining this native identity format, independent of the source catalog provider.
 type MediaSonosNativeIdentityIntegration string
 
-// Message A message is an object that can be received and sent to endpoints.
+// Message A message that is sent to an endpoint or received from one.
 type Message struct {
-	// AuthToken Port OS bearer token available to plugins during dispatch when they need to call Port OS APIs.
+	// AuthToken A Port OS bearer token that the plugin can use to call Port OS APIs while it handles the message.
 	AuthToken *string `json:"auth-token,omitempty"`
 
-	// Body The message body, which can be any valid JSON object
+	// Body The content of the message. Its structure depends on `header`.
 	Body map[string]interface{} `json:"body"`
 
-	// Context Message context including authorization and input plugin
+	// Context Who sent the message and which plugin it came from.
 	Context *MessageContext `json:"context,omitempty"`
 
-	// CorrelationToken Token used for correlating related messages
+	// CorrelationToken A token that links related messages.
 	CorrelationToken *string          `json:"correlationToken,omitempty"`
 	Endpoint         *MessageEndpoint `json:"endpoint,omitempty"`
 
-	// Header Message header with namespace, name, and version
+	// Header The namespace, name and version of the message.
 	Header *MessageHeader `json:"header,omitempty"`
 
-	// OwnerId The ID of the owner of the message
+	// OwnerId The ID of the owner of the message.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Secrets The secrets associated with the authorization link between the port OS principal and the plugin.
+	// Secrets The secrets of the auth link between the Port OS principal and the plugin.
 	Secrets *[]Secret `json:"secrets,omitempty"`
 
-	// Target The target of the message
+	// Target Where the message is sent.
 	Target *MessageTarget `json:"target,omitempty"`
 
-	// Type Type of the message
+	// Type The type of the message.
 	Type *MessageType `json:"type,omitempty"`
 }
 
 // MessageAuthorizationContext defines model for MessageAuthorizationContext.
 type MessageAuthorizationContext struct {
-	// SenderApplicationId The ID of the application that sent the message
+	// SenderApplicationId The ID of the application that sent the message.
 	SenderApplicationId string `json:"senderApplicationId"`
 }
 
 // MessageContext defines model for MessageContext.
 type MessageContext struct {
-	// Authorization Authorization context for the message
+	// Authorization Who sent the message.
 	Authorization *MessageAuthorizationContext `json:"authorization,omitempty"`
 	InputPlugin   *PluginType                  `json:"inputPlugin,omitempty"`
 }
 
 // MessageEndpoint defines model for MessageEndpoint.
 type MessageEndpoint struct {
-	// CustomMetadata Route custom metadata available to plugins during message dispatch.
+	// CustomMetadata The route's custom metadata, for the plugin to use when it handles the message.
 	CustomMetadata *map[string]interface{} `json:"customMetadata,omitempty"`
 
-	// Id The ID of an endpoint associated with the message
+	// Id The ID of the endpoint.
 	Id string `json:"id"`
 }
 
 // MessageHeader defines model for MessageHeader.
 type MessageHeader struct {
-	// CorrelationToken Token used for correlating related messages
+	// CorrelationToken A token that links related messages.
 	CorrelationToken *string `json:"correlationToken,omitempty"`
 
-	// Id Unique identifier for the message
+	// Id The ID of the message.
 	Id *string `json:"id,omitempty"`
 
-	// Name The name of the message
+	// Name The name of the message.
 	Name string `json:"name"`
 
-	// Namespace The namespace of the message
+	// Namespace The namespace of the message.
 	Namespace string `json:"namespace"`
 
-	// Version The version of the message
+	// Version The version of the message.
 	Version string `json:"version"`
 }
 
@@ -9641,16 +9823,16 @@ type MessageInterfaceConfigurationSupportedPriorities string
 
 // MessageRequest defines model for MessageRequest.
 type MessageRequest struct {
-	// Deadline Outstanding deliveries end TIMED_OUT at this deadline; their external outcome remains unknown.
+	// Deadline When unfinished deliveries end as `TIMED_OUT`. A message that timed out may still have reached the device.
 	Deadline time.Time             `json:"deadline"`
 	Errors   []MessageRequestError `json:"errors"`
 
-	// Id Server assigned durable request identifier.
+	// Id The ID of the message request.
 	Id      string                 `json:"id"`
 	Results []MessageRequestResult `json:"results"`
 	Status  MessageRequestStatus   `json:"status"`
 
-	// SyncDeadlineSeconds Configured delivery deadline in seconds, visible to callers.
+	// SyncDeadlineSeconds How many seconds deliveries have to finish.
 	SyncDeadlineSeconds int `json:"syncDeadlineSeconds"`
 }
 
@@ -9658,7 +9840,7 @@ type MessageRequest struct {
 type MessageRequestError struct {
 	Code MessageRequestErrorCode `json:"code"`
 
-	// Error The one Port OS error shape, returned by every REST error response and every MCP tool error. `code` names the specific failure and `family` its broad class; both are closed enums, so clients branch on them and show `message`, which says what failed and what to do next.
+	// Error An error. Every REST API and MCP tool error has this structure. Use `code` or `family` to decide what your code does, and show `message` to people.
 	Error    *Error  `json:"error,omitempty"`
 	RouteId  *string `json:"routeId,omitempty"`
 	TargetId string  `json:"targetId"`
@@ -9667,13 +9849,21 @@ type MessageRequestError struct {
 // MessageRequestErrorCode defines model for MessageRequestError.Code.
 type MessageRequestErrorCode string
 
-// MessageRequestHoldEnd Why a session hold ended.
+// MessageRequestHoldEnd Why the session ended for this subscriber.
 type MessageRequestHoldEnd struct {
-	// Reason DETACHED: the subscriber left (disconnect-session, its peer went away, or no hold was open for 30 seconds). SESSION_CLOSED: the shared session ended for every subscriber. EXPIRED: the subscriber reached its session duration.
+	// Reason The reason the session ended.
+	//
+	// - `DETACHED`: the subscriber left. It sent `disconnect-session`, its connection was lost, or it had no hold request open for 30 seconds.
+	// - `SESSION_CLOSED`: the shared session ended for every subscriber.
+	// - `EXPIRED`: the subscriber reached its session duration.
 	Reason MessageRequestHoldEndReason `json:"reason"`
 }
 
-// MessageRequestHoldEndReason DETACHED: the subscriber left (disconnect-session, its peer went away, or no hold was open for 30 seconds). SESSION_CLOSED: the shared session ended for every subscriber. EXPIRED: the subscriber reached its session duration.
+// MessageRequestHoldEndReason The reason the session ended.
+//
+// - `DETACHED`: the subscriber left. It sent `disconnect-session`, its connection was lost, or it had no hold request open for 30 seconds.
+// - `SESSION_CLOSED`: the shared session ended for every subscriber.
+// - `EXPIRED`: the subscriber reached its session duration.
 type MessageRequestHoldEndReason string
 
 // MessageRequestResult defines model for MessageRequestResult.
@@ -9701,10 +9891,10 @@ type MessageSourceNodeConfigurationTriggerType string
 
 // MessageTarget defines model for MessageTarget.
 type MessageTarget struct {
-	// Cookie Abstract blob of contextual information necessary to dispatch a message to an endpoint.
+	// Cookie Extra data that the plugin needs to send the message to the endpoint.
 	Cookie *map[string]interface{} `json:"cookie,omitempty"`
 
-	// GroupRoutes Group routes Port OS selected for this dispatch, in the order the message requested them (for example the rooms of a clean-room message). Only Port OS sets this field; a value supplied by an API client is discarded.
+	// GroupRoutes The group routes Port OS chose for this message, in the order the message asked for them. For example, the rooms of a `clean-room` message. Only Port OS sets this field, and a value you send is discarded.
 	GroupRoutes *[]MessageTargetGroupRoute `json:"groupRoutes,omitempty"`
 	Id          *string                    `json:"id,omitempty"`
 	Type        *MessageTargetType         `json:"type,omitempty"`
@@ -9712,53 +9902,53 @@ type MessageTarget struct {
 
 // MessageTargetGroupRoute defines model for MessageTargetGroupRoute.
 type MessageTargetGroupRoute struct {
-	// Cookie The group route's pluginCustomMetadata, as reported in discovery.
+	// Cookie The group route's `pluginCustomMetadata`, as reported in discovery.
 	Cookie *map[string]interface{} `json:"cookie,omitempty"`
 
-	// GroupId Canonical endpoint group the group route belongs to, after merge redirects.
+	// GroupId The ID of the endpoint group that the group route belongs to, after any merge.
 	GroupId string `json:"groupId"`
 
-	// Id Typed group-route ID (…/endpoint-group-routes/…).
+	// Id The Port OS ID of the group route.
 	Id string `json:"id"`
 
-	// Members The group route's native members that Port OS resolved to endpoints, so the plugin can address the endpoints a message body names, such as the endpointIds of a scene action. Only Port OS sets this field.
+	// Members The members of the group route that match Port OS endpoints. The plugin uses them to find the endpoints that a message body names, such as the `endpointIds` of a scene action. Only Port OS sets this field.
 	Members *[]MessageTargetGroupRouteMember `json:"members,omitempty"`
 
-	// Parent A group route Port OS resolved for this dispatch. The plugin addresses it by its own pluginRouteId and cookie (the group route's pluginCustomMetadata).
+	// Parent A group route that this message targets. The plugin finds it by its own `pluginRouteId` and `cookie`.
 	Parent *MessageTargetGroupRouteReference `json:"parent,omitempty"`
 
-	// PluginRouteId The plugin's own identifier for the group route, as reported in discovery.
+	// PluginRouteId The plugin's own ID for the group route, as reported in discovery.
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
-// MessageTargetGroupRouteMember One native member of a selected group route and the Port OS endpoint it is bound to.
+// MessageTargetGroupRouteMember One member of a targeted group route and its Port OS endpoint.
 type MessageTargetGroupRouteMember struct {
-	// EndpointId Typed endpoint ID of the member.
+	// EndpointId The ID of the endpoint.
 	EndpointId string `json:"endpointId"`
 
-	// PluginRouteId The plugin's own identifier for the member route, as listed in the group route's memberPluginRouteIds.
+	// PluginRouteId The plugin's own ID for the member route, as listed in the group route's `memberPluginRouteIds`.
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
-// MessageTargetGroupRouteReference A group route Port OS resolved for this dispatch. The plugin addresses it by its own pluginRouteId and cookie (the group route's pluginCustomMetadata).
+// MessageTargetGroupRouteReference A group route that this message targets. The plugin finds it by its own `pluginRouteId` and `cookie`.
 type MessageTargetGroupRouteReference struct {
-	// Cookie The group route's pluginCustomMetadata, as reported in discovery.
+	// Cookie The group route's `pluginCustomMetadata`, as reported in discovery.
 	Cookie *map[string]interface{} `json:"cookie,omitempty"`
 
-	// GroupId Canonical endpoint group the group route belongs to, after merge redirects.
+	// GroupId The ID of the endpoint group that the group route belongs to, after any merge.
 	GroupId string `json:"groupId"`
 
-	// Id Typed group-route ID (…/endpoint-group-routes/…).
+	// Id The Port OS ID of the group route.
 	Id string `json:"id"`
 
-	// PluginRouteId The plugin's own identifier for the group route, as reported in discovery.
+	// PluginRouteId The plugin's own ID for the group route, as reported in discovery.
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
 // MessageTargetType defines model for MessageTargetType.
 type MessageTargetType string
 
-// MessageType Type of the message
+// MessageType The type of the message.
 type MessageType = string
 
 // MicrowaveOvenInterfaceConfiguration defines model for MicrowaveOvenInterfaceConfiguration.
@@ -10046,9 +10236,9 @@ type NO2ConcMeasInterfaceMeasuredValueAttribute struct {
 	Value MeasurementValue `json:"value"`
 }
 
-// NestDeviceAccessConfiguration Google Nest Device Access configuration.
+// NestDeviceAccessConfiguration The settings for Google Nest Device Access.
 type NestDeviceAccessConfiguration struct {
-	// ProjectId The Device Access project ID.
+	// ProjectId The ID of the Device Access project.
 	ProjectId *string `json:"projectId,omitempty"`
 }
 
@@ -10056,7 +10246,7 @@ type NestDeviceAccessConfiguration struct {
 type NewOAuthClient struct {
 	ClientId string `json:"clientId"`
 
-	// ClientSecret Required for a new client or a changed clientId. Omit on replacement to retain the encrypted secret for the unchanged clientId.
+	// ClientSecret The client secret. Required for a new client or when you change `clientId`. To keep the saved secret when you replace a client with the same `clientId`, leave it out.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 }
 
@@ -10427,25 +10617,25 @@ type O3ConcMeasInterfaceMeasuredValueAttribute struct {
 
 // OAuth2ConnectionData defines model for OAuth2ConnectionData.
 type OAuth2ConnectionData struct {
-	// ClientId The OAuth2 client ID
+	// ClientId The ID of the OAuth 2.0 client.
 	ClientId string `json:"clientId"`
 
-	// ClientSecret The OAuth2 client secret
+	// ClientSecret The secret of the OAuth 2.0 client.
 	ClientSecret string `json:"clientSecret,omitempty"`
 
-	// RedirectUri The OAuth2 redirect URI
+	// RedirectUri The URL that the provider returns the user to after authorization.
 	RedirectUri string `json:"redirectUri"`
 
-	// TokenUrl The OAuth2 token endpoint URL used for token exchange and refresh
+	// TokenUrl The URL where tokens are issued and refreshed.
 	TokenUrl *string `json:"tokenUrl,omitempty"`
 }
 
-// OAuthAuthorizationClient Registration display identity bound to a valid pending authorization request. Display names are client claims, not a verification badge.
+// OAuthAuthorizationClient The client that is asking for access in a pending authorization request. The client chose its own name, so the name does not prove who runs it.
 type OAuthAuthorizationClient struct {
-	// ClientId The registered OAuth client identifier.
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"client_id"`
 
-	// ClientName Display name captured from the client registration, including CIMD metadata.
+	// ClientName The name from the client's registration or its Client ID Metadata Document.
 	ClientName string `json:"client_name"`
 }
 
@@ -10465,15 +10655,15 @@ type OAuthAuthorizationServerMetadata struct {
 	ClientIdMetadataDocumentSupported          *bool                                                            `json:"client_id_metadata_document_supported,omitempty"`
 	CodeChallengeMethodsSupported              *[]OAuthAuthorizationServerMetadataCodeChallengeMethodsSupported `json:"code_challenge_methods_supported,omitempty"`
 
-	// DeviceAuthorizationEndpoint The RFC 8628 device authorization endpoint.
+	// DeviceAuthorizationEndpoint The URL where a device starts to sign in (RFC 8628).
 	DeviceAuthorizationEndpoint string `json:"device_authorization_endpoint"`
 
-	// DpopSigningAlgValuesSupported JWS algorithms a DPoP proof may be signed with (RFC 9449 section 5.1).
+	// DpopSigningAlgValuesSupported The algorithms that can sign a DPoP proof (RFC 9449 section 5.1).
 	DpopSigningAlgValuesSupported []string `json:"dpop_signing_alg_values_supported"`
 	Issuer                        string   `json:"issuer"`
 	JwksUri                       *string  `json:"jwks_uri,omitempty"`
 
-	// RegistrationEndpoint Advertised when new anonymous registration is enabled; omitted when disabled.
+	// RegistrationEndpoint The URL where a client can register itself without signing in. It is missing when registration is turned off.
 	RegistrationEndpoint              *string   `json:"registration_endpoint,omitempty"`
 	RevocationEndpoint                string    `json:"revocation_endpoint"`
 	ScopesSupported                   []string  `json:"scopes_supported"`
@@ -10496,78 +10686,78 @@ type OAuthAuthorizeConsentResponse struct {
 	RedirectUrl string `json:"redirect_url"`
 }
 
-// OAuthClient An OAuth 2.0 client registration conforming to RFC 7591 with Port OS extensions.
+// OAuthClient An OAuth 2.0 client. Its fields follow RFC 7591, with some fields added by Port OS.
 type OAuthClient struct {
-	// AllowedOrigins An array of authorized JavaScript origin strings. When set, the server validates the Origin header on token requests against this list. Origins are scheme + host (+ optional port), with no path.
+	// AllowedOrigins The browser origins that can call the token endpoint for this client. Each one is a scheme, a host and an optional port, with no path. If the list is empty, every origin is allowed.
 	AllowedOrigins *[]string `json:"allowedOrigins,omitempty"`
 
-	// ClientId The unique identifier for the OAuth client
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"clientId"`
 
 	// ClientName A human-readable string name of the client to be presented to the end-user during authorization. If omitted, the authorization server may display the raw "client_id" value to the end-user instead. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 	ClientName string `json:"clientName"`
 
-	// ClientSecret The client secret string known only to the client and the authorization server. This secret is used for authenticating the client to the authorization server. This field is typically only returned during client registration and should not be included in GET responses for security reasons. See https://datatracker.ietf.org/doc/html/rfc7591#section-2.2
+	// ClientSecret The secret that the client uses to authenticate. It is returned only when it is set, never by later reads. Store it securely.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 
-	// ClientSecretExpiresAt An integer indicating the expiration time of the client secret, represented as the number of seconds since the Unix epoch (1970-01-01T00:00:00Z). A value of 0 indicates that the secret does not expire. See https://datatracker.ietf.org/doc/html/rfc7591#section-2.2
+	// ClientSecretExpiresAt When the client secret expires, in seconds since the Unix epoch. A value of 0 means that it does not expire.
 	ClientSecretExpiresAt *int `json:"clientSecretExpiresAt,omitempty"`
 
-	// ClientUri A URL string of a web page providing information about the client. If present, the server should display this URL to the end-user in a clickable fashion. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// ClientUri A web page about the client.
 	ClientUri *string `json:"clientUri,omitempty"`
 
-	// Contacts An array of strings representing ways to contact people responsible for this client, typically email addresses. The authorization server may make these contact addresses available to end-users for support requests for the client. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Contacts Ways to contact the people responsible for the client, usually email addresses. Users may see them.
 	Contacts *[]openapi_types.Email `json:"contacts,omitempty"`
 
-	// CreatedAt The timestamp when the OAuth client was created (Port OS specific field)
+	// CreatedAt When the client was created.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 
-	// Etag Opaque strong entity tag for optimistic concurrency.
+	// Etag The version of the OAuth client. Send it in `If-Match` when you replace or delete the OAuth client.
 	Etag string `json:"etag"`
 
-	// GrantTypes An array of OAuth 2.0 grant type strings that the client can use at the token endpoint. The token endpoint refuses any other grant with `unauthorized_client`, and a refresh token is issued only to a client that registered refresh_token. Registration stores authorization_code and refresh_token (client_credentials for a private_key_jwt client) when the request omits grant types; a stored client with an empty list may use only authorization_code (the RFC 7591 default). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// GrantTypes The grant types that the client can use at the token endpoint. Any other grant fails with `unauthorized_client`. A client gets refresh tokens only if it registered `refresh_token`. The default is `authorization_code` and `refresh_token`, or `client_credentials` for a `private_key_jwt` client. An existing client with an empty list can use only `authorization_code`.
 	GrantTypes *[]OAuthClientGrantTypes `json:"grantTypes,omitempty"`
 
-	// Id Stable query result identifier for the OAuth client. Mirrors clientId.
+	// Id The ID of the OAuth client. It is the same as `clientId`.
 	Id string `json:"id"`
 
-	// Jwks The client's JSON Web Key Set document value, which contains the client's public keys. This parameter is intended to be used by clients that cannot use the "jwks_uri" parameter, such as native clients that cannot host public URLs. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Jwks The public keys of the client, as a JSON Web Key Set. Use this when the client cannot host its keys at a public URL. Otherwise, use `jwksUri`.
 	Jwks *OAuthClientJwks `json:"jwks,omitempty"`
 
-	// JwksUri A URL string referencing the client's JSON Web Key (JWK) Set document, which contains the client's public keys. These keys can be used by higher-level protocols that use signing or encryption. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// JwksUri The URL of the client's JSON Web Key Set, which contains its public keys. A `private_key_jwt` client must send either `jwksUri` or `jwks`, but not both. Other clients cannot use it.
 	JwksUri *string `json:"jwksUri,omitempty"`
 
-	// LogoUri A URL string that references a logo for the client. If present, the server should display this image to the end-user during approval. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// LogoUri The URL of the client's logo.
 	LogoUri *string `json:"logoUri,omitempty"`
 
-	// OwnerId The owner ID of the OAuth client (Port OS specific field)
+	// OwnerId The ID of the principal that owns the client.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// PolicyUri A URL string that points to a human-readable privacy policy document that describes how the deployment organization collects, uses, retains, and discloses personal data. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// PolicyUri The URL of the client's privacy policy.
 	PolicyUri *string `json:"policyUri,omitempty"`
 
 	// PolicyUriLocalized Localized versions of the privacy policy URI using language tags as keys (BCP 47 format). The keys are language tags and values are the localized privacy policy URIs. See https://datatracker.ietf.org/doc/html/rfc7591#section-2.2
 	PolicyUriLocalized *map[string]string `json:"policyUriLocalized,omitempty"`
 
-	// RedirectUris An array of redirection URI strings for use in redirect-based flows such as the authorization code and implicit flows. Clients using these flows must register their redirection URI values. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// RedirectUris The URLs that users can return to after authorization. Clients that use the `authorization_code` grant must register them.
 	RedirectUris *[]string `json:"redirectUris,omitempty"`
 
-	// RequiresPkce Whether this client requires PKCE.
+	// RequiresPkce Whether the client must use PKCE.
 	RequiresPkce *bool `json:"requiresPkce,omitempty"`
 
-	// ResponseTypes An array of OAuth 2.0 response type strings that the client can use at the authorization endpoint. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// ResponseTypes The response types that the client can use at the authorization endpoint.
 	ResponseTypes *[]OAuthClientResponseTypes `json:"responseTypes,omitempty"`
 
 	// Scope A string containing a space-separated list of scope values that the client can use when requesting access tokens. Valid scopes are: endpoint:read, endpoint:write, message:read, message:send, secret:read, secret:write, principal:read, principal:write, subscription:read, subscription:write, access-control-rule:read, access-control-rule:write. Scopes are mapped to Cedar permissions (e.g., "endpoint:read" maps to "endpoint.read"). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 	Scope *string `json:"scope,omitempty"`
 
-	// Scopes List of OAuth scopes that this client can request (array representation of scope). This is a convenience field that represents the space-separated scope string as an array. Scopes are mapped to Cedar permissions (e.g., "endpoint:read" maps to "endpoint.read").
+	// Scopes The scopes that the client can request, as a list. It contains the same scopes as `scope`.
 	Scopes *[]OAuthScope `json:"scopes,omitempty"`
 
-	// SoftwareId A unique identifier string assigned by the client developer or software publisher used by registration endpoints to identify the client software to be dynamically registered. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// SoftwareId An ID for the client software, chosen by its developer or publisher.
 	SoftwareId *string `json:"softwareId,omitempty"`
 
-	// SoftwareVersion A version identifier string for the client software identified by "software_id". The value of the "software_version" should change on any update to the client software identified by the same "software_id". See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// SoftwareVersion The version of the client software that `softwareId` identifies. It should change with every update to the software.
 	SoftwareVersion *string `json:"softwareVersion,omitempty"`
 
 	// TokenEndpointAuthMethod A string indicating the requested authentication method for the token endpoint. Values defined by this specification are "client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt", and "none". See https://datatracker.ietf.org/doc/html/rfc7591#section-2
@@ -10576,13 +10766,13 @@ type OAuthClient struct {
 	// TokenEndpointAuthSigningAlg A string containing a JWS signing algorithm (alg value) that MUST be used for signing the JWT used to authenticate the client at the token endpoint for the "private_key_jwt" and "client_secret_jwt" authentication methods. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 	TokenEndpointAuthSigningAlg *OAuthClientTokenEndpointAuthSigningAlg `json:"tokenEndpointAuthSigningAlg,omitempty"`
 
-	// TosUri A URL string that points to a human-readable terms of service document for the client that describes a contractual relationship between the end-user and the client that the end-user accepts when authorizing the client. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// TosUri The URL of the client's terms of service. The user accepts these terms when they authorize the client.
 	TosUri *string `json:"tosUri,omitempty"`
 
 	// TosUriLocalized Localized versions of the terms of service URI using language tags as keys (BCP 47 format). The keys are language tags and values are the localized terms of service URIs. See https://datatracker.ietf.org/doc/html/rfc7591#section-2.2
 	TosUriLocalized *map[string]string `json:"tosUriLocalized,omitempty"`
 
-	// UpdatedAt The timestamp when the OAuth client was last updated (Port OS specific field)
+	// UpdatedAt When the client was last updated.
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 }
 
@@ -10598,57 +10788,57 @@ type OAuthClientTokenEndpointAuthMethod string
 // OAuthClientTokenEndpointAuthSigningAlg A string containing a JWS signing algorithm (alg value) that MUST be used for signing the JWT used to authenticate the client at the token endpoint for the "private_key_jwt" and "client_secret_jwt" authentication methods. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 type OAuthClientTokenEndpointAuthSigningAlg string
 
-// OAuthClientJwks The client's JSON Web Key Set document value, which contains the client's public keys. This parameter is intended to be used by clients that cannot use the "jwks_uri" parameter, such as native clients that cannot host public URLs. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+// OAuthClientJwks The public keys of the client, as a JSON Web Key Set. Use this when the client cannot host its keys at a public URL. Otherwise, use `jwksUri`.
 type OAuthClientJwks struct {
-	// Keys The JSON Web Keys (RFC 7517) of the set.
+	// Keys The JSON Web Keys (RFC 7517) in the set.
 	Keys []map[string]interface{} `json:"keys"`
 }
 
-// OAuthClientSecretInfo Active masked OAuth client secret metadata. No plaintext or hash is returned.
+// OAuthClientSecretInfo An active secret of an OAuth client, without its value.
 type OAuthClientSecretInfo struct {
-	// ClientId Full OAuth client identifier.
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"clientId"`
 
-	// CreatedAt Creation timestamp, or an empty string when not recorded.
+	// CreatedAt When the secret was created. It is an empty string if the time was not recorded.
 	CreatedAt string `json:"createdAt"`
 
-	// Etag Strong entity tag of this immutable secret metadata.
+	// Etag The version of the secret. Send it in `If-Match` when you delete the secret.
 	Etag string `json:"etag"`
 
-	// Id Opaque child identifier scoped to the selected OAuth client.
+	// Id The ID of the secret. It is unique only within the OAuth client.
 	Id string `json:"id"`
 
-	// MaskedPreview Masked preview that cannot be used to authenticate.
+	// MaskedPreview A partly hidden form of the secret that helps you recognize it. You cannot use it to authenticate.
 	MaskedPreview string `json:"maskedPreview"`
 }
 
 // OAuthClientsList A list of registered OAuth clients.
 type OAuthClientsList = []OAuthClient
 
-// OAuthErrorResponse Standard OAuth 2.0 error response format. Used for error responses in OAuth-related endpoints.
+// OAuthErrorResponse An error in the standard OAuth 2.0 format.
 type OAuthErrorResponse struct {
-	// Error OAuth error code
+	// Error The OAuth error code.
 	Error OAuthErrorResponseError `json:"error"`
 
-	// ErrorDescription Human-readable description of the error
+	// ErrorDescription An explanation of the error.
 	ErrorDescription string `json:"error_description"`
 }
 
-// OAuthErrorResponseError OAuth error code
+// OAuthErrorResponseError The OAuth error code.
 type OAuthErrorResponseError string
 
 // OAuthProtectedResourceMetadata defines model for OAuthProtectedResourceMetadata.
 type OAuthProtectedResourceMetadata struct {
-	// AuthorizationServers Authorization servers that can issue tokens for this resource
+	// AuthorizationServers The authorization servers that can issue tokens for this API.
 	AuthorizationServers *[]string `json:"authorization_servers,omitempty"`
 
-	// BearerMethodsSupported Methods supported for presenting bearer tokens
+	// BearerMethodsSupported The ways to send a bearer token to this API.
 	BearerMethodsSupported *[]string `json:"bearer_methods_supported,omitempty"`
 
-	// Resource The protected resource identifier
+	// Resource The URL that identifies the protected API.
 	Resource *string `json:"resource,omitempty"`
 
-	// ScopesSupported Scopes supported by this resource
+	// ScopesSupported The scopes that this API supports.
 	ScopesSupported *[]string `json:"scopes_supported,omitempty"`
 }
 
@@ -10661,60 +10851,66 @@ type OAuthProtocolError struct {
 	ErrorDescription string `json:"error_description"`
 }
 
-// OAuthScope OAuth 2.0 scope values that can be requested by clients. Delegated REST scopes bound operations before the owning service evaluates resource policy. A scope is an upper bound, not a resource permission or an automatic Cedar grant. Each scope follows the pattern "resource:action" where resource indicates the resource type and action indicates the permitted operation (read, write, send, trigger).
+// OAuthScope A permission that an OAuth client can request, written as `resource:action`. A scope only limits what a token can do. It does not grant access to a resource, so the user must also have permission for it.
 type OAuthScope string
 
 // OauthClientCredentialSecret defines model for OauthClientCredentialSecret.
 type OauthClientCredentialSecret struct {
-	// ClientId The OAuth client ID
+	// ClientId The ID of the OAuth client.
 	ClientId string `json:"clientId"`
 
-	// ClientSecret The OAuth client secret
+	// ClientSecret The secret of the OAuth client.
 	ClientSecret string `json:"clientSecret,omitempty"`
 
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Type The canonical secret discriminator
+	// Type The type of this secret.
 	Type string `json:"type"`
 }
 
 // OauthTokenSecret defines model for OauthTokenSecret.
 type OauthTokenSecret struct {
-	// AccessToken The OAuth access token
+	// AccessToken The OAuth access token.
 	AccessToken string `json:"accessToken,omitempty"`
 
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// ExpiresIn The token expiration time in seconds
+	// ExpiresIn The number of seconds until the access token expires.
 	ExpiresIn int `json:"expiresIn"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the token, this is meant specifically for the plugin to use. It can hold credentials, so reads never return it. An update that omits it keeps the stored metadata, and an empty object clears it.
+	// PluginCustomMetadata Extra data that the plugin stores with the token. It can hold credentials, so reads never return it. If you omit it in an update, the saved data stays. Send an empty object to clear it.
 	PluginCustomMetadata *map[string]interface{} `json:"pluginCustomMetadata,omitempty"`
 
-	// RefreshToken The OAuth refresh token
+	// RefreshToken The OAuth refresh token.
 	RefreshToken string `json:"refreshToken,omitempty"`
 
-	// Scopes The OAuth scopes
+	// Scopes The OAuth scopes granted to the token.
 	Scopes string `json:"scopes"`
 
-	// Type The canonical secret discriminator
+	// Type The type of secret.
 	Type string `json:"type"`
+}
+
+// OpenAiSignIn What OpenAI needs to finish a sign-in that a linking code started.
+type OpenAiSignIn struct {
+	// SessionId The `sessionId` that `/plugin-auth-code-links` returned.
+	SessionId string `json:"sessionId"`
 }
 
 // OperationalState Operational state of a device. DOCKED is on the dock and not charging; DOCK_MAINTENANCE is on the dock while it services the robot; GOING_TO_POINT is driving to a requested map point.
@@ -10819,19 +11015,19 @@ type PM25ConcentrationMeasurementInterfaceMeasuredValueAttribute struct {
 
 // PaginationContext defines model for PaginationContext.
 type PaginationContext struct {
-	// MaxResults the maximum number of results to return.
+	// MaxResults The maximum number of results in one page.
 	MaxResults *int `json:"maxResults,omitempty"`
 
-	// NextToken a token that can be used to get the next page of results.
+	// NextToken The token to get the next page of results.
 	NextToken *string `json:"nextToken,omitempty"`
 }
 
 // PaginationRequestContext defines model for PaginationRequestContext.
 type PaginationRequestContext struct {
-	// MaxResults Maximum authorized matching endpoints in this page.
+	// MaxResults The maximum number of endpoints to return in one page.
 	MaxResults *int `json:"maxResults,omitempty"`
 
-	// NextToken Opaque server-issued continuation token. Repeat the same query, page size, expansions, forceDeviceQuery setting, and authenticated grant. Modified, expired, or differently bound tokens return 400; restart without nextToken. Follow nextToken until absent, including empty pages.
+	// NextToken The token from the previous page. Send it with the same query, page size, expansions, `forceDeviceQuery` value and authorization. A changed or expired token returns 400, so start again without `nextToken`. Continue until the response has no `nextToken`, even when a page is empty.
 	NextToken *string `json:"nextToken,omitempty"`
 }
 
@@ -10885,35 +11081,35 @@ type PercentageInterfaceSetPercentageMessageHeader = MessageHeader
 
 // Permission defines model for Permission.
 type Permission struct {
-	// Id The unique identifier for the permission
+	// Id The ID of the permission.
 	Id string `json:"id"`
 
-	// PrincipalId The ID of the associated principal
+	// PrincipalId The ID of the principal that has the permission.
 	PrincipalId string `json:"principalId"`
 
-	// ResourceId The ID of the resource this permission grants access to
+	// ResourceId The ID of the resource that the permission gives access to.
 	ResourceId string `json:"resourceId"`
 
-	// ResourceType The type of resource this permission grants access to
+	// ResourceType The type of resource that the permission gives access to.
 	ResourceType AuthResourceType `json:"resourceType"`
 }
 
 // PersonalAccessTokenSecret defines model for PersonalAccessTokenSecret.
 type PersonalAccessTokenSecret struct {
-	// AccessToken The access token
+	// AccessToken The access token.
 	AccessToken string `json:"accessToken,omitempty"`
 
-	// Etag The quoted strong entity tag of the secret, derived from its stored version
+	// Etag The version of the secret. Send it in `If-Match` when you replace or delete the secret.
 	Etag *string `json:"etag,omitempty"`
 
-	// Id Server-assigned identifier; omit to create, name an existing secret to replace
+	// Id The ID of the secret, assigned by Port OS. Omit it to create a secret, or send the ID of an existing secret to replace it.
 	Id    string     `json:"id,omitempty"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// OwnerId The owner ID of the secret
+	// OwnerId The ID of the principal that owns the secret.
 	OwnerId *string `json:"ownerId,omitempty"`
 
-	// Type The canonical secret discriminator
+	// Type The type of secret.
 	Type string `json:"type"`
 }
 
@@ -11121,294 +11317,304 @@ type Plugin struct {
 
 // PluginAuthCodeExchangeRequest defines model for PluginAuthCodeExchangeRequest.
 type PluginAuthCodeExchangeRequest struct {
-	// AuthLinkId Optional existing auth link to renew. It must belong to the requester, reference this plugin, and permit auth-link-write; renewal preserves its endpoint and route identities.
+	// AuthLinkId The auth link to renew. Omit it to create a new link. It must be yours, belong to this plugin, and you need the `auth-link-write` permission. The link keeps its endpoints and routes.
 	AuthLinkId *string `json:"authLinkId,omitempty"`
 
-	// AuthorizationVariantId Authorization variant being established. Optional when the plugin has one variant; a renewal keeps the link's stored variant and rejects a different one.
+	// AuthorizationVariantId The authorization variant to use. Optional when the plugin has one variant. A renewal keeps the variant of the link and rejects a different one.
 	AuthorizationVariantId *string `json:"authorizationVariantId,omitempty"`
 
-	// PluginAuthenticationData The data to exchange the code with. This is opaque data that is bespoke to the plugin and the plugin's authentication flow.
+	// PluginAuthenticationData The fields that the plugin needs to finish the sign-in. Each plugin has its own; any other field is refused.
 	PluginAuthenticationData map[string]interface{} `json:"pluginAuthenticationData"`
 
-	// PluginId The ID of the plugin for which we are attempting to exchange the code for an access token for.
+	// PluginId The ID of the plugin to authorize.
 	PluginId string `json:"pluginId"`
 
-	// PrincipalId The authenticated Port OS principal, addressed as ~self.
+	// PrincipalId Always `~self`, the principal that makes the request.
 	PrincipalId string `json:"principalId"`
 
-	// RegionalizationId Regionalization being established. Optional only when the chosen variant allows exactly one; a renewal keeps the link's stored regionalization and rejects a different one. Changing region or variant requires connecting a new link.
+	// RegionalizationId The region to use. Optional only when the variant allows exactly one. A renewal keeps the region of the link and rejects a different one. To change the region or variant, connect a new link.
 	RegionalizationId *string `json:"regionalizationId,omitempty"`
 }
 
 // PluginAuthorization defines model for PluginAuthorization.
 type PluginAuthorization struct {
-	// Type The type of authorization
+	// Type The type of authorization.
 	Type PluginAuthorizationType `json:"type"`
 }
 
-// PluginAuthorizationType The type of authorization
+// PluginAuthorizationType The type of authorization.
 type PluginAuthorizationType string
 
-// PluginAuthorizationVariant One way of authorizing a plugin, and what it needs from the customer.
+// PluginAuthorizationVariant One way to authorize a plugin, and what you must supply for it.
 type PluginAuthorizationVariant struct {
-	// CredentialSource Whether Port OS or the customer owns the OAuth client.
+	// CredentialSource Who owns the OAuth client, Port OS or you.
 	CredentialSource PluginAuthorizationVariantCredentialSource `json:"credentialSource"`
 
-	// DefaultRegionalization ID of the regionalization to preselect for this variant. Always one of this variant's regionalizations. Present whenever the variant offers more than one.
+	// DefaultRegionalization The ID of the region to select first. It is always one of the regions of this variant, and is present when there is more than one.
 	DefaultRegionalization *string `json:"defaultRegionalization,omitempty"`
 
-	// Events Whether links of this variant deliver proactive events.
+	// Events Whether auth links of this variant send events when something changes.
 	Events AuthorizationVariantEvents `json:"events"`
 
-	// GuideSection Anchor of the documentation section describing how to set this variant up.
+	// GuideSection The anchor of the documentation section that explains how to set up this variant.
 	GuideSection *string `json:"guideSection,omitempty"`
 
-	// Id The variant ID.
+	// Id The ID of the variant.
 	Id string `json:"id"`
 
-	// ProviderConfiguration The provider configuration this variant requires.
+	// ProviderConfiguration The provider settings that this variant needs.
 	ProviderConfiguration PluginAuthorizationVariantProviderConfiguration `json:"providerConfiguration"`
 
-	// Regionalizations IDs of the regionalizations this variant supports.
+	// Regionalizations The IDs of the regions that this variant supports.
 	Regionalizations []string `json:"regionalizations"`
 
-	// SecretRoles Secret roles a link of this variant needs.
+	// SecretRoles The roles of the secrets that a link with this variant needs.
 	SecretRoles []AuthLinkSecretRole `json:"secretRoles"`
 }
 
-// PluginAuthorizationVariantCredentialSource Whether Port OS or the customer owns the OAuth client.
+// PluginAuthorizationVariantCredentialSource Who owns the OAuth client, Port OS or you.
 type PluginAuthorizationVariantCredentialSource string
 
-// PluginAuthorizationVariantProviderConfiguration The provider configuration this variant requires.
+// PluginAuthorizationVariantProviderConfiguration The provider settings that this variant needs.
 type PluginAuthorizationVariantProviderConfiguration string
 
 // PluginCapabilityInterface defines model for PluginCapabilityInterface.
 type PluginCapabilityInterface struct {
-	// Name Capability interface name
+	// Name The name of the capability interface.
 	Name string `json:"name"`
 
-	// Version Capability interface version
+	// Version The version of the capability interface.
 	Version string `json:"version"`
 }
 
-// PluginDiscoveryRelationship A provider-reported relationship between typed port resources. Identity is `externalId` within the reporting plugin and auth link; resubmitting the same `externalId` updates the relationship. Omission from a later synchronization is not a deletion instruction. MEMBER_OF is an output-only membership projection and is rejected as provider input, including native route-to-group-route membership edges. Supply native members in GroupRoute.memberPluginRouteIds instead.
+// PluginDiscoveryRelationship A relationship between two resources that a provider reports. Send the same `externalId` again to update it. Leaving a relationship out of a later synchronization does not delete it.
+//
+// Do not send `MEMBER_OF`, which is output only and is rejected. Report group members in `GroupRoute.memberPluginRouteIds` instead.
 type PluginDiscoveryRelationship struct {
-	// ExternalId Plugin-owned stable identifier of the relationship.
+	// ExternalId The ID that the plugin gives the relationship. It must stay the same, and be unique within the plugin and auth link.
 	ExternalId string `json:"externalId"`
 
-	// Interfaces Optional interface applicability; used by `CAN_CONTROL` to declare which messages the source supports on the target.
+	// Interfaces The interfaces that the relationship applies to. With `CAN_CONTROL`, they say which messages the source can send to the target.
 	Interfaces *[]RelationshipInterface `json:"interfaces,omitempty"`
 
-	// Source One end of a discovered relationship, addressed by plugin-owned identity within the reporting plugin and auth link. Exactly one of `pluginRouteId` (a route), `groupPluginRouteId` (a group route), `endpointId` or `groupId` must be set.
+	// Source One end of a relationship. Set exactly one of `pluginRouteId`, `groupPluginRouteId`, `endpointId` or `groupId`. Route IDs belong to the plugin and auth link that report the relationship.
 	Source PluginDiscoveryRelationshipVertex `json:"source"`
 
-	// Target One end of a discovered relationship, addressed by plugin-owned identity within the reporting plugin and auth link. Exactly one of `pluginRouteId` (a route), `groupPluginRouteId` (a group route), `endpointId` or `groupId` must be set.
+	// Target One end of a relationship. Set exactly one of `pluginRouteId`, `groupPluginRouteId`, `endpointId` or `groupId`. Route IDs belong to the plugin and auth link that report the relationship.
 	Target PluginDiscoveryRelationshipVertex `json:"target"`
 
-	// Type Writable provider relationship kind. MEMBER_OF is an output-only projection maintained by group resolution; native membership is reported through GroupRoute.memberPluginRouteIds.
+	// Type The kind of relationship. `MEMBER_OF` is output only. Report group members in `GroupRoute.memberPluginRouteIds` instead.
 	Type PluginDiscoveryRelationshipType `json:"type"`
 }
 
-// PluginDiscoveryRelationshipType Writable provider relationship kind. MEMBER_OF is an output-only projection maintained by group resolution; native membership is reported through GroupRoute.memberPluginRouteIds.
+// PluginDiscoveryRelationshipType The kind of relationship. `MEMBER_OF` is output only. Report group members in `GroupRoute.memberPluginRouteIds` instead.
 type PluginDiscoveryRelationshipType string
 
-// PluginDiscoveryRelationshipVertex One end of a discovered relationship, addressed by plugin-owned identity within the reporting plugin and auth link. Exactly one of `pluginRouteId` (a route), `groupPluginRouteId` (a group route), `endpointId` or `groupId` must be set.
+// PluginDiscoveryRelationshipVertex One end of a relationship. Set exactly one of `pluginRouteId`, `groupPluginRouteId`, `endpointId` or `groupId`. Route IDs belong to the plugin and auth link that report the relationship.
 type PluginDiscoveryRelationshipVertex struct {
-	// EndpointId The full ID of an endpoint owned by the reporting principal.
+	// EndpointId The full ID of an endpoint that the reporting principal owns.
 	EndpointId *string `json:"endpointId,omitempty"`
 
-	// GroupId The full ID of a group owned by the reporting principal.
+	// GroupId The full ID of a group that the reporting principal owns.
 	GroupId *string `json:"groupId,omitempty"`
 
-	// GroupPluginRouteId The plugin route ID of a group route reported in the same or an earlier synchronization.
+	// GroupPluginRouteId The plugin route ID of a group route from this synchronization or an earlier one.
 	GroupPluginRouteId *string `json:"groupPluginRouteId,omitempty"`
 
-	// PluginRouteId The plugin route ID of a route reported in the same or an earlier synchronization.
+	// PluginRouteId The plugin route ID of a route from this synchronization or an earlier one.
 	PluginRouteId *string `json:"pluginRouteId,omitempty"`
 }
 
-// PluginDispatchError Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
+// PluginDispatchError An error from a plugin when a third-party service, bridge or device could not handle a message.
 type PluginDispatchError struct {
-	// Code Opaque plugin or provider debug code suitable for support.
+	// Code A debug code from the plugin or provider. Include it when you contact support.
 	Code string `json:"code"`
 
-	// Details Optional typed context for an error. Fields are additive and only populated when the error can safely expose that context to API clients.
+	// Details More information about an error. A field is present only when it applies and is safe to share.
 	Details *ErrorDetails `json:"details,omitempty"`
 
-	// Family Canonical plugin dispatch error family. The family controls the default `/messages` HTTP status mapping for plugin-originated failures.
+	// Family The group that the plugin error belongs to. It sets the default HTTP status that `/messages` returns for the error.
 	Family PluginDispatchErrorFamily `json:"family"`
 
-	// Message Human-readable explanation of the plugin dispatch failure.
+	// Message A readable explanation of the failure.
 	Message string `json:"message"`
 
-	// Type Canonical machine-readable plugin dispatch error type. Plugins use these values when a third-party service, bridge, or device cannot complete a message dispatch.
+	// Type The reason that a third-party service, bridge or device could not handle the message.
 	Type PluginDispatchErrorType `json:"type"`
 }
 
-// PluginDispatchErrorFamily Canonical plugin dispatch error family. The family controls the default `/messages` HTTP status mapping for plugin-originated failures.
+// PluginDispatchErrorFamily The group that the plugin error belongs to. It sets the default HTTP status that `/messages` returns for the error.
 type PluginDispatchErrorFamily string
 
-// PluginDispatchErrorType Canonical machine-readable plugin dispatch error type. Plugins use these values when a third-party service, bridge, or device cannot complete a message dispatch.
+// PluginDispatchErrorType The reason that a third-party service, bridge or device could not handle the message.
 type PluginDispatchErrorType string
 
 // PluginEntry defines model for PluginEntry.
 type PluginEntry struct {
 	Authorization PluginAuthorization `json:"authorization"`
 
-	// Interfaces List of interfaces supported by the plugin
+	// Interfaces The interfaces that the plugin supports.
 	Interfaces []ApplicationInterface `json:"interfaces"`
 
-	// Name The name of the plugin entry
+	// Name The name of the plugin entry.
 	Name string `json:"name"`
 
-	// Region The region of the plugin entry
+	// Region The region of the plugin entry.
 	Region string `json:"region"`
 
-	// Type The type of the plugin entry
+	// Type The type of the plugin entry.
 	Type string `json:"type"`
 
-	// Uri The URI endpoint for the plugin
+	// Uri The URI of the plugin.
 	Uri string `json:"uri"`
 }
 
 // PluginExpansion A public plugin projection token. Credential expansion retains its existing authorization and no-store rules.
 type PluginExpansion string
 
-// PluginInput Complete writable custom plugin registration. Omit id to create a server-owned identity; an existing id selects full replacement protected by If-Match. Runtime, owner and presentation fields are never writable.
+// PluginInput A custom plugin to create or replace. Omit `id` to create one. A replacement must include every field you want to keep, and needs `If-Match`. You cannot set the owner, runtime or display fields.
 type PluginInput struct {
-	// BundleId APNS application bundle identifier.
+	// BundleId The bundle ID of the app that receives notifications.
 	BundleId *string `json:"bundleId,omitempty"`
 
-	// Environment APNS delivery environment.
+	// Environment The Apple environment that notifications are sent to.
 	Environment *PluginInputEnvironment `json:"environment,omitempty"`
 
-	// Id Existing canonical plugin identifier for replacement; omit on creation.
+	// Id The ID of the plugin to replace. Omit it to create a plugin.
 	Id *string `json:"id,omitempty"`
 
-	// KeyId APNS public signing key identifier.
+	// KeyId The ID of the Apple key that signs the notifications. It is not secret.
 	KeyId *string    `json:"keyId,omitempty"`
 	Name  *TypeValue `json:"name,omitempty"`
 
-	// OauthConnectionData Service authorization settings. An omitted write-only clientSecret preserves the existing credential on replacement.
+	// OauthConnectionData The OAuth settings of the service. If you omit `clientSecret` in a replacement, the saved secret stays.
 	OauthConnectionData *PluginOAuthConnectionInput `json:"oauthConnectionData,omitempty"`
 
-	// RoutingIdentifier Complete service dispatch URL for a webservice plugin.
+	// RoutingIdentifier The full URL that Port OS sends requests to. Used by webservice plugins.
 	RoutingIdentifier *string `json:"routingIdentifier,omitempty"`
 
-	// SupportsEventSubscription Whether this service accepts event subscriptions.
+	// SupportsEventSubscription Whether the service accepts event subscriptions.
 	SupportsEventSubscription *bool `json:"supportsEventSubscription,omitempty"`
 
-	// TeamId APNS team identifier.
+	// TeamId The Apple team ID.
 	TeamId *string `json:"teamId,omitempty"`
 
-	// Topic APNS application topic.
+	// Topic The topic of the notifications.
 	Topic *string    `json:"topic,omitempty"`
 	Type  PluginType `json:"type"`
 	union json.RawMessage
 }
 
-// PluginInputEnvironment APNS delivery environment.
+// PluginInputEnvironment The Apple environment that notifications are sent to.
 type PluginInputEnvironment string
 
-// PluginInvocationContext Host-verified identity for one plugin invocation. Plugins obtain this from an injected host resolver, not from untrusted request fields.
+// PluginInvocationContext Who a plugin call is for. Port OS verifies these values and gives them to the plugin. Plugins must not take them from request fields.
 type PluginInvocationContext struct {
-	// AuthLinkId Auth link selected for the invocation, when one exists.
+	// AuthLinkId The ID of the auth link used for the call, if there is one.
 	AuthLinkId string `json:"authLinkId,omitempty"`
 
-	// AuthorizationVariantId Authorization variant of the selected auth link, when one exists.
+	// AuthorizationVariantId The authorization variant of the auth link, if there is one.
 	AuthorizationVariantId string `json:"authorizationVariantId,omitempty"`
 
-	// PrincipalId Port OS principal for the authenticated invocation.
+	// PrincipalId The ID of the principal that the call is for.
 	PrincipalId string `json:"principalId"`
 
-	// ProviderConfiguration Provider-specific, non-secret configuration of an auth link.
+	// ProviderConfiguration Settings that a specific provider needs. They are not secret.
 	ProviderConfiguration *AuthLinkProviderConfiguration `json:"providerConfiguration,omitempty"`
 
-	// RegionalizationId Regionalization of the selected auth link, when one exists.
+	// RegionalizationId The provider region of the auth link, if there is one.
 	RegionalizationId string `json:"regionalizationId,omitempty"`
 }
 
-// PluginManifestDocument One public V2 plugin manifest document, encoded as strict YAML or JSON. The canonical declaration model and validation are owned by the public plugin-contract package. Unknown fields, extra documents, undeclared canonical identities, executable handlers, host deployment fields and credential values are rejected with INVALID_PLUGIN_MANIFEST. Capability support lists and profiles must be explicit, including empty lists.
+// PluginManifestDocument One public V2 plugin manifest, as a YAML or JSON string. List the supported capabilities and `profiles` even when they are empty.
+//
+// The request returns `INVALID_PLUGIN_MANIFEST` if the manifest has unknown fields, more than one document, undeclared IDs, code, deployment settings or credentials.
 type PluginManifestDocument = string
 
 // PluginMetadataMultifactor defines model for PluginMetadataMultifactor.
 type PluginMetadataMultifactor struct {
-	// Fields List of multifactor authentication fields
+	// Fields The fields that the user fills in for multifactor authentication.
 	Fields *[]PluginMetadataMultifactorField `json:"fields,omitempty"`
 }
 
 // PluginMetadataMultifactorField defines model for PluginMetadataMultifactorField.
 type PluginMetadataMultifactorField struct {
-	// Key Field key identifier
+	// Key The key of the field.
 	Key string `json:"key"`
 
-	// Label Human-readable label for the field
+	// Label The label to show for the field.
 	Label string `json:"label"`
 
-	// Type Field input type
+	// Type The input type of the field.
 	Type string `json:"type"`
 }
 
 // PluginMetadataOAuth defines model for PluginMetadataOAuth.
 type PluginMetadataOAuth struct {
-	// AdditionalAuthorizeParams Additional query parameters that the website appends to the OAuth2 authorization URL when redirecting the user to the provider's consent screen (e.g., access_type=offline, prompt=consent).
+	// AdditionalAuthorizeParams Extra query parameters to add to the authorization URL when you send the user to the provider's consent screen, such as `access_type=offline` or `prompt=consent`.
 	AdditionalAuthorizeParams *map[string]string `json:"additionalAuthorizeParams,omitempty"`
 
-	// AuthorizeUrl OAuth2 authorization URL
+	// AuthorizeUrl The provider's OAuth authorization URL.
 	AuthorizeUrl *string `json:"authorizeUrl,omitempty"`
 
-	// ClientId OAuth2 client ID
+	// ClientId The OAuth client ID that the plugin uses with the provider.
 	ClientId *string `json:"clientId,omitempty"`
 
-	// ClientSecret OAuth2 client secret. Only included when the caller explicitly requests expand=oauth.clientSecret and only for DIRECT plugins. Never exposed for BACKEND_PROXY or STATE_MANAGED. Used by the website to complete direct PKCE token exchanges client-side.
+	// ClientSecret The OAuth client secret. Returned only for `DIRECT` plugins, and only when you request `expand=oauth.clientSecret`. The website uses it to exchange the authorization code in the browser.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 
-	// OauthVariant OAuth flow variant. DIRECT performs the PKCE token exchange client-side. BACKEND_PROXY sends the authorization code to the backend exchange. STATE_MANAGED uses POST /plugin-oauth-authorizations followed by POST /plugin-oauth-authorization-completions. The server owns state, provider configuration and credential installation; the client never exchanges tokens or supplies client credentials. This variant is advertised only when the configured state-managed host flow is ready.
+	// OauthVariant How the OAuth flow runs.
+	// - `DIRECT`: the client exchanges the authorization code itself, using PKCE.
+	// - `BACKEND_PROXY`: the client sends the authorization code to Port OS, which exchanges it.
+	// - `STATE_MANAGED`: call `POST /plugin-oauth-authorizations`, then `POST /plugin-oauth-authorization-completions`. Port OS keeps the state, the provider settings and the credentials, so the client never exchanges tokens or sends client credentials. Returned only when this flow is set up on the server.
 	OauthVariant *PluginMetadataOAuthOauthVariant `json:"oauthVariant,omitempty"`
 
-	// RequiresCodeVerifier Whether PKCE code verifier is required
+	// RequiresCodeVerifier Whether the provider requires a PKCE code verifier.
 	RequiresCodeVerifier *bool `json:"requiresCodeVerifier,omitempty"`
 
-	// Scope OAuth2 scope
+	// Scope The OAuth scopes to request from the provider.
 	Scope *string `json:"scope,omitempty"`
 
-	// TokenUrl OAuth2 token URL
+	// TokenUrl The provider's OAuth token URL.
 	TokenUrl *string `json:"tokenUrl,omitempty"`
 }
 
-// PluginMetadataOAuthOauthVariant OAuth flow variant. DIRECT performs the PKCE token exchange client-side. BACKEND_PROXY sends the authorization code to the backend exchange. STATE_MANAGED uses POST /plugin-oauth-authorizations followed by POST /plugin-oauth-authorization-completions. The server owns state, provider configuration and credential installation; the client never exchanges tokens or supplies client credentials. This variant is advertised only when the configured state-managed host flow is ready.
+// PluginMetadataOAuthOauthVariant How the OAuth flow runs.
+// - `DIRECT`: the client exchanges the authorization code itself, using PKCE.
+// - `BACKEND_PROXY`: the client sends the authorization code to Port OS, which exchanges it.
+// - `STATE_MANAGED`: call `POST /plugin-oauth-authorizations`, then `POST /plugin-oauth-authorization-completions`. Port OS keeps the state, the provider settings and the credentials, so the client never exchanges tokens or sends client credentials. Returned only when this flow is set up on the server.
 type PluginMetadataOAuthOauthVariant string
 
 // PluginOAuthCompletionResponse defines model for PluginOAuthCompletionResponse.
 type PluginOAuthCompletionResponse struct {
-	// AuthLinkId Canonical ID of the committed connection, including a newly created connection.
+	// AuthLinkId The ID of the connected auth link, whether it is new or existing.
 	AuthLinkId AuthLinkId `json:"authLinkId"`
 
-	// Etag Strong stored version of this request resource.
+	// Etag The version of the authorization request.
 	Etag string `json:"etag"`
 
-	// Id Server-assigned immutable authorization request resource ID.
+	// Id The ID of the authorization request.
 	Id string `json:"id"`
 
-	// Status This request completed its operation. A code link or MFA challenge still requires the user to finish provider authorization.
+	// Status The status of this request. If the provider shows a code link or an MFA challenge, the user must still finish it.
 	Status PluginOAuthCompletionResponseStatus `json:"status"`
 }
 
-// PluginOAuthCompletionResponseStatus This request completed its operation. A code link or MFA challenge still requires the user to finish provider authorization.
+// PluginOAuthCompletionResponseStatus The status of this request. If the provider shows a code link or an MFA challenge, the user must still finish it.
 type PluginOAuthCompletionResponseStatus string
 
-// PluginOAuthConnectionInput Service authorization settings. An omitted write-only clientSecret preserves the existing credential on replacement.
+// PluginOAuthConnectionInput The OAuth settings of the service. If you omit `clientSecret` in a replacement, the saved secret stays.
 type PluginOAuthConnectionInput struct {
-	// ClientId Provider OAuth client identifier.
+	// ClientId The OAuth client ID issued by the provider.
 	ClientId string `json:"clientId"`
 
-	// ClientSecret Provider OAuth client secret; required for a new credential and never returned.
+	// ClientSecret The OAuth client secret issued by the provider. Required for a new credential, and never returned.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 
-	// RedirectUri Service OAuth authorization URL.
+	// RedirectUri The OAuth authorization URL of the service.
 	RedirectUri string `json:"redirectUri"`
 
-	// TokenUrl Service OAuth token endpoint URL; omission clears a previously configured URL on full replacement.
+	// TokenUrl The OAuth token URL of the service. If you omit it in a replacement, the saved URL is cleared.
 	TokenUrl *string `json:"tokenUrl,omitempty"`
 }
 
@@ -11425,7 +11631,7 @@ type PluginRegionalizationEndpoints struct {
 	TokenUrl     *string `json:"tokenUrl,omitempty"`
 }
 
-// PluginTokenRefreshRequest Credentials supplied to a plugin for a token refresh.
+// PluginTokenRefreshRequest The credentials sent to a plugin to refresh a token.
 type PluginTokenRefreshRequest struct {
 	AccessToken    string                 `json:"accessToken"`
 	AuthLinkId     string                 `json:"authLinkId"`
@@ -11434,28 +11640,28 @@ type PluginTokenRefreshRequest struct {
 	Scopes         string                 `json:"scopes"`
 }
 
-// PluginTokenRefreshResponse Credentials returned by a plugin refresh operation.
+// PluginTokenRefreshResponse The credentials a plugin returns after it refreshes a token.
 type PluginTokenRefreshResponse struct {
 	AccessToken    string                 `json:"accessToken"`
 	CustomMetadata map[string]interface{} `json:"customMetadata,omitempty"`
 
-	// ExpiresIn Seconds until the access token expires.
+	// ExpiresIn The number of seconds until the access token expires.
 	ExpiresIn    int64  `json:"expiresIn"`
 	RefreshToken string `json:"refreshToken"`
 	Scopes       string `json:"scopes"`
 }
 
-// PluginTokenResult Provider credentials returned by a plugin auth handler to its host.
+// PluginTokenResult The provider credentials that a plugin returns after a sign-in.
 type PluginTokenResult struct {
 	AccessToken string `json:"access_token"`
 
-	// CustomMetadata Opaque plugin-owned metadata persisted alongside the credentials.
+	// CustomMetadata Extra data that the plugin stores with the credentials, for its own use.
 	CustomMetadata map[string]interface{} `json:"customMetadata,omitempty"`
 
-	// ExpiresIn Seconds until the access token expires.
+	// ExpiresIn The number of seconds until the access token expires.
 	ExpiresIn int `json:"expires_in"`
 
-	// ProviderAccount Stable key of the provider account that signed in (for example the provider's own user or customer id). The host stores it on the auth link and refuses a later sign-in onto that link for a different account. Omit it when the provider's sign-in data holds no stable account id.
+	// ProviderAccount A stable ID of the provider account that signed in, such as the provider's user or customer ID. Port OS saves it on the auth link and refuses a later sign-in to that link from a different account. Omit it when the provider gives no stable account ID.
 	ProviderAccount string `json:"providerAccount,omitempty"`
 	RefreshToken    string `json:"refresh_token,omitempty"`
 	TokenType       string `json:"token_type"`
@@ -11491,7 +11697,19 @@ type PodcastShow struct {
 	Publisher *string `json:"publisher,omitempty"`
 }
 
-// PortosIdentifier A Portos identifier is a unique identifier for a resource.
+// PortosDeviceSignIn What a Port OS device sends to pair.
+type PortosDeviceSignIn struct {
+	// DeviceId The UUID of the installation.
+	DeviceId string `json:"deviceId"`
+
+	// DeviceName The name of the device. Port OS picks a name when it is absent.
+	DeviceName *string `json:"deviceName,omitempty"`
+
+	// Model The model of the device.
+	Model *string `json:"model,omitempty"`
+}
+
+// PortosIdentifier The ID of a Port OS resource.
 type PortosIdentifier = string
 
 // PowerInterfaceConfiguration defines model for PowerInterfaceConfiguration.
@@ -11622,40 +11840,40 @@ type PressureSensorInterfaceMeasuredValueAttribute struct {
 
 // Principal defines model for Principal.
 type Principal struct {
-	// Anonymous Whether the principal is an anonymous guest created by the anonymous token grant. A guest whose session is not refreshed for 30 days is erased by the anonymous retention job.
+	// Anonymous Whether the principal is an anonymous guest, created without signing in. Port OS deletes a guest whose session is not refreshed for 30 days.
 	Anonymous *bool `json:"anonymous,omitempty"`
 
-	// AppleEmail The Apple email associated with the principal
+	// AppleEmail The email address of the Apple account linked to the principal.
 	AppleEmail *string `json:"appleEmail,omitempty"`
 
-	// CreatedAt When the principal was created. Absent for a principal created before Port OS recorded creation times whose identifier carries no timestamp.
+	// CreatedAt When the principal was created. Missing for some older principals.
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
 
-	// Etag Opaque strong version of the principal resource.
+	// Etag The version of the principal. Send it in `If-Match` when you replace or delete the principal.
 	Etag string `json:"etag"`
 
-	// GoogleEmail The Google email associated with the principal
+	// GoogleEmail The email address of the Google account linked to the principal.
 	GoogleEmail *string `json:"googleEmail,omitempty"`
 
-	// GoogleIdentity The Google identity associated with the principal
+	// GoogleIdentity The ID of the Google account linked to the principal.
 	GoogleIdentity *string `json:"googleIdentity,omitempty"`
 
-	// Id The unique identifier for the principal
+	// Id The ID of the principal.
 	Id string `json:"id"`
 
-	// Name The name of the principal
+	// Name The display name of the principal.
 	Name *string `json:"name,omitempty"`
 
-	// OwnerId The owner ID of the principal
+	// OwnerId The ID of the principal that owns this one.
 	OwnerId *string `json:"ownerId,omitempty"`
 }
 
-// PrincipalInput Complete writable principal document. Omit id to create; send an existing id with If-Match to replace. An omitted name becomes empty.
+// PrincipalInput The principal to save. Leave out `id` to create one. To replace one, send its `id` and an `If-Match` header. If you leave out `name`, it is saved as empty.
 type PrincipalInput struct {
-	// Id Existing server-assigned principal identifier, for replacement only.
+	// Id The ID of the principal to replace. Leave it out to create a principal, because Port OS assigns the ID.
 	Id *string `json:"id,omitempty"`
 
-	// Name Human-readable principal name.
+	// Name The display name of the principal.
 	Name *string `json:"name,omitempty"`
 }
 
@@ -11937,7 +12155,7 @@ type ProviderBatchHeader struct {
 
 // ProviderBatchItemResult One outcome entry correlated to the request's itemId. Missing entries remain unresolved.
 type ProviderBatchItemResult struct {
-	// Error Canonical Port OS plugin dispatch error. This contract is used when a plugin reports a third-party service, bridge, or device failure during message dispatch. It is inspired by Alexa-style error responses, but the type and family values are Port OS-specific.
+	// Error An error from a plugin when a third-party service, bridge or device could not handle a message.
 	Error  *PluginDispatchError `json:"error,omitempty"`
 	ItemId string               `json:"itemId"`
 
@@ -11995,7 +12213,7 @@ type ProviderDiscoveredRoute struct {
 	AssociatedPluginId      string                  `json:"associatedPluginId,omitempty"`
 	AssociatedPluginRouteId AssociatedPluginRouteId `json:"associatedPluginRouteId"`
 
-	// Description The description of the route as a human readable string or a localizable asset.
+	// Description The description of the route, as plain text or a reference to a localized asset.
 	Description *Description `json:"description,omitempty"`
 
 	// ExternalId Provider report routing identity, separate from writable customer intent.
@@ -12004,44 +12222,44 @@ type ProviderDiscoveredRoute struct {
 	// Id Existing route ID only. Omit for a new route; an unknown ID returns 404. Persisted IDs are assigned by the host.
 	Id string `json:"id,omitempty"`
 
-	// Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
+	// Interfaces The capability interfaces that the route supports. They say what the route can do, such as turn on or off.
 	Interfaces Interfaces `json:"interfaces"`
 
-	// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+	// MacAddresses The unicast MAC addresses of the device. A new route joins the owner's endpoint if a route of that endpoint reports one of the same addresses.
 	MacAddresses *MacAddresses `json:"macAddresses,omitempty"`
 
-	// Manufacturer The manufacturer of the route as a human readable string or a localizable asset.
+	// Manufacturer The manufacturer of the device, as plain text or a reference to a localized asset.
 	Manufacturer *Manufacturer `json:"manufacturer,omitempty"`
 
-	// Model The model of the route as a human readable string or a localizable asset.
+	// Model The model of the device, as plain text or a reference to a localized asset.
 	Model *Model `json:"model,omitempty"`
 
-	// Name The name of the route as a human readable string or a localizable asset. This is either a raw string or a localizable asset reference.
+	// Name The name of the route, as plain text or a reference to a localized asset.
 	Name *Name `json:"name,omitempty"`
 
-	// OntologicalTypes List of ontological types for the route. These are used mostly for customers to know what an endpoint is, like if its a lightbulb, or a speaker, etc.
+	// OntologicalTypes What kind of thing the route is, such as a light or a speaker.
 	OntologicalTypes OntologicalTypes `json:"ontologicalTypes"`
 
-	// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the route, this is meant specifically for the plugin to use.
+	// PluginCustomMetadata Extra data that the plugin stores on the route for its own use.
 	PluginCustomMetadata *PluginCustomMetadata `json:"pluginCustomMetadata,omitempty"`
 
-	// PluginProfileId Stable profile ID selected from the registered plugin declaration. Required for V2 plugin discovery; retained with the route for admission and presentation.
+	// PluginProfileId The ID of the plugin profile that this route uses. Required when a V2 plugin reports the route.
 	PluginProfileId *PluginProfileId `json:"pluginProfileId,omitempty"`
 
-	// SerialNumber The serial number of the route as a human readable string or a localizable asset.
+	// SerialNumber The serial number of the device, as plain text or a reference to a localized asset.
 	SerialNumber *SerialNumber `json:"serialNumber,omitempty"`
 }
 
-// ProviderEventContext The provider's transport hint; sender identity and authorization come from the authenticated envelope.
+// ProviderEventContext The plugin that the provider says the event came from. The sender and its permissions come from the access token, not from this field.
 type ProviderEventContext = MessageContext
 
-// ProviderEventEndpoint Endpoint identity associated with a provider event, without private authorization context.
+// ProviderEventEndpoint The endpoint that a provider event is about. It carries no private authorization data.
 type ProviderEventEndpoint = MessageEndpoint
 
-// ProviderEventMessage A provider event published to the Port OS gateway. Header and body retain the canonical capability message; provider admission validates the declared body. The transport accepts routing identity and the input-plugin hint. The bearer identity establishes the sender; private dispatch authorization is never accepted.
+// ProviderEventMessage An event that a provider sends to Port OS. The access token decides who the sender is. Private credentials are never accepted in the event.
 type ProviderEventMessage = Message
 
-// ProviderEventTarget Provider routing identity resolved by gateway admission, without private dispatch data.
+// ProviderEventTarget The provider route that the event is for.
 type ProviderEventTarget = MessageTarget
 
 // PumpConfigurationAndControlInterfaceCapacityAttribute The pump's capacity.
@@ -12117,30 +12335,30 @@ type PumpConfigurationAndControlInterfaceSetSpeedMessageEnvelope struct {
 // PumpConfigurationAndControlInterfaceSetSpeedMessageHeader Identifies this capability message.
 type PumpConfigurationAndControlInterfaceSetSpeedMessageHeader = MessageHeader
 
-// PushMessageHeader Names the message type the device pushes.
+// PushMessageHeader The type of message that the device sends.
 type PushMessageHeader struct {
-	// Id Sender-chosen message id, for logs. Retry safety comes from the Idempotency-Key header.
+	// Id An ID you choose for the message, used in logs. To retry safely, use the `Idempotency-Key` header.
 	Id        *string `json:"id,omitempty"`
 	Name      string  `json:"name"`
 	Namespace string  `json:"namespace"`
 	Version   string  `json:"version"`
 }
 
-// PushMessageReceipt The receipt of a pushed message Port OS accepted.
+// PushMessageReceipt Returned when Port OS accepts a message from a device.
 type PushMessageReceipt struct {
-	// ReceiptId Identifies the accepted message. A retry with the same Idempotency-Key returns the same receipt.
+	// ReceiptId The ID of the accepted message. A retry with the same `Idempotency-Key` returns the same ID.
 	ReceiptId string `json:"receiptId"`
 }
 
-// PushMessageRequest A message a connected device pushes to Port OS, such as a state report or the reply to a request. The device's Port OS access token names its auth link; `target` names the route of that link the message is about.
+// PushMessageRequest A message that a connected device sends to Port OS, such as a state report or the reply to a request. The device's access token identifies its auth link, and `target` names the route of that link the message is about.
 type PushMessageRequest struct {
 	// Context Metadata a device sends with a message pushed to POST /messages. Only correlationToken is accepted; the gateway-set sequence and sentAt are refused.
 	Context *DeviceMessageRequestContext `json:"context,omitempty"`
 
-	// Header Names the message type the device pushes.
+	// Header The type of message that the device sends.
 	Header PushMessageHeader `json:"header"`
 
-	// Payload The message body. Its shape is defined by the receiving plugin or capability interface for the header.
+	// Payload The message body. Its shape depends on the capability interface or plugin that the `header` names.
 	Payload map[string]interface{} `json:"payload"`
 
 	// Target The route of the device's auth link that the message is about.
@@ -12151,7 +12369,7 @@ type PushMessageRequest struct {
 type PushMessageTarget struct {
 	Type PushMessageTargetType `json:"type"`
 
-	// Value The device's route id, as registered at pairing.
+	// Value The ID of the device's route, as registered at pairing.
 	Value string `json:"value"`
 }
 
@@ -12160,22 +12378,22 @@ type PushMessageTargetType string
 
 // Query Shared Port OS query AST modeled as a recursive JSON graph supporting match, comparison, pattern, freeform, and boolean operators.
 type Query struct {
-	// And match all fields in the array
+	// And Matches when every query in the list matches.
 	And *[]Query `json:"and,omitempty"`
 
 	// FreeformMatch Freeform query string for natural language searches
 	FreeformMatch *string `json:"freeformMatch,omitempty"`
 
-	// GreaterThan Greater than comparison
+	// GreaterThan Matches when the value of `key` is greater than `value`.
 	GreaterThan *QueryComparator `json:"greaterThan,omitempty"`
 
-	// LessThan Less than comparison
+	// LessThan Matches when the value of `key` is less than `value`.
 	LessThan *QueryComparator `json:"lessThan,omitempty"`
 
-	// Match Match data between fields
+	// Match Matches when the value of `key` equals `value`.
 	Match *QueryComparator `json:"match,omitempty"`
 
-	// Not Negate the inner query (NOT wraps a single child query)
+	// Not Matches when the inner query does not match.
 	Not *Query   `json:"not,omitempty"`
 	Or  *[]Query `json:"or,omitempty"`
 
@@ -12185,10 +12403,10 @@ type Query struct {
 
 // QueryComparator defines model for QueryComparator.
 type QueryComparator struct {
-	// Key The key to match on
+	// Key The name of the field to compare.
 	Key *string `json:"key,omitempty"`
 
-	// Value The value to match on
+	// Value The value to compare the field with.
 	Value *string `json:"value,omitempty"`
 }
 
@@ -12366,61 +12584,73 @@ type RefrigeratorInterfaceTemperatureAttribute struct {
 // RefrigeratorInterfaceTemperatureAttributeScale defines model for RefrigeratorInterfaceTemperatureAttribute.Scale.
 type RefrigeratorInterfaceTemperatureAttributeScale string
 
-// Relationship A typed relationship between port resources. Provider discovery and group membership operations manage relationships; the REST collection is read-only.
+// Relationship A typed link between two resources, such as an endpoint and the group it belongs to. Relationships come from provider discovery and group changes, and are read-only in the REST API.
 type Relationship struct {
-	// AssociatedPluginId The plugin that reported the relationship.
+	// AssociatedPluginId The ID of the plugin that reported the relationship.
 	AssociatedPluginId *string `json:"associatedPluginId,omitempty"`
 
-	// Etag Opaque strong version of this graph-owned relationship.
+	// Etag The version of the relationship.
 	Etag string `json:"etag"`
 
-	// Id The Port OS relationship ID.
+	// Id The ID of the relationship.
 	Id string `json:"id"`
 
-	// Interfaces Interface applicability, when declared.
+	// Interfaces The interfaces the relationship applies to, when declared.
 	Interfaces *[]RelationshipInterface `json:"interfaces,omitempty"`
 
-	// OwnerId The owner of the relationship.
+	// OwnerId The ID of the principal that owns the relationship.
 	OwnerId string `json:"ownerId"`
 
-	// Source A typed resource at one end of a relationship. Route parents are endpoints; group-route parents are groups.
+	// Source The resource at one end of a relationship. The parent of a route is an endpoint, and the parent of a group route is a group.
 	Source RelationshipVertex `json:"source"`
 
-	// Target A typed resource at one end of a relationship. Route parents are endpoints; group-route parents are groups.
+	// Target The resource at one end of a relationship. The parent of a route is an endpoint, and the parent of a group route is a group.
 	Target RelationshipVertex `json:"target"`
 
-	// Type Typed relationship between port resources. `IS_PART_OF`: a resource is contained in a parent resource (acyclic). `CAN_CONTROL`: an endpoint or route can act on another resource with the listed interface messages; it never grants authorization. `LOCATED_IN`: an endpoint route is currently observed inside a group route; it is an observation, not membership. `MEMBER_OF`: an endpoint belongs to a group.
+	// Type The kind of relationship.
+	//
+	// - `IS_PART_OF`: a resource is part of a parent resource. There are no loops.
+	// - `CAN_CONTROL`: an endpoint or route can act on another resource with the listed messages. It
+	//   does not give the caller permission.
+	// - `LOCATED_IN`: an endpoint route is currently seen inside a group route. It is not a membership.
+	// - `MEMBER_OF`: an endpoint belongs to a group.
 	Type RelationshipType `json:"type"`
 }
 
-// RelationshipInterface Capability-interface applicability of a relationship, for example the robotic-vacuum-cleaner messages a `CAN_CONTROL` edge supports on a room.
+// RelationshipInterface An interface that a relationship applies to, such as the robotic-vacuum-cleaner messages that a `CAN_CONTROL` relationship supports on a room.
 type RelationshipInterface struct {
-	// Messages Message names of the interface the relationship applies to. An explicit empty array applies to no messages. Omission retains every message supported by the source interface.
+	// Messages The names of the messages the relationship applies to. An empty array means none. When left out, it applies to every message the source supports.
 	Messages *[]string `json:"messages,omitempty"`
 
-	// Name The capability interface namespace.
+	// Name The namespace of the capability interface.
 	Name string `json:"name"`
 
-	// Version The capability interface version.
+	// Version The version of the capability interface.
 	Version string `json:"version"`
 }
 
-// RelationshipType Typed relationship between port resources. `IS_PART_OF`: a resource is contained in a parent resource (acyclic). `CAN_CONTROL`: an endpoint or route can act on another resource with the listed interface messages; it never grants authorization. `LOCATED_IN`: an endpoint route is currently observed inside a group route; it is an observation, not membership. `MEMBER_OF`: an endpoint belongs to a group.
+// RelationshipType The kind of relationship.
+//
+//   - `IS_PART_OF`: a resource is part of a parent resource. There are no loops.
+//   - `CAN_CONTROL`: an endpoint or route can act on another resource with the listed messages. It
+//     does not give the caller permission.
+//   - `LOCATED_IN`: an endpoint route is currently seen inside a group route. It is not a membership.
+//   - `MEMBER_OF`: an endpoint belongs to a group.
 type RelationshipType string
 
-// RelationshipVertex A typed resource at one end of a relationship. Route parents are endpoints; group-route parents are groups.
+// RelationshipVertex The resource at one end of a relationship. The parent of a route is an endpoint, and the parent of a group route is a group.
 type RelationshipVertex struct {
-	// Id The full Port OS ID of this resource.
+	// Id The full ID of the resource.
 	Id string `json:"id"`
 
-	// Kind The resource kind addressed by a relationship vertex.
+	// Kind The kind of resource at one end of a relationship.
 	Kind RelationshipVertexKind `json:"kind"`
 
-	// ParentId The full endpoint or group ID for a route or group-route vertex. Omitted for endpoint and group vertices.
+	// ParentId The full ID of the endpoint or group that a route or group route belongs to. Left out for endpoints and groups.
 	ParentId *string `json:"parentId,omitempty"`
 }
 
-// RelationshipVertexKind The resource kind addressed by a relationship vertex.
+// RelationshipVertexKind The kind of resource at one end of a relationship.
 type RelationshipVertexKind string
 
 // RelayCredentials Short-lived TURN credentials for the Port OS media relay.
@@ -12428,19 +12658,19 @@ type RelayCredentials struct {
 	// ExpiresAt When the credentials stop working.
 	ExpiresAt time.Time `json:"expiresAt"`
 
-	// IceServers ICE servers to add to a WebRTC peer configuration.
+	// IceServers The ICE servers to add to your WebRTC peer configuration.
 	IceServers []RelayIceServer `json:"iceServers"`
 }
 
-// RelayIceServer One TURN server with its time-limited username and credential.
+// RelayIceServer A TURN server with a username and password that work for a limited time.
 type RelayIceServer struct {
-	// Credential TURN password for the username. Treat it as a secret until it expires.
+	// Credential The TURN password for the username. Keep it secret until it expires.
 	Credential string `json:"credential"`
 
-	// Urls TURN URLs. The relay accepts TCP only.
+	// Urls The TURN URLs. The relay accepts TCP only.
 	Urls []string `json:"urls"`
 
-	// Username TURN username, `<unix-expiry>:<subject>`.
+	// Username The TURN username, in the form `<unix-expiry>:<subject>`.
 	Username string `json:"username"`
 }
 
@@ -12838,51 +13068,77 @@ type RemoteControlInterfaceStopSessionMessageHeader = MessageHeader
 
 // ResourceGroup defines model for ResourceGroup.
 type ResourceGroup struct {
-	// Id The unique identifier for the resource group
+	// Id The ID of the resource group.
 	Id string `json:"id"`
 
-	// Members List of members in the resource group
+	// Members The members of the resource group.
 	Members *[]ResourceGroupMember `json:"members,omitempty"`
 
-	// Name The name of the resource group
+	// Name The name of the resource group.
 	Name  string     `json:"name"`
 	Owner *Principal `json:"owner,omitempty"`
 
-	// Permissions List of permissions attached to the resource group
+	// Permissions The permissions attached to the resource group.
 	Permissions *[]Permission `json:"permissions,omitempty"`
 
-	// Resources List of resources in the resource group
+	// Resources The resources in the resource group.
 	Resources *[]ResourceGroupResource `json:"resources,omitempty"`
 }
 
 // ResourceGroupMember defines model for ResourceGroupMember.
 type ResourceGroupMember struct {
-	// Id The ID of the member
+	// Id The ID of the member.
 	Id string `json:"id"`
 
-	// Type The type of member (principal or nested group)
+	// Type The type of member: a principal or another group.
 	Type ResourceGroupMemberType `json:"type"`
 }
 
-// ResourceGroupMemberType The type of member (principal or nested group)
+// ResourceGroupMemberType The type of member: a principal or another group.
 type ResourceGroupMemberType string
 
 // ResourceGroupResource defines model for ResourceGroupResource.
 type ResourceGroupResource struct {
-	// Id The ID of the resource
+	// Id The ID of the resource.
 	Id string `json:"id"`
 
-	// Type The type of resource
+	// Type The type of resource.
 	Type ResourceGroupResourceType `json:"type"`
 }
 
-// ResourceGroupResourceType The type of resource
+// ResourceGroupResourceType The type of resource.
 type ResourceGroupResourceType string
 
 // RevokeTokenRequest defines model for RevokeTokenRequest.
 type RevokeTokenRequest struct {
-	ClientId string `json:"client_id"`
-	Token    string `json:"token"`
+	// ClientId The client that the token was issued to. Leave it out only if you send the client ID in an HTTP Basic `Authorization` header.
+	ClientId *string `json:"client_id,omitempty"`
+	Token    string  `json:"token"`
+}
+
+// RingSignIn What Ring needs to finish a sign-in that a code request started.
+type RingSignIn struct {
+	// Code The two-step code from Ring. Required when Ring asks for one.
+	Code *string `json:"code,omitempty"`
+
+	// HardwareId Accepted and ignored. Port OS makes its own hardware ID for each sign-in.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	HardwareId *string `json:"hardware_id,omitempty"`
+
+	// Password The password of the Ring account.
+	Password string `json:"password"`
+
+	// Username The email address of the Ring account.
+	Username string `json:"username"`
+}
+
+// RoborockSignIn What Roborock needs to finish a sign-in that a code request started.
+type RoborockSignIn struct {
+	// Code The verification code from Roborock.
+	Code string `json:"code"`
+
+	// Email The email address of the code request.
+	Email string `json:"email"`
 }
 
 // RoboticVacuumCleanerInterfaceCleanRoomMessage Clean one or more rooms in the requested order. Each entry is an endpoint group the robot can control. More than one room needs supportsMultiRoomCleaning in the configuration.
@@ -13061,55 +13317,55 @@ type RoboticVacuumCleanerInterfaceStopMessageHeader = MessageHeader
 
 // Route defines model for Route.
 type Route struct {
-	// AssociatedAuthLinkId The ID of the associated auth link
+	// AssociatedAuthLinkId The ID of the auth link that the route uses.
 	AssociatedAuthLinkId string `json:"associatedAuthLinkId"`
 
-	// AssociatedEndpointId The ID of the associated endpoint
+	// AssociatedEndpointId The ID of the endpoint that the route belongs to.
 	AssociatedEndpointId string `json:"associatedEndpointId"`
 
-	// AssociatedPluginId The ID of the associated plugin
+	// AssociatedPluginId The ID of the plugin that serves the route.
 	AssociatedPluginId string `json:"associatedPluginId"`
 
-	// AssociatedPluginRouteId The stable plugin-owned route identifier associated with this Port OS route. For synchronized plugin capability contracts and fixture parity checks, use this field to match a route from enumeration back to the discovery payload.
+	// AssociatedPluginRouteId The plugin's own ID for the route. It stays the same across reports, so use it to match a listed route to the device the plugin reported.
 	AssociatedPluginRouteId string `json:"associatedPluginRouteId"`
 
-	// Description The description of the route as a human readable string or a localizable asset.
+	// Description The description of the route, as plain text or a reference to a localized asset.
 	Description *TypeValue `json:"description,omitempty"`
 
-	// Etag Opaque strong version of the writable route document. Send in If-Match when replacing or deleting. Provider observations do not advance it.
+	// Etag The version of the route. Send it in `If-Match` when you replace or delete the route. State reported by the provider does not change it.
 	Etag string `json:"etag"`
 
-	// ExternalId The external ID of the route given by the reporting system
+	// ExternalId The ID of the route in the system that reported it.
 	ExternalId string `json:"externalId"`
 
-	// Id The server-assigned, owner-scoped Port OS route identifier. Use this ID when replacing or deleting a stored route. Provider input uses the separate ProviderDiscoveredRoute schema; its id may identify an existing authorized route only. Use associatedPluginRouteId to match the stable plugin-native identity across reports.
+	// Id The ID of the route. Port OS assigns it. Use it to replace or delete the route. To match the same provider device across reports, use `associatedPluginRouteId`.
 	Id string `json:"id"`
 
-	// Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
+	// Interfaces The capability interfaces that the route supports. They say what the route can do, such as turn on or off.
 	Interfaces []RouteInterface `json:"interfaces"`
 
-	// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+	// MacAddresses The unicast MAC addresses of the device. A new route joins the owner's endpoint if a route of that endpoint reports one of the same addresses.
 	MacAddresses *[]string `json:"macAddresses,omitempty"`
 
-	// Manufacturer The manufacturer of the route as a human readable string or a localizable asset.
+	// Manufacturer The manufacturer of the device, as plain text or a reference to a localized asset.
 	Manufacturer *TypeValue `json:"manufacturer,omitempty"`
 
-	// Model The model of the route as a human readable string or a localizable asset.
+	// Model The model of the device, as plain text or a reference to a localized asset.
 	Model *TypeValue `json:"model,omitempty"`
 
-	// Name The name of the route as a human readable string or a localizable asset. This is either a raw string or a localizable asset reference.
+	// Name The name of the route, as plain text or a reference to a localized asset.
 	Name *TypeValue `json:"name,omitempty"`
 
-	// OntologicalTypes List of ontological types for the route. These are used mostly for customers to know what an endpoint is, like if its a lightbulb, or a speaker, etc.
+	// OntologicalTypes What kind of thing the route is, such as a light or a speaker.
 	OntologicalTypes []string `json:"ontologicalTypes"`
 
-	// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the route, this is meant specifically for the plugin to use.
+	// PluginCustomMetadata Extra data that the plugin stores on the route for its own use.
 	PluginCustomMetadata *map[string]interface{} `json:"pluginCustomMetadata,omitempty"`
 
-	// PluginProfileId Stable profile ID selected from the registered plugin declaration. Required for V2 plugin discovery; retained with the route for admission and presentation.
+	// PluginProfileId The ID of the plugin profile that this route uses. Required when a V2 plugin reports the route.
 	PluginProfileId *string `json:"pluginProfileId,omitempty"`
 
-	// SerialNumber The serial number of the route as a human readable string or a localizable asset.
+	// SerialNumber The serial number of the device, as plain text or a reference to a localized asset.
 	SerialNumber *TypeValue `json:"serialNumber,omitempty"`
 }
 
@@ -13188,7 +13444,7 @@ type RouteDiscoveryInterfaceRouteDiscoveryReportMessage struct {
 	AuthLinkIdentity *string       `json:"authLinkIdentity,omitempty"`
 	GroupRoutes      *[]GroupRoute `json:"groupRoutes,omitempty"`
 
-	// PluginIdentity Identifies a plugin client by its type and unique identifier.
+	// PluginIdentity The type and ID of a plugin client.
 	PluginIdentity *ClientIdentity `json:"pluginIdentity,omitempty"`
 
 	// Relationships Provider relationships excluding output-only MEMBER_OF edges. Report native group membership in groupRoutes[].memberPluginRouteIds; use group management APIs for customer intent.
@@ -13237,34 +13493,40 @@ type RouteDiscoveryInterfaceSetGroupRouteNameMessageHeader = MessageHeader
 
 // RouteInterface defines model for RouteInterface.
 type RouteInterface struct {
-	// Attributes Supported attribute subset. An omitted or empty list declares no supported attributes.
+	// Attributes The attributes that the route supports. If the list is omitted or empty, there are no supported attributes.
 	Attributes *[]ApplicationInterfaceAttribute `json:"attributes,omitempty"`
 
-	// Configuration The configuration of the interface
+	// Configuration The settings of the interface on this route.
 	Configuration *map[string]interface{} `json:"configuration,omitempty"`
 
-	// Messages Supported inbound message subset for the declared interface version. An omitted or empty list declares no supported messages; null also declares none. A supplied array contains distinct canonical names for implemented messages.
+	// Messages The messages that the route supports. If the list is omitted or empty, or is `null`, there are no supported messages.
 	Messages *[]ApplicationInterfaceMessage `json:"messages"`
 
-	// Name The name of the interface
+	// Name The name of the capability interface.
 	Name string `json:"name"`
 
-	// Version the version of the interface
+	// Version The version of the capability interface.
 	Version *string `json:"version,omitempty"`
 }
 
-// RouteManageOperation One caller-correlated provider discovery report applied atomically.
+// RouteManageOperation A report of the routes that a provider found. Port OS applies all of it or none of it.
 type RouteManageOperation struct {
-	// Report Provider observations of routes, group routes and their relationships. New routes omit id and receive server-assigned identifiers. A supplied id must name an existing authorized route; an unknown id returns 404. Reported observations cannot replace the customer's writable route document. Match routes across reports by associatedPluginRouteId. Omitted group routes and relationships are not deletion instructions. References must resolve to committed data or to another item of the same report.
+	// Report The routes, group routes and relationships that a provider reports.
+	//
+	// - To add a route, leave out `id`. Port OS assigns one. An `id` that does not exist returns 404.
+	// - To match a route across reports, use `associatedPluginRouteId`.
+	// - A report does not replace the settings that a customer saved on a route.
+	// - Leaving out a group route or relationship does not delete it.
+	// - Every reference must point to something already saved or to another item in the same report.
 	Report SynchronizationRequest `json:"report"`
 
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 }
 
-// RouteManageResult The stored routes for one committed, caller-correlated provider discovery report.
+// RouteManageResult The routes that were saved from one report.
 type RouteManageResult struct {
-	// RequestId Client-chosen identifier for one operation in a batch request. It must be unique within the request and is echoed in the matching result or error so items are correlated by ID, never by position.
+	// RequestId An ID you choose for one operation in the batch. It must be unique in the request. The matching result or error has the same ID, so match by ID and not by position.
 	RequestId BatchOperationRequestId `json:"requestId"`
 	Routes    []Route                 `json:"routes"`
 }
@@ -13281,18 +13543,22 @@ type RouteName struct {
 // RoutesList defines model for RoutesList.
 type RoutesList = []Route
 
-// RoutesManageRequest One correlated provider report whose route observations and graph are applied atomically.
+// RoutesManageRequest A report of the routes and groups that a provider found. Port OS applies all of it or none of it.
 type RoutesManageRequest struct {
-	// Operations One atomic provider report, containing up to 1000 routes and their graph.
+	// Operations The report to apply. It can contain up to 1000 routes and their groups.
 	Operations []RouteManageOperation `json:"operations"`
 }
 
-// RoutesManageResponse A committed report returns its stored routes. A rejected report returns correlated errors and leaves all report changes unapplied.
+// RoutesManageResponse The saved routes, or the errors that rejected the report. If a report is rejected, none of its changes are applied.
 type RoutesManageResponse struct {
 	Errors  []BatchItemError    `json:"errors"`
 	Results []RouteManageResult `json:"results"`
 
-	// Status COMMITTED means all customer operations applied. PARTIALLY_SUCCEEDED means they applied with a reported provider fallback. FAILED means customer intent did not commit; operation-specific contracts state whether already received provider observations are retained.
+	// Status The result of the whole batch.
+	//
+	// - `COMMITTED`: every operation was applied.
+	// - `PARTIALLY_SUCCEEDED`: every operation was applied in Port OS, but a provider did not apply some of them.
+	// - `FAILED`: no operation was applied in Port OS. The operation's description says whether changes that a provider already reported are kept.
 	Status BatchResponseStatus `json:"status"`
 }
 
@@ -14584,120 +14850,120 @@ type SecurityPlaylist struct {
 
 // Simulator defines model for Simulator.
 type Simulator struct {
-	// AssociatedAuthLinkId The ID of the auth link that the simulator is associated with
+	// AssociatedAuthLinkId The ID of the simulator's auth link.
 	AssociatedAuthLinkId *string `json:"associatedAuthLinkId,omitempty"`
 
-	// AssociatedEndpointId The ID of the endpoint that the simulator is associated with
+	// AssociatedEndpointId The ID of the simulator's endpoint.
 	AssociatedEndpointId *string `json:"associatedEndpointId,omitempty"`
 
-	// AssociatedRouteId The ID of the route that the simulator is associated with
+	// AssociatedRouteId The ID of the simulator's route.
 	AssociatedRouteId *string `json:"associatedRouteId,omitempty"`
 
-	// Configuration Typed simulator producer settings. Omitted camera profile advertises motion/person; doorbell adds chime. Profile must be compatible with device_type. Rooms are valid only for a VACUUM or LIGHTING_HUB simulator; an omitted list gives a vacuum Living room, Kitchen, Bedroom and Hallway; a LIGHTING_HUB must list them.
+	// Configuration Settings for a simulator. `eventProfile` must fit the `device_type`. A camera without one reports motion and person events, and `DOORBELL` adds chime events. `rooms` is allowed only for a `VACUUM` or `LIGHTING_HUB`. A `VACUUM` without rooms gets Living room, Kitchen, Bedroom and Hallway. A `LIGHTING_HUB` must list its rooms.
 	Configuration *SimulatorConfiguration `json:"configuration,omitempty"`
 
-	// CreatedAt The timestamp when the simulator was created
+	// CreatedAt When the simulator was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// DeviceType The type of device being simulated
+	// DeviceType The type of device to simulate.
 	DeviceType SimulatorDeviceType `json:"device_type"`
 
-	// Etag Strong version of simulator name, device type and configuration. Observed state does not advance this version.
+	// Etag The version of the simulator's name, device type and configuration. Send it in `If-Match` when you replace or delete the simulator. It does not change when only `state` changes.
 	Etag string `json:"etag"`
 
-	// Id The unique identifier for the simulator
+	// Id The ID of the simulator.
 	Id   string    `json:"id"`
 	Name TypeValue `json:"name"`
 
-	// State Current observed simulated-device state. Updated by the simulator provider, independently of the writable configuration version.
+	// State The current state of the simulated device. It changes on its own and does not affect `etag`.
 	State *map[string]interface{} `json:"state,omitempty"`
 
-	// UpdatedAt The timestamp when the simulator was last updated
+	// UpdatedAt When the simulator was last updated.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
 
-// SimulatorDeviceType The type of device being simulated
+// SimulatorDeviceType The type of device to simulate.
 type SimulatorDeviceType string
 
-// SimulatorConfiguration Typed simulator producer settings. Omitted camera profile advertises motion/person; doorbell adds chime. Profile must be compatible with device_type. Rooms are valid only for a VACUUM or LIGHTING_HUB simulator; an omitted list gives a vacuum Living room, Kitchen, Bedroom and Hallway; a LIGHTING_HUB must list them.
+// SimulatorConfiguration Settings for a simulator. `eventProfile` must fit the `device_type`. A camera without one reports motion and person events, and `DOORBELL` adds chime events. `rooms` is allowed only for a `VACUUM` or `LIGHTING_HUB`. A `VACUUM` without rooms gets Living room, Kitchen, Bedroom and Hallway. A `LIGHTING_HUB` must list its rooms.
 type SimulatorConfiguration struct {
 	EventProfile *SimulatorConfigurationEventProfile `json:"eventProfile,omitempty"`
 
-	// Rooms Rooms of the simulator, each an endpoint group. A VACUUM cleans them with clean-room (omitted gives the default layout); a LIGHTING_HUB room groups its member lights and offers native scenes.
+	// Rooms The rooms of the simulator. Each becomes an endpoint group. A `VACUUM` can clean its rooms with clean-room and gets a default layout when you leave them out. A `LIGHTING_HUB` room groups its lights and offers scenes.
 	Rooms *[]SimulatorRoom `json:"rooms,omitempty"`
 }
 
 // SimulatorConfigurationEventProfile defines model for SimulatorConfiguration.EventProfile.
 type SimulatorConfigurationEventProfile string
 
-// SimulatorQueryResponse Paginated simulator results.
+// SimulatorQueryResponse A page of simulators.
 type SimulatorQueryResponse struct {
-	// Errors Partial query errors collected while returning available results.
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
 	Errors            *[]Error           `json:"errors,omitempty"`
 	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
 
-	// Results List of simulators
+	// Results The simulators on this page.
 	Results []Simulator `json:"results"`
 }
 
 // SimulatorRecordFields defines model for SimulatorRecordFields.
 type SimulatorRecordFields struct {
-	// AssociatedAuthLinkId The ID of the auth link that the simulator is associated with
+	// AssociatedAuthLinkId The ID of the simulator's auth link.
 	AssociatedAuthLinkId *string `json:"associatedAuthLinkId,omitempty"`
 
-	// AssociatedEndpointId The ID of the endpoint that the simulator is associated with
+	// AssociatedEndpointId The ID of the simulator's endpoint.
 	AssociatedEndpointId *string `json:"associatedEndpointId,omitempty"`
 
-	// AssociatedRouteId The ID of the route that the simulator is associated with
+	// AssociatedRouteId The ID of the simulator's route.
 	AssociatedRouteId *string `json:"associatedRouteId,omitempty"`
 
-	// Configuration Typed simulator producer settings. Omitted camera profile advertises motion/person; doorbell adds chime. Profile must be compatible with device_type. Rooms are valid only for a VACUUM or LIGHTING_HUB simulator; an omitted list gives a vacuum Living room, Kitchen, Bedroom and Hallway; a LIGHTING_HUB must list them.
+	// Configuration Settings for a simulator. `eventProfile` must fit the `device_type`. A camera without one reports motion and person events, and `DOORBELL` adds chime events. `rooms` is allowed only for a `VACUUM` or `LIGHTING_HUB`. A `VACUUM` without rooms gets Living room, Kitchen, Bedroom and Hallway. A `LIGHTING_HUB` must list its rooms.
 	Configuration *SimulatorConfiguration `json:"configuration,omitempty"`
 
-	// CreatedAt The timestamp when the simulator was created
+	// CreatedAt When the simulator was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// DeviceType The type of device being simulated
+	// DeviceType The type of device to simulate.
 	DeviceType SimulatorRecordFieldsDeviceType `json:"device_type"`
 
-	// Etag Strong version of simulator name, device type and configuration. Observed state does not advance this version.
+	// Etag The version of the simulator's name, device type and configuration. Send it in `If-Match` when you replace or delete the simulator. It does not change when only `state` changes.
 	Etag string `json:"etag"`
 
-	// Id The unique identifier for the simulator
+	// Id The ID of the simulator.
 	Id string `json:"id"`
 
-	// State Current observed simulated-device state. Updated by the simulator provider, independently of the writable configuration version.
+	// State The current state of the simulated device. It changes on its own and does not affect `etag`.
 	State *map[string]interface{} `json:"state,omitempty"`
 
-	// UpdatedAt The timestamp when the simulator was last updated
+	// UpdatedAt When the simulator was last updated.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
 
-// SimulatorRecordFieldsDeviceType The type of device being simulated
+// SimulatorRecordFieldsDeviceType The type of device to simulate.
 type SimulatorRecordFieldsDeviceType string
 
-// SimulatorRoom A room of a simulator. A vacuum's room becomes an endpoint group the robot can clean with clean-room, shown on its house map when it has a polygon. A lighting hub's room is an endpoint group of its member lights that offers scene activate, create-scene and delete-scene.
+// SimulatorRoom A room of a simulator, which becomes an endpoint group. A vacuum can clean its room with clean-room, and the room appears on the house map when it has a `polygon`. A lighting hub's room holds its member lights and offers scene activate, create-scene and delete-scene.
 type SimulatorRoom struct {
-	// MemberSimulatorIds IDs of the LIGHT or COLORED_LIGHT simulators of the same owner in the room. Required for a LIGHTING_HUB room and not allowed on a VACUUM room.
+	// MemberSimulatorIds The IDs of the `LIGHT` or `COLORED_LIGHT` simulators in the room. They must have the same owner. Required for a `LIGHTING_HUB` room and not allowed for a `VACUUM` room.
 	MemberSimulatorIds *[]string `json:"memberSimulatorIds,omitempty"`
 
-	// Name Room name, unique within the simulator ignoring case
+	// Name The name of the room. It must be unique within the simulator, ignoring case.
 	Name string `json:"name"`
 
-	// Polygon Outline of the room as [x, y] points in metres, in the simulator's single map frame (x increases right, y increases up). The ring is closed for you. Omit it to leave the room off the map.
+	// Polygon The outline of the room as [x, y] points in metres. All rooms of a simulator share one map, where x increases to the right and y increases upwards. The outline is closed for you. Leave it out to keep the room off the map.
 	Polygon *[][]float32 `json:"polygon,omitempty"`
 }
 
 // SimulatorSharedFields defines model for SimulatorSharedFields.
 type SimulatorSharedFields struct {
-	// Configuration Typed simulator producer settings. Omitted camera profile advertises motion/person; doorbell adds chime. Profile must be compatible with device_type. Rooms are valid only for a VACUUM or LIGHTING_HUB simulator; an omitted list gives a vacuum Living room, Kitchen, Bedroom and Hallway; a LIGHTING_HUB must list them.
+	// Configuration Settings for a simulator. `eventProfile` must fit the `device_type`. A camera without one reports motion and person events, and `DOORBELL` adds chime events. `rooms` is allowed only for a `VACUUM` or `LIGHTING_HUB`. A `VACUUM` without rooms gets Living room, Kitchen, Bedroom and Hallway. A `LIGHTING_HUB` must list its rooms.
 	Configuration *SimulatorConfiguration `json:"configuration,omitempty"`
 
-	// DeviceType The type of device being simulated
+	// DeviceType The type of device to simulate.
 	DeviceType SimulatorSharedFieldsDeviceType `json:"device_type"`
 }
 
-// SimulatorSharedFieldsDeviceType The type of device being simulated
+// SimulatorSharedFieldsDeviceType The type of device to simulate.
 type SimulatorSharedFieldsDeviceType string
 
 // SleepNodeConfiguration defines model for SleepNodeConfiguration.
@@ -15149,42 +15415,42 @@ type StorageItem struct {
 	Type string `json:"type"`
 }
 
-// Subscription A subscription is a way to listen to events
+// Subscription A saved request to receive the events that match a query.
 type Subscription struct {
-	// Context Structured filter criteria for granular device event matching. Keys are dot-notation paths into the message (e.g., "header.namespace", "header.name"). Values are the expected values to match. All context entries must match for the subscription to fire. Omitting context matches all events.
+	// Context More conditions that an event must match. Each key is a path into the message, such as `header.namespace` or `header.name`, and each value is the value to match. Every condition must match. Without `context`, only `query` decides.
 	Context *map[string]interface{} `json:"context,omitempty"`
 
-	// Etag Opaque strong entity tag of the stored subscription version.
+	// Etag The version of the subscription. Send it in `If-Match` when you replace or delete the subscription.
 	Etag string `json:"etag"`
 
-	// EventQueryProfile Supported typed event query validation profile, when this is an event monitor.
+	// EventQueryProfile The set of rules used to check the query, if the subscription is an event monitor.
 	EventQueryProfile *string `json:"eventQueryProfile,omitempty"`
 
-	// ExpiresAt Finite expiration; null means indefinite.
+	// ExpiresAt When the subscription expires. Null means it never expires.
 	ExpiresAt *time.Time `json:"expiresAt"`
 
-	// Id The unique identifier for the subscription
+	// Id The ID of the subscription.
 	Id   string     `json:"id"`
 	Name *TypeValue `json:"name,omitempty"`
 
-	// Owner The owner of the subscription
+	// Owner The principal that owns the subscription.
 	Owner *string `json:"owner,omitempty"`
 
 	// Query Shared Port OS query AST modeled as a recursive JSON graph supporting match, comparison, pattern, freeform, and boolean operators.
 	Query Query `json:"query"`
 
-	// ReasonCode Redacted stable lifecycle reason, when applicable.
+	// ReasonCode A code for why the event monitor is in its current state, if there is one.
 	ReasonCode *string `json:"reasonCode,omitempty"`
 
-	// Status Event monitor lifecycle.
+	// Status The state of an event monitor.
 	Status *SubscriptionStatus `json:"status,omitempty"`
 	Target MessageTarget       `json:"target"`
 }
 
-// SubscriptionStatus Event monitor lifecycle.
+// SubscriptionStatus The state of an event monitor.
 type SubscriptionStatus string
 
-// SubscriptionInput Complete writable subscription. Omit id to create with a server-assigned ID; include an existing id to replace with If-Match. Verified event monitors retain their original query, context and target; only their label may change.
+// SubscriptionInput The full subscription to save. Leave out `id` to create one, or send an existing `id` with `If-Match` to replace it. For a verified event monitor, only the `name` can change.
 type SubscriptionInput struct {
 	Context *map[string]interface{} `json:"context,omitempty"`
 	Id      *string                 `json:"id,omitempty"`
@@ -15229,48 +15495,54 @@ type SupportedMediaResource struct {
 // SupportedMediaResourceMediaType defines model for SupportedMediaResource.MediaType.
 type SupportedMediaResourceMediaType string
 
-// SynchronizationItemError One rejected discovery item of a `SynchronizationRequest`, keyed by the plugin-owned identity of the rejected item: `pluginRouteId` for a route or group route, or `relationshipExternalId` for a relationship. Exactly one of the two is set. It shares the `code`, `family`, `status` and `message` fields of `BatchItemError`; discovery items are keyed by plugin-owned identity because they carry no `requestId`. A request with any rejected item is rejected as a whole and lists every rejected item.
+// SynchronizationItemError An item that made Port OS reject a `SynchronizationRequest`. It has either `pluginRouteId` or `relationshipExternalId`, never both. If any item is rejected, the whole request is rejected, and every rejected item is listed.
 type SynchronizationItemError struct {
-	// Code The specific error, one of a closed set of Port OS codes. Every REST error body, MCP tool error, batch item error and discovery item error uses this enum; each code belongs to an `ErrorFamily` that decides its HTTP status. Provider-specific codes are never codes: they travel in `details.providerCode`. New failure kinds are added here, never as free strings.
+	// Code The specific error. Each code belongs to an `ErrorFamily`, which decides the HTTP status. The provider's own error code is in `details.providerCode`.
 	Code ErrorCode `json:"code"`
 
-	// Family The broad class of an error. The family decides the HTTP status of a REST error, so clients can handle every code of a family alike.
+	// Family The broad kind of error. It decides the HTTP status, so you can handle all codes of a family the same way.
 	Family ErrorFamily `json:"family"`
 
-	// Interface Canonical capability interface name the failure applies to, when the failure is interface-specific.
+	// Interface The name of the capability interface that caused the error, if one did.
 	Interface *string `json:"interface,omitempty"`
 
-	// Message Plain-language description of the failure and the suggested fix.
+	// Message What went wrong and how to fix it.
 	Message string `json:"message"`
 
-	// PluginRouteId Plugin-owned identifier of the rejected route or group route. Set unless the item is a relationship.
+	// PluginRouteId The plugin's ID of the rejected route or group route. Set unless the item is a relationship.
 	PluginRouteId *string `json:"pluginRouteId,omitempty"`
 
-	// RelationshipExternalId Plugin-owned `externalId` of the rejected relationship. Set only for relationship items.
+	// RelationshipExternalId The plugin's `externalId` of the rejected relationship. Set only when the item is a relationship.
 	RelationshipExternalId *string `json:"relationshipExternalId,omitempty"`
 
-	// Status HTTP-equivalent status code of the item failure.
+	// Status The HTTP status code that matches the error.
 	Status int `json:"status"`
 
-	// Version Declared capability interface version the failure applies to, when the failure is interface-specific.
+	// Version The version of the capability interface that caused the error, if one did.
 	Version *string `json:"version,omitempty"`
 }
 
-// SynchronizationRequest Provider observations of routes, group routes and their relationships. New routes omit id and receive server-assigned identifiers. A supplied id must name an existing authorized route; an unknown id returns 404. Reported observations cannot replace the customer's writable route document. Match routes across reports by associatedPluginRouteId. Omitted group routes and relationships are not deletion instructions. References must resolve to committed data or to another item of the same report.
+// SynchronizationRequest The routes, group routes and relationships that a provider reports.
+//
+// - To add a route, leave out `id`. Port OS assigns one. An `id` that does not exist returns 404.
+// - To match a route across reports, use `associatedPluginRouteId`.
+// - A report does not replace the settings that a customer saved on a route.
+// - Leaving out a group route or relationship does not delete it.
+// - Every reference must point to something already saved or to another item in the same report.
 type SynchronizationRequest struct {
-	// AuthLinkIdentity The ID of the auth link
+	// AuthLinkIdentity The ID of the auth link.
 	AuthLinkIdentity *string `json:"authLinkIdentity,omitempty"`
 
-	// GroupRoutes Group routes (maps, rooms, provider groups) to create or update, keyed by `pluginRouteId` within the plugin and auth link.
+	// GroupRoutes The group routes, such as maps, rooms and provider groups, to create or update. `pluginRouteId` identifies each one within the plugin and auth link.
 	GroupRoutes *[]GroupRoute `json:"groupRoutes,omitempty"`
 
-	// PluginIdentity Identifies a plugin client by its type and unique identifier.
+	// PluginIdentity The type and ID of a plugin client.
 	PluginIdentity *ClientIdentity `json:"pluginIdentity,omitempty"`
 
-	// Relationships Typed relationships between the reported routes and group routes. MEMBER_OF is an output projection and cannot be submitted here, including native route-to-group-route edges. Report native membership through groupRoutes[].memberPluginRouteIds; customer membership intent is changed through the group management APIs.
+	// Relationships The relationships between the reported routes and group routes. `MEMBER_OF` is not accepted here. Report group members in `groupRoutes[].memberPluginRouteIds`, and change a customer's groups with the group operations.
 	Relationships *[]PluginDiscoveryRelationship `json:"relationships,omitempty"`
 
-	// Routes Routes to reconcile as one atomic report. Omit id for a new resource; use associatedPluginRouteId for the stable plugin-native identity.
+	// Routes The routes to create or update. Port OS applies all of them or none. Leave out `id` for a new route, and put the plugin's own ID in `associatedPluginRouteId`.
 	Routes []ProviderDiscoveredRoute `json:"routes"`
 }
 
@@ -15324,7 +15596,7 @@ type SystemCommandsInterfaceAuthLinkRefreshMessageHeader = MessageHeader
 
 // SystemCommandsInterfaceGatewayPushMessage Publish one canonical provider event to Port OS. The authenticated provider identity governs admission.
 type SystemCommandsInterfaceGatewayPushMessage struct {
-	// Event A provider event published to the Port OS gateway. Header and body retain the canonical capability message; provider admission validates the declared body. The transport accepts routing identity and the input-plugin hint. The bearer identity establishes the sender; private dispatch authorization is never accepted.
+	// Event An event that a provider sends to Port OS. The access token decides who the sender is. Private credentials are never accepted in the event.
 	Event ProviderEventMessage `json:"event"`
 }
 
@@ -15581,40 +15853,49 @@ type ThermostatInterfaceUpperSetpointAttribute struct {
 // ThermostatInterfaceUpperSetpointAttributeScale defines model for ThermostatInterfaceUpperSetpointAttribute.Scale.
 type ThermostatInterfaceUpperSetpointAttributeScale string
 
+// TileSignIn What Tile needs to sign in.
+type TileSignIn struct {
+	// Email The email address of the Tile account.
+	Email string `json:"email"`
+
+	// Password The password of the Tile account.
+	Password string `json:"password"`
+}
+
 // TokenList defines model for TokenList.
 type TokenList = []TokenListItem
 
-// TokenListItem A token in a list response (no raw JWT).
+// TokenListItem A token in a list. The token value itself is not included.
 type TokenListItem struct {
-	// ClientId OAuth client ID for the token (e.g. custom-access-token client).
+	// ClientId The ID of the OAuth client that the token was issued to.
 	ClientId *string `json:"client_id,omitempty"`
 
-	// CreatedAt When the token was created (ISO 8601).
+	// CreatedAt When the token was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// Etag Opaque strong resource version.
+	// Etag The version of the token. Send it in `If-Match` when you replace or delete the token.
 	Etag string `json:"etag"`
 
-	// ExpiresAt When the token expires (ISO 8601).
+	// ExpiresAt When the token expires.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
-	// Id Token identifier (same as JWT jti).
+	// Id The ID of the token. It matches the `jti` claim of the JWT.
 	Id *string `json:"id,omitempty"`
 
-	// Label Human-readable label, if set.
+	// Label The label of the token, if one was set.
 	Label *string `json:"label,omitempty"`
 
-	// Purpose API keys authenticate automation. WEBSITE_LOGIN keys grant full account website sign-in and explicit OAuth consent, cannot have restricted scopes, and must be created through an existing account sign-in. Keys expire and can be revoked; OAuth connections approved with a website key are revoked separately.
+	// Purpose What the token is for. API keys authenticate automation. `WEBSITE_LOGIN` keys can sign in to the website with full account access and approve OAuth connections, so they cannot have limited scopes and can only be created from an existing account sign-in. Keys expire and can be revoked, but OAuth connections approved with a website key must be revoked separately.
 	Purpose *TokenPurpose `json:"purpose,omitempty"`
 
-	// Scope Space-separated scopes, if any.
+	// Scope The scopes of the token, separated by spaces. Omitted when the token has none.
 	Scope *string `json:"scope,omitempty"`
 
-	// Subject Principal path that is the subject of the token.
+	// Subject The path of the principal that the token acts as.
 	Subject *string `json:"subject,omitempty"`
 }
 
-// TokenPurpose API keys authenticate automation. WEBSITE_LOGIN keys grant full account website sign-in and explicit OAuth consent, cannot have restricted scopes, and must be created through an existing account sign-in. Keys expire and can be revoked; OAuth connections approved with a website key are revoked separately.
+// TokenPurpose What the token is for. API keys authenticate automation. `WEBSITE_LOGIN` keys can sign in to the website with full account access and approve OAuth connections, so they cannot have limited scopes and can only be created from an existing account sign-in. Keys expire and can be revoked, but OAuth connections approved with a website key must be revoked separately.
 type TokenPurpose string
 
 // TouchInputInterfaceTapMessage Tap the device screen once, as a finger would. x and y are fractions of the screen in the device's snapshot: 0,0 is the top-left corner and 1,1 the bottom-right.
@@ -15641,6 +15922,15 @@ type TouchInputInterfaceTapMessageEnvelope struct {
 // TouchInputInterfaceTapMessageHeader Identifies this capability message.
 type TouchInputInterfaceTapMessageHeader = MessageHeader
 
+// TpLinkSignIn What TP-Link needs to sign in.
+type TpLinkSignIn struct {
+	// Email The email address of the TP-Link account.
+	Email string `json:"email"`
+
+	// Password The password of the TP-Link account.
+	Password string `json:"password"`
+}
+
 // Track Track information
 type Track struct {
 	// Album Track album when supplied by the provider. Omitted for sources such as YouTube videos that do not supply album metadata.
@@ -15661,138 +15951,136 @@ type TypeValue struct {
 	// Type The type identifier of the name value, defined as plain when not defined.
 	Type string `json:"type"`
 
-	// Value the raw value of a plain name.
+	// Value The text of the value.
 	Value string `json:"value"`
 }
 
 // UpsertAccessControlRuleRequest defines model for UpsertAccessControlRuleRequest.
 type UpsertAccessControlRuleRequest struct {
-	// Conditions Conditions on the operation context that must all match for the rule to apply. Omitting conditions means the rule has none.
+	// Conditions Conditions that must all match for the rule to apply. Leave this out for a rule without conditions.
 	Conditions *[]AccessControlRuleCondition `json:"conditions,omitempty"`
 	Effect     AccessControlRuleEffect       `json:"effect"`
 
-	// Id The ID of the access control rule to upsert on.
+	// Id The ID of the rule to replace. Leave it out to create a rule.
 	Id *string `json:"id,omitempty"`
 
-	// Identity The identity to grant access to. This could be a user, a role, a group, etc. You can define this as either a class of identities, or a specific identity.
-	// Examples: - port1/principals/bob grants access to bob - * just grants access to all identities
+	// Identity Who the rule applies to: one identity, or a group of identities with `*`. For example, `port1/principals/bob` applies to bob, and `*` applies to everyone.
 	Identity string `json:"identity"`
 
-	// Operation The operation to grant access to.  This could be a read, write, delete, etc.  Please see the access controls list specification for all operations and their descriptions.
+	// Operation The operation that the rule covers, such as reading, writing or deleting a type of resource.
 	Operation string `json:"operation"`
 
-	// Reason Optional operator-supplied reason recorded in the audit log for this change.
+	// Reason Why you are making this change. Port OS saves it in the audit log.
 	Reason *string `json:"reason,omitempty"`
 
-	// Resource The resource to grant access to.  This could be an endpoint, a flow, a secret, etc.  You can define this as either a class of resources, or a specific resource.
-	// Examples: - port1/principals/alice/endpoints/thermostat-zero grants access to that thermostat - port1/principals/alice/flows/* grants access to all flows owned by alice
+	// Resource The resource that the rule covers: one resource, or a group of resources with `*`. For example, `port1/principals/alice/endpoints/thermostat-zero` covers that thermostat, and `port1/principals/alice/flows/*` covers all flows that alice owns.
 	Resource string `json:"resource"`
 }
 
-// UpsertAuthLinkRequest Creates a link between the caller and a plugin, or fully replaces the writable representation of an existing link. A renewal retains its plugin, variant and region.
+// UpsertAuthLinkRequest An auth link to create or replace. A replacement keeps the plugin, authorization variant and region of the link.
 type UpsertAuthLinkRequest struct {
 	AuthLink AuthLink `json:"authLink"`
 
-	// Credentials Optional credentials installed atomically with the link. Omission preserves stored credentials on replacement.
+	// Credentials Credentials to save with the link. If you leave them out when you replace a link, the saved credentials stay.
 	Credentials *AuthLinkCredentials `json:"credentials,omitempty"`
 }
 
-// UpsertEndpointGroupItem Full customer document. Omit id to create; an id replaces an existing group. Membership is the complete desired effective member set, reconciled against provider truth through the group management engine.
+// UpsertEndpointGroupItem The full group to save. Leave out `id` to create a group, or send one to replace that group. The members you send become the complete member list.
 type UpsertEndpointGroupItem struct {
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Id Existing canonical group ID; unknown IDs return 404. The server assigns IDs on create.
+	// Id The ID of the group to replace. An unknown ID returns 404. Port OS assigns the ID when you create a group.
 	Id                *string  `json:"id,omitempty"`
 	MemberEndpointIds []string `json:"memberEndpointIds"`
 
-	// Name A PLAIN display name with non-blank UTF-8 text of at most 256 bytes and no control characters.
+	// Name The display name. It must be of type `PLAIN`, with non-blank UTF-8 text of at most 256 bytes and no control characters.
 	Name TypeValue `json:"name"`
 }
 
 // UpsertEndpointGroupRequest defines model for UpsertEndpointGroupRequest.
 type UpsertEndpointGroupRequest struct {
-	// Item Full customer document. Omit id to create; an id replaces an existing group. Membership is the complete desired effective member set, reconciled against provider truth through the group management engine.
+	// Item The full group to save. Leave out `id` to create a group, or send one to replace that group. The members you send become the complete member list.
 	Item         UpsertEndpointGroupItem    `json:"item"`
 	ProviderSync *EndpointGroupProviderSync `json:"providerSync,omitempty"`
 }
 
-// UpsertEndpointGroupResponse Stored group and evaluated provider outcome. Failed provider synchronization can return NOT_APPLIED with no item; received provider truth and this response are retained for replay.
+// UpsertEndpointGroupResponse The saved group and what happened at the provider. If the provider call failed, the status can be `NOT_APPLIED` with no `item`. Port OS keeps what the provider reported and returns this response again on a retry.
 type UpsertEndpointGroupResponse struct {
 	Errors []Error `json:"errors"`
 
-	// Item A logical grouping of endpoints that share common interfaces and ownership.
+	// Item A named set of endpoints, such as a room, with the interfaces it supports.
 	Item               *EndpointGroup                  `json:"item,omitempty"`
 	ProviderDispatches []EndpointGroupProviderDispatch `json:"providerDispatches"`
 
-	// Status APPLIED commits without a failed-dispatch fallback; PARTIALLY_APPLIED commits with one. NOT_APPLIED reports provider attempts from a failed customer batch and carries no group etag.
+	// Status `APPLIED` means the change was saved and no provider message failed. `PARTIALLY_APPLIED` means it was saved in Port OS, but a provider message failed. `NOT_APPLIED` means the batch failed and the change was not saved.
 	Status EndpointGroupsManageResultStatus `json:"status"`
 }
 
-// UpsertEndpointRequest Complete writable endpoint document. Omit id on create; replace an existing id using If-Match.
+// UpsertEndpointRequest The full endpoint to save. Leave out `id` to create an endpoint. To replace one, send its `id` and its `etag` in `If-Match`.
 type UpsertEndpointRequest struct {
-	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from collections by default and cannot be sent device messages or targeted by them; exact authorized reads still return it. Rediscovery never changes it, so disabling is how a user hides a discovered device or room for good.
+	// Enablement Whether Port OS uses an endpoint or group. A disabled one is hidden from lists by default and cannot be sent messages, but you can still read it by its exact ID. It stays disabled when the provider reports it again, so disable a device or room to hide it for good.
 	Enablement Enablement `json:"enablement"`
 
-	// Id Existing endpoint to replace. Omit on create; the server assigns the ID.
+	// Id The ID of the endpoint to replace. Leave it out to create one, and Port OS assigns the ID.
 	Id   *string   `json:"id,omitempty"`
 	Name TypeValue `json:"name"`
 
-	// Type The endpoint type
+	// Type The type of endpoint.
 	Type string `json:"type"`
 }
 
-// UpsertOAuthClientRequest Full writable OAuth client document. Omit id to create; supply an existing id and If-Match to replace. Omitted metadata is cleared or defaulted; omitted clientSecret preserves its stored value.
+// UpsertOAuthClientRequest An OAuth client to create or replace. Omit `id` to create a client. To replace one, send its `id` and `If-Match`. Fields you omit are cleared or set to their defaults, except `clientSecret`, which keeps its saved value.
 type UpsertOAuthClientRequest struct {
-	// AllowedOrigins An array of authorized JavaScript origin strings. When set, the server validates the Origin header on token requests against this list. Origins are scheme + host (+ optional port), with no path.
+	// AllowedOrigins The browser origins that can request tokens for this client. When set, token requests with any other `Origin` header are refused. Give the scheme, host and optional port, with no path.
 	AllowedOrigins *[]string `json:"allowedOrigins,omitempty"`
 
-	// ClientName A human-readable string name of the client to be presented to the end-user during authorization. If omitted, the authorization server may display the raw "client_id" value to the end-user instead. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// ClientName The name of the client, shown to users when they authorize it. If you omit it, users may see the client ID instead.
 	ClientName string `json:"clientName"`
 
-	// ClientSecret Optional secret replacement. Omission preserves an existing secret; creations generate one for confidential clients.
+	// ClientSecret A new secret for the client. If you omit it, a replacement keeps the saved secret, and a new confidential client gets a generated one.
 	ClientSecret *string `json:"clientSecret,omitempty"`
 
-	// ClientUri A URL string of a web page providing information about the client. If present, the server should display this URL to the end-user in a clickable fashion. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// ClientUri The absolute HTTP or HTTPS URL of a web page about the client. It can be shown to users as a link.
 	ClientUri *string `json:"clientUri,omitempty"`
 
-	// Contacts An array of strings representing ways to contact people responsible for this client, typically email addresses. The authorization server may make these contact addresses available to end-users for support requests for the client. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Contacts Ways to contact the people responsible for the client, usually email addresses. They may be shown to users who need support.
 	Contacts *[]openapi_types.Email `json:"contacts,omitempty"`
 
-	// GrantTypes An array of OAuth 2.0 grant type strings that the client can use at the token endpoint, each at most once. The token endpoint refuses any other grant with `unauthorized_client`, and a refresh token is issued only to a client that registered refresh_token. authorization_code requires redirect_uris; client_credentials requires a client_secret_post, client_secret_basic or private_key_jwt client. When omitted, the server registers authorization_code and refresh_token, or client_credentials for a private_key_jwt client, and returns the registered list (RFC 7591 lets the server substitute values). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// GrantTypes The OAuth grant types that the client can use at the token endpoint, each listed once. Any other grant is refused with `unauthorized_client`, and only clients with `refresh_token` receive refresh tokens. `authorization_code` requires `redirectUris`. `client_credentials` requires a client that authenticates with `client_secret_post`, `client_secret_basic` or `private_key_jwt`. If you omit this field, the client gets `authorization_code` and `refresh_token`, or `client_credentials` if it uses `private_key_jwt`.
 	GrantTypes *[]UpsertOAuthClientRequestGrantTypes `json:"grantTypes,omitempty"`
 
-	// Id Existing server-assigned client ID; unknown IDs return 404.
+	// Id The ID of the client to replace. An unknown ID returns 404.
 	Id *string `json:"id,omitempty"`
 
-	// Jwks The client's JSON Web Key Set document value, which contains the client's public keys. This parameter is intended to be used by clients that cannot use the "jwks_uri" parameter, such as native clients that cannot host public URLs. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Jwks The public keys of the client, as a JSON Web Key Set. Use this when the client cannot host its keys at a public URL. Otherwise, use `jwksUri`.
 	Jwks *OAuthClientJwks `json:"jwks,omitempty"`
 
-	// JwksUri A URL string referencing the client's JSON Web Key (JWK) Set document, which contains the client's public keys. These keys can be used by higher-level protocols that use signing or encryption. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// JwksUri The URL of the client's JSON Web Key Set, which holds its public keys.
 	JwksUri *string `json:"jwksUri,omitempty"`
 
-	// LogoUri A URL string that references a logo for the client. If present, the server should display this image to the end-user during approval. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// LogoUri The absolute HTTP or HTTPS URL of the client's logo, shown to users when they authorize the client.
 	LogoUri *string `json:"logoUri,omitempty"`
 
-	// PolicyUri A URL string that points to a human-readable privacy policy document that describes how the deployment organization collects, uses, retains, and discloses personal data. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// PolicyUri The absolute HTTP or HTTPS URL of the client's privacy policy.
 	PolicyUri *string `json:"policyUri,omitempty"`
 
-	// RedirectUris An array of redirection URI strings for use in redirect-based flows such as the authorization code and implicit flows. Clients using these flows must register their redirection URI values. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// RedirectUris The URLs that the client can redirect users back to. Required for clients that use a redirect flow, such as the authorization code flow. Each URL is matched exactly and cannot contain a wildcard (`*`) in the host or path.
 	RedirectUris *[]string `json:"redirectUris,omitempty"`
 
-	// RequiresPkce Whether this client requires PKCE.
+	// RequiresPkce Whether the client must use PKCE.
 	RequiresPkce *bool `json:"requiresPkce,omitempty"`
 
-	// ResponseTypes An array of OAuth 2.0 response type strings that the client can use at the authorization endpoint. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// ResponseTypes The OAuth response types that the client can use at the authorization endpoint.
 	ResponseTypes *[]UpsertOAuthClientRequestResponseTypes `json:"responseTypes,omitempty"`
 
-	// Scopes List of OAuth scopes that this client can request. This is the primary field for specifying scopes. Scopes are mapped to Cedar permissions (e.g., "endpoint:read" maps to "endpoint.read"). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Scopes The OAuth scopes that the client can request. Each scope maps to a permission. For example, `endpoint:read` maps to `endpoint.read`.
 	Scopes *[]OAuthScope `json:"scopes,omitempty"`
 
-	// SoftwareId A unique identifier string assigned by the client developer or software publisher used by registration endpoints to identify the client software to be dynamically registered. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// SoftwareId An ID for the client software, chosen by its developer or publisher.
 	SoftwareId *string `json:"softwareId,omitempty"`
 
-	// SoftwareVersion A version identifier string for the client software identified by "software_id". The value of the "software_version" should change on any update to the client software identified by the same "software_id". See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// SoftwareVersion The version of the client software named by `softwareId`. Change it whenever that software is updated.
 	SoftwareVersion *string `json:"softwareVersion,omitempty"`
 
 	// TokenEndpointAuthMethod A string indicating the requested authentication method for the token endpoint. Values defined by this specification are "client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt", and "none". See https://datatracker.ietf.org/doc/html/rfc7591#section-2
@@ -15801,7 +16089,7 @@ type UpsertOAuthClientRequest struct {
 	// TokenEndpointAuthSigningAlg A string containing a JWS signing algorithm (alg value) that MUST be used for signing the JWT used to authenticate the client at the token endpoint for the "private_key_jwt" and "client_secret_jwt" authentication methods. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 	TokenEndpointAuthSigningAlg *UpsertOAuthClientRequestTokenEndpointAuthSigningAlg `json:"tokenEndpointAuthSigningAlg,omitempty"`
 
-	// TosUri A URL string that points to a human-readable terms of service document for the client that describes a contractual relationship between the end-user and the client that the end-user accepts when authorizing the client. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// TosUri The absolute HTTP or HTTPS URL of the client's terms of service, which users accept when they authorize the client.
 	TosUri *string `json:"tosUri,omitempty"`
 }
 
@@ -15817,24 +16105,28 @@ type UpsertOAuthClientRequestTokenEndpointAuthMethod string
 // UpsertOAuthClientRequestTokenEndpointAuthSigningAlg A string containing a JWS signing algorithm (alg value) that MUST be used for signing the JWT used to authenticate the client at the token endpoint for the "private_key_jwt" and "client_secret_jwt" authentication methods. See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 type UpsertOAuthClientRequestTokenEndpointAuthSigningAlg string
 
-// UpsertOAuthClientResponse An OAuth 2.0 client registration conforming to RFC 7591 with Port OS extensions.
+// UpsertOAuthClientResponse An OAuth 2.0 client. Its fields follow RFC 7591, with some fields added by Port OS.
 type UpsertOAuthClientResponse = OAuthClient
 
 // UpsertPluginRequest defines model for UpsertPluginRequest.
 type UpsertPluginRequest struct {
-	// ApplePushNotificationSecret APNS authentication token secret (required when creating an APPLE_PUSH_NOTIFICATION plugin with new credentials)
+	// ApplePushNotificationSecret The Apple Push Notification service (APNs) credentials. Required when you create an `APPLE_PUSH_NOTIFICATION` plugin with new credentials.
 	ApplePushNotificationSecret *ApplePushNotificationSecret `json:"applePushNotificationSecret,omitempty"`
 
-	// Connection Admits an external connection provider before it connects or reports routes. The plugin identity is derived from the authenticated principal, client identity and transport. The server assigns the scoped identity. An existing id selects replacement with If-Match. A caller cannot set an owner, connection ID, active state, deployment configuration or executable handlers. This host requires auth.type NONE and no application, authorizationVariants or regionalizations for connection providers; unsupported hosted authorization declarations return 400 INVALID_PLUGIN_MANIFEST.
+	// Connection Registers a provider that connects to Port OS from outside. Register it before it connects or reports routes. Port OS sets the ID from your principal, your client and the transport.
+	//
+	// The manifest must use the `auth.type` `NONE` and must not have `application`, `authorizationVariants` or `regionalizations`. Otherwise the request returns 400 `INVALID_PLUGIN_MANIFEST`. You cannot set the owner, connection ID, active state, deployment settings or code.
 	Connection *ConnectionPluginRegistrationRequest `json:"connection,omitempty"`
 
-	// ManifestDocument One public V2 plugin manifest document, encoded as strict YAML or JSON. The canonical declaration model and validation are owned by the public plugin-contract package. Unknown fields, extra documents, undeclared canonical identities, executable handlers, host deployment fields and credential values are rejected with INVALID_PLUGIN_MANIFEST. Capability support lists and profiles must be explicit, including empty lists.
+	// ManifestDocument One public V2 plugin manifest, as a YAML or JSON string. List the supported capabilities and `profiles` even when they are empty.
+	//
+	// The request returns `INVALID_PLUGIN_MANIFEST` if the manifest has unknown fields, more than one document, undeclared IDs, code, deployment settings or credentials.
 	ManifestDocument *PluginManifestDocument `json:"manifestDocument,omitempty"`
 
-	// Plugin Complete writable custom plugin registration. Omit id to create a server-owned identity; an existing id selects full replacement protected by If-Match. Runtime, owner and presentation fields are never writable.
+	// Plugin A custom plugin to create or replace. Omit `id` to create one. A replacement must include every field you want to keep, and needs `If-Match`. You cannot set the owner, runtime or display fields.
 	Plugin *PluginInput `json:"plugin,omitempty"`
 
-	// SecretReferenceId Reference to an existing secret in the secret store (use instead of inline credentials when the secret already exists)
+	// SecretReferenceId The ID of a saved secret to use. Send it instead of new credentials.
 	SecretReferenceId *string `json:"secretReferenceId,omitempty"`
 	union             json.RawMessage
 }
@@ -15850,7 +16142,7 @@ type UpsertPluginResponse = Plugin
 
 // UpsertPrincipalRequest defines model for UpsertPrincipalRequest.
 type UpsertPrincipalRequest struct {
-	// Item Complete writable principal document. Omit id to create; send an existing id with If-Match to replace. An omitted name becomes empty.
+	// Item The principal to save. Leave out `id` to create one. To replace one, send its `id` and an `If-Match` header. If you leave out `name`, it is saved as empty.
 	Item PrincipalInput `json:"item"`
 }
 
@@ -15861,20 +16153,20 @@ type UpsertPrincipalResponse struct {
 
 // UpsertRouteRequest defines model for UpsertRouteRequest.
 type UpsertRouteRequest struct {
-	// AuthLinkId Existing authentication link for this route, or __none__ for an accountless plugin.
+	// AuthLinkId The ID of an existing auth link for this route, or `__none__` if the plugin needs no account.
 	AuthLinkId string `json:"authLinkId"`
 
-	// EndpointId Endpoint to associate with the route. The caller must be allowed to write it.
+	// EndpointId The ID of the endpoint that the route belongs to. You need write access to it, and it must belong to the route's owner.
 	EndpointId string `json:"endpointId"`
 
-	// Id Existing route to replace. Omit on create; the server assigns the resource ID.
+	// Id The ID of the route to replace. Leave it out to create a route.
 	Id   *string   `json:"id,omitempty"`
 	Name TypeValue `json:"name"`
 
-	// PluginId Plugin receiving this route's messages. The caller must be allowed to use it.
+	// PluginId The ID of the plugin that receives messages for this route. You need permission to use it.
 	PluginId string `json:"pluginId"`
 
-	// PluginRouteId Plugin-native routing identity, distinct from the server-assigned route resource ID.
+	// PluginRouteId The plugin's own ID for the route. It is not the route's `id`.
 	PluginRouteId string `json:"pluginRouteId"`
 }
 
@@ -15883,25 +16175,25 @@ type UpsertSecretRequest struct {
 	Secret Secret `json:"secret"`
 }
 
-// UpsertSimulatorRequest Creates a server-identified simulator or fully replaces its writable document. Omitted configuration resets to the device type defaults. Observed state and associations are server-owned.
+// UpsertSimulatorRequest The full simulator to save. Leave out `id` to create one, or send one to replace that simulator. Omitted configuration resets to the device type defaults. Port OS sets the state and the linked endpoint, route and auth link.
 type UpsertSimulatorRequest struct {
-	// Configuration Typed simulator producer settings. Omitted camera profile advertises motion/person; doorbell adds chime. Profile must be compatible with device_type. Rooms are valid only for a VACUUM or LIGHTING_HUB simulator; an omitted list gives a vacuum Living room, Kitchen, Bedroom and Hallway; a LIGHTING_HUB must list them.
+	// Configuration Settings for a simulator. `eventProfile` must fit the `device_type`. A camera without one reports motion and person events, and `DOORBELL` adds chime events. `rooms` is allowed only for a `VACUUM` or `LIGHTING_HUB`. A `VACUUM` without rooms gets Living room, Kitchen, Bedroom and Hallway. A `LIGHTING_HUB` must list its rooms.
 	Configuration *SimulatorConfiguration `json:"configuration,omitempty"`
 
-	// DeviceType The type of device being simulated
+	// DeviceType The type of device to simulate.
 	DeviceType UpsertSimulatorRequestDeviceType `json:"device_type"`
 
-	// Id Existing simulator ID to replace; omitted on create. An unknown ID returns 404.
+	// Id The ID of the simulator to replace. Leave it out to create one. An unknown ID returns 404.
 	Id   *string   `json:"id,omitempty"`
 	Name TypeValue `json:"name"`
 }
 
-// UpsertSimulatorRequestDeviceType The type of device being simulated
+// UpsertSimulatorRequestDeviceType The type of device to simulate.
 type UpsertSimulatorRequestDeviceType string
 
 // UpsertSubscriptionRequest defines model for UpsertSubscriptionRequest.
 type UpsertSubscriptionRequest struct {
-	// Subscription Complete writable subscription. Omit id to create with a server-assigned ID; include an existing id to replace with If-Match. Verified event monitors retain their original query, context and target; only their label may change.
+	// Subscription The full subscription to save. Leave out `id` to create one, or send an existing `id` with `If-Match` to replace it. For a verified event monitor, only the `name` can change.
 	Subscription SubscriptionInput `json:"subscription"`
 }
 
@@ -15994,7 +16286,7 @@ type WebhookDispatchNodeConfiguration struct {
 	// Authorization Optional value to send in the HTTP Authorization header during webhook delivery.
 	Authorization *string `json:"authorization,omitempty"`
 
-	// Message A message is an object that can be received and sent to endpoints.
+	// Message A message that is sent to an endpoint or received from one.
 	Message *Message `json:"message,omitempty"`
 
 	// WebhookUrl Webhook target URL. HTTPS URLs are accepted by default. HTTP URLs are accepted only for localhost or loopback targets when a local functional-test or manual-QA allowance is explicitly enabled.
@@ -16003,126 +16295,126 @@ type WebhookDispatchNodeConfiguration struct {
 
 // WebservicePlugin defines model for WebservicePlugin.
 type WebservicePlugin struct {
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *WebservicePluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 	Description          *TypeValue                   `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 
-	// OauthConnectionData OAuth2 connection data for the webservice plugin
+	// OauthConnectionData The OAuth settings of the plugin.
 	OauthConnectionData OAuth2ConnectionData `json:"oauthConnectionData"`
 	Owner               *Principal           `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// RoutingIdentifier The web URI where requests should be dispatched to
+	// RoutingIdentifier The URL that Port OS sends requests to.
 	RoutingIdentifier string `json:"routingIdentifier"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool  `json:"supportsEventSubscription,omitempty"`
 	Type                      string `json:"type"`
 }
 
-// WebservicePluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// WebservicePluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type WebservicePluginAuthType string
 
-// WebservicePluginInputConstraint Requires the complete webservice routing and authorization settings within the closed plugin write document.
+// WebservicePluginInputConstraint A webservice plugin must include all of these URL and authorization settings.
 type WebservicePluginInputConstraint struct {
 	Type *PluginType `json:"type,omitempty"`
 }
 
-// WebsocketConnectionPluginConstraint Restricts a connection registration to the canonical WEBSOCKET transport; the enclosing request defines its complete writable fields.
+// WebsocketConnectionPluginConstraint A registration for a provider that connects over a WebSocket.
 type WebsocketConnectionPluginConstraint struct {
 	Type *PluginType `json:"type,omitempty"`
 }
 
 // WebsocketPlugin defines model for WebsocketPlugin.
 type WebsocketPlugin struct {
-	// Active Whether the websocket connection is active
+	// Active Whether the WebSocket connection is active.
 	Active bool `json:"active"`
 
-	// AuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+	// AuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 	AuthType *WebsocketPluginAuthType `json:"authType,omitempty"`
 
-	// AuthorizationVariants Authorization variants the plugin supports (populated when expand=metadata)
+	// AuthorizationVariants The ways to authorize the plugin. Returned with `expand=metadata`.
 	AuthorizationVariants *[]PluginAuthorizationVariant `json:"authorizationVariants,omitempty"`
 
-	// Capabilities List of capabilities supported by the plugin
+	// Capabilities The capabilities that the plugin supports.
 	Capabilities *[]DeviceInterface `json:"capabilities,omitempty"`
 
-	// CapabilityInterfaces Capability interfaces from plugin metadata (populated when expand=metadata)
+	// CapabilityInterfaces The capability interfaces that the plugin supports. Returned with `expand=metadata`.
 	CapabilityInterfaces *[]PluginCapabilityInterface `json:"capabilityInterfaces,omitempty"`
 
-	// ConnectionId Unique identifier provided for a websocket by the websocket gateway
+	// ConnectionId The ID that the WebSocket gateway gives the connection.
 	ConnectionId string     `json:"connectionId"`
 	Description  *TypeValue `json:"description,omitempty"`
 
-	// DisplayName Human-readable display name from plugin metadata (populated when expand=metadata)
+	// DisplayName The display name of the plugin. Returned with `expand=metadata`.
 	DisplayName *string `json:"displayName,omitempty"`
 
-	// Entries List of plugin entries
+	// Entries The entries of the plugin.
 	Entries *[]PluginEntry `json:"entries,omitempty"`
 
-	// Etag Strong opaque revision tag for this persisted plugin. Copy it unchanged to If-Match on replacement or deletion.
+	// Etag The version of the plugin. Send it in `If-Match` when you replace or delete the plugin.
 	Etag *string `json:"etag,omitempty"`
 
-	// Icon Icon identifier from plugin metadata (populated when expand=metadata)
+	// Icon The icon of the plugin. Returned with `expand=metadata`.
 	Icon *string `json:"icon,omitempty"`
 
-	// Id The unique identifier for the plugin
+	// Id The ID of the plugin.
 	Id string `json:"id"`
 
-	// ManifestDocument The admitted public declaration for a registered external plugin; no credentials or executable implementation are included.
+	// ManifestDocument The public manifest of a plugin that was registered from outside Port OS. It contains no credentials or code.
 	ManifestDocument *PluginManifestDocument    `json:"manifestDocument,omitempty"`
 	Multifactor      *PluginMetadataMultifactor `json:"multifactor,omitempty"`
 	Name             *TypeValue                 `json:"name,omitempty"`
 	Oauth            *PluginMetadataOAuth       `json:"oauth,omitempty"`
 	Owner            *Principal                 `json:"owner,omitempty"`
 
-	// Regionalizations Regionalizations the plugin supports (populated when expand=metadata)
+	// Regionalizations The provider regions that the plugin supports. Returned with `expand=metadata`.
 	Regionalizations *[]PluginRegionalization `json:"regionalizations,omitempty"`
 
-	// ResourceGroups List of associated resource groups
+	// ResourceGroups The resource groups of the plugin.
 	ResourceGroups *[]ResourceGroup `json:"resourceGroups,omitempty"`
 
-	// SupportsEventSubscription Whether the plugin supports event subscription
+	// SupportsEventSubscription Whether the plugin accepts event subscriptions.
 	SupportsEventSubscription *bool  `json:"supportsEventSubscription,omitempty"`
 	Type                      string `json:"type"`
 }
 
-// WebsocketPluginAuthType Authentication type from plugin metadata (populated when expand=metadata). "API_KEY" accepts a single API key; "API_KEY_ENDPOINT" accepts both an API key and a custom endpoint URL (used for OpenAI-compatible providers where users bring their own base URL); "QR_CODE" uses an access-code + QR code scanning flow (e.g., Tuya Smart app).
+// WebsocketPluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type WebsocketPluginAuthType string
 
 // WindSpeedSensorInterfaceConfiguration defines model for WindSpeedSensorInterfaceConfiguration.
@@ -16216,7 +16508,19 @@ type WindowInterfaceWindowStateAttribute struct {
 // WindowInterfaceWindowStateAttributeValue defines model for WindowInterfaceWindowStateAttribute.Value.
 type WindowInterfaceWindowStateAttributeValue string
 
-// AssociatedPluginRouteId The stable plugin-owned route identifier associated with this Port OS route. For synchronized plugin capability contracts and fixture parity checks, use this field to match a route from enumeration back to the discovery payload.
+// YaleSignIn What Yale needs to sign in.
+type YaleSignIn struct {
+	// Code The verification code from Yale. Required when Yale asks for one.
+	Code *string `json:"code,omitempty"`
+
+	// Email The email address of the Yale account.
+	Email string `json:"email"`
+
+	// Password The password of the Yale account.
+	Password string `json:"password"`
+}
+
+// AssociatedPluginRouteId The plugin's own ID for the route. It stays the same across reports, so use it to match a listed route to the device the plugin reported.
 type AssociatedPluginRouteId = string
 
 // AuthLinkId defines model for authLinkId.
@@ -16243,10 +16547,10 @@ type Configuration6 = map[string]interface{}
 // Description defines model for description.
 type Description = TypeValue
 
-// Interfaces List of interfaces supported by the route. These denote what the route is capable of performing such as turning off/on, etc.
+// Interfaces The capability interfaces that the route supports. They say what the route can do, such as turn on or off.
 type Interfaces = []RouteInterface
 
-// MacAddresses Unicast hardware addresses of the device, lowercase and colon-separated. A new route joins the owner's endpoint whose routes report one of them.
+// MacAddresses The unicast MAC addresses of the device. A new route joins the owner's endpoint if a route of that endpoint reports one of the same addresses.
 type MacAddresses = []string
 
 // Manufacturer defines model for manufacturer.
@@ -16258,39 +16562,37 @@ type Model = TypeValue
 // Name defines model for name.
 type Name = TypeValue
 
-// OntologicalTypes List of ontological types for the route. These are used mostly for customers to know what an endpoint is, like if its a lightbulb, or a speaker, etc.
+// OntologicalTypes What kind of thing the route is, such as a light or a speaker.
 type OntologicalTypes = []string
 
-// PluginCustomMetadata A set of custom metadata that the plugin uses and attaches to the route, this is meant specifically for the plugin to use.
+// PluginCustomMetadata Extra data that the plugin stores on the route for its own use.
 type PluginCustomMetadata map[string]interface{}
 
-// PluginProfileId Stable profile ID selected from the registered plugin declaration. Required for V2 plugin discovery; retained with the route for admission and presentation.
+// PluginProfileId The ID of the plugin profile that this route uses. Required when a V2 plugin reports the route.
 type PluginProfileId = string
 
 // SerialNumber defines model for serialNumber.
 type SerialNumber = TypeValue
 
-// ConditionalIdempotencyKey Client-chosen identifier for replaying the same operation and payload safely.
+// ConditionalIdempotencyKey A unique value for one request, such as a UUID. Send the same value to retry that request.
 type ConditionalIdempotencyKey = IdempotencyKeyValue
 
-// ConditionalIfMatch Quoted strong entity tag read from the resource. The wildcard is accepted only when the owning operation explicitly permits it.
+// ConditionalIfMatch The `etag` of a resource, including its quotes. The wildcard `*` is refused unless the operation says that it accepts it.
 type ConditionalIfMatch = EntityTagCondition
 
-// EnablementQuery Which resources a collection returns by enablement. ENABLED returns resources
-// Port OS is using, DISABLED returns the ones the customer turned off, and '*'
-// returns both.
+// EnablementQuery Which resources a list returns. `ENABLED` returns those Port OS is using, `DISABLED` returns those the user turned off, and `*` returns both.
 type EnablementQuery = EnablementFilter
 
 // ExpandQuery defines model for ExpandQuery.
 type ExpandQuery = []string
 
-// IdempotencyKey Client-chosen identifier for replaying the same operation and payload safely.
+// IdempotencyKey A unique value for one request, such as a UUID. Send the same value to retry that request.
 type IdempotencyKey = IdempotencyKeyValue
 
-// IfMatch Quoted strong entity tag read from the resource. The wildcard is accepted only when the owning operation explicitly permits it.
+// IfMatch The `etag` of a resource, including its quotes. The wildcard `*` is refused unless the operation says that it accepts it.
 type IfMatch = EntityTagCondition
 
-// IfNoneMatch Quoted strong entity tag read from the resource. The wildcard is accepted only when the owning operation explicitly permits it.
+// IfNoneMatch The `etag` of a resource, including its quotes. The wildcard `*` is refused unless the operation says that it accepts it.
 type IfNoneMatch = EntityTagCondition
 
 // MaxResultsQuery defines model for MaxResultsQuery.
@@ -16305,128 +16607,108 @@ type OwnerQuery = string
 // PreferWait defines model for PreferWait.
 type PreferWait = string
 
-// ProviderSyncQuery Provider synchronization policy. BEST_EFFORT asks declared providers first and saves local fallback intent on failure. FAIL_ON_PROVIDER_ERROR fails the customer batch on a failed supported dispatch while retaining received provider truth. PORTOS_ONLY changes local intent. Undeclared messages are reported as NOT_SUPPORTED and do not prevent local changes.
+// ProviderSyncQuery How a group change is sent to providers. `BEST_EFFORT` asks the provider first and saves the change in Port OS even if the provider fails. `FAIL_ON_PROVIDER_ERROR` fails the whole batch when a supported provider message fails, but keeps what the provider reported. `PORTOS_ONLY` changes Port OS only. Messages the provider does not support are reported as `NOT_SUPPORTED` and do not stop the change.
 type ProviderSyncQuery = EndpointGroupProviderSync
 
 // GetAccessControlRuleAuditParams defines parameters for GetAccessControlRuleAudit.
 type GetAccessControlRuleAuditParams struct {
-	// RuleId Only entries about this access-control rule.
+	// RuleId Only return changes to this rule.
 	RuleId *string `form:"ruleId,omitempty" json:"ruleId,omitempty"`
 
-	// ActorPrincipal Only entries made by this principal.
+	// ActorPrincipal Only return changes made by this principal.
 	ActorPrincipal *string `form:"actorPrincipal,omitempty" json:"actorPrincipal,omitempty"`
 
-	// Resource Exact resource of the audited rule.
+	// Resource Only return changes to rules with exactly this resource.
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 
-	// Operation Exact operation of the audited rule.
+	// Operation Only return changes to rules with exactly this operation.
 	Operation *string `form:"operation,omitempty" json:"operation,omitempty"`
 
-	// Since Only entries recorded at or after this time (RFC 3339).
+	// Since Only return changes made at or after this time (RFC 3339).
 	Since *time.Time `form:"since,omitempty" json:"since,omitempty"`
 
-	// Until Only entries recorded before this time (RFC 3339).
+	// Until Only return changes made before this time (RFC 3339).
 	Until *time.Time `form:"until,omitempty" json:"until,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of entries to return in one page. Defaults to 50. Values from 1 through 200 are accepted.
+	// MaxResults The maximum number of entries in one page. The default is 50.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // GetAccessControlRulesParams defines parameters for GetAccessControlRules.
 type GetAccessControlRulesParams struct {
-	// Owner Owner whose access-control rules to get. Defaults to the authenticated caller unless an ID is supplied. A different owner requires read permission for each returned rule.
+	// Owner The owner of the rules to list. The default is you, unless you send `id`. For another owner, you only see rules that you have permission to read.
 	Owner *string `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Id Exact access-control rule identifier to retrieve. The result is included only when the caller has read permission.
+	// Id The ID of one rule to return. The list is empty if you do not have permission to read it.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// Operation Exact operation to match. Only rules whose operation equals this value are returned.
+	// Operation Only return rules with exactly this operation.
 	Operation *string `form:"operation,omitempty" json:"operation,omitempty"`
 
-	// Resource Exact resource to match. Only rules whose resource equals this value are returned.
+	// Resource Only return rules with exactly this resource.
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 
-	// Identity Exact identity to match. Only rules whose identity equals this value are returned.
+	// Identity Only return rules with exactly this identity.
 	Identity *string `form:"identity,omitempty" json:"identity,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertAccessControlRuleParams defines parameters for UpsertAccessControlRule.
 type UpsertAccessControlRuleParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListAuthLinkClientCredentialsParams defines parameters for ListAuthLinkClientCredentials.
 type ListAuthLinkClientCredentialsParams struct {
-	// PluginId The plugin whose OAuth client credentials to list.
+	// PluginId The ID of the plugin whose OAuth clients to list.
 	PluginId string `form:"pluginId" json:"pluginId"`
 
-	// MaxResults Maximum number of results to return.
+	// MaxResults The maximum number of results to return.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 }
 
 // UpsertAuthLinkDraftParams defines parameters for UpsertAuthLinkDraft.
 type UpsertAuthLinkDraftParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListAuthLinksParams defines parameters for ListAuthLinks.
 type ListAuthLinksParams struct {
-	// Status Collection visibility. Defaults to CONNECTED. Use DRAFT to list incomplete drafts, or '*' to include all authorized auth links. Exact id reads ignore this filter.
+	// Status Which links to return. The default is `CONNECTED`. Use `DRAFT` for drafts, or `*` for all links you can read. Without this filter, a read by `id` returns the link in any state.
 	Status *ListAuthLinksParamsStatus `form:"status,omitempty" json:"status,omitempty"`
 
-	// PluginId Only return auth links for this plugin.
+	// PluginId Return only auth links for this plugin.
 	PluginId *string `form:"pluginId,omitempty" json:"pluginId,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return.
+	// MaxResults The maximum number of results to return.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
@@ -16435,192 +16717,140 @@ type ListAuthLinksParamsStatus string
 
 // UpsertAuthLinkParams defines parameters for UpsertAuthLink.
 type UpsertAuthLinkParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // DeleteAuthLinkParams defines parameters for DeleteAuthLink.
 type DeleteAuthLinkParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // ListEndpointGroupsParams defines parameters for ListEndpointGroups.
 type ListEndpointGroupsParams struct {
-	// Enablement Filter the results by enablement.
+	// Enablement Filters the results by enablement. The default is `ENABLED`. Use `DISABLED` to list only disabled
+	// resources, or `*` to list both.
 	//
-	// Enablement is a customer setting that stops Port OS from using a resource
-	// without deleting it. Port OS uses it in place of deletion because it cannot
-	// delete a device on the provider's side.
-	//
-	// Defaults to ENABLED. Use DISABLED to list only disabled resources, or '*' to
-	// include both enabled and disabled resources.
-	//
-	// Looking up a resource by its exact id ignores this filter.
+	// Disabling a resource stops Port OS from using it without deleting it, because Port OS cannot
+	// delete a device at the provider. Looking up a resource by its exact ID ignores this filter.
 	Enablement *EnablementQuery `form:"enablement,omitempty" json:"enablement,omitempty"`
 
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Id Exact group ID; overrides `owner` and `enablement`.
+	// Id The ID of one group to read. When set, `owner` and `enablement` are ignored.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result. Use `interfaces.attributes` to populate each group's `attributes` array with the stored values of its group routes. Use `groupRoutes` to include native routes and stored Port OS membership intent.
+	// Expand Extra data to return for each group. `interfaces.attributes` fills `attributes` with the stored state. `groupRoutes` adds the provider groups and the membership choices saved in Port OS.
 	Expand *[]string `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// ForceDeviceAttributeQuery Asks each provider for fresh values of the group routes before the response is returned. Only applied when `expand` includes `interfaces.attributes`. Absent, invalid or `false` values return the stored values.
+	// ForceDeviceAttributeQuery Set to `true` to ask each provider for fresh values before the response is returned. Works only when `expand` includes `interfaces.attributes`. Any other value returns the stored values.
 	ForceDeviceAttributeQuery *bool `form:"forceDeviceAttributeQuery,omitempty" json:"forceDeviceAttributeQuery,omitempty"`
 }
 
 // UpsertEndpointGroupParams defines parameters for UpsertEndpointGroup.
 type UpsertEndpointGroupParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // UpsertEndpointGroupsBatchParams defines parameters for UpsertEndpointGroupsBatch.
 type UpsertEndpointGroupsBatchParams struct {
-	// IdempotencyKey Required when this request changes state; omitting it returns 400 IDEMPOTENCY_KEY_REQUIRED. The operation documents its read-only modes, which neither require nor consume a key. Committed responses replay for 24 hours for the same principal, operation, key and payload. Reusing a key with a different payload returns 422; an in-flight request returns 409. The key must contain between 1 and 255 characters when provided for a mutation.
+	// IdempotencyKey Required when the request changes something, but not when it only validates. Send a unique value, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey *ConditionalIdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
 // ListSimulatorsParams defines parameters for ListSimulators.
 type ListSimulatorsParams struct {
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// MaxResults The maximum number of results to return
+	// MaxResults The maximum number of results to return.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertSimulatorParams defines parameters for UpsertSimulator.
 type UpsertSimulatorParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // DeleteSimulatorParams defines parameters for DeleteSimulator.
 type DeleteSimulatorParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // ListEndpointsParams defines parameters for ListEndpoints.
 type ListEndpointsParams struct {
-	// Enablement Filter the results by enablement.
+	// Enablement Filters the results by enablement. The default is `ENABLED`. Use `DISABLED` to list only disabled
+	// resources, or `*` to list both.
 	//
-	// Enablement is a customer setting that stops Port OS from using a resource
-	// without deleting it. Port OS uses it in place of deletion because it cannot
-	// delete a device on the provider's side.
-	//
-	// Defaults to ENABLED. Use DISABLED to list only disabled resources, or '*' to
-	// include both enabled and disabled resources.
-	//
-	// Looking up a resource by its exact id ignores this filter.
+	// Disabling a resource stops Port OS from using it without deleting it, because Port OS cannot
+	// delete a device at the provider. Looking up a resource by its exact ID ignores this filter.
 	Enablement *EnablementQuery `form:"enablement,omitempty" json:"enablement,omitempty"`
 
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Id The unique identifier of a specific endpoint to retrieve. When provided, this exact-ID filter takes precedence over owner, type, serialNumber and enablement filters. It can return a shared or disabled endpoint when the caller has endpoint-read permission.
+	// Id The ID of one endpoint to read. When set, `owner`, `type`, `serialNumber` and `enablement` are ignored. It can return a shared or disabled endpoint if you have permission to read it.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// Type Filter endpoints by their primary type
+	// Type Returns only endpoints of this type.
 	Type *string `form:"type,omitempty" json:"type,omitempty"`
 
-	// SerialNumber Filter endpoints by their serial number
+	// SerialNumber Returns only endpoints with this serial number.
 	SerialNumber *string `form:"serialNumber,omitempty" json:"serialNumber,omitempty"`
 
-	// NextToken Opaque server-issued continuation token. Repeat the same selection, page size, expansion, force-refresh setting and authenticated grant. Modified, expired or differently bound tokens return 400; restart without nextToken.
+	// NextToken The token from the previous page. Send it with the same filters, page size, `expand`, refresh setting and access grant. A token that was changed, has expired or belongs to another request returns 400. To start again, leave it out.
 	NextToken *string `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults The maximum number of results to return, from 1 through 100.
+	// MaxResults The maximum number of results to return, from 1 to 100.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expand determines what data we retrieve for each endpoint.
-	//
-	// Use `interfaces.attributes` to populate each endpoint's `attributes`
-	// array so you can, for example, find their states.
-	//
-	// When omitted, the response returns only a limited set of data.
+	// Expand Extra data to return for each endpoint. `interfaces.attributes` fills `attributes` with the device state. When left out, state is not returned.
 	Expand *[]ListEndpointsParamsExpand `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// IncludeChildEndpoints A list returns root endpoints only: an endpoint that is part of another endpoint (for example an oven cavity of its range, which reports `parentEndpointId`) is left out so one physical device is one entry, and the parent lists its parts in `childEndpointIds`. Send `true` to list those parts too. An exact `id` lookup always returns the endpoint it names, part or not. A part whose parent the caller cannot read is still listed.
+	// IncludeChildEndpoints Set to `true` to also list endpoints that are part of another endpoint, such as the oven of a range. By default they are left out, so one physical device is one entry, and the parent lists them in `childEndpointIds`. They are always returned when you send their exact `id` or cannot read the parent.
 	IncludeChildEndpoints *bool `form:"includeChildEndpoints,omitempty" json:"includeChildEndpoints,omitempty"`
 
-	// ForceDeviceAttributeQuery Forces a live device-backed attribute refresh for endpoint-state
-	// queries.
+	// ForceDeviceAttributeQuery Set to `true` to refresh the state from the device before the response is returned. Requires
+	// `expand=interfaces.attributes`. The default returns stored state. An invalid value, or `true`
+	// without that `expand`, returns 400.
 	//
-	// This makes Port OS call into the device to get its data, if the device
-	// provider does not update the state automatically.
+	// A provider can still answer with an old value. Check `sampledAt` and `freshness` on each
+	// attribute, and treat a `STALE` value as the last known reading.
 	//
-	// This flag is only applied when `expand` includes
-	// `interfaces.attributes`. Send `true` to force the refresh; absent or
-	// `false` values use stored state. Invalid values, or `true` without
-	// the required expansion, return 400.
-	//
-	// A forced read asks the provider; it cannot make a provider's old
-	// sample newer. Each returned attribute carries `sampledAt` and
-	// `freshness`: treat a `STALE` value as the provider's last known
-	// reading, not the present state.
-	//
-	// When the provider answers a forced read but gives no value for a
-	// declared, requested attribute, that attribute is returned with no
-	// `value` and an `error` whose code is `PROVIDER_NO_STATE`. It is not
-	// omitted and the request does not fail; treat the state as unknown.
+	// If the provider answers without a value for a declared attribute, the attribute has no `value`
+	// and its `error` has the code `PROVIDER_NO_STATE`. Treat that state as unknown.
 	ForceDeviceAttributeQuery *bool `form:"forceDeviceAttributeQuery,omitempty" json:"forceDeviceAttributeQuery,omitempty"`
 }
 
@@ -16629,59 +16859,46 @@ type ListEndpointsParamsExpand string
 
 // UpsertEndpointParams defines parameters for UpsertEndpoint.
 type UpsertEndpointParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // UpsertEndpointsBatchParams defines parameters for UpsertEndpointsBatch.
 type UpsertEndpointsBatchParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DeleteEndpointParams defines parameters for DeleteEndpoint.
 type DeleteEndpointParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // ListGroupRoutesParams defines parameters for ListGroupRoutes.
 type ListGroupRoutesParams struct {
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertMessageRequestParams defines parameters for UpsertMessageRequest.
 type UpsertMessageRequestParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -16690,95 +16907,82 @@ type GetMessageRequestParams struct {
 	// IfNoneMatch The quoted strong entity tag of the representation the client last read (its `ETag` response header). The server returns the current representation when the tag differs. When it still matches, the server answers 304 Not Modified, after waiting for a change when the `Prefer` wait preference is also sent. Exactly one strong tag is accepted; weak tags, lists and the wildcard return 400.
 	IfNoneMatch *IfNoneMatch `json:"If-None-Match,omitempty"`
 
-	// Prefer RFC 7240 `wait=<seconds>` preference, hold the request open until the resource changes from the `If-None-Match` entity tag, or until the wait elapses (then 304). The server caps the wait at 30 seconds and reports the granted value in `Preference-Applied`. Without `If-None-Match` the preference is ignored and the current representation returns at once. A malformed `wait` value returns 400.
+	// Prefer How long to wait for the resource to change, as `wait=<seconds>`. Use it with `If-None-Match`: the server answers when the resource changes, or returns 304 when the wait ends. The longest wait is 30 seconds, and `Preference-Applied` gives the wait that was granted. Without `If-None-Match`, the server ignores the wait and answers at once. A malformed `wait` value returns 400.
 	Prefer *PreferWait `json:"Prefer,omitempty"`
 }
 
 // SendMessageParams defines parameters for SendMessage.
 type SendMessageParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // ListOAuthClientsParams defines parameters for ListOAuthClients.
 type ListOAuthClientsParams struct {
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertOAuthClientParams defines parameters for UpsertOAuthClient.
 type UpsertOAuthClientParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // GetPendingOAuthConsentParams defines parameters for GetPendingOAuthConsent.
 type GetPendingOAuthConsentParams struct {
-	// RequestId The request_id of the requested resource.
+	// RequestId The ID of the pending authorization request.
 	RequestId string `form:"request_id" json:"request_id"`
 }
 
 // GetOAuthAuthorizationClientParams defines parameters for GetOAuthAuthorizationClient.
 type GetOAuthAuthorizationClientParams struct {
-	// RequestId Opaque pending authorization request identifier from the browser handoff.
+	// RequestId The ID of the pending authorization request, taken from the browser redirect.
 	RequestId string `form:"request_id" json:"request_id"`
 }
 
 // DeliverOAuthAuthorizationResponseParams defines parameters for DeliverOAuthAuthorizationResponse.
 type DeliverOAuthAuthorizationResponseParams struct {
-	// RequestId Opaque, single-use continuation reference returned by authenticated consent.
+	// RequestId The single-use ID returned by the consent step.
 	RequestId string `form:"request_id" json:"request_id"`
 }
 
 // BeginOAuthAuthorizationParams defines parameters for BeginOAuthAuthorization.
 type BeginOAuthAuthorizationParams struct {
-	// ClientId The client_id of the requested resource.
+	// ClientId The ID of the OAuth client, or the URL of its metadata document.
 	ClientId string `form:"client_id" json:"client_id"`
 
-	// RedirectUri The redirect_uri of the requested resource.
+	// RedirectUri The URL to send the user back to. It must be one that the client registered.
 	RedirectUri string `form:"redirect_uri" json:"redirect_uri"`
 
-	// ResponseType The response_type of the requested resource.
+	// ResponseType The OAuth response type.
 	ResponseType BeginOAuthAuthorizationParamsResponseType `form:"response_type" json:"response_type"`
 
-	// Scope The scope of the requested resource.
+	// Scope The scopes to request, separated by spaces.
 	Scope string `form:"scope" json:"scope"`
 
-	// State The state of the requested resource.
+	// State A random value that is returned unchanged in the callback. Check that it matches before you exchange the code.
 	State string `form:"state" json:"state"`
 
-	// Resource Canonical issuer for REST or issuer/mcp for MCP. Omission defaults to REST.
+	// Resource The API that the token is for. Use the issuer URL for the REST API, or the issuer URL followed by `/mcp` for MCP. Defaults to the REST API.
 	Resource *string `form:"resource,omitempty" json:"resource,omitempty"`
 
-	// CodeChallenge The code_challenge of the requested resource.
+	// CodeChallenge The PKCE code challenge, made from your code verifier.
 	CodeChallenge string `form:"code_challenge" json:"code_challenge"`
 
-	// CodeChallengeMethod The code_challenge_method of the requested resource.
+	// CodeChallengeMethod The method used to make the code challenge.
 	CodeChallengeMethod BeginOAuthAuthorizationParamsCodeChallengeMethod `form:"code_challenge_method" json:"code_challenge_method"`
 }
 
@@ -16790,7 +16994,7 @@ type BeginOAuthAuthorizationParamsCodeChallengeMethod string
 
 // UpsertPluginAuthCodeExchangeParams defines parameters for UpsertPluginAuthCodeExchange.
 type UpsertPluginAuthCodeExchangeParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
@@ -16799,390 +17003,330 @@ type ListPluginsParams struct {
 	// Expand Space-delimited unique projection tokens. metadata expands the public provider declaration; oauth.clientSecret requests the protected OAuth credential projection under its existing authorization rules. Omit this parameter for the default catalog representation.
 	Expand *[]PluginExpansion `json:"expand,omitempty"`
 
-	// Id Full path ID of a specific plugin to retrieve (e.g. port1/systems/zero/plugins/{uuid})
+	// Id The full ID of one plugin to return, for example `port1/systems/zero/plugins/{uuid}`.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return.
+	// MaxResults The maximum number of results to return.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // UpsertPluginParams defines parameters for UpsertPlugin.
 type UpsertPluginParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListPrincipalsParams defines parameters for ListPrincipals.
 type ListPrincipalsParams struct {
-	// Owner Owner whose principals to list. Defaults to the authenticated caller when ID is not supplied. A different owner requires principal-read permission for each returned principal. `~any` selects every customer owner and requires principal-read on `port1/principals/*/principals/*`.
+	// Owner The owner of the principals to list. The default is you, unless you send `id`. For another owner, you only see principals that you have permission to read. `~any` lists the principals of every customer and needs the principal-read permission on `port1/principals/*/principals/*`.
 	Owner *string `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Id Exact principal identifier to retrieve. The result is included only when the caller has principal-read permission.
+	// Id The ID of one principal to return. The list is empty if you do not have permission to read it.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // UpsertPrincipalParams defines parameters for UpsertPrincipal.
 type UpsertPrincipalParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // DeletePrincipalParams defines parameters for DeletePrincipal.
 type DeletePrincipalParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // ListRelationshipsParams defines parameters for ListRelationships.
 type ListRelationshipsParams struct {
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// GroupId Relationships touching this group or a group route belonging to it.
+	// GroupId Returns only relationships of this group or its group routes.
 	GroupId *string `form:"groupId,omitempty" json:"groupId,omitempty"`
 
-	// RouteId Only relationships with this route or group route ID as a vertex
+	// RouteId Returns only relationships of this route or group route.
 	RouteId *string `form:"routeId,omitempty" json:"routeId,omitempty"`
 
-	// EndpointId Relationships touching this endpoint or a route belonging to it.
+	// EndpointId Returns only relationships of this endpoint or its routes.
 	EndpointId *string `form:"endpointId,omitempty" json:"endpointId,omitempty"`
 
-	// VertexId Relationships touching this exact resource ID.
+	// VertexId Returns only relationships of exactly this resource.
 	VertexId *string `form:"vertexId,omitempty" json:"vertexId,omitempty"`
 
-	// ParentId Relationships with a route or group-route vertex belonging to this resource ID.
+	// ParentId Returns only relationships of routes or group routes that belong to this resource.
 	ParentId *string `form:"parentId,omitempty" json:"parentId,omitempty"`
 
-	// Type Only relationships of this type.
+	// Type Returns only relationships of this type.
 	Type *RelationshipType `form:"type,omitempty" json:"type,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // GetRoutesParams defines parameters for GetRoutes.
 type GetRoutesParams struct {
-	// Owner Owner whose routes to list. Defaults to the authenticated caller when omitted. A different owner is permitted only for routes the caller can read.
+	// Owner The owner whose routes to list. The default is you. For another owner, you get only the routes that you can read.
 	Owner *string `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // UpsertRouteParams defines parameters for UpsertRoute.
 type UpsertRouteParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // UpsertRoutesBatchParams defines parameters for UpsertRoutesBatch.
 type UpsertRoutesBatchParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DeleteRouteParams defines parameters for DeleteRoute.
 type DeleteRouteParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // ListSecretsParams defines parameters for ListSecrets.
 type ListSecretsParams struct {
-	// Id The ID of the secret to get
+	// Id The ID of one secret to return.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// Owner The owner of the secrets to get
+	// Owner The owner of the secrets to list. The default is you, unless you send `id`.
 	Owner *string `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults The maximum number of results to return
+	// MaxResults The maximum number of secrets in one page. The default is 100.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertSecretParams defines parameters for UpsertSecret.
 type UpsertSecretParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListSubscriptionsParams defines parameters for ListSubscriptions.
 type ListSubscriptionsParams struct {
-	// Id Exact subscription ID to retrieve, subject to the caller's read permission.
+	// Id The ID of the subscription to return. You need permission to read it.
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 
-	// Owner Filter the results by the owner of the resource.
-	//
-	// Defaults to the authenticated caller's resources when omitted. Use '~caller'
-	// to make that scope explicit.
-	//
-	// Another owner can be selected only for resources the caller can read.
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
 	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // UpsertSubscriptionParams defines parameters for UpsertSubscription.
 type UpsertSubscriptionParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListTokensParams defines parameters for ListTokens.
 type ListTokensParams struct {
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return
+	// MaxResults The maximum number of tokens to return.
 	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 
-	// Expand Expansion tokens that request related or computed fields for each result.
-	//
-	// When omitted, the response contains only the default, shallower set of
-	// fields for each result.
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
 	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // UpsertTokenParams defines parameters for UpsertToken.
 type UpsertTokenParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch Required for a full replacement when the request identifies an existing resource. Send that resource's quoted strong etag from its last GET. A missing condition on a replacement returns 428 PRECONDITION_REQUIRED; a stale condition returns 412 PRECONDITION_FAILED. Omit this header when creating a new resource without an id. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // DeleteAccessControlRuleParams defines parameters for DeleteAccessControlRule.
 type DeleteAccessControlRuleParams struct {
-	// Reason Optional operator-supplied reason recorded in the audit log for this deletion.
+	// Reason Why you are deleting the rule. Port OS saves it in the audit log.
 	Reason *string `form:"reason,omitempty" json:"reason,omitempty"`
 
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // DeleteEndpointGroupParams defines parameters for DeleteEndpointGroup.
 type DeleteEndpointGroupParams struct {
-	// ProviderSync Provider synchronization policy for group deletion; defaults to BEST_EFFORT.
+	// ProviderSync How to handle the group at its provider when you delete it. The default is `BEST_EFFORT`.
 	ProviderSync *ProviderSyncQuery `form:"providerSync,omitempty" json:"providerSync,omitempty"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // GetEndpointGroupParams defines parameters for GetEndpointGroup.
 type GetEndpointGroupParams struct {
-	// Expand Expansion tokens that request related or computed fields for the returned resource. Use `interfaces.attributes` to populate the group's `attributes` array with the stored values of its group routes.
+	// Expand Extra fields to include in the response. Use `interfaces.attributes` to fill the group's `attributes` with the saved values of its group routes.
 	Expand *[]string `form:"expand,omitempty" json:"expand,omitempty"`
 
-	// ForceDeviceAttributeQuery Asks each provider for fresh values of the group routes before the response is returned. Only applied when `expand` includes `interfaces.attributes`. Absent, invalid or `false` values return the stored values. A forced read includes only attributes refreshed by that request. If a provider cannot be reached or rejects the request, the request returns `500 DEEP_QUERY_FAILED` instead of presenting stored values as fresh. If a provider answers but gives no value for a declared attribute, that attribute is returned without a `value` and with an `error` whose code is `PROVIDER_NO_STATE`; the request still succeeds.
+	// ForceDeviceAttributeQuery Set to `true` to ask each provider for current values before responding. It only works when `expand` includes `interfaces.attributes`. Any other value returns the saved values.
+	//
+	// The response then includes only attributes refreshed by this request. If a provider cannot be reached or rejects the request, you get `500 DEEP_QUERY_FAILED`. If a provider has no value for an attribute, the request still succeeds, and that attribute has no `value` and an `error` with the code `PROVIDER_NO_STATE`.
 	ForceDeviceAttributeQuery *bool `form:"forceDeviceAttributeQuery,omitempty" json:"forceDeviceAttributeQuery,omitempty"`
 }
 
 // DeleteGroupRouteParams defines parameters for DeleteGroupRoute.
 type DeleteGroupRouteParams struct {
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DeleteOAuthClientParams defines parameters for DeleteOAuthClient.
 type DeleteOAuthClientParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // GetOAuthClientParams defines parameters for GetOAuthClient.
 type GetOAuthClientParams struct {
-	// Expand Expansion tokens that request related or computed fields for the returned resource.
+	// Expand The related or computed fields to include in the response.
 	Expand *[]string `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // ListOAuthClientSecretsParams defines parameters for ListOAuthClientSecrets.
 type ListOAuthClientSecretsParams struct {
-	// NextToken Opaque token for the next page of results.
-	//
-	// Pass the continuation token returned by the previous response, unchanged.
-	// Omit it to start from the first page.
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
 	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
 
-	// MaxResults Maximum number of results to return in one page.
-	//
-	// Defaults to 100. Values from 1 through 100 are accepted.
+	// MaxResults The maximum number of results to return in one page.
 	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
 }
 
 // UpsertOAuthClientSecretParams defines parameters for UpsertOAuthClientSecret.
 type UpsertOAuthClientSecretParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 }
 
 // DeleteOAuthClientSecretParams defines parameters for DeleteOAuthClientSecret.
 type DeleteOAuthClientSecretParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // DeletePluginParams defines parameters for DeletePlugin.
 type DeletePluginParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // DeleteSecretParams defines parameters for DeleteSecret.
 type DeleteSecretParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // DeleteSubscriptionParams defines parameters for DeleteSubscription.
 type DeleteSubscriptionParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 
 // GetSubscriptionParams defines parameters for GetSubscription.
 type GetSubscriptionParams struct {
-	// Expand Expansion tokens. This projection has no expandable relationships; omit or supply an empty array. Non-empty tokens are rejected.
+	// Expand Subscriptions have no fields to expand. Leave this out or send an empty list. Any other value is rejected.
 	Expand *[]string `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
 // DeleteTokenParams defines parameters for DeleteToken.
 type DeleteTokenParams struct {
-	// IdempotencyKey Client-chosen key that makes a non-idempotent request retry-safe, following draft-ietf-httpapi-idempotency-key-header. A committed response is stored for 24 hours and replayed for the same principal, operation, key and payload. Missing key returns 400 IDEMPOTENCY_KEY_REQUIRED, a key longer than 255 characters returns 400 IDEMPOTENCY_KEY_INVALID, the same key with a different payload returns 422, and the same key while the first request is still in flight returns 409. Requests rolled back before external provider attempts do not consume the key. Group mutations retain terminal failed responses after provider attempts together with received provider truth; their operation contract defines these replayable outcomes.
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
 	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
 
-	// IfMatch The quoted strong entity tag of the resource the client last read (its `etag` field or `ETag` response header). The mutation is applied only when it still matches: a stale value returns 412 PRECONDITION_FAILED and a missing header returns 428 PRECONDITION_REQUIRED. Wildcards are accepted only where the operation explicitly permits them.
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
 }
 

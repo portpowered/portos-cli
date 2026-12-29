@@ -1,6 +1,11 @@
 package api
 
-import "errors"
+import (
+	"errors"
+	"time"
+
+	"github.com/portpowered/portos-cli/internal/api"
+)
 
 // Sentinel errors for HTTP status code classification.
 // The error handler uses errors.Is() against these to identify 401/403
@@ -8,6 +13,8 @@ import "errors"
 var (
 	ErrUnauthorized = errors.New("unauthorized")
 	ErrForbidden    = errors.New("forbidden")
+	// ErrNoReason marks a WebSocket handshake refused with 403 and nothing that says what is wrong.
+	ErrNoReason = errors.New("the server refused the connection without a reason (status: 403)")
 )
 
 // Sentinel errors for connection and protocol failure classification.
@@ -40,6 +47,9 @@ type APIError struct {
 	Code       *string
 	Family     *string
 	Message    *string
+	Details    *api.ErrorDetails
+	// RetryAfter is how long the server asked to wait before the next WebSocket handshake. Zero when it did not say.
+	RetryAfter time.Duration `json:"-"`
 	Err        error
 }
 

@@ -379,3 +379,42 @@ func TestCredentialsStorage_SaveIsAtomicAndPrivate(t *testing.T) {
 		t.Fatalf("directory has %d entries after Save, want only the credentials file (no temp leftovers)", len(entries))
 	}
 }
+
+type fixedDir string
+
+func (d fixedDir) ConfigDir() string { return string(d) }
+
+// Pairing replaces the login in its folder, so the suggested command must never point at a normal login.
+func TestPairCommandKeepsTheNormalLogin(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("USERPROFILE", home)
+	const separate = "port --config-dir ~/.portos-events auth login --device --events"
+	const normal, paired = "access_token: a\n", "access_token: a\nlistener_id: l\n"
+	other := filepath.Join(home, "other")
+	own := `port --config-dir "` + other + `" auth login --device --events`
+	for _, test := range []struct{ name, flag, stored, want string }{
+		{"default folder, signed out", "", "", separate},
+		{"default folder, normal login", "", normal, separate},
+		{"default folder, paired", "", paired, "port auth login --device --events"},
+		{"own folder, signed out", other, "", own},
+		{"own folder, normal login", other, normal, separate},
+		{"own folder, paired", other, paired, own},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			dir := test.flag
+			if dir == "" {
+				dir = filepath.Join(home, ConfigDirName)
+			}
+			if err := os.MkdirAll(dir, 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(dir, CredentialsFileName), []byte(test.stored), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if got := NewManagerProvider(fixedDir(test.flag)).PairCommand(); got != test.want {
+				t.Errorf("got %s, want %s", got, test.want)
+			}
+		})
+	}
+}

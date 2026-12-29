@@ -1,9 +1,12 @@
 package account
 
 import (
+	"errors"
+
 	"github.com/portpowered/portos-cli/internal/cli/commandtree"
 	"github.com/portpowered/portos-cli/internal/clidocs"
 	commands "github.com/portpowered/portos-cli/internal/commands/account"
+	"github.com/portpowered/portos-cli/internal/exitcode"
 	"github.com/spf13/cobra"
 )
 
@@ -29,13 +32,11 @@ func (c *AuthCommand) Generate() *cobra.Command {
 		Short: "Authentication commands",
 		Long: `Manage authentication for the Port OS CLI.
 
-Prerequisite: run 'port init' first to create a configuration directory.
-
 Available authentication methods:
 
-  login        OAuth 2.0 device authorization flow. Use when you have a
-               client ID from the Port OS dashboard and a deployed
-               authorization server.
+  login        Sign in with your Port OS account in a browser. No client ID
+               or other setup is needed. Add --device on a machine that
+               cannot open a browser.
   set-token    Set an access token directly. Use when you already have a
                token (e.g., from an API or another tool).
   token        Print the current access token for another tool, refreshing
@@ -142,6 +143,9 @@ Use --device where no browser can open on this machine (a remote shell or
 an agent sandbox): the CLI prints a code and a link, you approve it in any
 signed-in browser, and the CLI stores a refreshable login.
 
+For live subscriptions, sign in with --device --events. Add --allow-send
+to request permission to send messages. A new login pairs a new listener.
+
 You can also authenticate without a browser:
 
   port auth set-token <token>    Set an access token directly
@@ -157,14 +161,24 @@ Both store a short-lived operational token that has no refresh token.`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
 			params := operatorLoginParams(cmd)
+			device, _ := cmd.Flags().GetBool("device")
+			events, _ := cmd.Flags().GetBool("events")
+			allowSend, _ := cmd.Flags().GetBool("allow-send")
+			if allowSend && !events {
+				return exitcode.NewInvalidArgument(errors.New("--allow-send requires --device --events"))
+			}
+			if events && (!device || params.IsOperator()) {
+				return exitcode.NewInvalidArgument(errors.New("--events requires a --device login"))
+			}
 			if params.IsOperator() {
 				return c.operator.Login(ctx, params)
 			}
-			device, _ := cmd.Flags().GetBool("device")
-			return c.command.Login(ctx, commands.LoginParams{Device: device})
+			return c.command.Login(ctx, commands.LoginParams{Device: device, Events: events, AllowSend: allowSend})
 		},
 	}
 	flags := cmd.Flags()
+	flags.Bool("events", false, "Pair this listener for subscriptions with --device")
+	flags.Bool("allow-send", false, "Also request message sending with --device --events")
 	flags.Bool("device", false, "Sign in with a device code approved in any signed-in browser, for machines that cannot open one")
 	flags.Bool("client-credentials", false, "Sign in as an operator OAuth client with a signed client assertion (private_key_jwt)")
 	flags.String("client-id", "", "OAuth client ID to assert; required with --client-credentials")

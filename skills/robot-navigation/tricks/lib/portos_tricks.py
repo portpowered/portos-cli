@@ -7,7 +7,7 @@ directly while a hold exists.
     from portos_tricks import Robot
 
     with Robot("my-vacuum") as robot:      # holds the robot; leaving the block releases it (docks)
-        start = robot.pose()
+        start = robot.start()
         robot.drive_to(start.x + 1.0, start.y)
         robot.turn_by(90)
         robot.checkpoint("arrived", pose=robot.pose())
@@ -44,6 +44,8 @@ SMALL_TURN_DEGREES = 2 * MIN_TURN_DEGREES
 # The robot answers a move as soon as it accepts it and drives on for the move's duration. move()
 # waits that long, then this much more for the robot to stop, before it reads the pose.
 SETTLE_SECONDS = 0.5
+NO_POSE = ("the robot has not reported a pose (a docked or newly added robot may report none until it "
+           "has driven off its dock; robot.start() does that)")
 # A straight drive that turned more than this went around something: re-aim before the next leg.
 BEND_DEGREES = 15.0
 
@@ -222,15 +224,31 @@ class Port:
 
 
 def _error(code: int, out: str, err: str) -> RobotError:
-    detail = ""
-    try:
-        detail = _first_message(json.loads(out))
-    except ValueError:
-        pass
+    detail = _json_error(out) or _json_error(err)
     if not detail:
         lines = [line for line in (err or out).strip().splitlines() if line.strip()]
         detail = lines[-1] if lines else "port exited %d" % code
     return _ERRORS.get(code, RobotError)(code, detail)
+
+
+def _json_error(text: str) -> str:
+    """The message of the first JSON error in text, with its code when it has one. --json prints
+    errors to stderr as an indented object, which log lines may precede."""
+    decoder = json.JSONDecoder()
+    at = 0
+    for line in (text or "").splitlines(True):
+        if line.lstrip().startswith("{"):
+            try:
+                value = decoder.raw_decode(text[at:].lstrip())[0]
+            except ValueError:
+                value = None
+            error = value.get("error") if isinstance(value, dict) else None
+            message = _first_message(value) if error else ""
+            if message:
+                code = error.get("code") if isinstance(error, dict) else None
+                return "%s (%s)" % (message, code) if code else message
+        at += len(line)
+    return ""
 
 
 def _first_message(value) -> str:
@@ -316,9 +334,18 @@ class Robot:
     # Reading.
 
     def pose(self) -> Pose:
-        """Reads the pose from the robot (a forced read, a few seconds)."""
-        value = self.port.json(["endpoint", "attribute", self.endpoint, "spatial/pose", "--force"])
-        return self._seen(Pose.from_attribute(value.get("value", value)))
+        """Reads the pose from the robot (a forced read, a few seconds). A robot that has not reported
+        one raises RobotError saying so."""
+        try:
+            value = self.port.json(["endpoint", "attribute", self.endpoint, "spatial/pose", "--force"])
+        except RobotError as failure:
+            if type(failure) is RobotError and "reported no value" in failure.detail:
+                raise RobotError(failure.code, "%s: %s" % (NO_POSE, failure.detail)) from failure
+            raise
+        value = value.get("value", value)
+        if not value or not value.get("point"):
+            raise RobotError(1, NO_POSE)
+        return self._seen(Pose.from_attribute(value))
 
     def start(self) -> Pose:
         """The pose to start a run from. A hold sends the robot nothing and a docked robot reports no

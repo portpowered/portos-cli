@@ -75,6 +75,8 @@ func (ts *tokenStorage) read(load func(*config.Manager) (*config.Credentials, er
 		return nil, fmt.Errorf("failed to load credentials: %w", err)
 	}
 	return &Credentials{
+		ListenerID:     creds.ListenerID,
+		AllowSend:      creds.AllowSend,
 		AccessToken:    creds.AccessToken,
 		RefreshToken:   creds.RefreshToken,
 		TokenType:      creds.TokenType,
@@ -85,6 +87,8 @@ func (ts *tokenStorage) read(load func(*config.Manager) (*config.Credentials, er
 
 func toConfig(creds *Credentials) *config.Credentials {
 	return &config.Credentials{
+		ListenerID:     creds.ListenerID,
+		AllowSend:      creds.AllowSend,
 		AccessToken:    creds.AccessToken,
 		RefreshToken:   creds.RefreshToken,
 		TokenType:      creds.TokenType,

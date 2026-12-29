@@ -15,9 +15,11 @@ import (
 	accesscli "github.com/portpowered/portos-cli/internal/cli/access"
 	accountcli "github.com/portpowered/portos-cli/internal/cli/account"
 	credentialcli "github.com/portpowered/portos-cli/internal/cli/credential"
+	droidcli "github.com/portpowered/portos-cli/internal/cli/droid"
 	endpointcli "github.com/portpowered/portos-cli/internal/cli/endpoint"
 	groupcli "github.com/portpowered/portos-cli/internal/cli/group"
 	hostcli "github.com/portpowered/portos-cli/internal/cli/host"
+	linkedaccountcli "github.com/portpowered/portos-cli/internal/cli/linkedaccount"
 	mediacli "github.com/portpowered/portos-cli/internal/cli/media"
 	messagecli "github.com/portpowered/portos-cli/internal/cli/message"
 	motioncli "github.com/portpowered/portos-cli/internal/cli/motion"
@@ -25,6 +27,7 @@ import (
 	servecli "github.com/portpowered/portos-cli/internal/cli/serve"
 	sessioncli "github.com/portpowered/portos-cli/internal/cli/session"
 	simulatorcli "github.com/portpowered/portos-cli/internal/cli/simulator"
+	subscriptioncli "github.com/portpowered/portos-cli/internal/cli/subscriptions"
 	upgradecli "github.com/portpowered/portos-cli/internal/cli/upgrade"
 	accesscommands "github.com/portpowered/portos-cli/internal/commands/access"
 	accountcommands "github.com/portpowered/portos-cli/internal/commands/account"
@@ -32,8 +35,10 @@ import (
 	bridgecommands "github.com/portpowered/portos-cli/internal/commands/bridge"
 	capturecommands "github.com/portpowered/portos-cli/internal/commands/capture"
 	credentialcommands "github.com/portpowered/portos-cli/internal/commands/credential"
+	droidcommands "github.com/portpowered/portos-cli/internal/commands/droid"
 	endpointcommands "github.com/portpowered/portos-cli/internal/commands/endpoint"
 	groupcommands "github.com/portpowered/portos-cli/internal/commands/group"
+	linkedaccountcommands "github.com/portpowered/portos-cli/internal/commands/linkedaccount"
 	messagecommands "github.com/portpowered/portos-cli/internal/commands/message"
 	motioncommands "github.com/portpowered/portos-cli/internal/commands/motion"
 	playaudiocommands "github.com/portpowered/portos-cli/internal/commands/playaudio"
@@ -42,6 +47,7 @@ import (
 	servecommands "github.com/portpowered/portos-cli/internal/commands/serve"
 	sessioncommands "github.com/portpowered/portos-cli/internal/commands/session"
 	simulatorcommands "github.com/portpowered/portos-cli/internal/commands/simulator"
+	subscriptioncommands "github.com/portpowered/portos-cli/internal/commands/subscriptions"
 	upgradecommands "github.com/portpowered/portos-cli/internal/commands/upgrade"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
@@ -102,8 +108,11 @@ var CommandsSet = wire.NewSet(
 	servecommands.NewServeCommand,
 	sessioncommands.NewSessionCommand,
 	credentialcommands.NewInputReader,
+	subscriptioncommands.NewCommand,
+	linkedaccountcommands.NewCommand,
 	routecommands.NewRouteCommand,
 	simulatorcommands.NewSimulatorCommand,
+	droidcommands.NewDroidCommand,
 	credentialcommands.NewTokenCommand,
 	credentialcommands.NewOAuthClientCommand,
 	credentialcommands.NewSecretCommand,
@@ -151,8 +160,11 @@ var CliSet = wire.NewSet(
 	sessioncli.NewSessionReleaseCommand,
 	endpointcli.NewEndpointManageCommands,
 	groupcli.NewGroupManageCommands,
+	subscriptioncli.NewCommands,
+	linkedaccountcli.NewCommands,
 	routecli.NewRouteCommands,
 	simulatorcli.NewSimulatorCommands,
+	droidcli.NewDroidCommands,
 	credentialcli.NewTokenCommands,
 	credentialcli.NewOAuthClientCommands,
 	credentialcli.NewSecretCommands,

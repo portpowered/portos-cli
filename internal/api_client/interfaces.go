@@ -163,6 +163,9 @@ type WebSocketClient interface {
 	// Connect establishes a WebSocket connection to the backend's /websockets endpoint
 	Connect(ctx context.Context) error
 
+	// ConnectMessages requires the bidirectional message protocol.
+	ConnectMessages(ctx context.Context, listenerID string) error
+
 	// ReadMessage reads the next message from the WebSocket connection
 	ReadMessage() ([]byte, error)
 

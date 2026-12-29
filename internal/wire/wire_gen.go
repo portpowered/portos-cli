@@ -14,9 +14,11 @@ import (
 	"github.com/portpowered/portos-cli/internal/cli/access"
 	account2 "github.com/portpowered/portos-cli/internal/cli/account"
 	credential2 "github.com/portpowered/portos-cli/internal/cli/credential"
+	droid2 "github.com/portpowered/portos-cli/internal/cli/droid"
 	"github.com/portpowered/portos-cli/internal/cli/endpoint"
 	"github.com/portpowered/portos-cli/internal/cli/group"
 	"github.com/portpowered/portos-cli/internal/cli/host"
+	linkedaccount2 "github.com/portpowered/portos-cli/internal/cli/linkedaccount"
 	"github.com/portpowered/portos-cli/internal/cli/media"
 	message2 "github.com/portpowered/portos-cli/internal/cli/message"
 	motion2 "github.com/portpowered/portos-cli/internal/cli/motion"
@@ -24,6 +26,7 @@ import (
 	serve2 "github.com/portpowered/portos-cli/internal/cli/serve"
 	"github.com/portpowered/portos-cli/internal/cli/session"
 	simulator2 "github.com/portpowered/portos-cli/internal/cli/simulator"
+	subscriptions2 "github.com/portpowered/portos-cli/internal/cli/subscriptions"
 	upgrade2 "github.com/portpowered/portos-cli/internal/cli/upgrade"
 	access2 "github.com/portpowered/portos-cli/internal/commands/access"
 	"github.com/portpowered/portos-cli/internal/commands/account"
@@ -31,8 +34,10 @@ import (
 	"github.com/portpowered/portos-cli/internal/commands/bridge"
 	"github.com/portpowered/portos-cli/internal/commands/capture"
 	"github.com/portpowered/portos-cli/internal/commands/credential"
+	"github.com/portpowered/portos-cli/internal/commands/droid"
 	endpoint2 "github.com/portpowered/portos-cli/internal/commands/endpoint"
 	group2 "github.com/portpowered/portos-cli/internal/commands/group"
+	"github.com/portpowered/portos-cli/internal/commands/linkedaccount"
 	"github.com/portpowered/portos-cli/internal/commands/message"
 	"github.com/portpowered/portos-cli/internal/commands/motion"
 	"github.com/portpowered/portos-cli/internal/commands/playaudio"
@@ -41,6 +46,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/commands/serve"
 	session2 "github.com/portpowered/portos-cli/internal/commands/session"
 	"github.com/portpowered/portos-cli/internal/commands/simulator"
+	"github.com/portpowered/portos-cli/internal/commands/subscriptions"
 	"github.com/portpowered/portos-cli/internal/commands/upgrade"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/flags"
@@ -131,8 +137,14 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	groupManageCommands := group.NewGroupManageCommands(groupGroupCommand)
 	routeCommand := route.NewRouteCommand(apiClient, formatter)
 	routeCommands := route2.NewRouteCommands(routeCommand)
+	command := subscriptions.NewCommand(apiClient, formatter, managerProvider)
+	commands := subscriptions2.NewCommands(command)
+	linkedaccountCommand := linkedaccount.NewCommand(apiClient, formatter, managerProvider)
+	linkedaccountCommands := linkedaccount2.NewCommands(linkedaccountCommand)
 	simulatorCommand := simulator.NewSimulatorCommand(apiClient, formatter)
 	simulatorCommands := simulator2.NewSimulatorCommands(simulatorCommand)
+	droidCommand := droid.NewDroidCommand(apiClient, formatter)
+	droidCommands := droid2.NewDroidCommands(droidCommand)
 	tokenCommand := credential.NewTokenCommand(apiClient, formatter)
 	tokenCommands := credential2.NewTokenCommands(tokenCommand)
 	inputReader := credential.NewInputReader()
@@ -141,7 +153,7 @@ func InitializeCLI() (*cli.CLIApp, error) {
 	secretCommand := credential.NewSecretCommand(apiClient, formatter, inputReader)
 	secretCommands := credential2.NewSecretCommands(secretCommand)
 	serveCommand := serve.NewServeCommand(apiClient, formatter, service, loggerRef)
-	serveServeCommand := serve2.NewServeCommand(serveCommand)
+	serveServeCommand := serve2.NewServeCommand(serveCommand, managerProvider)
 	hostCommand := host.NewHostCommand(managerProvider, apiClient, tokenStorage, recorder)
 	router := &cli.Router{
 		LoggerRef:                loggerRef,
@@ -188,7 +200,10 @@ func InitializeCLI() (*cli.CLIApp, error) {
 		EndpointManage:           endpointManageCommands,
 		GroupManage:              groupManageCommands,
 		Routes:                   routeCommands,
+		Subscriptions:            commands,
+		LinkedAccounts:           linkedaccountCommands,
 		Simulators:               simulatorCommands,
+		Droids:                   droidCommands,
 		Tokens:                   tokenCommands,
 		OAuthClients:             oAuthClientCommands,
 		Secrets:                  secretCommands,
@@ -276,8 +291,14 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	groupManageCommands := group.NewGroupManageCommands(groupGroupCommand)
 	routeCommand := route.NewRouteCommand(client, formatter)
 	routeCommands := route2.NewRouteCommands(routeCommand)
+	command := subscriptions.NewCommand(client, formatter, managerProvider)
+	commands := subscriptions2.NewCommands(command)
+	linkedaccountCommand := linkedaccount.NewCommand(client, formatter, managerProvider)
+	linkedaccountCommands := linkedaccount2.NewCommands(linkedaccountCommand)
 	simulatorCommand := simulator.NewSimulatorCommand(client, formatter)
 	simulatorCommands := simulator2.NewSimulatorCommands(simulatorCommand)
+	droidCommand := droid.NewDroidCommand(client, formatter)
+	droidCommands := droid2.NewDroidCommands(droidCommand)
 	tokenCommand := credential.NewTokenCommand(client, formatter)
 	tokenCommands := credential2.NewTokenCommands(tokenCommand)
 	inputReader := credential.NewInputReader()
@@ -286,7 +307,7 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 	secretCommand := credential.NewSecretCommand(client, formatter, inputReader)
 	secretCommands := credential2.NewSecretCommands(secretCommand)
 	serveCommand := serve.NewServeCommand(client, formatter, service, loggerRef)
-	serveServeCommand := serve2.NewServeCommand(serveCommand)
+	serveServeCommand := serve2.NewServeCommand(serveCommand, managerProvider)
 	hostCommand := host.NewHostCommand(managerProvider, client, tokenStorage, recorder)
 	router := &cli.Router{
 		LoggerRef:                loggerRef,
@@ -333,7 +354,10 @@ func InitializeMockCLI(httpClient *http.Client, cliWriter output.Writer) (*cli.C
 		EndpointManage:           endpointManageCommands,
 		GroupManage:              groupManageCommands,
 		Routes:                   routeCommands,
+		Subscriptions:            commands,
+		LinkedAccounts:           linkedaccountCommands,
 		Simulators:               simulatorCommands,
+		Droids:                   droidCommands,
 		Tokens:                   tokenCommands,
 		OAuthClients:             oAuthClientCommands,
 		Secrets:                  secretCommands,
@@ -362,9 +386,9 @@ var AuthSet = wire.NewSet(auth.NewTokenStorage, auth.NewDeviceAuthClient, auth.N
 // FlagsSet provides global flags dependencies
 var FlagsSet = wire.NewSet(flags.NewGlobalFlags)
 
-var CommandsSet = wire.NewSet(capture.NewRecorder, account.NewInitCommand, account.NewStatusCommand, upgrade.NewUpgradeCommand, upgrade.NewNotifier, account.NewAuthCommand, endpoint2.NewEndpointCommand, group2.NewGroupCommand, message.NewMessageCommand, record.NewSnapshotCommand, record.NewRecordCommand, bridge.NewBridgeCommand, avatar.NewAvatarCommand, motion.NewMoveCommand, playaudio.NewPlayAudioCommand, access2.NewRulesCommand, access2.NewEstablishCommand, access2.NewPrincipalsCommand, account.NewOperatorAuthCommand, serve.NewServeCommand, session2.NewSessionCommand, credential.NewInputReader, route.NewRouteCommand, simulator.NewSimulatorCommand, credential.NewTokenCommand, credential.NewOAuthClientCommand, credential.NewSecretCommand)
+var CommandsSet = wire.NewSet(capture.NewRecorder, account.NewInitCommand, account.NewStatusCommand, upgrade.NewUpgradeCommand, upgrade.NewNotifier, account.NewAuthCommand, endpoint2.NewEndpointCommand, group2.NewGroupCommand, message.NewMessageCommand, record.NewSnapshotCommand, record.NewRecordCommand, bridge.NewBridgeCommand, avatar.NewAvatarCommand, motion.NewMoveCommand, playaudio.NewPlayAudioCommand, access2.NewRulesCommand, access2.NewEstablishCommand, access2.NewPrincipalsCommand, account.NewOperatorAuthCommand, serve.NewServeCommand, session2.NewSessionCommand, credential.NewInputReader, subscriptions.NewCommand, linkedaccount.NewCommand, route.NewRouteCommand, simulator.NewSimulatorCommand, droid.NewDroidCommand, credential.NewTokenCommand, credential.NewOAuthClientCommand, credential.NewSecretCommand)
 
-var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), account2.NewInitCommand, account2.NewStatusCommand, upgrade2.NewUpgradeCommand, account2.NewAuthCommand, account2.NewAuthSetTokenCommand, account2.NewAuthLoginCommand, account2.NewAuthTokenCommand, endpoint.NewEndpointCommand, endpoint.NewEndpointListCommand, endpoint.NewEndpointShowCommand, endpoint.NewEndpointAttributeCommand, group.NewGroupCommand, group.NewGroupListCommand, group.NewGroupRoutesCommand, message2.NewMessageCommand, media.NewSnapshotCommand, media.NewRecordCommand, media.NewBridgeCommand, media.NewAvatarCommand, motion2.NewMoveCliCommand, media.NewPlayAudioCliCommand, message2.NewListCommandsCliCommand, access.NewRulesCommand, access.NewListRulesCommand, access.NewCreateRuleCommand, access.NewDeleteRuleCommand, access.NewEstablishGroupCommand, access.NewEstablishGrantCommand, access.NewEstablishRevokeCommand, access.NewEstablishCheckCommand, access.NewEstablishListCommand, access.NewPrincipalsGroupCommand, access.NewPrincipalsListCommand, access.NewPrincipalsDeleteCommand, session.NewSessionGroupCommand, session.NewSessionHoldCommand, session.NewSessionStatusCommand, session.NewSessionReleaseCommand, endpoint.NewEndpointManageCommands, group.NewGroupManageCommands, route2.NewRouteCommands, simulator2.NewSimulatorCommands, credential2.NewTokenCommands, credential2.NewOAuthClientCommands, credential2.NewSecretCommands, serve2.NewServeCommand, host.NewHostCommand, cli.NewRootCommand)
+var CliSet = wire.NewSet(wire.Struct(new(cli.Router), "*"), account2.NewInitCommand, account2.NewStatusCommand, upgrade2.NewUpgradeCommand, account2.NewAuthCommand, account2.NewAuthSetTokenCommand, account2.NewAuthLoginCommand, account2.NewAuthTokenCommand, endpoint.NewEndpointCommand, endpoint.NewEndpointListCommand, endpoint.NewEndpointShowCommand, endpoint.NewEndpointAttributeCommand, group.NewGroupCommand, group.NewGroupListCommand, group.NewGroupRoutesCommand, message2.NewMessageCommand, media.NewSnapshotCommand, media.NewRecordCommand, media.NewBridgeCommand, media.NewAvatarCommand, motion2.NewMoveCliCommand, media.NewPlayAudioCliCommand, message2.NewListCommandsCliCommand, access.NewRulesCommand, access.NewListRulesCommand, access.NewCreateRuleCommand, access.NewDeleteRuleCommand, access.NewEstablishGroupCommand, access.NewEstablishGrantCommand, access.NewEstablishRevokeCommand, access.NewEstablishCheckCommand, access.NewEstablishListCommand, access.NewPrincipalsGroupCommand, access.NewPrincipalsListCommand, access.NewPrincipalsDeleteCommand, session.NewSessionGroupCommand, session.NewSessionHoldCommand, session.NewSessionStatusCommand, session.NewSessionReleaseCommand, endpoint.NewEndpointManageCommands, group.NewGroupManageCommands, subscriptions2.NewCommands, linkedaccount2.NewCommands, route2.NewRouteCommands, simulator2.NewSimulatorCommands, droid2.NewDroidCommands, credential2.NewTokenCommands, credential2.NewOAuthClientCommands, credential2.NewSecretCommands, serve2.NewServeCommand, host.NewHostCommand, cli.NewRootCommand)
 
 // TransportSet provides the resolver that picks cloud or session host per message.
 var TransportSet = wire.NewSet(transport.NewResolver)

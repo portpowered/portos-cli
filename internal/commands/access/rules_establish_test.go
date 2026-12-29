@@ -156,11 +156,11 @@ func TestEstablishGrantSendsExactConditionsThenEvaluates(t *testing.T) {
 		wantConds     []api.AccessControlRuleCondition
 		wantEvalRegio string
 	}{
-		"variant only":      {"", []api.AccessControlRuleCondition{{Key: api.AUTHVARIANT, Comparator: api.EQUALS, Value: "TUYA_OAUTH"}}, "global"},
-		"explicit wildcard": {"*", []api.AccessControlRuleCondition{{Key: api.AUTHVARIANT, Comparator: api.EQUALS, Value: "TUYA_OAUTH"}}, "global"},
+		"variant only":      {"", []api.AccessControlRuleCondition{{Key: api.AccessControlConditionKeyAuthVariant, Comparator: api.EQUALS, Value: "TUYA_OAUTH"}}, "global"},
+		"explicit wildcard": {"*", []api.AccessControlRuleCondition{{Key: api.AccessControlConditionKeyAuthVariant, Comparator: api.EQUALS, Value: "TUYA_OAUTH"}}, "global"},
 		"with region": {"eu", []api.AccessControlRuleCondition{
-			{Key: api.AUTHVARIANT, Comparator: api.EQUALS, Value: "TUYA_OAUTH"},
-			{Key: api.REGIONALIZATION, Comparator: api.EQUALS, Value: "eu"},
+			{Key: api.AccessControlConditionKeyAuthVariant, Comparator: api.EQUALS, Value: "TUYA_OAUTH"},
+			{Key: api.AccessControlConditionKeyRegionalization, Comparator: api.EQUALS, Value: "eu"},
 		}, "eu"},
 	}
 	for name, tc := range cases {
@@ -239,9 +239,9 @@ func printedOutput(t *testing.T, h *establishHarness) map[string]any {
 }
 
 func ruleWith(id, variant, region string) api.AccessControlRule {
-	conds := []api.AccessControlRuleCondition{{Key: api.AUTHVARIANT, Comparator: api.EQUALS, Value: variant}}
+	conds := []api.AccessControlRuleCondition{{Key: api.AccessControlConditionKeyAuthVariant, Comparator: api.EQUALS, Value: variant}}
 	if region != "" {
-		conds = append(conds, api.AccessControlRuleCondition{Key: api.REGIONALIZATION, Comparator: api.EQUALS, Value: region})
+		conds = append(conds, api.AccessControlRuleCondition{Key: api.AccessControlConditionKeyRegionalization, Comparator: api.EQUALS, Value: region})
 	}
 	return api.AccessControlRule{Id: id, Effect: api.AccessControlRuleEffectALLOW, Conditions: conds}
 }
@@ -268,6 +268,37 @@ func TestEstablishRevokeDeletesEveryMatchAndReadsBack(t *testing.T) {
 	}
 	if rules.calls[len(rules.calls)-1] != "evaluate" {
 		t.Fatalf("revoke must end with an evaluate readback: %v", rules.calls)
+	}
+}
+
+// A server from before condition keys were port1 IDs returns their old names.
+func TestEstablishRevokeMatchesRulesFromAnOlderServer(t *testing.T) {
+	older := ruleWith("r1", "TUYA_OAUTH", "eu")
+	older.Conditions[0].Key, older.Conditions[1].Key = "AUTH_VARIANT", "REGIONALIZATION"
+	rules := &fakeRules{
+		listed:  []api.AccessControlRule{older},
+		permits: func() api.EvaluateAccessControlRuleResult { return api.EvaluateAccessControlRuleResultDENY },
+	}
+	h := newEstablishHarness(t, rules)
+	p := baseParams()
+	p.Regionalization = "eu"
+	if err := h.cmd.Revoke(context.Background(), p); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(rules.deleted, ",") != "r1" {
+		t.Fatalf("deleted = %v", rules.deleted)
+	}
+}
+
+func TestParseConditionsAcceptsEveryNameOfAKey(t *testing.T) {
+	for _, name := range []string{"auth-variant", "AUTH_VARIANT", "auth_variant", "port1/systems/zero/condition-keys/auth-variant"} {
+		conditions, err := parseConditions([]string{name + "=customer-oauth"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if conditions[0].Key != api.AccessControlConditionKeyAuthVariant {
+			t.Fatalf("%s was read as %s", name, conditions[0].Key)
+		}
 	}
 }
 
@@ -329,7 +360,7 @@ func TestEstablishSystemZeroListFailureFailsCommandNamingOwner(t *testing.T) {
 
 func TestEstablishRevokeSkipsRulesWithExtraConditions(t *testing.T) {
 	extra := ruleWith("extra", "TUYA_OAUTH", "")
-	extra.Conditions = append(extra.Conditions, api.AccessControlRuleCondition{Key: api.TARGETOPERATION, Comparator: api.EQUALS, Value: "x"})
+	extra.Conditions = append(extra.Conditions, api.AccessControlRuleCondition{Key: api.AccessControlConditionKeyTargetOperation, Comparator: api.EQUALS, Value: "x"})
 	rules := &fakeRules{listed: []api.AccessControlRule{ruleWith("r1", "TUYA_OAUTH", ""), extra},
 		permits: func() api.EvaluateAccessControlRuleResult { return api.EvaluateAccessControlRuleResultDENY }}
 	h := newEstablishHarness(t, rules)

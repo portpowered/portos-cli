@@ -70,6 +70,32 @@ needed, for an SDK or a script:
 export PORTOS_ACCESS_TOKEN=$(port auth token)
 ```
 
+## Watch a device (preview)
+
+Live events work today for Tuya switch power, Tuya wireless button presses, Ring doorbell presses and Ring motion, on
+deployments with paired listeners. Turn them on with your normal login, then pair a second login in its own folder and
+listen with it:
+
+```sh
+port account list
+port account enable-events <account-id>
+port --config-dir ~/.portos-events auth login --device --events
+port --config-dir ~/.portos-events subscriptions create "$DEVICE_ID" --event doorbell.chime
+port --config-dir ~/.portos-events serve
+```
+
+`--event` takes `power.changed`, `doorbell.chime`, `motion.detected` or `button.pressed`.
+
+`serve` prints one JSON message per line on stdout. It reconnects by itself and says so on stderr. After a gap
+of up to 30 minutes, one late message arrives if the switch ended in a different state. Changes that cancelled out, and
+changes in a longer gap, are not sent. A press or motion in a gap is lost. For a switch, read the current state after a reconnect. Use `data.header.id` to skip duplicates.
+It exits with status 3 when the pairing was revoked or expired; pair again and recreate the subscriptions. It exits with
+status 1 when the server refuses it without a reason, most likely because live events are not switched on there. Add
+`--allow-send` at login if the listener needs to send messages on stdin.
+
+[How to react to device events](https://portoperatingsystem.com/docs/user-guides/how-to-react-to-device-events/) has a
+script that runs a command when a switch turns on.
+
 ## Use
 
 ```bash

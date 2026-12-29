@@ -6,6 +6,7 @@ package endpointid
 
 import (
 	"encoding/base64"
+	"encoding/hex"
 	"strings"
 
 	"github.com/google/uuid"
@@ -64,4 +65,27 @@ func Same(a, b string) bool {
 		return ka == kb
 	}
 	return a == b
+}
+
+// FullListener accepts full endpoint IDs including opaque installation keys.
+// This only checks syntax. The server authorizes the pairing from the grant.
+func FullListener(id string) bool {
+	parts := strings.Split(id, "/")
+	if len(parts) != fullSegments || parts[0] != "port1" || parts[3] != "endpoints" {
+		return false
+	}
+	for _, part := range parts {
+		if part == "" || part == "." || part == ".." || strings.ContainsAny(part, " \t\r\n?#%") {
+			return false
+		}
+	}
+	if key, ok := strings.CutPrefix(parts[4], "cli-"); ok {
+		if len(key) != 64 || strings.ToLower(key) != key {
+			return false
+		}
+		_, err := hex.DecodeString(key)
+		return err == nil
+	}
+	_, ok := Key(id)
+	return ok
 }
