@@ -68,7 +68,10 @@ func settings(cmd *cobra.Command) commands.Settings {
 		value := commandtree.FlagValue(cmd, name)
 		return &value
 	}
-	return commands.Settings{Name: given("name"), Instructions: given("instructions"), InstructionsFile: given("instructions-file"), Greeting: given("greeting")}
+	return commands.Settings{
+		Name: given("name"), Instructions: given("instructions"), InstructionsFile: given("instructions-file"), Effort: given("effort"),
+		Greeting: given("greeting"), Voice: given("voice"), SpeechEagerness: given("speech-eagerness"),
+	}
 }
 
 // Start returns the cobra command for droid start.

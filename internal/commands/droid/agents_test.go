@@ -32,11 +32,12 @@ func TestCreateSendsWhatTheFlagsName(t *testing.T) {
 		t.Fatal(err)
 	}
 	command, fake, _ := setup(t, step{err: errors.New("request failed: EOF")}, droid("GPT_LIVE", ""))
-	settings := Settings{Name: text("Front door"), InstructionsFile: &file, Greeting: text("I am an automated assistant.")}
+	settings := Settings{Name: text("Front door"), InstructionsFile: &file, Greeting: text("I am an automated assistant."),
+		Voice: text("vesper"), SpeechEagerness: text("high"), Effort: text("low")}
 	if err := command.Create(t.Context(), CreateParams{Settings: settings, Runtime: "gpt-live", IdempotencyKey: "mine"}); err != nil {
 		t.Fatal(err)
 	}
-	want := `{"agent":{"greeting":"I am an automated assistant.","instructions":"Never open the door.\n","modelRuntime":"GPT_LIVE","name":{"type":"PLAIN","value":"Front door"}}}`
+	want := `{"agent":{"effort":"LOW","greeting":"I am an automated assistant.","instructions":"Never open the door.\n","modelRuntime":"GPT_LIVE","name":{"type":"PLAIN","value":"Front door"},"speechEagerness":"HIGH","voice":"vesper"}}`
 	if len(fake.sent) != 2 || fake.sent[0] != (sent{"POST", "/agents", want, "mine"}) || fake.sent[1] != fake.sent[0] {
 		t.Errorf("sent %+v, want twice %s", fake.sent, want)
 	}
@@ -51,6 +52,10 @@ func TestSettingsThatCannotBeSaved(t *testing.T) {
 		"8000 characters":      {Settings: Settings{Instructions: text(strings.Repeat("é", maxInstructions+1))}},
 		"300 characters":       {Settings: Settings{Greeting: text(strings.Repeat("é", maxGreeting+1))}, Runtime: "gpt-live"},
 		"only for droids with": {Settings: Settings{Greeting: text("Hi")}},
+		"--effort must be":     {Settings: Settings{Effort: text("max")}},
+		"--speech-eagerness m": {Settings: Settings{SpeechEagerness: text("eager")}, Runtime: "gpt-live"},
+		"--voice is only":      {Settings: Settings{Voice: text("vesper")}},
+		"--speech-eagerness i": {Settings: Settings{SpeechEagerness: text("low")}},
 		"the name is empty":    {Settings: Settings{Name: text(" ")}},
 	} {
 		command, _, _ := setup(t)
@@ -61,14 +66,25 @@ func TestSettingsThatCannotBeSaved(t *testing.T) {
 }
 
 func TestEditKeepsTheRest(t *testing.T) {
-	saved := `,"instructions":"Be kind.","greeting":"I am an automated assistant.","apps":["NOTES"],"selfEditing":false,"cameraInstructions":"Look up.","effort":"LOW"`
+	saved := `,"instructions":"Be kind.","greeting":"I am an automated assistant.","apps":["NOTES"],"selfEditing":false,"cameraInstructions":"Look up.","effort":"LOW","voice":"vesper","speechEagerness":"HIGH"`
 	command, fake, _ := setup(t, droid("GPT_LIVE", saved), droid("GPT_LIVE", saved))
 	if err := command.Edit(t.Context(), EditParams{ID: agentID, Settings: Settings{Name: text("Porch"), Greeting: text("")}}); err != nil {
 		t.Fatal(err)
 	}
-	want := `{"agent":{"apps":["NOTES"],"cameraInstructions":"Look up.","effort":"LOW","id":"` + agentID + `","instructions":"Be kind.","modelRuntime":"GPT_LIVE","name":{"type":"PLAIN","value":"Porch"},"selfEditing":false}}`
+	want := `{"agent":{"apps":["NOTES"],"cameraInstructions":"Look up.","effort":"LOW","id":"` + agentID + `","instructions":"Be kind.","modelRuntime":"GPT_LIVE","name":{"type":"PLAIN","value":"Porch"},"selfEditing":false,"speechEagerness":"HIGH","voice":"vesper"}}`
 	if fake.sent[1].body != want {
 		t.Errorf("sent %s, want %s", fake.sent[1].body, want)
+	}
+
+	command, fake, printed := setup(t, droid("GPT_LIVE", saved), droid("GPT_LIVE", saved))
+	if err := command.Edit(t.Context(), EditParams{ID: agentID, Settings: Settings{Voice: text(""), SpeechEagerness: text("low"), Effort: text("")}}); err != nil {
+		t.Fatal(err)
+	}
+	if body := fake.sent[1].body; strings.Contains(body, "voice") || strings.Contains(body, "effort") || !strings.Contains(body, `"speechEagerness":"LOW"`) {
+		t.Errorf("sent %s, want the default voice and effort", body)
+	}
+	if want := "\n  voice:    vesper\n  speech eagerness: high\n  effort:   low"; !strings.Contains(printed.out.String(), want) {
+		t.Errorf("printed %s, want %s", printed.out.String(), want)
 	}
 }
 

@@ -131,6 +131,13 @@ const (
 	AgentSessionStatusSTOPPING AgentSessionStatus = "STOPPING"
 )
 
+// Defines values for AgentSpeechEagerness.
+const (
+	AgentSpeechEagernessHIGH   AgentSpeechEagerness = "HIGH"
+	AgentSpeechEagernessLOW    AgentSpeechEagerness = "LOW"
+	AgentSpeechEagernessMEDIUM AgentSpeechEagerness = "MEDIUM"
+)
+
 // Defines values for AirQualityStandard.
 const (
 	AirQualityStandardAqi  AirQualityStandard = "AIR_QUALITY_INDEX"
@@ -2763,7 +2770,7 @@ type Agent struct {
 	// CreatedAt When the agent was created.
 	CreatedAt time.Time `json:"createdAt"`
 
-	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults` for `SKYDIVE`, and medium effort for the model that uses the devices of a `GPT_LIVE` agent. A change applies from the agent's next session.
 	Effort *AgentEffort `json:"effort,omitempty"`
 
 	// Etag Strong entity tag of this version.
@@ -2794,14 +2801,20 @@ type Agent struct {
 	// SelfEditing Whether the agent may change its own name, standing instructions, behavior and effort during a session. Such a change applies from its next session.
 	SelfEditing bool `json:"selfEditing"`
 
+	// SpeechEagerness How soon a `GPT_LIVE` agent answers when the visitor pauses. `LOW` gives them more time to finish, and `HIGH` answers sooner. A change applies from the agent's next conversation.
+	SpeechEagerness *AgentSpeechEagerness `json:"speechEagerness,omitempty"`
+
 	// VacuumInstructions Replaces the built-in text that tells the agent how a robot vacuum works. Empty or absent means the built-in text.
 	VacuumInstructions *string `json:"vacuumInstructions,omitempty"`
+
+	// Voice The voice of a `GPT_LIVE` agent. Absent for `SKYDIVE`.
+	Voice *string `json:"voice,omitempty"`
 }
 
 // AgentApp An app that an agent has beside its device.
 type AgentApp string
 
-// AgentEffort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+// AgentEffort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults` for `SKYDIVE`, and medium effort for the model that uses the devices of a `GPT_LIVE` agent. A change applies from the agent's next session.
 type AgentEffort string
 
 // AgentInput Creates an agent when `id` is omitted, or replaces everything the customer can set on an existing one. A field that is left out goes back to its default.
@@ -2818,7 +2831,7 @@ type AgentInput struct {
 	// CameraInstructions Replaces the built-in text that tells the agent how a camera works. Empty or absent means the built-in text.
 	CameraInstructions *string `json:"cameraInstructions,omitempty"`
 
-	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults` for `SKYDIVE`, and medium effort for the model that uses the devices of a `GPT_LIVE` agent. A change applies from the agent's next session.
 	Effort *AgentEffort `json:"effort,omitempty"`
 
 	// Greeting What a `GPT_LIVE` agent says first, word for word. It must contain "automated assistant". Omitted means "Hi, I'm an automated assistant. How can I help?". Refused for `SKYDIVE`.
@@ -2837,8 +2850,14 @@ type AgentInput struct {
 	// SelfEditing Whether the agent may change its own name, standing instructions, behavior and effort during a session. Such a change applies from its next session.
 	SelfEditing *bool `json:"selfEditing,omitempty"`
 
+	// SpeechEagerness How soon a `GPT_LIVE` agent answers when the visitor pauses. Omitted means `MEDIUM`. A change applies from the agent's next conversation. Refused for `SKYDIVE`.
+	SpeechEagerness *AgentSpeechEagerness `json:"speechEagerness,omitempty"`
+
 	// VacuumInstructions Replaces the built-in text that tells the agent how a robot vacuum works. Empty or absent means the built-in text.
 	VacuumInstructions *string `json:"vacuumInstructions,omitempty"`
+
+	// Voice The voice of a `GPT_LIVE` agent, by its name in OpenAI's list of voices for GPT-Live. An unknown name is refused with the names that are accepted. Omitted means `marin`. A change applies from the agent's next conversation. Refused for `SKYDIVE`.
+	Voice *string `json:"voice,omitempty"`
 }
 
 // AgentModelRuntime The model service that drives the agent. It is chosen when the agent is created, where `SKYDIVE` is the default, and can't change afterwards. `SKYDIVE` uses the owner's linked ChatGPT account and drives robot vacuums and cameras for up to a day. `GPT_LIVE` talks through a Ring camera or doorbell for up to 3 minutes, needs no linked account and can use the owner's other devices.
@@ -3018,6 +3037,9 @@ type AgentSessionMessage struct {
 
 // AgentSessionStatus Where the session is. STANDBY has no running container; the next instruction starts one. ENDED is final.
 type AgentSessionStatus string
+
+// AgentSpeechEagerness How soon a `GPT_LIVE` agent answers when the visitor pauses. `LOW` gives them more time to finish, and `HIGH` answers sooner. A change applies from the agent's next conversation.
+type AgentSpeechEagerness string
 
 // AirQualitySensorInterfaceAirQualityIndexAttribute The air quality index the device reports, with the standard the value is measured in.
 type AirQualitySensorInterfaceAirQualityIndexAttribute struct {

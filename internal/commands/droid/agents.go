@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -27,9 +28,17 @@ const (
 	maxTalk = 3 * time.Minute
 )
 
+// What --effort and --speech-eagerness take. The voices are only checked by the API, which gets new ones first.
+var (
+	efforts     = []string{"low", "medium", "high", "xhigh"}
+	eagernesses = []string{"low", "medium", "high"}
+)
+
 // Settings are what the flags of droid create and edit set. A nil field was not given.
 type Settings struct {
-	Name, Instructions, InstructionsFile, Greeting *string
+	Name, Instructions, InstructionsFile, Effort *string
+	// These are only for gpt-live droids.
+	Greeting, Voice, SpeechEagerness *string
 }
 
 // CreateParams contains parameters for droid create.
@@ -112,7 +121,7 @@ func (c *DroidCommand) Edit(ctx context.Context, params EditParams) error {
 		return err
 	}
 	if params.Settings == (Settings{}) {
-		return invalid("give at least one of --name, --instructions, --instructions-file and --greeting")
+		return invalid("give at least one of --name, --instructions, --instructions-file, --effort, --greeting, --voice and --speech-eagerness")
 	}
 	settings, err := params.read()
 	if err != nil {
@@ -185,10 +194,16 @@ func (s Settings) read() (Settings, error) {
 	if s.Greeting != nil && utf8.RuneCountInString(*s.Greeting) > maxGreeting {
 		return s, invalid("--greeting can be at most %d characters long", maxGreeting)
 	}
+	if s.Effort != nil && *s.Effort != "" && !slices.Contains(efforts, *s.Effort) {
+		return s, invalid("--effort must be low, medium, high or xhigh, not %q", *s.Effort)
+	}
+	if s.SpeechEagerness != nil && *s.SpeechEagerness != "" && !slices.Contains(eagernesses, *s.SpeechEagerness) {
+		return s, invalid("--speech-eagerness must be low, medium or high, not %q", *s.SpeechEagerness)
+	}
 	return s, nil
 }
 
-// apply puts the settings into the input of a droid. An empty greeting takes back the built-in one.
+// apply puts the settings into the input of a droid. An empty text takes back the default.
 func (s Settings) apply(input *api.AgentInput, runtime api.AgentModelRuntime) error {
 	if s.Name != nil {
 		name, err := apiresource.PlainName(*s.Name)
@@ -200,13 +215,36 @@ func (s Settings) apply(input *api.AgentInput, runtime api.AgentModelRuntime) er
 	if s.Instructions != nil {
 		input.Instructions = s.Instructions
 	}
-	if s.Greeting != nil {
-		if runtime != api.AgentModelRuntimeGPTLIVE {
-			return invalid("--greeting is only for droids with the runtime gpt-live")
+	if s.Effort != nil {
+		input.Effort = choice[api.AgentEffort](*s.Effort)
+	}
+	for _, flag := range []struct {
+		name  string
+		given *string
+	}{{"--greeting", s.Greeting}, {"--voice", s.Voice}, {"--speech-eagerness", s.SpeechEagerness}} {
+		if flag.given != nil && runtime != api.AgentModelRuntimeGPTLIVE {
+			return invalid("%s is only for droids with the runtime gpt-live", flag.name)
 		}
+	}
+	if s.Greeting != nil {
 		input.Greeting = apiresource.Optional(*s.Greeting)
 	}
+	if s.Voice != nil {
+		input.Voice = apiresource.Optional(*s.Voice)
+	}
+	if s.SpeechEagerness != nil {
+		input.SpeechEagerness = choice[api.AgentSpeechEagerness](*s.SpeechEagerness)
+	}
 	return nil
+}
+
+// choice returns the API's value for one of a flag, or nil for an empty one.
+func choice[Value ~string](flag string) *Value {
+	if flag == "" {
+		return nil
+	}
+	value := Value(strings.ToUpper(flag))
+	return &value
 }
 
 // checkMaxTime refuses a time that a gpt-live droid cannot have. The API has the last word; this names the flag.
@@ -252,6 +290,15 @@ func droidText(droid api.Agent) string {
 	text := fmt.Sprintf("%s\n  name:     %s\n  runtime:  %s", droid.Id, droid.Name.Value, runtimeName(droid.ModelRuntime))
 	if droid.Greeting != nil {
 		text += "\n  greeting: " + *droid.Greeting
+	}
+	if droid.Voice != nil {
+		text += "\n  voice:    " + *droid.Voice
+	}
+	if droid.SpeechEagerness != nil {
+		text += "\n  speech eagerness: " + strings.ToLower(string(*droid.SpeechEagerness))
+	}
+	if droid.Effort != nil {
+		text += "\n  effort:   " + strings.ToLower(string(*droid.Effort))
 	}
 	return text
 }
