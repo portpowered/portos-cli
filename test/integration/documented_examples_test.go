@@ -37,8 +37,9 @@ const (
 	docsRecordEnv = "PORTOS_DOCS_RECORD"
 )
 
-// docsHiddenCategories are the categories the CLI reference leaves out or shows without examples.
-var docsHiddenCategories = map[string]bool{"global": true, "rules": true, "principals": true, "droids": true}
+// docsHiddenCategories are the categories whose examples have no output. The CLI reference leaves them out or
+// shows them without examples.
+var docsHiddenCategories = map[string]bool{"global": true, "rules": true, "principals": true}
 
 // docsNotReplayed are the examples a stand-in API cannot run; their output is kept by hand from the
 // command that prints it.
@@ -156,8 +157,10 @@ func runDocsExample(t *testing.T, responses docsResponses, invocation string) (s
 	t.Setenv(config.EnvAccessToken, token)
 	t.Setenv(config.EnvAPIBaseURL, "https://api.portoperatingsystem.com")
 	t.Chdir(t.TempDir())
-	if err := os.WriteFile("key.txt", []byte("example"), 0o600); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"key.txt", "front-door.txt"} {
+		if err := os.WriteFile(name, []byte("example"), 0o600); err != nil {
+			t.Fatal(err)
+		}
 	}
 	configDir, err := os.MkdirTemp("", "port") // t.TempDir is too long for a socket path
 	if err != nil {

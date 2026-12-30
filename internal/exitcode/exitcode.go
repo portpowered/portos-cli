@@ -47,6 +47,14 @@ var providerCodeExits = map[string]int{
 	"camera_pin_required":             ExitCamera,
 }
 
+// errorCodeExits are the API error codes with an exit code of their own. A busy droid, device or service can
+// be tried again later.
+var errorCodeExits = map[api.ErrorCode]int{
+	api.ErrorCodeAGENTSESSIONCONFLICT:   ExitBusy,
+	api.ErrorCodeAGENTCAPACITYREACHED:   ExitBusy,
+	api.ErrorCodeAGENTDAILYLIMITREACHED: ExitBusy,
+}
+
 // messageOnlyExits are provider codes that exit by code only when a message
 // reply carries them. The host's hold routes also use hold_not_found (a 404
 // on release), which keeps its own exit code.
@@ -125,6 +133,11 @@ func Code(err error) int {
 
 	var apiErr *apiclient.APIError
 	if errors.As(err, &apiErr) {
+		if apiErr.Code != nil {
+			if code, ok := errorCodeExits[api.ErrorCode(*apiErr.Code)]; ok {
+				return code
+			}
+		}
 		switch {
 		case apiErr.StatusCode == http.StatusUnauthorized || apiErr.StatusCode == http.StatusForbidden:
 			return ExitAuth

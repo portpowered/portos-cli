@@ -1,4 +1,4 @@
-// Package droid starts, instructs and stops droids: AI agents that run in the cloud and drive one device.
+// Package droid sets up, starts, instructs and stops droids: AI agents that run in the cloud and drive one device.
 package droid
 
 import (
@@ -6,12 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/portpowered/portos-cli/internal/api"
 	apiclient "github.com/portpowered/portos-cli/internal/api_client"
 	"github.com/portpowered/portos-cli/internal/commands/apiresource"
@@ -22,21 +20,15 @@ import (
 const (
 	sessionsPath = "/agent-sessions"
 	sessionKind  = "agent-sessions"
+	droidKind    = "agents"
 
-	codeSessionConflict = "AGENT_SESSION_CONFLICT"
-	codeKeyInFlight     = "IDEMPOTENCY_KEY_IN_FLIGHT"
-
-	// attempts is how often a request is sent when no answer says whether it arrived.
-	attempts = 3
 	// pollEvery is the time between two reads of a starting session, and between two attempts.
 	pollEvery = 2 * time.Second
 	// startLimit outlasts the 2 minutes after which Port OS gives up on a droid that does not start.
 	startLimit = 3 * time.Minute
-	// writeLimit bounds one attempt of a change. The API answers a start within 40 seconds.
-	writeLimit = time.Minute
 )
 
-// DroidCommand controls droid sessions.
+// DroidCommand controls droids and their sessions.
 type DroidCommand struct {
 	apiClient apiclient.Client
 	formatter output.Formatter
@@ -53,48 +45,80 @@ type StartParams struct {
 	Endpoint string
 	// Instruction is the first thing to do; nil lets the droid wait.
 	Instruction *string
+	// Droid is the droid to run; empty takes the one last used on the device.
+	Droid string
+	// MaxTime is how long the droid may work; 0 takes the server's default.
+	MaxTime time.Duration
 	// Progress receives the session ID as soon as it is known.
 	Progress io.Writer
 }
 
 // Start starts a droid on a device and waits until it runs.
 func (c *DroidCommand) Start(ctx context.Context, params StartParams) error {
-	instruction := ""
-	if params.Instruction != nil {
-		if instruction = *params.Instruction; strings.TrimSpace(instruction) == "" {
-			return errEmptyInstruction()
-		}
-	}
-	endpoint, err := apiresource.FullID(ctx, c.apiClient, params.Endpoint)
+	input, err := sessionInput(params)
 	if err != nil {
 		return err
 	}
-	var session Session
-	request := startRequest{AgentSession: sessionInput{EndpointID: endpoint, Instruction: instruction}}
-	if err := c.write(ctx, sessionsPath, request, &session); err != nil {
+	input.EndpointId, err = apiresource.FullID(ctx, c.apiClient, params.Endpoint)
+	if err != nil {
+		return err
+	}
+	if err := c.checkMaxTime(ctx, params); err != nil {
+		return err
+	}
+	var session api.AgentSession
+	if err := c.write(ctx, sessionsPath, api.CreateAgentSessionRequest{AgentSession: input}, apiclient.WriteOptions{}, &session); err != nil {
 		return startError(err)
 	}
-	c.note(params.Progress, "Starting session %s\n", session.ID)
+	c.note(params.Progress, "Starting session %s\n", session.Id)
 	if session, err = c.waitUntilStarted(ctx, session); err != nil {
-		return explain(err, fmt.Sprintf("session %s may still be starting; check it with 'port droid status %s'", session.ID, session.ID))
+		return explain(err, fmt.Sprintf("session %s may still be starting; check it with 'port droid status %s'", session.Id, session.Id))
 	}
 	// A droid that a person paused while it started has started too.
-	if session.Status != statusRunning && session.Status != statusPaused {
-		return fmt.Errorf("the droid did not start: session %s is %s", session.ID, stateText(session))
+	if session.Status != api.AgentSessionStatusRUNNING && session.Status != api.AgentSessionStatusPAUSED {
+		return fmt.Errorf("the droid did not start: session %s is %s", session.Id, stateText(session))
 	}
 	return apiresource.PrintDocument(c.formatter, session, sessionText(session))
 }
 
-// startError names the open session that a busy device has, so the caller can use or stop it.
+// sessionInput checks the flags of droid start.
+func sessionInput(params StartParams) (api.AgentSessionInput, error) {
+	input := api.AgentSessionInput{Instruction: params.Instruction, AgentId: apiresource.Optional(params.Droid)}
+	if input.Instruction != nil && strings.TrimSpace(*input.Instruction) == "" {
+		return input, errEmptyInstruction()
+	}
+	if params.Droid != "" {
+		if _, err := apiresource.OwnedPath(params.Droid, droidKind); err != nil {
+			return input, err
+		}
+	}
+	if params.MaxTime != 0 {
+		if params.MaxTime%time.Second != 0 {
+			return input, exitcode.NewInvalidArgument(errors.New("--max-time must be whole seconds"))
+		}
+		seconds := int(params.MaxTime / time.Second)
+		input.MaxSeconds = &seconds
+	}
+	return input, nil
+}
+
+// startError names the open session that a busy device has, so the caller can use or stop it, and the time
+// at which a droid without minutes can talk again.
 func startError(err error) error {
 	var apiErr *apiclient.APIError
-	if errors.As(err, &apiErr) && hasCode(apiErr, codeSessionConflict) && apiErr.Details != nil && apiErr.Details.AgentSessionId != nil {
+	if errors.As(err, &apiErr) && hasCode(apiErr, string(api.ErrorCodeAGENTSESSIONCONFLICT)) && apiErr.Details != nil && apiErr.Details.AgentSessionId != nil {
 		open := *apiErr.Details.AgentSessionId
 		message := fmt.Sprintf("this device or droid already has an open session: %s. Use 'port droid tell' or 'port droid stop' with it", open)
 		apiErr.Message = &message // The JSON error prints this field.
 		apiErr.Err = errors.New(message)
 	}
-	if unanswered(err) {
+	if errors.As(err, &apiErr) && hasCode(apiErr, string(api.ErrorCodeAGENTDAILYLIMITREACHED)) && apiErr.Details != nil && apiErr.Details.RetryAfterSeconds != nil {
+		again := time.Now().Add(time.Duration(*apiErr.Details.RetryAfterSeconds) * time.Second)
+		message := fmt.Sprintf("%s. Try again after %s", apiresource.ValueOr(apiErr.Message, "no minutes are left today"), again.Format("15:04"))
+		apiErr.Message = &message
+		apiErr.Err = errors.New(message)
+	}
+	if apiresource.Unanswered(err) {
 		return explain(err, "no answer says whether the droid started; check with 'port droid status' before you start it again")
 	}
 	return fmt.Errorf("failed to start the droid: %w", err)
@@ -121,42 +145,62 @@ func errEmptyInstruction() error {
 
 // waitUntilStarted reads the session until it leaves STARTING. A read that gets no answer is repeated,
 // because the droid starts all the same.
-func (c *DroidCommand) waitUntilStarted(ctx context.Context, session Session) (Session, error) {
-	path, err := apiresource.OwnedPath(session.ID, sessionKind)
+func (c *DroidCommand) waitUntilStarted(ctx context.Context, session api.AgentSession) (api.AgentSession, error) {
+	path, err := apiresource.OwnedPath(session.Id, sessionKind)
 	if err != nil {
 		return session, err
 	}
 	ctx, cancel := context.WithTimeout(ctx, startLimit)
 	defer cancel()
-	for session.Status == statusStarting {
-		if err := c.pause(ctx); err != nil {
+	for session.Status == api.AgentSessionStatusSTARTING {
+		if err := apiresource.Pause(ctx, c.pollEvery); err != nil {
 			return session, err
 		}
-		var latest Session
+		var latest api.AgentSession
 		if err := c.apiClient.Resources().Read(ctx, path, nil, &latest); err == nil {
 			session = latest
-		} else if !unanswered(err) {
+		} else if !apiresource.Unanswered(err) {
 			return session, err
 		}
 	}
 	return session, nil
 }
 
-// List prints the open sessions, one page at a time.
-func (c *DroidCommand) List(ctx context.Context, page apiresource.PageParams) error {
+// ListParams contains parameters for the list of droid status.
+type ListParams struct {
+	apiresource.PageParams
+	// All also lists the sessions that have ended.
+	All bool
+	// Droid lists only the sessions of one droid.
+	Droid string
+}
+
+// List prints sessions, one page at a time, newest first.
+func (c *DroidCommand) List(ctx context.Context, params ListParams) error {
+	page, what := params.PageParams, "open droid sessions"
 	if err := page.Validate(); err != nil {
 		return err
 	}
 	query := page.Values()
-	query.Set("open", "true")
+	if params.All {
+		what = "droid sessions"
+	} else {
+		query.Set("open", "true")
+	}
+	if params.Droid != "" {
+		if _, err := apiresource.OwnedPath(params.Droid, droidKind); err != nil {
+			return err
+		}
+		query.Set("agentId", params.Droid)
+	}
 	var response struct {
-		Results           []Session              `json:"results"`
+		Results           []api.AgentSession     `json:"results"`
 		PaginationContext *api.PaginationContext `json:"paginationContext"`
 	}
 	if err := c.apiClient.Resources().Read(ctx, sessionsPath, query, &response); err != nil {
-		return apiresource.ListError("open droid sessions", page, err)
+		return apiresource.ListError(what, page, err)
 	}
-	return apiresource.PrintPage(c.formatter, "sessions", "open droid sessions", response.Results, response.PaginationContext, sessionText)
+	return apiresource.PrintPage(c.formatter, "sessions", what, response.Results, response.PaginationContext, sessionText)
 }
 
 // Show prints one session with its tasks.
@@ -174,15 +218,15 @@ func (c *DroidCommand) Show(ctx context.Context, id string) error {
 		return fmt.Errorf("the session is %s, but its tasks could not be read: %w", session.Status, err)
 	}
 	document := struct {
-		Session
+		api.AgentSession
 		Tasks []Task `json:"tasks"`
 	}{session, tasks}
 	return apiresource.PrintDocument(c.formatter, document, sessionText(session)+tasksText(tasks))
 }
 
 // tasks returns the tasks of one session. The API lists them only in the document about the whole droid.
-func (c *DroidCommand) tasks(ctx context.Context, session Session) ([]Task, error) {
-	path, err := apiresource.OwnedPath(session.AgentID, "agents")
+func (c *DroidCommand) tasks(ctx context.Context, session api.AgentSession) ([]Task, error) {
+	path, err := apiresource.OwnedPath(session.AgentId, droidKind)
 	if err != nil {
 		return nil, err
 	}
@@ -194,7 +238,7 @@ func (c *DroidCommand) tasks(ctx context.Context, session Session) ([]Task, erro
 	}
 	tasks := []Task{}
 	for _, task := range document.Tasks {
-		if task.SessionID == session.ID {
+		if task.SessionID == session.Id {
 			tasks = append(tasks, task)
 		}
 	}
@@ -215,11 +259,11 @@ func (c *DroidCommand) Tell(ctx context.Context, id, instruction string) error {
 	if err != nil {
 		return err
 	}
-	if session.Status == statusPaused {
+	if session.Status == api.AgentSessionStatusPAUSED {
 		return apiclient.NewSetupError("a person has paused this droid; resume it on its page first: https://portoperatingsystem.com/droids/")
 	}
-	request := desiredStateRequest{DesiredState: statusRunning, Instruction: instruction}
-	if err := c.write(ctx, path+"/desired-state", request, &session); err != nil {
+	request := api.SetAgentSessionDesiredStateRequest{DesiredState: api.AgentSessionDesiredStateRUNNING, Instruction: &instruction}
+	if err := c.write(ctx, path+"/desired-state", request, apiclient.WriteOptions{}, &session); err != nil {
 		return fmt.Errorf("failed to instruct the droid: %w", err)
 	}
 	return apiresource.PrintDocument(c.formatter, session, "Instruction sent.\n"+sessionText(session))
@@ -231,15 +275,15 @@ func (c *DroidCommand) Stop(ctx context.Context, id string) error {
 	if err != nil {
 		return err
 	}
-	var session Session
-	if err := c.write(ctx, path+"/desired-state", desiredStateRequest{DesiredState: statusEnded}, &session); err != nil {
+	var session api.AgentSession
+	if err := c.write(ctx, path+"/desired-state", api.SetAgentSessionDesiredStateRequest{DesiredState: api.AgentSessionDesiredStateENDED}, apiclient.WriteOptions{}, &session); err != nil {
 		return fmt.Errorf("failed to stop the droid: %w", err)
 	}
 	return apiresource.PrintDocument(c.formatter, session, sessionText(session))
 }
 
-func (c *DroidCommand) read(ctx context.Context, path string) (Session, error) {
-	var session Session
+func (c *DroidCommand) read(ctx context.Context, path string) (api.AgentSession, error) {
+	var session api.AgentSession
 	if err := c.apiClient.Resources().Read(ctx, path, url.Values{}, &session); err != nil {
 		return session, fmt.Errorf("failed to read the droid session: %w", err)
 	}
@@ -247,47 +291,12 @@ func (c *DroidCommand) read(ctx context.Context, path string) (Session, error) {
 }
 
 // write sends one change, and sends it again under the same key while no answer says that it arrived.
-func (c *DroidCommand) write(ctx context.Context, path string, body, out any) error {
-	options := apiclient.WriteOptions{IdempotencyKey: uuid.NewString()}
-	for attempt := 1; ; attempt++ {
-		attemptCtx, cancel := context.WithTimeout(ctx, writeLimit)
-		err := c.apiClient.Resources().Write(attemptCtx, path, body, options, out)
-		cancel()
-		if err == nil || attempt == attempts || !unanswered(err) {
-			return err
-		}
-		if waitErr := c.pause(ctx); waitErr != nil {
-			return errors.Join(err, waitErr)
-		}
-	}
-}
-
-// unanswered reports whether err leaves open what happened to the request: it got no answer, the server
-// failed, or an earlier attempt with the same key is still being handled.
-func unanswered(err error) bool {
-	var setup *apiclient.SetupError
-	if errors.As(err, &setup) {
-		return false
-	}
-	var apiErr *apiclient.APIError
-	if !errors.As(err, &apiErr) {
-		return true
-	}
-	return apiErr.StatusCode >= http.StatusInternalServerError || hasCode(apiErr, codeKeyInFlight)
+func (c *DroidCommand) write(ctx context.Context, path string, body any, options apiclient.WriteOptions, out any) error {
+	options.IdempotencyKey = apiresource.KeyOrNew(options.IdempotencyKey)
+	return apiresource.WriteUntilAnswered(ctx, c.apiClient, path, body, options, out, c.pollEvery)
 }
 
 func hasCode(err *apiclient.APIError, code string) bool { return err.Code != nil && *err.Code == code }
-
-func (c *DroidCommand) pause(ctx context.Context) error {
-	timer := time.NewTimer(c.pollEvery)
-	defer timer.Stop()
-	select {
-	case <-ctx.Done():
-		return ctx.Err()
-	case <-timer.C:
-		return nil
-	}
-}
 
 func (c *DroidCommand) note(to io.Writer, format string, args ...any) {
 	if to != nil && !c.formatter.IsQuiet() {
@@ -295,15 +304,22 @@ func (c *DroidCommand) note(to io.Writer, format string, args ...any) {
 	}
 }
 
-func stateText(session Session) string {
+func stateText(session api.AgentSession) string {
 	if session.Error == nil {
-		return session.Status
+		return string(session.Status)
 	}
 	return fmt.Sprintf("%s, %s: %s", session.Status, session.Error.Reason, session.Error.Message)
 }
 
-func sessionText(session Session) string {
-	return fmt.Sprintf("%s\n  status:  %s\n  device:  %s\n  started: %s", session.ID, stateText(session), session.EndpointID, session.StartTime.Local().Format(time.RFC3339))
+func sessionText(session api.AgentSession) string {
+	text := fmt.Sprintf("%s\n  status:  %s\n  device:  %s\n  started: %s", session.Id, stateText(session), session.EndpointId, session.StartTime.Local().Format(time.RFC3339))
+	if session.EndTime != nil {
+		text += "\n  ended:   " + session.EndTime.Local().Format(time.RFC3339)
+	}
+	if session.Note != nil {
+		text += "\n  note:    " + *session.Note
+	}
+	return text
 }
 
 func tasksText(tasks []Task) string {

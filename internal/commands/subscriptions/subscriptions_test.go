@@ -14,6 +14,7 @@ import (
 	client "github.com/portpowered/portos-cli/internal/api_client"
 	resource "github.com/portpowered/portos-cli/internal/commands/apiresource"
 	"github.com/portpowered/portos-cli/internal/commands/commandtest"
+	"github.com/portpowered/portos-cli/internal/commands/events"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/exitcode"
 	"github.com/portpowered/portos-cli/internal/flags"
@@ -162,6 +163,10 @@ func (l *lookup) offers(members ...string) {
 	l.response = &api.EndpointQueryResponse{Results: api.EndpointsList{offering(source, members...)}}
 }
 
+func match(key, value string) api.Query {
+	return api.Query{Match: &api.QueryComparator{Key: &key, Value: &value}}
+}
+
 func TestEventShortcutsExpandToExactTerms(t *testing.T) {
 	const ns = "port1/systems/zero/capability-interfaces/"
 	for name, want := range map[string][2]string{
@@ -248,7 +253,7 @@ func TestInteractiveChoiceOffersOnlyWhatTheEndpointSupports(t *testing.T) {
 	}
 	endpoint := offering(source, "power/power")
 	*endpoint.Interfaces[0].Version = "2.0"
-	if len(offered(endpoint)) != 0 {
+	if len(events.Offered(endpoint)) != 0 {
 		t.Fatal("accepted unknown version")
 	}
 }

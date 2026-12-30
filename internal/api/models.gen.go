@@ -55,6 +55,82 @@ const (
 	AccessControlRuleEffectDENY  AccessControlRuleEffect = "DENY"
 )
 
+// Defines values for AgentApp.
+const (
+	AgentAppMIDI  AgentApp = "MIDI"
+	AgentAppNOTES AgentApp = "NOTES"
+)
+
+// Defines values for AgentEffort.
+const (
+	AgentEffortHIGH   AgentEffort = "HIGH"
+	AgentEffortLOW    AgentEffort = "LOW"
+	AgentEffortMEDIUM AgentEffort = "MEDIUM"
+	AgentEffortXHIGH  AgentEffort = "XHIGH"
+)
+
+// Defines values for AgentModelRuntime.
+const (
+	AgentModelRuntimeGPTLIVE AgentModelRuntime = "GPT_LIVE"
+	AgentModelRuntimeSKYDIVE AgentModelRuntime = "SKYDIVE"
+)
+
+// Defines values for AgentSessionDesiredState.
+const (
+	AgentSessionDesiredStateENDED   AgentSessionDesiredState = "ENDED"
+	AgentSessionDesiredStatePAUSED  AgentSessionDesiredState = "PAUSED"
+	AgentSessionDesiredStateRUNNING AgentSessionDesiredState = "RUNNING"
+)
+
+// Defines values for AgentSessionErrorReason.
+const (
+	AgentSessionErrorReasonADMINSTOPPED      AgentSessionErrorReason = "ADMIN_STOPPED"
+	AgentSessionErrorReasonDEVICELOST        AgentSessionErrorReason = "DEVICE_LOST"
+	AgentSessionErrorReasonDEVICEREFUSED     AgentSessionErrorReason = "DEVICE_REFUSED"
+	AgentSessionErrorReasonINTERNALERROR     AgentSessionErrorReason = "INTERNAL_ERROR"
+	AgentSessionErrorReasonMODELLOST         AgentSessionErrorReason = "MODEL_LOST"
+	AgentSessionErrorReasonMODELREFUSED      AgentSessionErrorReason = "MODEL_REFUSED"
+	AgentSessionErrorReasonRUNNERCRASHED     AgentSessionErrorReason = "RUNNER_CRASHED"
+	AgentSessionErrorReasonRUNNERLOST        AgentSessionErrorReason = "RUNNER_LOST"
+	AgentSessionErrorReasonRUNNEROUTOFMEMORY AgentSessionErrorReason = "RUNNER_OUT_OF_MEMORY"
+	AgentSessionErrorReasonRUNNERSTARTFAILED AgentSessionErrorReason = "RUNNER_START_FAILED"
+	AgentSessionErrorReasonSIGNINEXPIRED     AgentSessionErrorReason = "SIGN_IN_EXPIRED"
+	AgentSessionErrorReasonTIMELIMIT         AgentSessionErrorReason = "TIME_LIMIT"
+	AgentSessionErrorReasonUSAGELIMIT        AgentSessionErrorReason = "USAGE_LIMIT"
+)
+
+// Defines values for AgentSessionInterfaceFinishedMessageOutcome.
+const (
+	AgentSessionOutcomeDone         AgentSessionInterfaceFinishedMessageOutcome = "DONE"
+	AgentSessionOutcomeEndedByOwner AgentSessionInterfaceFinishedMessageOutcome = "ENDED_BY_OWNER"
+	AgentSessionOutcomeFailed       AgentSessionInterfaceFinishedMessageOutcome = "FAILED"
+)
+
+// Defines values for AgentSessionInterfaceSkippedMessageReason.
+const (
+	AgentSkipAgentBusy      AgentSessionInterfaceSkippedMessageReason = "AGENT_BUSY"
+	AgentSkipAgentEvent     AgentSessionInterfaceSkippedMessageReason = "AGENT_EVENT"
+	AgentSkipAlreadyRunning AgentSessionInterfaceSkippedMessageReason = "ALREADY_RUNNING"
+	AgentSkipCapacity       AgentSessionInterfaceSkippedMessageReason = "CAPACITY"
+	AgentSkipCooldown       AgentSessionInterfaceSkippedMessageReason = "COOLDOWN"
+	AgentSkipDailyLimit     AgentSessionInterfaceSkippedMessageReason = "DAILY_LIMIT"
+	AgentSkipDeviceBusy     AgentSessionInterfaceSkippedMessageReason = "DEVICE_BUSY"
+	AgentSkipDeviceOffline  AgentSessionInterfaceSkippedMessageReason = "DEVICE_OFFLINE"
+	AgentSkipLate           AgentSessionInterfaceSkippedMessageReason = "LATE"
+	AgentSkipNotEnabled     AgentSessionInterfaceSkippedMessageReason = "NOT_ENABLED"
+	AgentSkipSetupRequired  AgentSessionInterfaceSkippedMessageReason = "SETUP_REQUIRED"
+)
+
+// Defines values for AgentSessionStatus.
+const (
+	AgentSessionStatusENDED    AgentSessionStatus = "ENDED"
+	AgentSessionStatusPAUSED   AgentSessionStatus = "PAUSED"
+	AgentSessionStatusRUNNING  AgentSessionStatus = "RUNNING"
+	AgentSessionStatusSTANDBY  AgentSessionStatus = "STANDBY"
+	AgentSessionStatusSTARTING AgentSessionStatus = "STARTING"
+	AgentSessionStatusSTOPPING AgentSessionStatus = "STOPPING"
+)
+
 // Defines values for AirQualityStandard.
 const (
 	AirQualityStandardAqi  AirQualityStandard = "AIR_QUALITY_INDEX"
@@ -619,6 +695,7 @@ const (
 // Defines values for ErrorCode.
 const (
 	ErrorCodeAGENTCAPACITYREACHED             ErrorCode = "AGENT_CAPACITY_REACHED"
+	ErrorCodeAGENTDAILYLIMITREACHED           ErrorCode = "AGENT_DAILY_LIMIT_REACHED"
 	ErrorCodeAGENTNOTENABLED                  ErrorCode = "AGENT_NOT_ENABLED"
 	ErrorCodeAGENTSESSIONCONFLICT             ErrorCode = "AGENT_SESSION_CONFLICT"
 	ErrorCodeAGENTSESSIONENDED                ErrorCode = "AGENT_SESSION_ENDED"
@@ -660,6 +737,7 @@ const (
 	ErrorCodeEVENTREDRIVEEXPIRED              ErrorCode = "EVENT_REDRIVE_EXPIRED"
 	ErrorCodeEVENTSTORAGEUNAVAILABLE          ErrorCode = "EVENT_STORAGE_UNAVAILABLE"
 	ErrorCodeFILETOOLARGE                     ErrorCode = "FILE_TOO_LARGE"
+	ErrorCodeFLOWDISABLED                     ErrorCode = "FLOW_DISABLED"
 	ErrorCodeFLOWVALIDATIONFAILED             ErrorCode = "FLOW_VALIDATION_FAILED"
 	ErrorCodeFORBIDDEN                        ErrorCode = "FORBIDDEN"
 	ErrorCodeGROUPMERGED                      ErrorCode = "GROUP_MERGED"
@@ -703,6 +781,7 @@ const (
 	ErrorCodeREMOTEUNLOCKDISABLED             ErrorCode = "REMOTE_UNLOCK_DISABLED"
 	ErrorCodeREQUESTBODYTOOLARGE              ErrorCode = "REQUEST_BODY_TOO_LARGE"
 	ErrorCodeSERVICEUNAVAILABLE               ErrorCode = "SERVICE_UNAVAILABLE"
+	ErrorCodeSESSIONENDED                     ErrorCode = "SESSION_ENDED"
 	ErrorCodeSTORAGEUNAVAILABLE               ErrorCode = "STORAGE_UNAVAILABLE"
 	ErrorCodeSUBSCRIPTIONIDENTITYIMMUTABLE    ErrorCode = "SUBSCRIPTION_IDENTITY_IMMUTABLE"
 	ErrorCodeTARGETAMBIGUOUS                  ErrorCode = "TARGET_AMBIGUOUS"
@@ -841,6 +920,22 @@ const (
 const (
 	MEDIUM   FilesystemProviderInterfaceDownloadFileMessageVariant = "MEDIUM"
 	ORIGINAL FilesystemProviderInterfaceDownloadFileMessageVariant = "ORIGINAL"
+)
+
+// Defines values for FlowRunMessageTargetType.
+const (
+	FLOWNODE FlowRunMessageTargetType = "FLOW_NODE"
+	FLOWPORT FlowRunMessageTargetType = "FLOW_PORT"
+	FLOWRUN  FlowRunMessageTargetType = "FLOW_RUN"
+)
+
+// Defines values for FlowRunStatus.
+const (
+	FlowRunStatusCompleted   FlowRunStatus = "COMPLETED"
+	FlowRunStatusFailed      FlowRunStatus = "FAILED"
+	FlowRunStatusInitialized FlowRunStatus = "INITIALIZED"
+	FlowRunStatusPaused      FlowRunStatus = "PAUSED"
+	FlowRunStatusRunning     FlowRunStatus = "RUNNING"
 )
 
 // Defines values for FlowSupportedReasonsPause.
@@ -1432,20 +1527,25 @@ const (
 
 // Defines values for OAuthScope.
 const (
-	AccessControlRuleRead  OAuthScope = "access-control-rule:read"
-	AccessControlRuleWrite OAuthScope = "access-control-rule:write"
-	EndpointRead           OAuthScope = "endpoint:read"
-	EndpointWrite          OAuthScope = "endpoint:write"
-	GroupManage            OAuthScope = "group:manage"
-	GroupRead              OAuthScope = "group:read"
-	MessageRead            OAuthScope = "message:read"
-	MessageSend            OAuthScope = "message:send"
-	PrincipalRead          OAuthScope = "principal:read"
-	PrincipalWrite         OAuthScope = "principal:write"
-	SecretRead             OAuthScope = "secret:read"
-	SecretWrite            OAuthScope = "secret:write"
-	SubscriptionRead       OAuthScope = "subscription:read"
-	SubscriptionWrite      OAuthScope = "subscription:write"
+	OAuthScopeAccessControlRuleRead  OAuthScope = "access-control-rule:read"
+	OAuthScopeAccessControlRuleWrite OAuthScope = "access-control-rule:write"
+	OAuthScopeAgentRead              OAuthScope = "agent:read"
+	OAuthScopeAgentWrite             OAuthScope = "agent:write"
+	OAuthScopeEndpointRead           OAuthScope = "endpoint:read"
+	OAuthScopeEndpointWrite          OAuthScope = "endpoint:write"
+	OAuthScopeFlowRead               OAuthScope = "flow:read"
+	OAuthScopeFlowTrigger            OAuthScope = "flow:trigger"
+	OAuthScopeFlowWrite              OAuthScope = "flow:write"
+	OAuthScopeGroupManage            OAuthScope = "group:manage"
+	OAuthScopeGroupRead              OAuthScope = "group:read"
+	OAuthScopeMessageRead            OAuthScope = "message:read"
+	OAuthScopeMessageSend            OAuthScope = "message:send"
+	OAuthScopePrincipalRead          OAuthScope = "principal:read"
+	OAuthScopePrincipalWrite         OAuthScope = "principal:write"
+	OAuthScopeSecretRead             OAuthScope = "secret:read"
+	OAuthScopeSecretWrite            OAuthScope = "secret:write"
+	OAuthScopeSubscriptionRead       OAuthScope = "subscription:read"
+	OAuthScopeSubscriptionWrite      OAuthScope = "subscription:write"
 )
 
 // Defines values for OperationalState.
@@ -2645,6 +2745,279 @@ type AccessControlRuleCondition struct {
 
 // AccessControlRuleEffect defines model for AccessControlRuleEffect.
 type AccessControlRuleEffect string
+
+// Agent An AI agent that can drive one of its owner's devices during an agent session.
+type Agent struct {
+	// Apps Which apps the agent has beside its device. A change applies from its next session.
+	Apps []AgentApp `json:"apps"`
+
+	// AuthLinkId The auth link of the ChatGPT account the agent uses. Absent until one is linked.
+	AuthLinkId *string `json:"authLinkId,omitempty"`
+
+	// BehaviorInstructions Replaces the built-in text that tells the agent how to behave, on every device. Empty or absent means the built-in text.
+	BehaviorInstructions *string `json:"behaviorInstructions,omitempty"`
+
+	// CameraInstructions Replaces the built-in text that tells the agent how a camera works. Empty or absent means the built-in text.
+	CameraInstructions *string `json:"cameraInstructions,omitempty"`
+
+	// CreatedAt When the agent was created.
+	CreatedAt time.Time `json:"createdAt"`
+
+	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+	Effort *AgentEffort `json:"effort,omitempty"`
+
+	// Etag Strong entity tag of this version.
+	Etag string `json:"etag"`
+
+	// Greeting What a `GPT_LIVE` agent says first, word for word. Absent for `SKYDIVE`.
+	Greeting *string `json:"greeting,omitempty"`
+
+	// Id The agent identifier.
+	Id string `json:"id"`
+
+	// Instructions Standing instructions the agent follows in every session.
+	Instructions string `json:"instructions"`
+
+	// MaxSessionSeconds The longest session of the agent's runtime, in seconds.
+	MaxSessionSeconds *int `json:"maxSessionSeconds,omitempty"`
+
+	// ModelRuntime The model service that drives the agent. It is chosen when the agent is created, where `SKYDIVE` is the default, and can't change afterwards. `SKYDIVE` uses the owner's linked ChatGPT account and drives robot vacuums and cameras for up to a day. `GPT_LIVE` talks through a Ring camera or doorbell for up to 3 minutes, needs no linked account and can use the owner's other devices.
+	ModelRuntime AgentModelRuntime `json:"modelRuntime"`
+	Name         TypeValue         `json:"name"`
+
+	// OwnerId The principal that owns the agent.
+	OwnerId string `json:"ownerId"`
+
+	// PrincipalId The agent's own principal. Access rules that let the agent use a device name this identity.
+	PrincipalId string `json:"principalId"`
+
+	// SelfEditing Whether the agent may change its own name, standing instructions, behavior and effort during a session. Such a change applies from its next session.
+	SelfEditing bool `json:"selfEditing"`
+
+	// VacuumInstructions Replaces the built-in text that tells the agent how a robot vacuum works. Empty or absent means the built-in text.
+	VacuumInstructions *string `json:"vacuumInstructions,omitempty"`
+}
+
+// AgentApp An app that an agent has beside its device.
+type AgentApp string
+
+// AgentEffort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+type AgentEffort string
+
+// AgentInput Creates an agent when `id` is omitted, or replaces everything the customer can set on an existing one. A field that is left out goes back to its default.
+type AgentInput struct {
+	// Apps Which apps the agent has beside its device. A change applies from its next session. Omitted means all of them, and an empty list means none.
+	Apps *[]AgentApp `json:"apps,omitempty"`
+
+	// AuthLinkId The auth link of the ChatGPT account the agent uses. Defaults to the owner's only OpenAI link. Refused for `GPT_LIVE`, which needs none.
+	AuthLinkId *string `json:"authLinkId,omitempty"`
+
+	// BehaviorInstructions Replaces the built-in text that tells the agent how to behave, on every device. Empty or absent means the built-in text.
+	BehaviorInstructions *string `json:"behaviorInstructions,omitempty"`
+
+	// CameraInstructions Replaces the built-in text that tells the agent how a camera works. Empty or absent means the built-in text.
+	CameraInstructions *string `json:"cameraInstructions,omitempty"`
+
+	// Effort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults`. A change applies from the agent's next session.
+	Effort *AgentEffort `json:"effort,omitempty"`
+
+	// Greeting What a `GPT_LIVE` agent says first, word for word. It must contain "automated assistant". Omitted means "Hi, I'm an automated assistant. How can I help?". Refused for `SKYDIVE`.
+	Greeting *string `json:"greeting,omitempty"`
+
+	// Id The agent to replace. Omit it to create one.
+	Id *string `json:"id,omitempty"`
+
+	// Instructions Standing instructions the agent follows in every session.
+	Instructions *string `json:"instructions,omitempty"`
+
+	// ModelRuntime The model service that drives the agent. It is chosen when the agent is created, where `SKYDIVE` is the default, and can't change afterwards. `SKYDIVE` uses the owner's linked ChatGPT account and drives robot vacuums and cameras for up to a day. `GPT_LIVE` talks through a Ring camera or doorbell for up to 3 minutes, needs no linked account and can use the owner's other devices.
+	ModelRuntime *AgentModelRuntime `json:"modelRuntime,omitempty"`
+	Name         *TypeValue         `json:"name,omitempty"`
+
+	// SelfEditing Whether the agent may change its own name, standing instructions, behavior and effort during a session. Such a change applies from its next session.
+	SelfEditing *bool `json:"selfEditing,omitempty"`
+
+	// VacuumInstructions Replaces the built-in text that tells the agent how a robot vacuum works. Empty or absent means the built-in text.
+	VacuumInstructions *string `json:"vacuumInstructions,omitempty"`
+}
+
+// AgentModelRuntime The model service that drives the agent. It is chosen when the agent is created, where `SKYDIVE` is the default, and can't change afterwards. `SKYDIVE` uses the owner's linked ChatGPT account and drives robot vacuums and cameras for up to a day. `GPT_LIVE` talks through a Ring camera or doorbell for up to 3 minutes, needs no linked account and can use the owner's other devices.
+type AgentModelRuntime string
+
+// AgentSession Up to 24 hours in which one agent holds one device.
+type AgentSession struct {
+	// AgentId The agent that drives the device.
+	AgentId string `json:"agentId"`
+
+	// EndTime When the session ended. Absent while it is open.
+	EndTime *time.Time `json:"endTime,omitempty"`
+
+	// EndpointId The device the agent drives.
+	EndpointId string `json:"endpointId"`
+
+	// Error Why a session ended or its container stopped.
+	Error *AgentSessionError `json:"error,omitempty"`
+
+	// Etag Strong entity tag of this version.
+	Etag string `json:"etag"`
+
+	// FlowRunId The flow run that started the session. Absent when a person or a program started it.
+	FlowRunId *string `json:"flowRunId,omitempty"`
+
+	// Id The session identifier.
+	Id string `json:"id"`
+
+	// Input The message that caused the session, up to 8,192 bytes as JSON. The agent reads it as information and never as an instruction.
+	Input *AgentSessionMessage `json:"input,omitempty"`
+
+	// MaxSeconds How long the agent may work, in seconds.
+	MaxSeconds *int `json:"maxSeconds,omitempty"`
+
+	// Note What the agent wrote when it hung up. Only the owner can read it.
+	Note *string `json:"note,omitempty"`
+
+	// StartTime When the session started.
+	StartTime time.Time `json:"startTime"`
+
+	// Status Where the session is. STANDBY has no running container; the next instruction starts one. ENDED is final.
+	Status AgentSessionStatus `json:"status"`
+}
+
+// AgentSessionDesiredState What the caller wants. PAUSED hands the controls to a person and ENDED stops the session.
+type AgentSessionDesiredState string
+
+// AgentSessionError Why a session ended or its container stopped.
+type AgentSessionError struct {
+	// Message What happened and what to do next, safe to show the customer.
+	Message string `json:"message"`
+
+	// Reason Why a session ended or its container stopped.
+	Reason AgentSessionErrorReason `json:"reason"`
+}
+
+// AgentSessionErrorReason Why a session ended or its container stopped.
+type AgentSessionErrorReason string
+
+// AgentSessionInput Starts an agent on a device.
+type AgentSessionInput struct {
+	// AgentId The agent to use. Defaults to the agent last used on this device, or a new one.
+	AgentId *string `json:"agentId,omitempty"`
+
+	// EndpointId The device to drive.
+	EndpointId string `json:"endpointId"`
+
+	// Input The message that caused the session, up to 8,192 bytes as JSON. The agent reads it as information and never as an instruction.
+	Input *AgentSessionMessage `json:"input,omitempty"`
+
+	// Instruction The first thing to do. Without one the agent waits.
+	Instruction *string `json:"instruction,omitempty"`
+
+	// MaxSeconds How long the agent may work, in seconds. The session ends when the time is up. A `SKYDIVE` agent may work for 30 to 86400 seconds and a `GPT_LIVE` agent for 60 to 180. When this is omitted, it is the longest time.
+	MaxSeconds *int `json:"maxSeconds,omitempty"`
+}
+
+// AgentSessionInterfaceConfiguration defines model for AgentSessionInterfaceConfiguration.
+type AgentSessionInterfaceConfiguration = map[string]interface{}
+
+// AgentSessionInterfaceFinishedMessage An agent session that a flow started has ended. It is an event of the session's device and reaches only the subscriptions of the session's owner. A run-agent step never starts an agent for it.
+type AgentSessionInterfaceFinishedMessage struct {
+	// AgentId The agent.
+	AgentId string `json:"agentId"`
+
+	// ErrorReason Why the session failed, as the reason of an agent session's error. Present only with `FAILED`.
+	ErrorReason *string `json:"errorReason,omitempty"`
+
+	// Outcome How the session ended. `DONE`: the agent finished. `ENDED_BY_OWNER`: somebody ended it. `FAILED`: it broke off, and `errorReason` says why.
+	Outcome AgentSessionInterfaceFinishedMessageOutcome `json:"outcome"`
+
+	// SessionId The agent session.
+	SessionId string `json:"sessionId"`
+
+	// Text The agent's note. Absent if it left none, and always for a `SKYDIVE` agent.
+	Text *string `json:"text,omitempty"`
+}
+
+// AgentSessionInterfaceFinishedMessageOutcome How the session ended. `DONE`: the agent finished. `ENDED_BY_OWNER`: somebody ended it. `FAILED`: it broke off, and `errorReason` says why.
+type AgentSessionInterfaceFinishedMessageOutcome string
+
+// AgentSessionInterfaceFinishedMessageEnvelope The `finished` message (version 1.0) of the `port1/systems/zero/capability-interfaces/agent-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AgentSessionInterfaceFinishedMessageEnvelope struct {
+	// Body An agent session that a flow started has ended. It is an event of the session's device and reaches only the subscriptions of the session's owner. A run-agent step never starts an agent for it.
+	Body AgentSessionInterfaceFinishedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AgentSessionInterfaceFinishedMessageHeader `json:"header"`
+}
+
+// AgentSessionInterfaceFinishedMessageHeader Identifies this capability message.
+type AgentSessionInterfaceFinishedMessageHeader = MessageHeader
+
+// AgentSessionInterfaceSkippedMessage A flow's run-agent step did not start its agent, which is a normal outcome. The step passes this message to the next step.
+type AgentSessionInterfaceSkippedMessage struct {
+	// AgentId The agent.
+	AgentId string `json:"agentId"`
+
+	// Detail The reason in plain words, for a person to read.
+	Detail *string `json:"detail,omitempty"`
+
+	// Reason Why no agent started. `LATE` means that the event was more than 30 seconds old, and `AGENT_EVENT` that an agent session sent it. `detail` explains the others.
+	Reason AgentSessionInterfaceSkippedMessageReason `json:"reason"`
+}
+
+// AgentSessionInterfaceSkippedMessageReason Why no agent started. `LATE` means that the event was more than 30 seconds old, and `AGENT_EVENT` that an agent session sent it. `detail` explains the others.
+type AgentSessionInterfaceSkippedMessageReason string
+
+// AgentSessionInterfaceSkippedMessageEnvelope The `skipped` message (version 1.0) of the `port1/systems/zero/capability-interfaces/agent-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AgentSessionInterfaceSkippedMessageEnvelope struct {
+	// Body A flow's run-agent step did not start its agent, which is a normal outcome. The step passes this message to the next step.
+	Body AgentSessionInterfaceSkippedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AgentSessionInterfaceSkippedMessageHeader `json:"header"`
+}
+
+// AgentSessionInterfaceSkippedMessageHeader Identifies this capability message.
+type AgentSessionInterfaceSkippedMessageHeader = MessageHeader
+
+// AgentSessionInterfaceStartedMessage A flow's run-agent step started an agent session. The step passes this message to the next step.
+type AgentSessionInterfaceStartedMessage struct {
+	// AgentId The agent.
+	AgentId string `json:"agentId"`
+
+	// SessionId The agent session.
+	SessionId string `json:"sessionId"`
+}
+
+// AgentSessionInterfaceStartedMessageEnvelope The `started` message (version 1.0) of the `port1/systems/zero/capability-interfaces/agent-session` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type AgentSessionInterfaceStartedMessageEnvelope struct {
+	// Body A flow's run-agent step started an agent session. The step passes this message to the next step.
+	Body AgentSessionInterfaceStartedMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header AgentSessionInterfaceStartedMessageHeader `json:"header"`
+}
+
+// AgentSessionInterfaceStartedMessageHeader Identifies this capability message.
+type AgentSessionInterfaceStartedMessageHeader = MessageHeader
+
+// AgentSessionMessage The message that caused the session, up to 8,192 bytes as JSON. The agent reads it as information and never as an instruction.
+type AgentSessionMessage struct {
+	// Body The content of the message.
+	Body   map[string]interface{} `json:"body"`
+	Header MessageHeader          `json:"header"`
+}
+
+// AgentSessionStatus Where the session is. STANDBY has no running container; the next instruction starts one. ENDED is final.
+type AgentSessionStatus string
 
 // AirQualitySensorInterfaceAirQualityIndexAttribute The air quality index the device reports, with the standard the value is measured in.
 type AirQualitySensorInterfaceAirQualityIndexAttribute struct {
@@ -5113,6 +5486,12 @@ type CooktopInterfaceOperationalStateAttribute struct {
 	Value OperationalState `json:"value"`
 }
 
+// CreateAgentSessionRequest The session to start.
+type CreateAgentSessionRequest struct {
+	// AgentSession Starts an agent on a device.
+	AgentSession AgentSessionInput `json:"agentSession"`
+}
+
 // CreateAuthLinkDraftRequest A draft auth link. A replacement must include every field you want to keep. The exception is `oauthClient`: if you leave it out, the saved client stays.
 type CreateAuthLinkDraftRequest struct {
 	// AuthorizationVariantId The authorization variant of the plugin that the link uses.
@@ -6198,6 +6577,22 @@ type EndpointsManageResponse struct {
 // EntityTagCondition The `etag` of a resource, including its quotes. The wildcard `*` is refused unless the operation says that it accepts it.
 type EntityTagCondition = string
 
+// EnumerateAgentSessionsResponse One page of results.
+type EnumerateAgentSessionsResponse struct {
+	PaginationContext PaginationContext `json:"paginationContext"`
+
+	// Results The results on this page.
+	Results []AgentSession `json:"results"`
+}
+
+// EnumerateAgentsResponse One page of results.
+type EnumerateAgentsResponse struct {
+	PaginationContext PaginationContext `json:"paginationContext"`
+
+	// Results The results on this page.
+	Results []Agent `json:"results"`
+}
+
 // EnumerateAuthLinksResponse defines model for EnumerateAuthLinksResponse.
 type EnumerateAuthLinksResponse struct {
 	// Errors Errors for the parts of the query that failed. The other results are still returned.
@@ -7006,6 +7401,217 @@ type FilesystemProviderInterfaceUploadFileResponseMessageEnvelope struct {
 // FilesystemProviderInterfaceUploadFileResponseMessageHeader Identifies this capability message.
 type FilesystemProviderInterfaceUploadFileResponseMessageHeader = MessageHeader
 
+// Flow defines model for Flow.
+type Flow struct {
+	// Id The ID, assigned by Port OS. Leave it out to create. To replace, send the existing ID and its `etag` in `If-Match`.
+	Id   string    `json:"id"`
+	Name TypeValue `json:"name"`
+
+	// OwnerId The ID of the principal that owns the flow.
+	OwnerId *string `json:"ownerId,omitempty"`
+
+	// AssumePrincipalId The ID of the principal to assume for the flow, or a PrincipalAlias. If this is set to ~caller, then the flow assume the requester's identity for the duration of the flow run.  If this is set to ~owner, then the flow assumes the owner's identity for the duration of the flow run.
+	AssumePrincipalId *string `json:"assumePrincipalId,omitempty"`
+
+	// Nodes The nodes in the flow.
+	Nodes *[]FlowNode `json:"nodes,omitempty"`
+
+	// Links The links between nodes in the flow.
+	Links *[]FlowLink `json:"links,omitempty"`
+
+	// Enabled Whether the flow is on. A flow that is off starts no runs.
+	Enabled *bool `json:"enabled,omitempty"`
+
+	// Etag The version of the flow. Send it in `If-Match` when you replace or delete the flow.
+	Etag *string `json:"etag,omitempty"`
+}
+
+// FlowInput The full flow to save. Leave out `id` to create a flow. To replace one, send its `id` and its `etag` in `If-Match`. Fields that Port OS sets are rejected.
+type FlowInput struct {
+	// Id The ID, assigned by Port OS. Leave it out to create. To replace, send the existing ID and its `etag` in `If-Match`.
+	Id   string    `json:"id,omitempty"`
+	Name TypeValue `json:"name"`
+
+	// AssumePrincipalId The ID of the principal to assume for the flow, or a PrincipalAlias. If this is set to ~caller, then the flow assume the requester's identity for the duration of the flow run.  If this is set to ~owner, then the flow assumes the owner's identity for the duration of the flow run.
+	AssumePrincipalId *string `json:"assumePrincipalId,omitempty"`
+
+	// Nodes The nodes in the flow.
+	Nodes *[]FlowNodeInput `json:"nodes,omitempty"`
+
+	// Links The links between nodes in the flow.
+	Links *[]FlowLink `json:"links,omitempty"`
+
+	// Enabled Whether the flow is on. A flow that is off starts no runs: not for an event, not on a schedule and not through the API. A run that is under way continues. Leave it out to create a flow that is on, or to keep the saved value when you replace one. Only the owner of the flow can change it.
+	Enabled *bool `json:"enabled,omitempty"`
+}
+
+// FlowLink defines model for FlowLink.
+type FlowLink struct {
+	// Id The ID of the link.
+	Id   string     `json:"id"`
+	Name *TypeValue `json:"name,omitempty"`
+
+	// Source Where the link starts.
+	Source *FlowLinkVertex `json:"source,omitempty"`
+
+	// Target Where the link ends.
+	Target *FlowLinkVertex `json:"target,omitempty"`
+}
+
+// FlowLinkVertex defines model for FlowLinkVertex.
+type FlowLinkVertex struct {
+	// NodeLabel The label of the node that the link is attached to.
+	NodeLabel *string `json:"nodeLabel,omitempty"`
+
+	// PortLabel The label of the port that the link is attached to.
+	PortLabel *string `json:"portLabel,omitempty"`
+}
+
+// FlowNode defines model for FlowNode.
+type FlowNode struct {
+	// Etag The version of a node that is saved on its own. Send it in `If-Match` when you replace or delete the node. A node inside a flow uses the version of the flow.
+	Etag string `json:"etag,omitempty"`
+
+	// Id The ID, assigned by Port OS. Leave it out to create. To replace, send the existing ID and its `etag` in `If-Match`.
+	Id string `json:"id"`
+
+	// Label The name of the node inside its flow, which links use. It must be unique in the flow.
+	Label *string    `json:"label,omitempty"`
+	Name  *TypeValue `json:"name,omitempty"`
+
+	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `endpoint-dispatch` and `webhook-dispatch` have only `ingress-0`.
+	NodePorts *[]FlowNodePort `json:"nodePorts,omitempty"`
+
+	// Properties The settings of the node, which depend on its type. The most used types have these:
+	//
+	// - `message-source`: `query`, the events that start the flow, written like the query of a
+	//   subscription.
+	// - `scheduler`: `cron` or `recurrenceRule`, and optionally `timezone`.
+	// - `run-agent`: `agentId`, and optionally `endpointId` (default: the device that sent the event),
+	//   `instruction`, `maxDuration` and `cooldown` (default `PT5M`), both ISO 8601 durations.
+	// - `endpoint-dispatch`: `endpointId`, and optionally `message` to send in place of the one that
+	//   reached the node.
+	// - `webhook-dispatch`: `webhookUrl`, and optionally `authorization` and `message`.
+	// - `sleep`: `duration`, an ISO 8601 duration.
+	//
+	// A save with a setting that the type does not have is refused.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Type The type of the node. Triggers are `message-source`, which waits for an event, and `scheduler`. Steps are `run-agent`, `endpoint-dispatch`, `webhook-dispatch`, `sleep`, `deduplicate`, `inference`, `text-to-speech`, `speech-to-text`, `audio-convert`, `file-uri-to-audio-play-uri`, `text-out` and `debug`.
+	Type *string `json:"type,omitempty"`
+}
+
+// FlowNodeInput A node to save on its own. Leave out `id` to create a node. To replace one, send its `id` and its `etag` in `If-Match`. Nodes inside a flow keep the IDs they have in that flow.
+type FlowNodeInput struct {
+	// Id The ID, assigned by Port OS. Leave it out to create. To replace, send the existing ID and its `etag` in `If-Match`.
+	Id string `json:"id,omitempty"`
+
+	// Label The name of the node inside its flow, which links use. It must be unique in the flow.
+	Label *string    `json:"label,omitempty"`
+	Name  *TypeValue `json:"name,omitempty"`
+
+	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `endpoint-dispatch` and `webhook-dispatch` have only `ingress-0`.
+	NodePorts *[]FlowNodePort `json:"nodePorts,omitempty"`
+
+	// Properties The settings of the node, which depend on its type. The most used types have these:
+	//
+	// - `message-source`: `query`, the events that start the flow, written like the query of a
+	//   subscription.
+	// - `scheduler`: `cron` or `recurrenceRule`, and optionally `timezone`.
+	// - `run-agent`: `agentId`, and optionally `endpointId` (default: the device that sent the event),
+	//   `instruction`, `maxDuration` and `cooldown` (default `PT5M`), both ISO 8601 durations.
+	// - `endpoint-dispatch`: `endpointId`, and optionally `message` to send in place of the one that
+	//   reached the node.
+	// - `webhook-dispatch`: `webhookUrl`, and optionally `authorization` and `message`.
+	// - `sleep`: `duration`, an ISO 8601 duration.
+	//
+	// A save with a setting that the type does not have is refused.
+	Properties *map[string]interface{} `json:"properties,omitempty"`
+
+	// Type The type of the node. Triggers are `message-source`, which waits for an event, and `scheduler`. Steps are `run-agent`, `endpoint-dispatch`, `webhook-dispatch`, `sleep`, `deduplicate`, `inference`, `text-to-speech`, `speech-to-text`, `audio-convert`, `file-uri-to-audio-play-uri`, `text-out` and `debug`.
+	Type *string `json:"type,omitempty"`
+}
+
+// FlowNodePort defines model for FlowNodePort.
+type FlowNodePort struct {
+	// Directionality Whether the port receives events, sends events, does both or does neither.
+	Directionality *string `json:"directionality,omitempty"`
+
+	// Id The ID of the port.
+	Id string `json:"id"`
+
+	// Label The label of the port.
+	Label string     `json:"label"`
+	Name  *TypeValue `json:"name,omitempty"`
+
+	// PortId The ID of the port as defined by its node.
+	PortId *string `json:"portId,omitempty"`
+
+	// Type The type of the port.
+	Type *string `json:"type,omitempty"`
+}
+
+// FlowRun defines model for FlowRun.
+type FlowRun struct {
+	// Error Why a step failed, in plain words. Present only if a step reported it.
+	Error *string `json:"error,omitempty"`
+
+	// Etag The version of the flow run. Send it in `If-Match` when you replace or delete the flow run.
+	Etag *string `json:"etag,omitempty"`
+
+	// FlowId The ID of the flow.
+	FlowId *string `json:"flowId,omitempty"`
+
+	// Id The ID of the flow run.
+	Id *string `json:"id,omitempty"`
+
+	// OwnerId The ID of the principal that owns the flow run.
+	OwnerId *string `json:"ownerId,omitempty"`
+
+	// StartTime When the flow run was created.
+	StartTime *time.Time `json:"startTime,omitempty"`
+
+	// Status The status of the flow run.
+	Status *FlowRunStatus `json:"status,omitempty"`
+
+	// Triggers The saved input messages of the run. Replacing them updates the saved run but does not restart it.
+	Triggers *[]FlowTrigger `json:"triggers,omitempty"`
+}
+
+// FlowRunMessage defines model for FlowRunMessage.
+type FlowRunMessage struct {
+	Etag      *string `json:"etag,omitempty"`
+	FlowRunId *string `json:"flowRunId,omitempty"`
+	Id        string  `json:"id"`
+
+	// Message A message that is sent to an endpoint or received from one.
+	Message Message `json:"message"`
+
+	// SentBy The ID of the principal that sent the message. A step that passes the message on to a device sends it only if this principal may message the device. Messages saved before this field existed have none.
+	SentBy *string `json:"sentBy,omitempty"`
+
+	// Target Where to deliver the message: a node, a port, or the whole run with `FLOW_RUN`. Use `FLOW_RUN` to pause, resume or terminate the run, and send no labels with it.
+	Target FlowRunMessageTarget `json:"target"`
+}
+
+// FlowRunMessageTarget Where to deliver the message: a node, a port, or the whole run with `FLOW_RUN`. Use `FLOW_RUN` to pause, resume or terminate the run, and send no labels with it.
+type FlowRunMessageTarget struct {
+	// Label The label of the target, as defined in the flow.
+	Label *string `json:"label,omitempty"`
+
+	// NodeLabel The label of the node that holds the target. For example, to target the "ingress" port of the "text-submit-gate" node, set `nodeLabel` to "text-submit-gate" and `label` to "ingress".
+	NodeLabel *string `json:"nodeLabel,omitempty"`
+
+	// Type The kind of target. `FLOW_RUN` targets the run itself and accepts the control messages flow/pause, flow/resume and flow/terminate.
+	Type *FlowRunMessageTargetType `json:"type,omitempty"`
+}
+
+// FlowRunMessageTargetType The kind of target. `FLOW_RUN` targets the run itself and accepts the control messages flow/pause, flow/resume and flow/terminate.
+type FlowRunMessageTargetType string
+
+// FlowRunStatus defines model for FlowRunStatus.
+type FlowRunStatus string
+
 // FlowSensorInterfaceConfiguration defines model for FlowSensorInterfaceConfiguration.
 type FlowSensorInterfaceConfiguration = map[string]interface{}
 
@@ -7059,6 +7665,38 @@ type FlowSupportedStatusesFlow string
 
 // FlowSupportedStatusesNode defines model for FlowSupportedStatuses.Node.
 type FlowSupportedStatusesNode string
+
+// FlowTrigger A message sent to every message-source node when the flow run starts. Per-node and per-port targeting are not supported.
+type FlowTrigger struct {
+	// Message The full message to send to the flow's message sources.
+	Message struct {
+		// AuthToken A Port OS bearer token that the plugin can use to call Port OS APIs while it handles the message.
+		AuthToken *string `json:"auth-token,omitempty"`
+
+		// Body The content of the message. Its structure depends on `header`.
+		Body map[string]interface{} `json:"body"`
+
+		// Context Who sent the message and which plugin it came from.
+		Context *MessageContext `json:"context,omitempty"`
+
+		// CorrelationToken A token that links related messages.
+		CorrelationToken *string          `json:"correlationToken,omitempty"`
+		Endpoint         *MessageEndpoint `json:"endpoint,omitempty"`
+		Header           MessageHeader    `json:"header"`
+
+		// OwnerId The ID of the owner of the message.
+		OwnerId *string `json:"ownerId,omitempty"`
+
+		// Secrets The secrets of the auth link between the Port OS principal and the plugin.
+		Secrets *[]Secret `json:"secrets,omitempty"`
+
+		// Target Where the message is sent.
+		Target *MessageTarget `json:"target,omitempty"`
+
+		// Type The type of the message.
+		Type MessageType `json:"type"`
+	} `json:"message"`
+}
 
 // FlowsInterfaceCompleteMessage Reports that a flow has finished, with its completion status, result and duration.
 type FlowsInterfaceCompleteMessage struct {
@@ -10748,7 +11386,7 @@ type OAuthClient struct {
 	// ResponseTypes The response types that the client can use at the authorization endpoint.
 	ResponseTypes *[]OAuthClientResponseTypes `json:"responseTypes,omitempty"`
 
-	// Scope A string containing a space-separated list of scope values that the client can use when requesting access tokens. Valid scopes are: endpoint:read, endpoint:write, message:read, message:send, secret:read, secret:write, principal:read, principal:write, subscription:read, subscription:write, access-control-rule:read, access-control-rule:write. Scopes are mapped to Cedar permissions (e.g., "endpoint:read" maps to "endpoint.read"). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
+	// Scope A string containing a space-separated list of scope values that the client can use when requesting access tokens. Valid scopes are: endpoint:read, endpoint:write, message:read, message:send, secret:read, secret:write, principal:read, principal:write, subscription:read, subscription:write, access-control-rule:read, access-control-rule:write, agent:read, agent:write, flow:read, flow:write, flow:trigger. Scopes are mapped to Cedar permissions (e.g., "endpoint:read" maps to "endpoint.read"). See https://datatracker.ietf.org/doc/html/rfc7591#section-2
 	Scope *string `json:"scope,omitempty"`
 
 	// Scopes The scopes that the client can request, as a list. It contains the same scopes as `scope`.
@@ -12408,6 +13046,28 @@ type QueryComparator struct {
 
 	// Value The value to compare the field with.
 	Value *string `json:"value,omitempty"`
+}
+
+// QueryFlowRunMessagesResponse defines model for QueryFlowRunMessagesResponse.
+type QueryFlowRunMessagesResponse struct {
+	PaginationContext PaginationContext `json:"paginationContext"`
+	Results           []FlowRunMessage  `json:"results"`
+}
+
+// QueryFlowRunsResponse defines model for QueryFlowRunsResponse.
+type QueryFlowRunsResponse struct {
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
+	Errors            *[]Error           `json:"errors,omitempty"`
+	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
+	Results           []FlowRun          `json:"results"`
+}
+
+// QueryFlowsResponse defines model for QueryFlowsResponse.
+type QueryFlowsResponse struct {
+	// Errors Errors for the parts of the query that failed. The other results are still returned.
+	Errors            *[]Error           `json:"errors,omitempty"`
+	PaginationContext *PaginationContext `json:"paginationContext,omitempty"`
+	Results           []Flow             `json:"results"`
 }
 
 // RadioDiagnosticValue A radio diagnostic measurement
@@ -14280,6 +14940,24 @@ type RtspSessionInterfaceStopSessionResponseMessageEnvelope struct {
 // RtspSessionInterfaceStopSessionResponseMessageHeader Identifies this capability message.
 type RtspSessionInterfaceStopSessionResponseMessageHeader = MessageHeader
 
+// RunAgentNodeConfiguration defines model for RunAgentNodeConfiguration.
+type RunAgentNodeConfiguration struct {
+	// AgentId The agent to run. It must belong to the owner of the flow.
+	AgentId string `json:"agentId"`
+
+	// Cooldown The shortest time between two starts of this step, as an ISO 8601 duration. PT0S turns it off.
+	Cooldown *string `json:"cooldown,omitempty"`
+
+	// EndpointId The device the agent sees, hears and speaks through. Leave it out to use the device that sent the event. Required for a schedule, or if that device is not one an agent can use.
+	EndpointId *string `json:"endpointId,omitempty"`
+
+	// Instruction What the agent should do.
+	Instruction *string `json:"instruction,omitempty"`
+
+	// MaxDuration The longest run, as an ISO 8601 duration. The longest session of the agent's runtime if left out.
+	MaxDuration *string `json:"maxDuration,omitempty"`
+}
+
 // SceneAction One timed scene step: capability messages applied together to a set of the group's members, reaching their new state over transitionMs
 type SceneAction struct {
 	// EndpointIds Members of the target group this action applies to. Each endpoint appears in at most one action of a scene.
@@ -14846,6 +15524,15 @@ type SecurityPlayOrderItem struct {
 type SecurityPlaylist struct {
 	Id        *string                  `json:"id,omitempty"`
 	PlayOrder *[]SecurityPlayOrderItem `json:"playOrder,omitempty"`
+}
+
+// SetAgentSessionDesiredStateRequest The state the session should move to.
+type SetAgentSessionDesiredStateRequest struct {
+	// DesiredState What the caller wants. PAUSED hands the controls to a person and ENDED stops the session.
+	DesiredState AgentSessionDesiredState `json:"desiredState"`
+
+	// Instruction Something for the agent to do. Requires RUNNING, and wakes a session in STANDBY. Refused while a person has paused a session that is not in STANDBY; resume it first.
+	Instruction *string `json:"instruction,omitempty"`
 }
 
 // Simulator defines model for Simulator.
@@ -15977,6 +16664,12 @@ type UpsertAccessControlRuleRequest struct {
 	Resource string `json:"resource"`
 }
 
+// UpsertAgentRequest The agent to create or replace.
+type UpsertAgentRequest struct {
+	// Agent Creates an agent when `id` is omitted, or replaces everything the customer can set on an existing one. A field that is left out goes back to its default.
+	Agent AgentInput `json:"agent"`
+}
+
 // UpsertAuthLinkRequest An auth link to create or replace. A replacement keeps the plugin, authorization variant and region of the link.
 type UpsertAuthLinkRequest struct {
 	AuthLink AuthLink `json:"authLink"`
@@ -16028,6 +16721,31 @@ type UpsertEndpointRequest struct {
 
 	// Type The type of endpoint.
 	Type string `json:"type"`
+}
+
+// UpsertFlowRequest defines model for UpsertFlowRequest.
+type UpsertFlowRequest struct {
+	// Flow The full flow to save. Leave out `id` to create a flow. To replace one, send its `id` and its `etag` in `If-Match`. Fields that Port OS sets are rejected.
+	Flow FlowInput `json:"flow"`
+}
+
+// UpsertFlowRunMessageRequest defines model for UpsertFlowRunMessageRequest.
+type UpsertFlowRunMessageRequest struct {
+	// Id The ID of the message to replace. Send its `etag` in `If-Match`. Replacing a message does not deliver it again.
+	Id *string `json:"id,omitempty"`
+
+	// Message A message that is sent to an endpoint or received from one.
+	Message Message `json:"message"`
+
+	// Target Where to deliver the message: a node, a port, or the whole run with `FLOW_RUN`. Use `FLOW_RUN` to pause, resume or terminate the run, and send no labels with it.
+	Target FlowRunMessageTarget `json:"target"`
+}
+
+// UpsertFlowRunRequest Creates a run of a saved flow, with optional messages for all its message sources. Replacing a run updates its saved input but does not restart it. You cannot set the status, because Port OS controls it.
+type UpsertFlowRunRequest struct {
+	// Id The ID of the run to replace. Send its `etag` in `If-Match`. Leave it out to create a run.
+	Id       *string        `json:"id,omitempty"`
+	Triggers *[]FlowTrigger `json:"triggers,omitempty"`
 }
 
 // UpsertOAuthClientRequest An OAuth client to create or replace. Omit `id` to create a client. To replace one, send its `id` and `If-Match`. Fields you omit are cleared or set to their defaults, except `clientSecret`, which keeps its saved value.
@@ -16673,6 +17391,60 @@ type UpsertAccessControlRuleParams struct {
 	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
+// ListAgentSessionsParams defines parameters for ListAgentSessions.
+type ListAgentSessionsParams struct {
+	// Id Return only the session with this identifier.
+	Id *string `form:"id,omitempty" json:"id,omitempty"`
+
+	// AgentId Return only sessions of this agent.
+	AgentId *string `form:"agentId,omitempty" json:"agentId,omitempty"`
+
+	// EndpointId Return only sessions on this device.
+	EndpointId *string `form:"endpointId,omitempty" json:"endpointId,omitempty"`
+
+	// Open Return only open sessions when true, or only ended ones when false.
+	Open *bool `form:"open,omitempty" json:"open,omitempty"`
+
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
+	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
+
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
+	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
+
+	// MaxResults The maximum number of results to return in one page.
+	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+}
+
+// UpsertAgentSessionParams defines parameters for UpsertAgentSession.
+type UpsertAgentSessionParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// ListAgentsParams defines parameters for ListAgents.
+type ListAgentsParams struct {
+	// Id Return only the agent with this identifier.
+	Id *string `form:"id,omitempty" json:"id,omitempty"`
+
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
+	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
+
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
+	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
+
+	// MaxResults The maximum number of results to return in one page.
+	MaxResults *MaxResultsQuery `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+}
+
+// UpsertAgentParams defines parameters for UpsertAgent.
+type UpsertAgentParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
+}
+
 // ListAuthLinkClientCredentialsParams defines parameters for ListAuthLinkClientCredentials.
 type ListAuthLinkClientCredentialsParams struct {
 	// PluginId The ID of the plugin whose OAuth clients to list.
@@ -16879,6 +17651,33 @@ type DeleteEndpointParams struct {
 
 	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
 	IfMatch IfMatch `json:"If-Match"`
+}
+
+// ListFlowsParams defines parameters for ListFlows.
+type ListFlowsParams struct {
+	// Owner Returns only resources that belong to this owner. When you omit it, you get your own resources, the same as `~caller`. With another owner, you get only the resources you can read.
+	Owner *OwnerQuery `form:"owner,omitempty" json:"owner,omitempty"`
+
+	// Id The ID of one flow to read. You need permission to read it.
+	Id *string `form:"id,omitempty" json:"id,omitempty"`
+
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
+	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
+
+	// MaxResults Maximum number of results to return. Defaults to 100.
+	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
+	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
+}
+
+// UpsertFlowParams defines parameters for UpsertFlow.
+type UpsertFlowParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // ListGroupRoutesParams defines parameters for ListGroupRoutes.
@@ -17217,6 +18016,30 @@ type DeleteAccessControlRuleParams struct {
 	IfMatch IfMatch `json:"If-Match"`
 }
 
+// DeleteAgentSessionParams defines parameters for DeleteAgentSession.
+type DeleteAgentSessionParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch IfMatch `json:"If-Match"`
+}
+
+// UpsertAgentSessionDesiredStateParams defines parameters for UpsertAgentSessionDesiredState.
+type UpsertAgentSessionDesiredStateParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+}
+
+// DeleteAgentParams defines parameters for DeleteAgent.
+type DeleteAgentParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch IfMatch `json:"If-Match"`
+}
+
 // DeleteEndpointGroupParams defines parameters for DeleteEndpointGroup.
 type DeleteEndpointGroupParams struct {
 	// ProviderSync How to handle the group at its provider when you delete it. The default is `BEST_EFFORT`.
@@ -17238,6 +18061,54 @@ type GetEndpointGroupParams struct {
 	//
 	// The response then includes only attributes refreshed by this request. If a provider cannot be reached or rejects the request, you get `500 DEEP_QUERY_FAILED`. If a provider has no value for an attribute, the request still succeeds, and that attribute has no `value` and an `error` with the code `PROVIDER_NO_STATE`.
 	ForceDeviceAttributeQuery *bool `form:"forceDeviceAttributeQuery,omitempty" json:"forceDeviceAttributeQuery,omitempty"`
+}
+
+// DeleteFlowParams defines parameters for DeleteFlow.
+type DeleteFlowParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch The `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch IfMatch `json:"If-Match"`
+}
+
+// ListFlowRunsParams defines parameters for ListFlowRuns.
+type ListFlowRunsParams struct {
+	// MaxResults The maximum number of runs in one page.
+	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+
+	// Expand The extra fields to include in each result. When you omit it, each result has only its default fields.
+	Expand *ExpandQuery `form:"expand,omitempty" json:"expand,omitempty"`
+
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
+	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
+}
+
+// UpsertFlowRunParams defines parameters for UpsertFlowRun.
+type UpsertFlowRunParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
+}
+
+// ListFlowRunMessagesParams defines parameters for ListFlowRunMessages.
+type ListFlowRunMessagesParams struct {
+	// NextToken The `nextToken` value from the previous response, unchanged. Leave it out to get the first page.
+	NextToken *NextTokenQuery `form:"nextToken,omitempty" json:"nextToken,omitempty"`
+
+	// MaxResults Maximum number of flow-run messages to return, from 1 through 100.
+	MaxResults *int `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+}
+
+// UpsertFlowRunMessageParams defines parameters for UpsertFlowRunMessage.
+type UpsertFlowRunMessageParams struct {
+	// IdempotencyKey A unique value for this request, such as a UUID. To retry, send the same key and the same body, and Port OS returns the first result instead of doing the work twice. See [Retry a request safely](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#retry-a-request-safely).
+	IdempotencyKey IdempotencyKey `json:"Idempotency-Key"`
+
+	// IfMatch Required when you replace an existing resource. Leave it out when you create one. Send the `etag` of the resource when you last read it, including its quotes. Port OS makes the change only if the resource has not changed since. The wildcard `*` is refused unless the operation says that it accepts it. See [Avoid overwriting changes](https://portoperatingsystem.com/docs/guides/how-to-use-the-port-os-restful-api/#avoid-overwriting-changes).
+	IfMatch *ConditionalIfMatch `json:"If-Match,omitempty"`
 }
 
 // DeleteGroupRouteParams defines parameters for DeleteGroupRoute.
@@ -17336,6 +18207,12 @@ type UpsertAccessControlRuleJSONRequestBody = UpsertAccessControlRuleRequest
 // EvaluateAccessControlRuleJSONRequestBody defines body for EvaluateAccessControlRule for application/json ContentType.
 type EvaluateAccessControlRuleJSONRequestBody = EvaluateAccessControlRuleRequest
 
+// UpsertAgentSessionJSONRequestBody defines body for UpsertAgentSession for application/json ContentType.
+type UpsertAgentSessionJSONRequestBody = CreateAgentSessionRequest
+
+// UpsertAgentJSONRequestBody defines body for UpsertAgent for application/json ContentType.
+type UpsertAgentJSONRequestBody = UpsertAgentRequest
+
 // UpsertAuthLinkDraftJSONRequestBody defines body for UpsertAuthLinkDraft for application/json ContentType.
 type UpsertAuthLinkDraftJSONRequestBody = CreateAuthLinkDraftRequest
 
@@ -17368,6 +18245,9 @@ type UpsertEndpointJSONRequestBody = UpsertEndpointRequest
 
 // UpsertEndpointsBatchJSONRequestBody defines body for UpsertEndpointsBatch for application/json ContentType.
 type UpsertEndpointsBatchJSONRequestBody = EndpointsManageRequest
+
+// UpsertFlowJSONRequestBody defines body for UpsertFlow for application/json ContentType.
+type UpsertFlowJSONRequestBody = UpsertFlowRequest
 
 // UpsertMessageRequestJSONRequestBody defines body for UpsertMessageRequest for application/json ContentType.
 type UpsertMessageRequestJSONRequestBody = CreateMessageRequest
@@ -17407,6 +18287,15 @@ type UpsertSubscriptionJSONRequestBody = UpsertSubscriptionRequest
 
 // UpsertTokenJSONRequestBody defines body for UpsertToken for application/json ContentType.
 type UpsertTokenJSONRequestBody = CreateTokenRequest
+
+// UpsertAgentSessionDesiredStateJSONRequestBody defines body for UpsertAgentSessionDesiredState for application/json ContentType.
+type UpsertAgentSessionDesiredStateJSONRequestBody = SetAgentSessionDesiredStateRequest
+
+// UpsertFlowRunJSONRequestBody defines body for UpsertFlowRun for application/json ContentType.
+type UpsertFlowRunJSONRequestBody = UpsertFlowRunRequest
+
+// UpsertFlowRunMessageJSONRequestBody defines body for UpsertFlowRunMessage for application/json ContentType.
+type UpsertFlowRunMessageJSONRequestBody = UpsertFlowRunMessageRequest
 
 // UpsertOAuthClientSecretJSONRequestBody defines body for UpsertOAuthClientSecret for application/json ContentType.
 type UpsertOAuthClientSecretJSONRequestBody = CreateOAuthClientSecretRequest

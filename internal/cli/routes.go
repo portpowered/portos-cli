@@ -7,6 +7,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/cli/credential"
 	"github.com/portpowered/portos-cli/internal/cli/droid"
 	"github.com/portpowered/portos-cli/internal/cli/endpoint"
+	"github.com/portpowered/portos-cli/internal/cli/flows"
 	"github.com/portpowered/portos-cli/internal/cli/group"
 	"github.com/portpowered/portos-cli/internal/cli/host"
 	"github.com/portpowered/portos-cli/internal/cli/linkedaccount"
@@ -87,6 +88,7 @@ type Router struct {
 	LinkedAccounts *linkedaccount.Commands
 	Simulators     *simulator.SimulatorCommands
 	Droids         *droid.DroidCommands
+	Flows          *flows.Commands
 	Tokens         *credential.TokenCommands
 	OAuthClients   *credential.OAuthClientCommands
 	Secrets        *credential.SecretCommands
@@ -114,6 +116,7 @@ func (c Router) BuildRoot() *cobra.Command {
 	c.addMessages(root)
 	c.addSessions(root)
 	c.addDroids(root)
+	root.AddCommand(c.Flows.Group())
 	c.addRules(root)
 	c.addCredentials(root)
 
@@ -228,6 +231,11 @@ func (c Router) addSessions(root commandtree.CommandPath) {
 // addDroids adds the droid group.
 func (c Router) addDroids(root commandtree.CommandPath) {
 	droidGroup := commandtree.NewPath("droid", commandtree.Documented("port.droid", nil))
+	droidGroup.AddCommand(commandtree.NewPath("create", c.Droids.Create()))
+	droidGroup.AddCommand(commandtree.NewPath("list", c.Droids.List()))
+	droidGroup.AddCommand(commandtree.NewPath("show <droid-id>", c.Droids.Show()))
+	droidGroup.AddCommand(commandtree.NewPath("edit <droid-id>", c.Droids.Edit()))
+	droidGroup.AddCommand(commandtree.NewPath("delete <droid-id>", c.Droids.Delete()))
 	droidGroup.AddCommand(commandtree.NewPath("start <endpoint-id>", c.Droids.Start()))
 	droidGroup.AddCommand(commandtree.NewPath("status [session-id]", c.Droids.Status()))
 	droidGroup.AddCommand(commandtree.NewPath("tell <session-id> <instruction>", c.Droids.Tell()))

@@ -40,6 +40,9 @@ type AttributeTypeInfo struct {
 // Message type constants for capability interfaces
 const (
 
+	// INTERFACE_PORTOS_AGENT_SESSION represents the port1/systems/zero/capability-interfaces/agent-session namespace
+	INTERFACE_PORTOS_AGENT_SESSION = "port1/systems/zero/capability-interfaces/agent-session"
+
 	// INTERFACE_PORTOS_AIR_QUALITY_SENSOR represents the port1/systems/zero/capability-interfaces/air-quality-sensor namespace
 	INTERFACE_PORTOS_AIR_QUALITY_SENSOR = "port1/systems/zero/capability-interfaces/air-quality-sensor"
 
@@ -361,6 +364,9 @@ const (
 
 // Message name constants for capability interfaces
 const (
+	INTERFACE_PORTOS_AGENT_SESSION_FINISHED                             = "finished"
+	INTERFACE_PORTOS_AGENT_SESSION_SKIPPED                              = "skipped"
+	INTERFACE_PORTOS_AGENT_SESSION_STARTED                              = "started"
 	INTERFACE_PORTOS_AIR_QUALITY_SENSOR_GET_AIR_QUALITY                 = "get-air-quality"
 	INTERFACE_PORTOS_ALARM_RING_ALARM                                   = "ring-alarm"
 	INTERFACE_PORTOS_ALARM_SILENCE_ALARM                                = "silence-alarm"
@@ -642,6 +648,12 @@ const (
 
 // Message type constants for dispatch (namespace + message name)
 const (
+	INTERFACE_PORTOS_AGENT_SESSION_FINISHED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/agent-session/finished"
+
+	INTERFACE_PORTOS_AGENT_SESSION_SKIPPED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/agent-session/skipped"
+
+	INTERFACE_PORTOS_AGENT_SESSION_STARTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/agent-session/started"
+
 	INTERFACE_PORTOS_AIR_QUALITY_SENSOR_GET_AIR_QUALITY_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/air-quality-sensor/get-air-quality"
 
 	INTERFACE_PORTOS_ALARM_RING_ALARM_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/alarm/ring-alarm"
@@ -1199,6 +1211,48 @@ const (
 
 // Message type information for runtime dispatch
 var MessagesTypes = map[string]MessageTypeInfo{
+
+	"port1/systems/zero/capability-interfaces/agent-session/finished": {
+		ConstName:       "INTERFACE_PORTOS_AGENT_SESSION_FINISHED",
+		Namespace:       "port1/systems/zero/capability-interfaces/agent-session",
+		Name:            "finished",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "An agent session that a flow started has ended. It is an event of the session's device and reaches only the subscriptions of the session's owner. A run-agent step never starts an agent for it.",
+		FuncName:        "AgentSessionInterfaceFinished",
+		PayloadTypeName: "AgentSessionInterfaceFinishedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_AGENT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/agent-session/skipped": {
+		ConstName:       "INTERFACE_PORTOS_AGENT_SESSION_SKIPPED",
+		Namespace:       "port1/systems/zero/capability-interfaces/agent-session",
+		Name:            "skipped",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "A flow's run-agent step did not start its agent, which is a normal outcome. The step passes this message to the next step.",
+		FuncName:        "AgentSessionInterfaceSkipped",
+		PayloadTypeName: "AgentSessionInterfaceSkippedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_AGENT_SESSION",
+	},
+
+	"port1/systems/zero/capability-interfaces/agent-session/started": {
+		ConstName:       "INTERFACE_PORTOS_AGENT_SESSION_STARTED",
+		Namespace:       "port1/systems/zero/capability-interfaces/agent-session",
+		Name:            "started",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "A flow's run-agent step started an agent session. The step passes this message to the next step.",
+		FuncName:        "AgentSessionInterfaceStarted",
+		PayloadTypeName: "AgentSessionInterfaceStartedMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_AGENT_SESSION",
+	},
 
 	"port1/systems/zero/capability-interfaces/air-quality-sensor/get-air-quality": {
 		ConstName:       "INTERFACE_PORTOS_AIR_QUALITY_SENSOR_GET_AIR_QUALITY",
@@ -5080,6 +5134,57 @@ var MessagesTypes = map[string]MessageTypeInfo{
 }
 
 // Message constructor functions
+
+// NewAgentSessionInterfaceFinishedMessage creates a new finished message
+func NewAgentSessionInterfaceFinishedMessage(payload AgentSessionInterfaceFinishedMessage) Message {
+	messageType := INTERFACE_PORTOS_AGENT_SESSION_FINISHED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_AGENT_SESSION,
+			Name:      INTERFACE_PORTOS_AGENT_SESSION_FINISHED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAgentSessionInterfaceSkippedMessage creates a new skipped message
+func NewAgentSessionInterfaceSkippedMessage(payload AgentSessionInterfaceSkippedMessage) Message {
+	messageType := INTERFACE_PORTOS_AGENT_SESSION_SKIPPED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_AGENT_SESSION,
+			Name:      INTERFACE_PORTOS_AGENT_SESSION_SKIPPED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewAgentSessionInterfaceStartedMessage creates a new started message
+func NewAgentSessionInterfaceStartedMessage(payload AgentSessionInterfaceStartedMessage) Message {
+	messageType := INTERFACE_PORTOS_AGENT_SESSION_STARTED_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_AGENT_SESSION,
+			Name:      INTERFACE_PORTOS_AGENT_SESSION_STARTED,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
 
 // NewAirQualitySensorInterfaceGetAirQualityMessage creates a new get-air-quality message
 func NewAirQualitySensorInterfaceGetAirQualityMessage(payload AirQualitySensorInterfaceGetAirQualityMessage) Message {

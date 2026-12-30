@@ -38,8 +38,8 @@ var liveSources = map[string][]string{
 	ringPlugin: {api.INTERFACE_PORTOS_DOORBELL, api.INTERFACE_PORTOS_MOTION_SENSOR},
 }
 
-// SupportedSources names everything that can send live events today.
-const SupportedSources = "Tuya switch power and wireless button presses, Ring doorbell presses and motion"
+// SupportedSources names what sends live events today, then what no real device has proven yet.
+const SupportedSources = "Tuya switches and plugs. Still being tested: Tuya wireless buttons, Ring doorbell presses and Ring motion"
 
 // SendsLiveEvents reports whether the integration with this plugin ID can send live events.
 func SendsLiveEvents(pluginID string) bool { return len(liveSources[pluginID]) > 0 }

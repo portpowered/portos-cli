@@ -3,6 +3,7 @@ package exitcode
 import (
 	"errors"
 	"fmt"
+	"net/http"
 	"testing"
 
 	"github.com/portpowered/portos-cli/internal/api"
@@ -20,6 +21,10 @@ func failedWith(providerCode string) *apiclient.MessageRequestFailed {
 			Error:    &api.Error{Message: "failed", Details: &api.ErrorDetails{ProviderCode: &providerCode}},
 		}},
 	}}
+}
+
+func apiFailure(status int, code string) error {
+	return &apiclient.APIError{StatusCode: status, Code: &code, Err: errors.New(code)}
 }
 
 func TestExitCodeClasses(t *testing.T) {
@@ -59,6 +64,10 @@ func TestExitCodeClasses(t *testing.T) {
 		{"camera refused", failedWith("camera_refused"), ExitCamera},
 		{"camera pin", failedWith("camera_pin_required"), ExitCamera},
 		{"unknown provider code", failedWith("something_else"), ExitFailure},
+		{"busy device", apiFailure(http.StatusConflict, "AGENT_SESSION_CONFLICT"), ExitBusy},
+		{"no minutes left", apiFailure(http.StatusTooManyRequests, "AGENT_DAILY_LIMIT_REACHED"), ExitBusy},
+		{"too many droids", fmt.Errorf("x: %w", apiFailure(http.StatusTooManyRequests, "AGENT_CAPACITY_REACHED")), ExitBusy},
+		{"other conflict", apiFailure(http.StatusConflict, "ENDPOINT_UNREACHABLE"), ExitInvalid},
 		{"wrapped request failure", fmt.Errorf("x: %w", failedWith("talkback_busy")), ExitBusy},
 		{"failure without errors", &apiclient.MessageRequestFailed{Request: &api.MessageRequest{Id: "r", Status: api.MessageRequestStatusFAILED}}, ExitFailure},
 	}

@@ -13,6 +13,7 @@ import (
 	"github.com/portpowered/portos-cli/internal/api"
 	client "github.com/portpowered/portos-cli/internal/api_client"
 	resource "github.com/portpowered/portos-cli/internal/commands/apiresource"
+	"github.com/portpowered/portos-cli/internal/commands/events"
 	"github.com/portpowered/portos-cli/internal/config"
 	"github.com/portpowered/portos-cli/internal/exitcode"
 	"github.com/portpowered/portos-cli/internal/output"
@@ -28,6 +29,10 @@ type Command struct {
 
 func NewCommand(c client.Client, out output.Formatter, profile *config.ManagerProvider) *Command {
 	return &Command{client: c, output: out, profile: profile}
+}
+
+func (c *Command) watch() events.Watch {
+	return events.Watch{Client: c.client, What: "subscription", FileFlag: "--query-file"}
 }
 
 func (c *Command) List(ctx context.Context, page resource.PageParams) error {
@@ -46,7 +51,7 @@ func (c *Command) List(ctx context.Context, page resource.PageParams) error {
 		if name := resource.ValueOr(s.Name, api.TypeValue{}).Value; name != "" {
 			text += "  " + name
 		}
-		if source := termIn(&s.Query, "endpoint.id"); source != "" {
+		if source := events.TermIn(&s.Query, "endpoint.id"); source != "" {
 			text += "\n  device: " + source
 		}
 		return text + "\n  target: " + resource.ValueOr(s.Target.Id, "")
@@ -104,10 +109,6 @@ type SaveParams struct {
 	Notices io.Writer
 }
 
-func match(key, value string) api.Query {
-	return api.Query{Match: &api.QueryComparator{Key: &key, Value: &value}}
-}
-
 func (c *Command) query(ctx context.Context, p SaveParams) (*api.Query, error) {
 	if p.QueryFile != "" {
 		if p.Source != "" || p.Event != "" {
@@ -129,9 +130,9 @@ func (c *Command) query(ctx context.Context, p SaveParams) (*api.Query, error) {
 		return resource.DecodeQuery(string(raw))
 	}
 	if p.Source == "" || p.Event == "" {
-		return nil, exitcode.NewInvalidArgument(fmt.Errorf("specify an endpoint ID with --event or use --query-file. Events: %s", eventNames(watchable)))
+		return nil, exitcode.NewInvalidArgument(fmt.Errorf("specify an endpoint ID with --event or use --query-file. Events: %s", events.Names()))
 	}
-	event, err := eventNamed(p.Event)
+	event, err := c.watch().Named(p.Event)
 	if err != nil {
 		return nil, err
 	}
@@ -139,8 +140,7 @@ func (c *Command) query(ctx context.Context, p SaveParams) (*api.Query, error) {
 	if err != nil {
 		return nil, err
 	}
-	terms := []api.Query{match("endpoint.id", source), match("header.namespace", event.namespace), match("header.name", event.member), match("header.version", event.version)}
-	return &api.Query{And: &terms}, nil
+	return event.QueryFor(source), nil
 }
 
 func (c *Command) Save(ctx context.Context, p SaveParams) error {
@@ -185,8 +185,10 @@ func (c *Command) Save(ctx context.Context, p SaveParams) error {
 		sub.Id = &id
 	}
 	if p.QueryFile == "" {
-		if err := c.refuseUnoffered(ctx, termIn(query, "endpoint.id"), p.Event); err != nil {
-			return err
+		if event, known := events.Matching(query); known {
+			if err := c.watch().RefuseUnoffered(ctx, events.TermIn(query, "endpoint.id"), event); err != nil {
+				return err
+			}
 		}
 	}
 	opts := client.WriteOptions{Etag: p.Etag, IdempotencyKey: resource.KeyOrNew(p.IdempotencyKey)}
@@ -197,6 +199,8 @@ func (c *Command) Save(ctx context.Context, p SaveParams) error {
 	if err := c.print(saved); err != nil {
 		return err
 	}
-	c.warnIfSilent(ctx, query, p.Notices)
+	if !c.output.IsQuiet() {
+		c.watch().WarnIfSilent(ctx, query, p.Notices)
+	}
 	return nil
 }

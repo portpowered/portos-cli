@@ -17,6 +17,7 @@ import (
 	credentialcli "github.com/portpowered/portos-cli/internal/cli/credential"
 	droidcli "github.com/portpowered/portos-cli/internal/cli/droid"
 	endpointcli "github.com/portpowered/portos-cli/internal/cli/endpoint"
+	flowcli "github.com/portpowered/portos-cli/internal/cli/flows"
 	groupcli "github.com/portpowered/portos-cli/internal/cli/group"
 	hostcli "github.com/portpowered/portos-cli/internal/cli/host"
 	linkedaccountcli "github.com/portpowered/portos-cli/internal/cli/linkedaccount"
@@ -37,6 +38,7 @@ import (
 	credentialcommands "github.com/portpowered/portos-cli/internal/commands/credential"
 	droidcommands "github.com/portpowered/portos-cli/internal/commands/droid"
 	endpointcommands "github.com/portpowered/portos-cli/internal/commands/endpoint"
+	flowcommands "github.com/portpowered/portos-cli/internal/commands/flows"
 	groupcommands "github.com/portpowered/portos-cli/internal/commands/group"
 	linkedaccountcommands "github.com/portpowered/portos-cli/internal/commands/linkedaccount"
 	messagecommands "github.com/portpowered/portos-cli/internal/commands/message"
@@ -113,6 +115,7 @@ var CommandsSet = wire.NewSet(
 	routecommands.NewRouteCommand,
 	simulatorcommands.NewSimulatorCommand,
 	droidcommands.NewDroidCommand,
+	flowcommands.NewCommand,
 	credentialcommands.NewTokenCommand,
 	credentialcommands.NewOAuthClientCommand,
 	credentialcommands.NewSecretCommand,
@@ -165,6 +168,7 @@ var CliSet = wire.NewSet(
 	routecli.NewRouteCommands,
 	simulatorcli.NewSimulatorCommands,
 	droidcli.NewDroidCommands,
+	flowcli.NewCommands,
 	credentialcli.NewTokenCommands,
 	credentialcli.NewOAuthClientCommands,
 	credentialcli.NewSecretCommands,

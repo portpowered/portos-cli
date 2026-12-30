@@ -122,7 +122,7 @@ func TestStartRepeatsAnUnansweredRequestUnderOneKey(t *testing.T) {
 	for name, first := range map[string]step{
 		"no answer":      {err: errors.New("request failed: EOF")},
 		"server failure": refusal(503, "UNAVAILABLE", nil),
-		"still handled":  refusal(409, codeKeyInFlight, nil),
+		"still handled":  refusal(409, "IDEMPOTENCY_KEY_IN_FLIGHT", nil),
 	} {
 		t.Run(name, func(t *testing.T) {
 			command, fake, _ := setup(t, first, session("RUNNING", ""))
@@ -172,16 +172,18 @@ func TestStartRefusals(t *testing.T) {
 	for name, tc := range map[string]struct {
 		steps []step
 		want  string
+		exit  int
 	}{
-		"busy device":      {[]step{refusal(409, codeSessionConflict, &api.ErrorDetails{AgentSessionId: &open})}, otherID},
-		"not enabled":      {[]step{refusal(403, "AGENT_NOT_ENABLED", nil)}, "AGENT_NOT_ENABLED"},
-		"ends in starting": {[]step{session("STARTING", ""), session("ENDED", `,"error":{"reason":"RUNNER_START_FAILED","message":"Try again."}`)}, "session " + sessionID + " is ENDED, RUNNER_START_FAILED: Try again."},
+		"busy device":      {[]step{refusal(409, string(api.ErrorCodeAGENTSESSIONCONFLICT), &api.ErrorDetails{AgentSessionId: &open})}, otherID, exitcode.ExitBusy},
+		"not enabled":      {[]step{refusal(403, "AGENT_NOT_ENABLED", nil)}, "AGENT_NOT_ENABLED", exitcode.ExitAuth},
+		"too many droids":  {[]step{refusal(429, "AGENT_CAPACITY_REACHED", nil)}, "AGENT_CAPACITY_REACHED", exitcode.ExitBusy},
+		"ends in starting": {[]step{session("STARTING", ""), session("ENDED", `,"error":{"reason":"RUNNER_START_FAILED","message":"Try again."}`)}, "session " + sessionID + " is ENDED, RUNNER_START_FAILED: Try again.", exitcode.ExitFailure},
 	} {
 		t.Run(name, func(t *testing.T) {
 			command, fake, _ := setup(t, tc.steps...)
 			err := command.Start(t.Context(), StartParams{Endpoint: device})
-			if err == nil || !strings.Contains(err.Error(), tc.want) {
-				t.Errorf("error %v, want %q", err, tc.want)
+			if err == nil || !strings.Contains(err.Error(), tc.want) || exitcode.Code(err) != tc.exit {
+				t.Errorf("error %v with exit code %d, want %q with %d", err, exitcode.Code(err), tc.want, tc.exit)
 			}
 			if len(fake.steps) != 0 {
 				t.Errorf("%d answers unused", len(fake.steps))
@@ -206,11 +208,26 @@ func (f writerFunc) Write(p []byte) (int, error) { f(); return len(p), nil }
 
 func TestStatusListsOpenSessions(t *testing.T) {
 	command, fake, formatter := setup(t, step{body: `{"results":[` + session("STANDBY", "").body + `]}`})
-	if err := command.List(t.Context(), apiresource.PageParams{MaxResults: 2}); err != nil {
+	if err := command.List(t.Context(), ListParams{PageParams: apiresource.PageParams{MaxResults: 2}}); err != nil {
 		t.Fatal(err)
 	}
 	if fake.sent[0].path != "/agent-sessions?maxResults=2&open=true" || !strings.Contains(formatter.out.String(), "STANDBY") {
 		t.Errorf("sent %+v, printed %s", fake.sent, formatter.out.String())
+	}
+}
+
+func TestStatusListsEverySessionOfOneDroid(t *testing.T) {
+	ended := session("ENDED", `,"endTime":"2026-12-28T00:01:06Z","note":"A courier left a parcel."`)
+	command, fake, formatter := setup(t, step{body: `{"results":[` + ended.body + `]}`})
+	if err := command.List(t.Context(), ListParams{All: true, Droid: agentID}); err != nil {
+		t.Fatal(err)
+	}
+	if want := "/agent-sessions?agentId=" + url.QueryEscape(agentID); fake.sent[0].path != want {
+		t.Errorf("read %s, want %s", fake.sent[0].path, want)
+	}
+	end := time.Date(2026, 12, 28, 0, 1, 6, 0, time.UTC).Local().Format(time.RFC3339)
+	if printed := formatter.out.String(); !strings.Contains(printed, "\n  ended:   "+end+"\n  note:    A courier left a parcel.") {
+		t.Errorf("printed %s", printed)
 	}
 }
 
@@ -258,6 +275,9 @@ func TestAWrongIDOrEmptyInstructionSendsNothing(t *testing.T) {
 		"tell":        command.Tell(t.Context(), "abc", "Go"),
 		"stop":        command.Stop(t.Context(), agentID),
 		"empty start": command.Start(t.Context(), StartParams{Endpoint: device, Instruction: &empty}),
+		"wrong droid": command.Start(t.Context(), StartParams{Endpoint: device, Droid: device}),
+		"half second": command.Start(t.Context(), StartParams{Endpoint: device, MaxTime: 1500 * time.Millisecond}),
+		"list droid":  command.List(t.Context(), ListParams{Droid: device}),
 		"empty tell":  command.Tell(t.Context(), sessionID, " "),
 	} {
 		if exitcode.Code(err) != exitcode.ExitInvalid {

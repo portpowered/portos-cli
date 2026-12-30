@@ -72,15 +72,15 @@ export PORTOS_ACCESS_TOKEN=$(port auth token)
 
 ## Watch a device (preview)
 
-Live events work today for Tuya switch power, Tuya wireless button presses, Ring doorbell presses and Ring motion, on
-deployments with paired listeners. Turn them on with your normal login, then pair a second login in its own folder and
-listen with it:
+Live events work today for Tuya switches and plugs, on deployments with paired listeners. Tuya wireless buttons, Ring
+doorbell presses and Ring motion are still being tested, so do not rely on them yet. Turn live events on with your
+normal login, then pair a second login in its own folder and listen with it:
 
 ```sh
 port account list
 port account enable-events <account-id>
 port --config-dir ~/.portos-events auth login --device --events
-port --config-dir ~/.portos-events subscriptions create "$DEVICE_ID" --event doorbell.chime
+port --config-dir ~/.portos-events subscriptions create "$DEVICE_ID" --event power.changed
 port --config-dir ~/.portos-events serve
 ```
 

@@ -53,7 +53,7 @@ func TestAccountEventsChangeOnlyThePreference(t *testing.T) {
 		t.Fatalf("%v: %s", err, out)
 	}
 	f.responses["GET /auth-links/"+accountID] = accountJSON(otherPluginID, false)
-	if _, _, err := runCLI(t, f, "account", "enable-events", accountShort); exitcode.Code(err) != exitcode.ExitInvalid || !strings.Contains(err.Error(), "Tuya switch power") {
+	if _, _, err := runCLI(t, f, "account", "enable-events", accountShort); exitcode.Code(err) != exitcode.ExitInvalid || !strings.Contains(err.Error(), "Tuya switches and plugs") {
 		t.Fatalf("unsupported integration: %v", err)
 	}
 	if _, _, err := runCLI(t, f, "account", "enable-events", lampID); err == nil {
