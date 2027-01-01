@@ -34,6 +34,12 @@ func droidCases() []requestCase {
 		{"droid tell", []string{"droid", "tell", droidSessionID, "Look left"},
 			map[string]string{"GET " + sessionPath: droidSession, "POST " + sessionPath + "/desired-state": droidSession},
 			"POST", sessionPath + "/desired-state", "", `{"desiredState":"RUNNING","instruction":"Look left"}`},
+		{"droid pause", []string{"droid", "pause", droidSessionID},
+			map[string]string{"POST " + sessionPath + "/desired-state": droidSession},
+			"POST", sessionPath + "/desired-state", "", `{"desiredState":"PAUSED"}`},
+		{"droid resume", []string{"droid", "resume", droidSessionID},
+			map[string]string{"POST " + sessionPath + "/desired-state": droidSession},
+			"POST", sessionPath + "/desired-state", "", `{"desiredState":"RUNNING"}`},
 		{"droid stop", []string{"droid", "stop", droidSessionID},
 			map[string]string{"POST " + sessionPath + "/desired-state": droidSession},
 			"POST", sessionPath + "/desired-state", "", `{"desiredState":"ENDED"}`},
@@ -97,6 +103,8 @@ func TestDroidCommandsPrintOneJSONDocument(t *testing.T) {
 		{[]string{"droid", "status"}, "sessions"},
 		{[]string{"droid", "status", droidSessionID}, "tasks"},
 		{[]string{"droid", "tell", droidSessionID, "Look left"}, "status"},
+		{[]string{"droid", "pause", droidSessionID}, "status"},
+		{[]string{"droid", "resume", droidSessionID}, "status"},
 		{[]string{"droid", "stop", droidSessionID}, "status"},
 	} {
 		t.Run(strings.Join(tc.args[:2], " "), func(t *testing.T) {

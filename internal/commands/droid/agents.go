@@ -19,7 +19,8 @@ import (
 )
 
 const (
-	droidsPath = "/agents"
+	droidsPath  = "/agents"
+	accountKind = "auth-links"
 
 	maxInstructions = 8000
 	maxGreeting     = 300
@@ -32,11 +33,15 @@ const (
 var (
 	efforts     = []string{"low", "medium", "high", "xhigh"}
 	eagernesses = []string{"low", "medium", "high"}
+	apps        = []api.AgentApp{api.AgentAppMIDI, api.AgentAppNOTES, api.AgentAppMESSAGES, api.AgentAppDEVICES}
 )
 
 // Settings are what the flags of droid create and edit set. A nil field was not given.
 type Settings struct {
 	Name, Instructions, InstructionsFile, Effort *string
+	// These are only for skydive droids. Apps are names with commas between them, and an empty text means
+	// none. Account is the linked ChatGPT account.
+	Apps, Account *string
 	// These are only for gpt-live droids.
 	Greeting, Voice, SpeechEagerness *string
 }
@@ -78,7 +83,7 @@ func (c *DroidCommand) Create(ctx context.Context, params CreateParams) error {
 	if err := c.write(ctx, droidsPath, api.UpsertAgentRequest{Agent: input}, apiclient.WriteOptions{IdempotencyKey: params.IdempotencyKey}, &droid); err != nil {
 		return unsure("failed to create the droid", "no answer says whether the droid was created; check with 'port droid list' before you create it again", err)
 	}
-	return apiresource.PrintDocument(c.formatter, droid, droidText(droid))
+	return apiresource.PrintDocument(c.formatter, droid, droidText(droid)+params.echo(droid))
 }
 
 // ListDroids prints droids, one page at a time.
@@ -110,7 +115,7 @@ func (c *DroidCommand) ShowDroid(ctx context.Context, id string) error {
 	if droid.Instructions != "" {
 		instructions = "\n    " + strings.ReplaceAll(strings.TrimSpace(droid.Instructions), "\n", "\n    ")
 	}
-	return apiresource.PrintDocument(c.formatter, droid, droidText(droid)+"\n  instructions: "+instructions)
+	return apiresource.PrintDocument(c.formatter, droid, droidText(droid)+settingsText(droid)+"\n  instructions: "+instructions)
 }
 
 // Edit changes what the flags name and keeps the rest. When the droid changed in between, it starts again
@@ -121,7 +126,7 @@ func (c *DroidCommand) Edit(ctx context.Context, params EditParams) error {
 		return err
 	}
 	if params.Settings == (Settings{}) {
-		return invalid("give at least one of --name, --instructions, --instructions-file, --effort, --greeting, --voice and --speech-eagerness")
+		return invalid("give at least one of --name, --instructions, --instructions-file, --effort, --apps, --account, --greeting, --voice and --speech-eagerness")
 	}
 	settings, err := params.read()
 	if err != nil {
@@ -134,7 +139,7 @@ func (c *DroidCommand) Edit(ctx context.Context, params EditParams) error {
 	if err != nil {
 		return unsure("failed to change the droid", "no answer says whether the droid was changed; check with 'port droid show'", err)
 	}
-	return apiresource.PrintDocument(c.formatter, droid, droidText(droid))
+	return apiresource.PrintDocument(c.formatter, droid, droidText(droid)+params.echo(droid))
 }
 
 func (c *DroidCommand) edit(ctx context.Context, path string, settings Settings, key string) (api.Agent, error) {
@@ -200,7 +205,42 @@ func (s Settings) read() (Settings, error) {
 	if s.SpeechEagerness != nil && *s.SpeechEagerness != "" && !slices.Contains(eagernesses, *s.SpeechEagerness) {
 		return s, invalid("--speech-eagerness must be low, medium or high, not %q", *s.SpeechEagerness)
 	}
+	if s.Apps != nil {
+		if _, err := chosenApps(*s.Apps); err != nil {
+			return s, err
+		}
+	}
+	if s.Account != nil && *s.Account != "" {
+		if _, err := apiresource.OwnedPath(*s.Account, accountKind); err != nil {
+			return s, err
+		}
+	}
 	return s, nil
+}
+
+// chosenApps reads the value of --apps. It is never nil, because the API gives a droid without a list
+// the apps that it starts with.
+func chosenApps(value string) ([]api.AgentApp, error) {
+	chosen := []api.AgentApp{}
+	for name := range strings.SplitSeq(value, ",") {
+		app := api.AgentApp(strings.ToUpper(strings.TrimSpace(name)))
+		if app == "" || slices.Contains(chosen, app) {
+			continue
+		}
+		if !slices.Contains(apps, app) {
+			return nil, invalid("--apps takes %s, not %q", appNames(apps), strings.TrimSpace(name))
+		}
+		chosen = append(chosen, app)
+	}
+	return chosen, nil
+}
+
+func appNames(list []api.AgentApp) string {
+	names := make([]string, len(list))
+	for i, app := range list {
+		names[i] = strings.ToLower(string(app))
+	}
+	return strings.Join(names, ", ")
 }
 
 // apply puts the settings into the input of a droid. An empty text takes back the default.
@@ -217,6 +257,19 @@ func (s Settings) apply(input *api.AgentInput, runtime api.AgentModelRuntime) er
 	}
 	if s.Effort != nil {
 		input.Effort = choice[api.AgentEffort](*s.Effort)
+	}
+	if runtime == api.AgentModelRuntimeGPTLIVE && (s.Apps != nil || s.Account != nil) {
+		return invalid("--apps and --account are only for droids with the runtime skydive; a gpt-live droid opens no apps and needs no ChatGPT account")
+	}
+	if s.Apps != nil {
+		chosen, err := chosenApps(*s.Apps)
+		if err != nil {
+			return err
+		}
+		input.Apps = &chosen
+	}
+	if s.Account != nil {
+		input.AuthLinkId = apiresource.Optional(*s.Account)
 	}
 	for _, flag := range []struct {
 		name  string
@@ -299,6 +352,30 @@ func droidText(droid api.Agent) string {
 	}
 	if droid.Effort != nil {
 		text += "\n  effort:   " + strings.ToLower(string(*droid.Effort))
+	}
+	return text
+}
+
+// echo shows the settings that only droid show prints when one of their flags was given.
+func (s Settings) echo(droid api.Agent) string {
+	if s.Apps == nil && s.Account == nil {
+		return ""
+	}
+	return settingsText(droid)
+}
+
+// settingsText is what droid show adds for a skydive droid: the settings that change less often.
+func settingsText(droid api.Agent) string {
+	if droid.ModelRuntime == api.AgentModelRuntimeGPTLIVE {
+		return ""
+	}
+	names := "none"
+	if len(droid.Apps) > 0 {
+		names = appNames(droid.Apps)
+	}
+	text := "\n  apps:     " + names
+	if droid.AuthLinkId != nil {
+		text += "\n  account:  " + *droid.AuthLinkId
 	}
 	return text
 }

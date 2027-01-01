@@ -239,6 +239,8 @@ func (c Router) addDroids(root commandtree.CommandPath) {
 	droidGroup.AddCommand(commandtree.NewPath("start <endpoint-id>", c.Droids.Start()))
 	droidGroup.AddCommand(commandtree.NewPath("status [session-id]", c.Droids.Status()))
 	droidGroup.AddCommand(commandtree.NewPath("tell <session-id> <instruction>", c.Droids.Tell()))
+	droidGroup.AddCommand(commandtree.NewPath("pause <session-id>", c.Droids.Pause()))
+	droidGroup.AddCommand(commandtree.NewPath("resume <session-id>", c.Droids.Resume()))
 	droidGroup.AddCommand(commandtree.NewPath("stop <session-id>", c.Droids.Stop()))
 	root.AddCommand(droidGroup)
 }

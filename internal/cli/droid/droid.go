@@ -70,6 +70,7 @@ func settings(cmd *cobra.Command) commands.Settings {
 	}
 	return commands.Settings{
 		Name: given("name"), Instructions: given("instructions"), InstructionsFile: given("instructions-file"), Effort: given("effort"),
+		Apps: given("apps"), Account: given("account"),
 		Greeting: given("greeting"), Voice: given("voice"), SpeechEagerness: given("speech-eagerness"),
 	}
 }
@@ -115,5 +116,19 @@ func (c *DroidCommands) Tell() *cobra.Command {
 func (c *DroidCommands) Stop() *cobra.Command {
 	return commandtree.Documented("port.droid.stop", func(cmd *cobra.Command, args []string) error {
 		return c.droids.Stop(cmd.Context(), args[0])
+	})
+}
+
+// Pause returns the cobra command for droid pause.
+func (c *DroidCommands) Pause() *cobra.Command {
+	return commandtree.Documented("port.droid.pause", func(cmd *cobra.Command, args []string) error {
+		return c.droids.Pause(cmd.Context(), args[0])
+	})
+}
+
+// Resume returns the cobra command for droid resume.
+func (c *DroidCommands) Resume() *cobra.Command {
+	return commandtree.Documented("port.droid.resume", func(cmd *cobra.Command, args []string) error {
+		return c.droids.Resume(cmd.Context(), args[0])
 	})
 }

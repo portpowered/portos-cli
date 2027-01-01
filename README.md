@@ -72,8 +72,8 @@ export PORTOS_ACCESS_TOKEN=$(port auth token)
 
 ## Watch a device (preview)
 
-Live events work today for Tuya switches and plugs, on deployments with paired listeners. Tuya wireless buttons, Ring
-doorbell presses and Ring motion are still being tested, so do not rely on them yet. Turn live events on with your
+Live events work today for Tuya switches and plugs, for motion on Ring cameras, and for custom devices, on deployments with paired
+listeners. Tuya wireless buttons, Ring doorbells, and play, pause and volume on Sonos speakers are still being tested, so do not rely on them yet. Turn live events on with your
 normal login, then pair a second login in its own folder and listen with it:
 
 ```sh
@@ -88,7 +88,7 @@ port --config-dir ~/.portos-events serve
 
 `serve` prints one JSON message per line on stdout. It reconnects by itself and says so on stderr. After a gap
 of up to 30 minutes, one late message arrives if the switch ended in a different state. Changes that cancelled out, and
-changes in a longer gap, are not sent. A press or motion in a gap is lost. For a switch, read the current state after a reconnect. Use `data.header.id` to skip duplicates.
+changes in a longer gap, are not sent. A press or motion in a gap is usually lost. One from the last two minutes can still arrive. For a switch, read the current state after a reconnect. Use `data.header.id` to skip duplicates.
 It exits with status 3 when the pairing was revoked or expired; pair again and recreate the subscriptions. It exits with
 status 1 when the server refuses it without a reason, most likely because live events are not switched on there. Add
 `--allow-send` at login if the listener needs to send messages on stdin.

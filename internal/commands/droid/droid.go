@@ -260,7 +260,7 @@ func (c *DroidCommand) Tell(ctx context.Context, id, instruction string) error {
 		return err
 	}
 	if session.Status == api.AgentSessionStatusPAUSED {
-		return apiclient.NewSetupError("a person has paused this droid; resume it on its page first: https://portoperatingsystem.com/droids/")
+		return apiclient.NewSetupError(fmt.Sprintf("this droid is paused; resume it first with 'port droid resume %s'", id))
 	}
 	request := api.SetAgentSessionDesiredStateRequest{DesiredState: api.AgentSessionDesiredStateRUNNING, Instruction: &instruction}
 	if err := c.write(ctx, path+"/desired-state", request, apiclient.WriteOptions{}, &session); err != nil {
@@ -269,17 +269,32 @@ func (c *DroidCommand) Tell(ctx context.Context, id, instruction string) error {
 	return apiresource.PrintDocument(c.formatter, session, "Instruction sent.\n"+sessionText(session))
 }
 
+// Pause hands the controls of the device to a person. The droid reports the pause a moment later.
+func (c *DroidCommand) Pause(ctx context.Context, id string) error {
+	return c.ask(ctx, id, api.AgentSessionDesiredStatePAUSED, "pause", "Asked the droid to pause.\n")
+}
+
+// Resume gives the controls back to the droid.
+func (c *DroidCommand) Resume(ctx context.Context, id string) error {
+	return c.ask(ctx, id, api.AgentSessionDesiredStateRUNNING, "resume", "Asked the droid to go on.\n")
+}
+
 // Stop ends a session. Stopping an ended session changes nothing.
 func (c *DroidCommand) Stop(ctx context.Context, id string) error {
+	return c.ask(ctx, id, api.AgentSessionDesiredStateENDED, "stop", "")
+}
+
+// ask wants another state of a session. The text goes before the session as the API answers it.
+func (c *DroidCommand) ask(ctx context.Context, id string, state api.AgentSessionDesiredState, verb, text string) error {
 	path, err := apiresource.OwnedPath(id, sessionKind)
 	if err != nil {
 		return err
 	}
 	var session api.AgentSession
-	if err := c.write(ctx, path+"/desired-state", api.SetAgentSessionDesiredStateRequest{DesiredState: api.AgentSessionDesiredStateENDED}, apiclient.WriteOptions{}, &session); err != nil {
-		return fmt.Errorf("failed to stop the droid: %w", err)
+	if err := c.write(ctx, path+"/desired-state", api.SetAgentSessionDesiredStateRequest{DesiredState: state}, apiclient.WriteOptions{}, &session); err != nil {
+		return fmt.Errorf("failed to %s the droid: %w", verb, err)
 	}
-	return apiresource.PrintDocument(c.formatter, session, sessionText(session))
+	return apiresource.PrintDocument(c.formatter, session, text+sessionText(session))
 }
 
 func (c *DroidCommand) read(ctx context.Context, path string) (api.AgentSession, error) {

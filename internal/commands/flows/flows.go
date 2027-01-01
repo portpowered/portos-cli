@@ -32,12 +32,13 @@ type Command struct {
 	client      client.Client
 	output      output.Formatter
 	repeatEvery time.Duration
+	watchFor    time.Duration
 	timezone    func() (string, error)
 }
 
 // NewCommand creates the flows command.
 func NewCommand(c client.Client, out output.Formatter) *Command {
-	return &Command{client: c, output: out, repeatEvery: repeatEvery, timezone: computerTimezone}
+	return &Command{client: c, output: out, repeatEvery: repeatEvery, watchFor: watchLimit, timezone: computerTimezone}
 }
 
 func (c *Command) watch() events.Watch {
@@ -102,13 +103,10 @@ func (c *Command) Switch(ctx context.Context, params SwitchParams) error {
 	if err != nil {
 		return err
 	}
-	flow, err := c.switchOnce(ctx, path, params)
-	var refused *client.APIError
-	if errors.As(err, &refused) && refused.StatusCode == http.StatusPreconditionFailed {
-		// Somebody else saved it in between. The new body needs a key of its own.
-		params.IdempotencyKey = ""
-		flow, err = c.switchOnce(ctx, path, params)
-	}
+	flow, err := c.change(ctx, path, params.IdempotencyKey, func(flow api.Flow, fields map[string]json.RawMessage) (bool, error) {
+		fields["enabled"] = json.RawMessage(fmt.Sprintf("%t", params.Enabled))
+		return enabled(flow) != params.Enabled, nil
+	})
 	if err != nil {
 		return fmt.Errorf("failed to turn the flow %s: %w", onOrOff(params.Enabled), err)
 	}
@@ -132,9 +130,23 @@ func (c *Command) Switch(ctx context.Context, params SwitchParams) error {
 	return nil
 }
 
-// switchOnce reads the flow and saves it with only the switch changed. It sends the document as it was
-// read, so a setting that this version of the CLI doesn't know survives.
-func (c *Command) switchOnce(ctx context.Context, path string, params SwitchParams) (api.Flow, error) {
+// edit changes the fields of a flow, and says whether there is something to save.
+type edit func(flow api.Flow, fields map[string]json.RawMessage) (bool, error)
+
+// change reads a flow, edits it and saves it. When somebody else saved it in between, it does so once more.
+func (c *Command) change(ctx context.Context, path, key string, edit edit) (api.Flow, error) {
+	flow, err := c.changeOnce(ctx, path, key, edit)
+	var refused *client.APIError
+	if errors.As(err, &refused) && refused.StatusCode == http.StatusPreconditionFailed {
+		// The new body needs a key of its own.
+		return c.changeOnce(ctx, path, "", edit)
+	}
+	return flow, err
+}
+
+// changeOnce sends the document as it was read, so a setting that this version of the CLI doesn't know
+// survives.
+func (c *Command) changeOnce(ctx context.Context, path, key string, edit edit) (api.Flow, error) {
 	var flow api.Flow
 	var document json.RawMessage
 	if err := c.client.Resources().Read(ctx, path, nil, &document); err != nil {
@@ -144,17 +156,36 @@ func (c *Command) switchOnce(ctx context.Context, path string, params SwitchPara
 	if err := errors.Join(json.Unmarshal(document, &flow), json.Unmarshal(document, &fields)); err != nil {
 		return flow, fmt.Errorf("the server sent a flow that can't be read: %w", err)
 	}
-	if enabled(flow) == params.Enabled {
-		return flow, nil
+	delete(fields, "ownerId")
+	delete(fields, "etag")
+	if err := dropNodeEtags(fields); err != nil {
+		return flow, fmt.Errorf("the server sent a flow that can't be read: %w", err)
+	}
+	if changed, err := edit(flow, fields); err != nil || !changed {
+		return flow, err
 	}
 	etag := resource.ValueOr(flow.Etag, "")
 	if etag == "" {
 		return flow, errors.New("the server returned no version for this flow, so nothing was changed")
 	}
-	delete(fields, "ownerId")
-	delete(fields, "etag")
-	fields["enabled"] = json.RawMessage(fmt.Sprintf("%t", params.Enabled))
-	return c.save(ctx, fields, client.WriteOptions{Etag: etag, IdempotencyKey: resource.KeyOrNew(params.IdempotencyKey)})
+	return c.save(ctx, fields, client.WriteOptions{Etag: etag, IdempotencyKey: resource.KeyOrNew(key)})
+}
+
+// dropNodeEtags removes what the server adds to each node and refuses to take back.
+func dropNodeEtags(fields map[string]json.RawMessage) error {
+	if fields["nodes"] == nil {
+		return nil
+	}
+	var nodes []map[string]json.RawMessage
+	err := json.Unmarshal(fields["nodes"], &nodes)
+	if err != nil {
+		return err
+	}
+	for _, node := range nodes {
+		delete(node, "etag")
+	}
+	fields["nodes"], err = json.Marshal(nodes)
+	return err
 }
 
 // save writes one flow, which is an api.FlowInput or the same fields as JSON.

@@ -57,8 +57,10 @@ const (
 
 // Defines values for AgentApp.
 const (
-	AgentAppMIDI  AgentApp = "MIDI"
-	AgentAppNOTES AgentApp = "NOTES"
+	AgentAppDEVICES  AgentApp = "DEVICES"
+	AgentAppMESSAGES AgentApp = "MESSAGES"
+	AgentAppMIDI     AgentApp = "MIDI"
+	AgentAppNOTES    AgentApp = "NOTES"
 )
 
 // Defines values for AgentEffort.
@@ -479,6 +481,123 @@ const (
 	CleaningTypeMop          CleaningType = "MOP"
 	CleaningTypeVacuum       CleaningType = "VACUUM"
 	CleaningTypeVacuumAndMop CleaningType = "VACUUM_AND_MOP"
+)
+
+// Defines values for ComputerUseButtonDownActionType.
+const (
+	ComputerUseButtonDownActionTypeButtonDown ComputerUseButtonDownActionType = "BUTTON_DOWN"
+)
+
+// Defines values for ComputerUseButtonUpActionType.
+const (
+	ComputerUseButtonUpActionTypeButtonUp ComputerUseButtonUpActionType = "BUTTON_UP"
+)
+
+// Defines values for ComputerUseClickActionType.
+const (
+	ComputerUseClickActionTypeClick ComputerUseClickActionType = "CLICK"
+)
+
+// Defines values for ComputerUseDragActionType.
+const (
+	ComputerUseDragActionTypeDrag ComputerUseDragActionType = "DRAG"
+)
+
+// Defines values for ComputerUseInterfaceConfigurationPlatform.
+const (
+	ComputerUseInterfaceConfigurationPlatformLinux   ComputerUseInterfaceConfigurationPlatform = "LINUX"
+	ComputerUseInterfaceConfigurationPlatformMacos   ComputerUseInterfaceConfigurationPlatform = "MACOS"
+	ComputerUseInterfaceConfigurationPlatformWindows ComputerUseInterfaceConfigurationPlatform = "WINDOWS"
+)
+
+// Defines values for ComputerUseInterfaceConfigurationSupportedActions.
+const (
+	ComputerUseInterfaceConfigurationSupportedActionsButtonDown ComputerUseInterfaceConfigurationSupportedActions = "BUTTON_DOWN"
+	ComputerUseInterfaceConfigurationSupportedActionsButtonUp   ComputerUseInterfaceConfigurationSupportedActions = "BUTTON_UP"
+	ComputerUseInterfaceConfigurationSupportedActionsClick      ComputerUseInterfaceConfigurationSupportedActions = "CLICK"
+	ComputerUseInterfaceConfigurationSupportedActionsDrag       ComputerUseInterfaceConfigurationSupportedActions = "DRAG"
+	ComputerUseInterfaceConfigurationSupportedActionsKeyDown    ComputerUseInterfaceConfigurationSupportedActions = "KEY_DOWN"
+	ComputerUseInterfaceConfigurationSupportedActionsKeyPress   ComputerUseInterfaceConfigurationSupportedActions = "KEY_PRESS"
+	ComputerUseInterfaceConfigurationSupportedActionsKeyUp      ComputerUseInterfaceConfigurationSupportedActions = "KEY_UP"
+	ComputerUseInterfaceConfigurationSupportedActionsMove       ComputerUseInterfaceConfigurationSupportedActions = "MOVE"
+	ComputerUseInterfaceConfigurationSupportedActionsScroll     ComputerUseInterfaceConfigurationSupportedActions = "SCROLL"
+	ComputerUseInterfaceConfigurationSupportedActionsTypeText   ComputerUseInterfaceConfigurationSupportedActions = "TYPE_TEXT"
+	ComputerUseInterfaceConfigurationSupportedActionsWait       ComputerUseInterfaceConfigurationSupportedActions = "WAIT"
+)
+
+// Defines values for ComputerUseInterfacePerformActionsResponseMessageHeldButtons.
+const (
+	ComputerUseInterfacePerformActionsResponseMessageHeldButtonsLeft   ComputerUseInterfacePerformActionsResponseMessageHeldButtons = "LEFT"
+	ComputerUseInterfacePerformActionsResponseMessageHeldButtonsMiddle ComputerUseInterfacePerformActionsResponseMessageHeldButtons = "MIDDLE"
+	ComputerUseInterfacePerformActionsResponseMessageHeldButtonsRight  ComputerUseInterfacePerformActionsResponseMessageHeldButtons = "RIGHT"
+)
+
+// Defines values for ComputerUseInterfacePerformActionsResponseMessageOutcome.
+const (
+	ComputerUseInterfacePerformActionsResponseMessageOutcomeCompleted ComputerUseInterfacePerformActionsResponseMessageOutcome = "COMPLETED"
+	ComputerUseInterfacePerformActionsResponseMessageOutcomeStopped   ComputerUseInterfacePerformActionsResponseMessageOutcome = "STOPPED"
+	ComputerUseInterfacePerformActionsResponseMessageOutcomeUnknown   ComputerUseInterfacePerformActionsResponseMessageOutcome = "UNKNOWN"
+)
+
+// Defines values for ComputerUseInterfacePerformActionsResponseMessageStopReason.
+const (
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonFailed           ComputerUseInterfacePerformActionsResponseMessageStopReason = "FAILED"
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonPermissionDenied ComputerUseInterfacePerformActionsResponseMessageStopReason = "PERMISSION_DENIED"
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonSessionEnded     ComputerUseInterfacePerformActionsResponseMessageStopReason = "SESSION_ENDED"
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonStaleObservation ComputerUseInterfacePerformActionsResponseMessageStopReason = "STALE_OBSERVATION"
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonStopRequested    ComputerUseInterfacePerformActionsResponseMessageStopReason = "STOP_REQUESTED"
+	ComputerUseInterfacePerformActionsResponseMessageStopReasonUserActive       ComputerUseInterfacePerformActionsResponseMessageStopReason = "USER_ACTIVE"
+)
+
+// Defines values for ComputerUseInterfaceReadinessAttributeValue.
+const (
+	ComputerUseInterfaceReadinessAttributeValueLocked             ComputerUseInterfaceReadinessAttributeValue = "LOCKED"
+	ComputerUseInterfaceReadinessAttributeValuePermissionRequired ComputerUseInterfaceReadinessAttributeValue = "PERMISSION_REQUIRED"
+	ComputerUseInterfaceReadinessAttributeValueReady              ComputerUseInterfaceReadinessAttributeValue = "READY"
+	ComputerUseInterfaceReadinessAttributeValueSignedOut          ComputerUseInterfaceReadinessAttributeValue = "SIGNED_OUT"
+	ComputerUseInterfaceReadinessAttributeValueUnavailable        ComputerUseInterfaceReadinessAttributeValue = "UNAVAILABLE"
+)
+
+// Defines values for ComputerUseKeyDownActionType.
+const (
+	ComputerUseKeyDownActionTypeKeyDown ComputerUseKeyDownActionType = "KEY_DOWN"
+)
+
+// Defines values for ComputerUseKeyPressActionType.
+const (
+	ComputerUseKeyPressActionTypeKeyPress ComputerUseKeyPressActionType = "KEY_PRESS"
+)
+
+// Defines values for ComputerUseKeyUpActionType.
+const (
+	ComputerUseKeyUpActionTypeKeyUp ComputerUseKeyUpActionType = "KEY_UP"
+)
+
+// Defines values for ComputerUseMouseButton.
+const (
+	ComputerUseMouseButtonLeft   ComputerUseMouseButton = "LEFT"
+	ComputerUseMouseButtonMiddle ComputerUseMouseButton = "MIDDLE"
+	ComputerUseMouseButtonRight  ComputerUseMouseButton = "RIGHT"
+)
+
+// Defines values for ComputerUseMoveActionType.
+const (
+	ComputerUseMoveActionTypeMove ComputerUseMoveActionType = "MOVE"
+)
+
+// Defines values for ComputerUseScrollActionType.
+const (
+	ComputerUseScrollActionTypeScroll ComputerUseScrollActionType = "SCROLL"
+)
+
+// Defines values for ComputerUseTypeTextActionType.
+const (
+	ComputerUseTypeTextActionTypeTypeText ComputerUseTypeTextActionType = "TYPE_TEXT"
+)
+
+// Defines values for ComputerUseWaitActionType.
+const (
+	ComputerUseWaitActionTypeWait ComputerUseWaitActionType = "WAIT"
 )
 
 // Defines values for ConnectivityInterfaceReachabilityAttributeValue.
@@ -1362,6 +1481,13 @@ const (
 	MessageInterfaceConfigurationSupportedPrioritiesLow    MessageInterfaceConfigurationSupportedPriorities = "LOW"
 	MessageInterfaceConfigurationSupportedPrioritiesNormal MessageInterfaceConfigurationSupportedPriorities = "NORMAL"
 	MessageInterfaceConfigurationSupportedPrioritiesUrgent MessageInterfaceConfigurationSupportedPriorities = "URGENT"
+)
+
+// Defines values for MessageMediaMimeType.
+const (
+	MessageMediaJpeg MessageMediaMimeType = "image/jpeg"
+	MessageMediaMp4  MessageMediaMimeType = "video/mp4"
+	MessageMediaPng  MessageMediaMimeType = "image/png"
 )
 
 // Defines values for MessageRequestErrorCode.
@@ -2811,7 +2937,7 @@ type Agent struct {
 	Voice *string `json:"voice,omitempty"`
 }
 
-// AgentApp An app that an agent has beside its device.
+// AgentApp An app that an agent has beside its device. `MIDI` plays music and `NOTES` is a notebook. `MESSAGES` lets it write to the people in the address books of its owner's linked WhatsApp accounts. `DEVICES` lets it read and control its owner's devices, except doors, alarms and scenes.
 type AgentApp string
 
 // AgentEffort How hard the model thinks before each step. Less thinking answers sooner. Absent means the default effort of `GET /agent-defaults` for `SKYDIVE`, and medium effort for the model that uses the devices of a `GPT_LIVE` agent. A change applies from the agent's next session.
@@ -2819,7 +2945,7 @@ type AgentEffort string
 
 // AgentInput Creates an agent when `id` is omitted, or replaces everything the customer can set on an existing one. A field that is left out goes back to its default.
 type AgentInput struct {
-	// Apps Which apps the agent has beside its device. A change applies from its next session. Omitted means all of them, and an empty list means none.
+	// Apps Which apps the agent has beside its device. A change applies from its next session. Omitted means `MIDI` and `NOTES`, and an empty list means none.
 	Apps *[]AgentApp `json:"apps,omitempty"`
 
 	// AuthLinkId The auth link of the ChatGPT account the agent uses. Defaults to the owner's only OpenAI link. Refused for `GPT_LIVE`, which needs none.
@@ -5067,6 +5193,678 @@ type ColorTemperatureInterfaceSetRelativeColorTemperatureMessageEnvelope struct 
 // ColorTemperatureInterfaceSetRelativeColorTemperatureMessageHeader Identifies this capability message.
 type ColorTemperatureInterfaceSetRelativeColorTemperatureMessageHeader = MessageHeader
 
+// ComputerUseAction One step of perform-actions.
+type ComputerUseAction struct {
+	union json.RawMessage
+}
+
+// ComputerUseButtonDownAction Press a button at the pointer and keep it down until BUTTON_UP.
+type ComputerUseButtonDownAction struct {
+	// Button The mouse button. LEFT when omitted.
+	Button *ComputerUseMouseButton `json:"button,omitempty"`
+
+	// Type The kind of action.
+	Type ComputerUseButtonDownActionType `json:"type"`
+}
+
+// ComputerUseButtonDownActionType The kind of action.
+type ComputerUseButtonDownActionType string
+
+// ComputerUseButtonUpAction Release a held button.
+type ComputerUseButtonUpAction struct {
+	// Button The mouse button. LEFT when omitted.
+	Button *ComputerUseMouseButton `json:"button,omitempty"`
+
+	// Type The kind of action.
+	Type ComputerUseButtonUpActionType `json:"type"`
+}
+
+// ComputerUseButtonUpActionType The kind of action.
+type ComputerUseButtonUpActionType string
+
+// ComputerUseClickAction Press and release a button. holdMs makes it a long press.
+type ComputerUseClickAction struct {
+	// Button The mouse button. LEFT when omitted.
+	Button *ComputerUseMouseButton `json:"button,omitempty"`
+
+	// Count 1 for a click, 2 for a double click, 3 for a triple click. 1 when omitted.
+	Count *int `json:"count,omitempty"`
+
+	// HoldMs How long the button stays down on the last click.
+	HoldMs *int `json:"holdMs,omitempty"`
+
+	// Modifiers Modifier keys held during this action only. META is Command on a Mac and the Windows key on Windows.
+	Modifiers *ComputerUseModifiers `json:"modifiers,omitempty"`
+
+	// Position Where to click. The current pointer position when omitted.
+	Position *ComputerUsePoint `json:"position,omitempty"`
+
+	// Type The kind of action.
+	Type ComputerUseClickActionType `json:"type"`
+}
+
+// ComputerUseClickActionType The kind of action.
+type ComputerUseClickActionType string
+
+// ComputerUseDragAction Press at the first point, pass through the rest in order and release at the last.
+type ComputerUseDragAction struct {
+	// Button The mouse button. LEFT when omitted.
+	Button *ComputerUseMouseButton `json:"button,omitempty"`
+
+	// DurationMs How long the whole drag takes. The device picks a natural speed when omitted.
+	DurationMs *int `json:"durationMs,omitempty"`
+
+	// Modifiers Modifier keys held during this action only. META is Command on a Mac and the Windows key on Windows.
+	Modifiers *ComputerUseModifiers `json:"modifiers,omitempty"`
+
+	// Path The points, in order.
+	Path []ComputerUsePoint `json:"path"`
+
+	// Type The kind of action.
+	Type ComputerUseDragActionType `json:"type"`
+}
+
+// ComputerUseDragActionType The kind of action.
+type ComputerUseDragActionType string
+
+// ComputerUseInterfaceConfiguration What this computer accepts. The device refuses an action type supportedActions omits.
+type ComputerUseInterfaceConfiguration struct {
+	// MaxBatchActions Most actions in one perform-actions.
+	MaxBatchActions int `json:"maxBatchActions"`
+
+	// MaxBatchDuration Longest time one perform-actions may take, in milliseconds, waits and holds included.
+	MaxBatchDuration int `json:"maxBatchDuration"`
+
+	// Platform The operating system, which decides the shortcuts that work.
+	Platform ComputerUseInterfaceConfigurationPlatform `json:"platform"`
+
+	// SupportedActions The action types this computer performs.
+	SupportedActions []ComputerUseInterfaceConfigurationSupportedActions `json:"supportedActions"`
+}
+
+// ComputerUseInterfaceConfigurationPlatform The operating system, which decides the shortcuts that work.
+type ComputerUseInterfaceConfigurationPlatform string
+
+// ComputerUseInterfaceConfigurationSupportedActions defines model for ComputerUseInterfaceConfiguration.SupportedActions.
+type ComputerUseInterfaceConfigurationSupportedActions string
+
+// ComputerUseInterfaceEndSessionMessage End the session and release every key and button it holds.
+type ComputerUseInterfaceEndSessionMessage struct {
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+}
+
+// ComputerUseInterfaceEndSessionMessageEnvelope The `end-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceEndSessionMessageEnvelope struct {
+	// Body End the session and release every key and button it holds.
+	Body ComputerUseInterfaceEndSessionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceEndSessionMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceEndSessionMessageHeader Identifies this capability message.
+type ComputerUseInterfaceEndSessionMessageHeader = MessageHeader
+
+// ComputerUseInterfaceEndSessionResponseMessage The session ended and nothing is held.
+type ComputerUseInterfaceEndSessionResponseMessage = map[string]interface{}
+
+// ComputerUseInterfaceEndSessionResponseMessageEnvelope The `end-session-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceEndSessionResponseMessageEnvelope struct {
+	// Body The session ended and nothing is held.
+	Body ComputerUseInterfaceEndSessionResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceEndSessionResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceEndSessionResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceEndSessionResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceFocusWindowMessage Bring a window to the front, restoring it when minimized.
+type ComputerUseInterfaceFocusWindowMessage struct {
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+
+	// WindowId A window from list-windows.
+	WindowId string `json:"windowId"`
+}
+
+// ComputerUseInterfaceFocusWindowMessageEnvelope The `focus-window` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceFocusWindowMessageEnvelope struct {
+	// Body Bring a window to the front, restoring it when minimized.
+	Body ComputerUseInterfaceFocusWindowMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceFocusWindowMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceFocusWindowMessageHeader Identifies this capability message.
+type ComputerUseInterfaceFocusWindowMessageHeader = MessageHeader
+
+// ComputerUseInterfaceFocusWindowResponseMessage The window that is now in front.
+type ComputerUseInterfaceFocusWindowResponseMessage struct {
+	// Window An open window the session may use.
+	Window ComputerUseWindow `json:"window"`
+}
+
+// ComputerUseInterfaceFocusWindowResponseMessageEnvelope The `focus-window-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceFocusWindowResponseMessageEnvelope struct {
+	// Body The window that is now in front.
+	Body ComputerUseInterfaceFocusWindowResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceFocusWindowResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceFocusWindowResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceFocusWindowResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceListWindowsMessage List the open windows this session may use, the front one first.
+type ComputerUseInterfaceListWindowsMessage struct {
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+}
+
+// ComputerUseInterfaceListWindowsMessageEnvelope The `list-windows` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceListWindowsMessageEnvelope struct {
+	// Body List the open windows this session may use, the front one first.
+	Body ComputerUseInterfaceListWindowsMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceListWindowsMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceListWindowsMessageHeader Identifies this capability message.
+type ComputerUseInterfaceListWindowsMessageHeader = MessageHeader
+
+// ComputerUseInterfaceListWindowsResponseMessage The open windows the session may use.
+type ComputerUseInterfaceListWindowsResponseMessage struct {
+	// Windows The windows, front one first.
+	Windows []ComputerUseWindow `json:"windows"`
+}
+
+// ComputerUseInterfaceListWindowsResponseMessageEnvelope The `list-windows-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceListWindowsResponseMessageEnvelope struct {
+	// Body The open windows the session may use.
+	Body ComputerUseInterfaceListWindowsResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceListWindowsResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceListWindowsResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceListWindowsResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceObserveMessage Take a picture of a window. The answer has the observationId that perform-actions needs.
+type ComputerUseInterfaceObserveMessage struct {
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
+	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
+
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+
+	// WindowId A window from list-windows. The front allowed window when omitted.
+	WindowId *string `json:"windowId,omitempty"`
+}
+
+// ComputerUseInterfaceObserveMessageEnvelope The `observe` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceObserveMessageEnvelope struct {
+	// Body Take a picture of a window. The answer has the observationId that perform-actions needs.
+	Body ComputerUseInterfaceObserveMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceObserveMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceObserveMessageHeader Identifies this capability message.
+type ComputerUseInterfaceObserveMessageHeader = MessageHeader
+
+// ComputerUseInterfaceObserveResponseMessage The picture and its observationId.
+type ComputerUseInterfaceObserveResponseMessage struct {
+	// Observation One picture of a window and the token that ties actions to it.
+	Observation ComputerUseObservation `json:"observation"`
+}
+
+// ComputerUseInterfaceObserveResponseMessageEnvelope The `observe-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceObserveResponseMessageEnvelope struct {
+	// Body The picture and its observationId.
+	Body ComputerUseInterfaceObserveResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceObserveResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceObserveResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceObserveResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceOpenMessage Open an application by name, a web page, or a page in a named browser. Give app, url or both.
+type ComputerUseInterfaceOpenMessage struct {
+	// App The name a person would use, such as Chrome. Never a path or a command.
+	App *string `json:"app,omitempty"`
+
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+
+	// Url An http or https address.
+	Url   *string `json:"url,omitempty"`
+	union json.RawMessage
+}
+
+// ComputerUseInterfaceOpenMessage0 defines model for .
+type ComputerUseInterfaceOpenMessage0 = interface{}
+
+// ComputerUseInterfaceOpenMessage1 defines model for .
+type ComputerUseInterfaceOpenMessage1 = interface{}
+
+// ComputerUseInterfaceOpenMessageEnvelope The `open` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceOpenMessageEnvelope struct {
+	// Body Open an application by name, a web page, or a page in a named browser. Give app, url or both.
+	Body ComputerUseInterfaceOpenMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceOpenMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceOpenMessageHeader Identifies this capability message.
+type ComputerUseInterfaceOpenMessageHeader = MessageHeader
+
+// ComputerUseInterfaceOpenResponseMessage The application that was started. Its window may not be open yet.
+type ComputerUseInterfaceOpenResponseMessage struct {
+	// AppId The application ID.
+	AppId string `json:"appId"`
+
+	// AppName The name a person would use.
+	AppName string `json:"appName"`
+}
+
+// ComputerUseInterfaceOpenResponseMessageEnvelope The `open-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceOpenResponseMessageEnvelope struct {
+	// Body The application that was started. Its window may not be open yet.
+	Body ComputerUseInterfaceOpenResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceOpenResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceOpenResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceOpenResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfacePerformActionsMessage Perform ordered mouse and keyboard actions on the observed window. The whole list is checked before the first one runs. Later actions do not run after one fails.
+type ComputerUseInterfacePerformActionsMessage struct {
+	// Actions The actions in order. At most maxBatchActions, lasting at most maxBatchDuration.
+	Actions []ComputerUseAction `json:"actions"`
+
+	// KeepHeldMs How long keys and buttons still down may stay down after the last action, for a later perform-actions. 0 or omitted releases them at once.
+	KeepHeldMs *int `json:"keepHeldMs,omitempty"`
+
+	// ObservationId The observation whose picture the positions are in.
+	ObservationId string `json:"observationId"`
+
+	// ObserveAfter Also return a new observation once the window settles.
+	ObserveAfter *ComputerUseObserveAfter `json:"observeAfter,omitempty"`
+
+	// ResponseFormat How a request wants binary media (audio or image) returned. URL is a short-lived Port OS URL (at most 10 minutes); BASE64 is inline bytes and fails above 10 MiB.
+	ResponseFormat *BinaryResponseFormat `json:"responseFormat,omitempty"`
+
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+}
+
+// ComputerUseInterfacePerformActionsMessageEnvelope The `perform-actions` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfacePerformActionsMessageEnvelope struct {
+	// Body Perform ordered mouse and keyboard actions on the observed window. The whole list is checked before the first one runs. Later actions do not run after one fails.
+	Body ComputerUseInterfacePerformActionsMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfacePerformActionsMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfacePerformActionsMessageHeader Identifies this capability message.
+type ComputerUseInterfacePerformActionsMessageHeader = MessageHeader
+
+// ComputerUseInterfacePerformActionsResponseMessage How far the actions got. Never resend actions after STOPPED or UNKNOWN without observing first.
+type ComputerUseInterfacePerformActionsResponseMessage struct {
+	// CompletedActions How many actions ran for certain, counted from the first.
+	CompletedActions int `json:"completedActions"`
+
+	// HeldButtons Buttons still down.
+	HeldButtons []ComputerUseInterfacePerformActionsResponseMessageHeldButtons `json:"heldButtons"`
+
+	// HeldKeys Keys still down.
+	HeldKeys []string `json:"heldKeys"`
+
+	// Observation One picture of a window and the token that ties actions to it.
+	Observation *ComputerUseObservation `json:"observation,omitempty"`
+
+	// Outcome COMPLETED when every action ran. STOPPED when an action did not run. UNKNOWN when an action may have run.
+	Outcome ComputerUseInterfacePerformActionsResponseMessageOutcome `json:"outcome"`
+
+	// StopReason Why the rest did not run. USER_ACTIVE when a person used the mouse or keyboard.
+	StopReason *ComputerUseInterfacePerformActionsResponseMessageStopReason `json:"stopReason,omitempty"`
+}
+
+// ComputerUseInterfacePerformActionsResponseMessageHeldButtons defines model for ComputerUseInterfacePerformActionsResponseMessage.HeldButtons.
+type ComputerUseInterfacePerformActionsResponseMessageHeldButtons string
+
+// ComputerUseInterfacePerformActionsResponseMessageOutcome COMPLETED when every action ran. STOPPED when an action did not run. UNKNOWN when an action may have run.
+type ComputerUseInterfacePerformActionsResponseMessageOutcome string
+
+// ComputerUseInterfacePerformActionsResponseMessageStopReason Why the rest did not run. USER_ACTIVE when a person used the mouse or keyboard.
+type ComputerUseInterfacePerformActionsResponseMessageStopReason string
+
+// ComputerUseInterfacePerformActionsResponseMessageEnvelope The `perform-actions-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfacePerformActionsResponseMessageEnvelope struct {
+	// Body How far the actions got. Never resend actions after STOPPED or UNKNOWN without observing first.
+	Body ComputerUseInterfacePerformActionsResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfacePerformActionsResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfacePerformActionsResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfacePerformActionsResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceReadinessAttribute Whether the computer can be used now, and what is in the way when it cannot.
+type ComputerUseInterfaceReadinessAttribute struct {
+	// Value READY when sessions can start. PERMISSION_REQUIRED when the system has not allowed screen capture or input.
+	Value ComputerUseInterfaceReadinessAttributeValue `json:"value"`
+}
+
+// ComputerUseInterfaceReadinessAttributeValue READY when sessions can start. PERMISSION_REQUIRED when the system has not allowed screen capture or input.
+type ComputerUseInterfaceReadinessAttributeValue string
+
+// ComputerUseInterfaceStartSessionMessage Ask to use the computer. The session is limited to applications its owner has allowed.
+type ComputerUseInterfaceStartSessionMessage struct {
+	// AllowedApps Narrow the session to these applications. Every application the owner allowed when omitted.
+	AllowedApps *[]string `json:"allowedApps,omitempty"`
+
+	// TtlSeconds How long the session may last. The computer may allow less.
+	TtlSeconds *int `json:"ttlSeconds,omitempty"`
+}
+
+// ComputerUseInterfaceStartSessionMessageEnvelope The `start-session` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceStartSessionMessageEnvelope struct {
+	// Body Ask to use the computer. The session is limited to applications its owner has allowed.
+	Body ComputerUseInterfaceStartSessionMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceStartSessionMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceStartSessionMessageHeader Identifies this capability message.
+type ComputerUseInterfaceStartSessionMessageHeader = MessageHeader
+
+// ComputerUseInterfaceStartSessionResponseMessage The session that started and what it may use.
+type ComputerUseInterfaceStartSessionResponseMessage struct {
+	// AllowedApps The applications this session may use.
+	AllowedApps []string `json:"allowedApps"`
+
+	// ExpiresAt When the session ends by itself.
+	ExpiresAt time.Time `json:"expiresAt"`
+
+	// SessionId The session, sent with every other message.
+	SessionId string `json:"sessionId"`
+}
+
+// ComputerUseInterfaceStartSessionResponseMessageEnvelope The `start-session-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceStartSessionResponseMessageEnvelope struct {
+	// Body The session that started and what it may use.
+	Body ComputerUseInterfaceStartSessionResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceStartSessionResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceStartSessionResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceStartSessionResponseMessageHeader = MessageHeader
+
+// ComputerUseInterfaceStopActionsMessage Stop the running perform-actions at once and release every held key and button. The session stays open.
+type ComputerUseInterfaceStopActionsMessage struct {
+	// SessionId The session, from start-session-response.
+	SessionId string `json:"sessionId"`
+}
+
+// ComputerUseInterfaceStopActionsMessageEnvelope The `stop-actions` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceStopActionsMessageEnvelope struct {
+	// Body Stop the running perform-actions at once and release every held key and button. The session stays open.
+	Body ComputerUseInterfaceStopActionsMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceStopActionsMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceStopActionsMessageHeader Identifies this capability message.
+type ComputerUseInterfaceStopActionsMessageHeader = MessageHeader
+
+// ComputerUseInterfaceStopActionsResponseMessage The actions stopped and nothing is held.
+type ComputerUseInterfaceStopActionsResponseMessage = map[string]interface{}
+
+// ComputerUseInterfaceStopActionsResponseMessageEnvelope The `stop-actions-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/computer-use` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type ComputerUseInterfaceStopActionsResponseMessageEnvelope struct {
+	// Body The actions stopped and nothing is held.
+	Body ComputerUseInterfaceStopActionsResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header ComputerUseInterfaceStopActionsResponseMessageHeader `json:"header"`
+}
+
+// ComputerUseInterfaceStopActionsResponseMessageHeader Identifies this capability message.
+type ComputerUseInterfaceStopActionsResponseMessageHeader = MessageHeader
+
+// ComputerUseKeyDownAction Press a key and keep it down until KEY_UP.
+type ComputerUseKeyDownAction struct {
+	// Key A W3C KeyboardEvent key value: one character such as a, or a name such as Enter, ArrowLeft, Shift or F5.
+	Key string `json:"key"`
+
+	// Type The kind of action.
+	Type ComputerUseKeyDownActionType `json:"type"`
+}
+
+// ComputerUseKeyDownActionType The kind of action.
+type ComputerUseKeyDownActionType string
+
+// ComputerUseKeyPressAction Press and release a key, with any modifiers. holdMs keeps it down.
+type ComputerUseKeyPressAction struct {
+	// Count How many times to press it. 1 when omitted.
+	Count *int `json:"count,omitempty"`
+
+	// HoldMs How long the key stays down on each press.
+	HoldMs *int `json:"holdMs,omitempty"`
+
+	// Key A W3C KeyboardEvent key value: one character such as a, or a name such as Enter, ArrowLeft, Shift or F5.
+	Key string `json:"key"`
+
+	// Modifiers Modifier keys held during this action only. META is Command on a Mac and the Windows key on Windows.
+	Modifiers *ComputerUseModifiers `json:"modifiers,omitempty"`
+
+	// Type The kind of action.
+	Type ComputerUseKeyPressActionType `json:"type"`
+}
+
+// ComputerUseKeyPressActionType The kind of action.
+type ComputerUseKeyPressActionType string
+
+// ComputerUseKeyUpAction Release a held key.
+type ComputerUseKeyUpAction struct {
+	// Key A W3C KeyboardEvent key value: one character such as a, or a name such as Enter, ArrowLeft, Shift or F5.
+	Key string `json:"key"`
+
+	// Type The kind of action.
+	Type ComputerUseKeyUpActionType `json:"type"`
+}
+
+// ComputerUseKeyUpActionType The kind of action.
+type ComputerUseKeyUpActionType string
+
+// ComputerUseModifiers Modifier keys held during this action only. META is Command on a Mac and the Windows key on Windows.
+type ComputerUseModifiers = []string
+
+// ComputerUseMouseButton The mouse button. LEFT when omitted.
+type ComputerUseMouseButton string
+
+// ComputerUseMoveAction Move the pointer. With a button down, this drags.
+type ComputerUseMoveAction struct {
+	// DurationMs How long the move takes. 0 or omitted jumps there.
+	DurationMs *int `json:"durationMs,omitempty"`
+
+	// Position Where to move to.
+	Position ComputerUsePoint `json:"position"`
+
+	// Type The kind of action.
+	Type ComputerUseMoveActionType `json:"type"`
+}
+
+// ComputerUseMoveActionType The kind of action.
+type ComputerUseMoveActionType string
+
+// ComputerUseObservation One picture of a window and the token that ties actions to it.
+type ComputerUseObservation struct {
+	// ExpiresAt When the observation stops being accepted.
+	ExpiresAt time.Time `json:"expiresAt"`
+
+	// Image One binary media result (audio, image or video). Exactly one of `data` (inline base64) or `url` (a short-lived Port OS URL with `expiresAt`) is present.
+	Image MediaContent `json:"image"`
+
+	// ObservationId Send it with perform-actions that use positions in this picture.
+	ObservationId string `json:"observationId"`
+
+	// PixelHeight Height of the picture.
+	PixelHeight int `json:"pixelHeight"`
+
+	// PixelWidth Width of the picture. Positions are inside it.
+	PixelWidth int `json:"pixelWidth"`
+
+	// TimeOfSample When the picture was taken.
+	TimeOfSample time.Time `json:"timeOfSample"`
+
+	// Window An open window the session may use.
+	Window ComputerUseWindow `json:"window"`
+}
+
+// ComputerUseObserveAfter Also return a new observation once the window settles.
+type ComputerUseObserveAfter struct {
+	// SettleMs Longest wait for the window to stop changing.
+	SettleMs *int `json:"settleMs,omitempty"`
+}
+
+// ComputerUsePoint A position in the observed picture.
+type ComputerUsePoint struct {
+	// X Pixels from the left edge of the observed picture.
+	X int `json:"x"`
+
+	// Y Pixels from the top edge of the observed picture.
+	Y int `json:"y"`
+}
+
+// ComputerUseScrollAction Turn the wheel.
+type ComputerUseScrollAction struct {
+	// DeltaX Wheel notches. Positive scrolls right.
+	DeltaX *int `json:"deltaX,omitempty"`
+
+	// DeltaY Wheel notches. Positive scrolls down.
+	DeltaY *int `json:"deltaY,omitempty"`
+
+	// Modifiers Modifier keys held during this action only. META is Command on a Mac and the Windows key on Windows.
+	Modifiers *ComputerUseModifiers `json:"modifiers,omitempty"`
+
+	// Position Where to scroll. The current pointer position when omitted.
+	Position *ComputerUsePoint `json:"position,omitempty"`
+
+	// Type The kind of action.
+	Type ComputerUseScrollActionType `json:"type"`
+}
+
+// ComputerUseScrollActionType The kind of action.
+type ComputerUseScrollActionType string
+
+// ComputerUseTypeTextAction Type text into whatever has the focus.
+type ComputerUseTypeTextAction struct {
+	// Text The text, in any script.
+	Text string `json:"text"`
+
+	// Type The kind of action.
+	Type ComputerUseTypeTextActionType `json:"type"`
+}
+
+// ComputerUseTypeTextActionType The kind of action.
+type ComputerUseTypeTextActionType string
+
+// ComputerUseWaitAction Pause before the next action.
+type ComputerUseWaitAction struct {
+	// DurationMs How long to wait, in milliseconds.
+	DurationMs int `json:"durationMs"`
+
+	// Type The kind of action.
+	Type ComputerUseWaitActionType `json:"type"`
+}
+
+// ComputerUseWaitActionType The kind of action.
+type ComputerUseWaitActionType string
+
+// ComputerUseWindow An open window the session may use.
+type ComputerUseWindow struct {
+	// AppId The application the window belongs to.
+	AppId string `json:"appId"`
+
+	// AppName The name a person would use.
+	AppName *string `json:"appName,omitempty"`
+
+	// Title The window title.
+	Title string `json:"title"`
+
+	// WindowId The window, for observe and focus-window.
+	WindowId string `json:"windowId"`
+}
+
 // ConductivityInterfaceMeasuredValueAttribute The electrical conductivity the sensor measures, with its unit.
 type ConductivityInterfaceMeasuredValueAttribute struct {
 	// Unit Unit of measurement
@@ -5119,6 +5917,12 @@ type Contact struct {
 	ContactId   string  `json:"contactId"`
 	FirstName   *string `json:"firstName,omitempty"`
 	LastName    *string `json:"lastName,omitempty"`
+
+	// PhoneEnding The last four digits of the contact's phone number, to tell people or an old and a new number apart. Absent when the provider does not give the number.
+	PhoneEnding *string `json:"phoneEnding,omitempty"`
+
+	// Uri The contact's address, which other messages to the same endpoint accept. It never contains a phone number and grants no access.
+	Uri *string `json:"uri,omitempty"`
 }
 
 // ContactSensorInterfaceConfiguration defines model for ContactSensorInterfaceConfiguration.
@@ -7501,7 +8305,7 @@ type FlowNode struct {
 	Label *string    `json:"label,omitempty"`
 	Name  *TypeValue `json:"name,omitempty"`
 
-	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `endpoint-dispatch` and `webhook-dispatch` have only `ingress-0`.
+	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `webhook-dispatch` has only `ingress-0`. An `endpoint-dispatch` node may leave out `egress-0` when no step follows it.
 	NodePorts *[]FlowNodePort `json:"nodePorts,omitempty"`
 
 	// Properties The settings of the node, which depend on its type. The most used types have these:
@@ -7512,7 +8316,8 @@ type FlowNode struct {
 	// - `run-agent`: `agentId`, and optionally `endpointId` (default: the device that sent the event),
 	//   `instruction`, `maxDuration` and `cooldown` (default `PT5M`), both ISO 8601 durations.
 	// - `endpoint-dispatch`: `endpointId`, and optionally `message` to send in place of the one that
-	//   reached the node.
+	//   reached the node. The next step runs once the device accepted the message. If it refuses,
+	//   the run ends as `FAILED`.
 	// - `webhook-dispatch`: `webhookUrl`, and optionally `authorization` and `message`.
 	// - `sleep`: `duration`, an ISO 8601 duration.
 	//
@@ -7532,7 +8337,7 @@ type FlowNodeInput struct {
 	Label *string    `json:"label,omitempty"`
 	Name  *TypeValue `json:"name,omitempty"`
 
-	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `endpoint-dispatch` and `webhook-dispatch` have only `ingress-0`.
+	// NodePorts The ports of the node, all of its type's. `message-source`, `run-agent` and most other steps have `ingress-0` (`in`) and `egress-0` (`out`). `scheduler` has only `schedule-out`; `webhook-dispatch` has only `ingress-0`. An `endpoint-dispatch` node may leave out `egress-0` when no step follows it.
 	NodePorts *[]FlowNodePort `json:"nodePorts,omitempty"`
 
 	// Properties The settings of the node, which depend on its type. The most used types have these:
@@ -7543,7 +8348,8 @@ type FlowNodeInput struct {
 	// - `run-agent`: `agentId`, and optionally `endpointId` (default: the device that sent the event),
 	//   `instruction`, `maxDuration` and `cooldown` (default `PT5M`), both ISO 8601 durations.
 	// - `endpoint-dispatch`: `endpointId`, and optionally `message` to send in place of the one that
-	//   reached the node.
+	//   reached the node. The next step runs once the device accepted the message. If it refuses,
+	//   the run ends as `FAILED`.
 	// - `webhook-dispatch`: `webhookUrl`, and optionally `authorization` and `message`.
 	// - `sleep`: `duration`, an ISO 8601 duration.
 	//
@@ -8119,7 +8925,7 @@ type GenerateTokenResponse struct {
 	TokenType string `json:"token_type"`
 }
 
-// GenerativeUiA2uiMessage One A2UI v1.0 server-to-client message: `version` and exactly one of `createSurface`, `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.
+// GenerativeUiA2uiMessage One A2UI v1.0 message: `version` and exactly one of `createSurface`, `updateComponents` or `updateDataModel`. Use close-surface instead of `deleteSurface`.
 type GenerativeUiA2uiMessage struct {
 	// CreateSurface Creates the surface. `catalogId` is one of the catalogs the route lists in its `catalogIds` configuration. `components` must define `root`.
 	CreateSurface *GenerativeUiCreateSurface `json:"createSurface,omitempty"`
@@ -10481,6 +11287,28 @@ type MessageInterfaceConfiguration struct {
 // MessageInterfaceConfigurationSupportedPriorities defines model for MessageInterfaceConfiguration.SupportedPriorities.
 type MessageInterfaceConfigurationSupportedPriorities string
 
+// MessageMedia A picture or video to send: base64 `data` with `mimeType`, or an unexpired `url` this Port OS host issued, such as `image.url` from get-snapshot. JPEG, PNG or MP4.
+type MessageMedia struct {
+	// Data Base64 encoded picture or video, at most 10 MiB decoded. Send with `mimeType`, and never with `url`.
+	Data []byte `json:"data,omitempty"`
+
+	// MimeType The MIME type of `data`. Omit it with `url`; the hosted media states its own type.
+	MimeType MessageMediaMimeType `json:"mimeType,omitempty"`
+
+	// Url A Port OS image or video URL, valid until its `expiresAt`, such as `image.url` from `snapshot/get-snapshot`: a JPEG, PNG or MP4 of at most 10 MiB. Send it without `data` and `mimeType`.
+	Url   *string `json:"url,omitempty"`
+	union json.RawMessage
+}
+
+// MessageMediaMimeType The MIME type of `data`. Omit it with `url`; the hosted media states its own type.
+type MessageMediaMimeType string
+
+// MessageMedia0 defines model for .
+type MessageMedia0 = interface{}
+
+// MessageMedia1 defines model for .
+type MessageMedia1 = interface{}
+
 // MessageRequest defines model for MessageRequest.
 type MessageRequest struct {
 	// Deadline When unfinished deliveries end as `TIMED_OUT`. A message that timed out may still have reached the device.
@@ -10610,6 +11438,54 @@ type MessageTargetType string
 
 // MessageType The type of the message.
 type MessageType = string
+
+// MessagingInterfaceSendMessageMessage Send a text, a picture or a video to a contact from the endpoint's linked account. Wait for the result. A refusal sent nothing; after an unknown outcome, ask the user before sending again.
+type MessagingInterfaceSendMessageMessage struct {
+	// ContactUri The uri of a contact that this endpoint listed.
+	ContactUri string `json:"contactUri"`
+
+	// Media A picture or video to send: base64 `data` with `mimeType`, or an unexpired `url` this Port OS host issued, such as `image.url` from get-snapshot. JPEG, PNG or MP4.
+	Media *MessageMedia `json:"media,omitempty"`
+
+	// Text The text to send, or the caption of `media`. Required without `media`.
+	Text string `json:"text,omitempty"`
+}
+
+// MessagingInterfaceSendMessageMessageEnvelope The `send-message` message (version 1.0) of the `port1/systems/zero/capability-interfaces/messaging` capability interface, as sent to an endpoint. The header identifies the message and selects the body schema.
+type MessagingInterfaceSendMessageMessageEnvelope struct {
+	// Body Send a text, a picture or a video to a contact from the endpoint's linked account. Wait for the result. A refusal sent nothing; after an unknown outcome, ask the user before sending again.
+	Body MessagingInterfaceSendMessageMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header MessagingInterfaceSendMessageMessageHeader `json:"header"`
+}
+
+// MessagingInterfaceSendMessageMessageHeader Identifies this capability message.
+type MessagingInterfaceSendMessageMessageHeader = MessageHeader
+
+// MessagingInterfaceSendMessageResponseMessage The messaging service accepted the message. This does not prove that it was delivered or read.
+type MessagingInterfaceSendMessageResponseMessage struct {
+	// MessageId The messaging service's ID of the message.
+	MessageId string `json:"messageId"`
+}
+
+// MessagingInterfaceSendMessageResponseMessageEnvelope The `send-message-response` message (version 1.0) of the `port1/systems/zero/capability-interfaces/messaging` capability interface, as returned by an endpoint. The header identifies the message and selects the body schema.
+type MessagingInterfaceSendMessageResponseMessageEnvelope struct {
+	// Body The messaging service accepted the message. This does not prove that it was delivered or read.
+	Body MessagingInterfaceSendMessageResponseMessage `json:"body"`
+
+	// CorrelationToken Token used for correlating related messages
+	CorrelationToken *string `json:"correlationToken,omitempty"`
+
+	// Header Identifies this capability message.
+	Header MessagingInterfaceSendMessageResponseMessageHeader `json:"header"`
+}
+
+// MessagingInterfaceSendMessageResponseMessageHeader Identifies this capability message.
+type MessagingInterfaceSendMessageResponseMessageHeader = MessageHeader
 
 // MicrowaveOvenInterfaceConfiguration defines model for MicrowaveOvenInterfaceConfiguration.
 type MicrowaveOvenInterfaceConfiguration = map[string]interface{}
@@ -11714,7 +12590,7 @@ type PercentageInterfaceAdjustPercentageMessageHeader = MessageHeader
 // PercentageInterfaceConfiguration defines model for PercentageInterfaceConfiguration.
 type PercentageInterfaceConfiguration = map[string]interface{}
 
-// PercentageInterfacePercentageAttribute The percentage the device is set to.
+// PercentageInterfacePercentageAttribute The percentage the device is set to, or the level it reports, such as how full a tank is.
 type PercentageInterfacePercentageAttribute struct {
 	Value float32 `json:"value"`
 }
@@ -17157,6 +18033,12 @@ type WebsocketPlugin struct {
 // WebsocketPluginAuthType How people sign in to the plugin. Returned with `expand=metadata`. `API_KEY` takes one API key. `API_KEY_ENDPOINT` takes an API key and a custom URL, for OpenAI-compatible providers. `QR_CODE` uses an access code and a QR code, as in the Tuya Smart app.
 type WebsocketPluginAuthType string
 
+// WhatsAppSignIn What WhatsApp needs to finish a sign-in that a linking code started.
+type WhatsAppSignIn struct {
+	// SessionId The `sessionId` that `/plugin-auth-code-links` returned.
+	SessionId string `json:"sessionId"`
+}
+
 // WindSpeedSensorInterfaceConfiguration defines model for WindSpeedSensorInterfaceConfiguration.
 type WindSpeedSensorInterfaceConfiguration = map[string]interface{}
 
@@ -17269,20 +18151,23 @@ type AuthLinkId = string
 // Configuration Configuration schema for calendar provider capability interface
 type Configuration = map[string]interface{}
 
-// Configuration2 Configuration schema for contacts provider capability interface
+// Configuration2 The messaging interface takes no configuration; routes declare it with an empty configuration.
 type Configuration2 = map[string]interface{}
 
-// Configuration3 Configuration schema for control routes provider capability interface
+// Configuration3 Configuration schema for contacts provider capability interface
 type Configuration3 = map[string]interface{}
 
-// Configuration4 List, download, upload and delete provider files, including photo libraries. Advertise only implemented messages.
+// Configuration4 Configuration schema for control routes provider capability interface
 type Configuration4 = map[string]interface{}
 
-// Configuration5 Configuration schema for reminders provider capability interface
+// Configuration5 List, download, upload and delete provider files, including photo libraries. Advertise only implemented messages.
 type Configuration5 = map[string]interface{}
 
-// Configuration6 The text interface takes no configuration; routes declare it with an empty configuration.
+// Configuration6 Configuration schema for reminders provider capability interface
 type Configuration6 = map[string]interface{}
+
+// Configuration7 The text interface takes no configuration; routes declare it with an empty configuration.
+type Configuration7 = map[string]interface{}
 
 // Description defines model for description.
 type Description = TypeValue
@@ -18538,6 +19423,488 @@ func (a GenerativeUiComponent) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
+// AsComputerUseMoveAction returns the union data inside the ComputerUseAction as a ComputerUseMoveAction
+func (t ComputerUseAction) AsComputerUseMoveAction() (ComputerUseMoveAction, error) {
+	var body ComputerUseMoveAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseMoveAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseMoveAction
+func (t *ComputerUseAction) FromComputerUseMoveAction(v ComputerUseMoveAction) error {
+	v.Type = "MOVE"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseMoveAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseMoveAction
+func (t *ComputerUseAction) MergeComputerUseMoveAction(v ComputerUseMoveAction) error {
+	v.Type = "MOVE"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseClickAction returns the union data inside the ComputerUseAction as a ComputerUseClickAction
+func (t ComputerUseAction) AsComputerUseClickAction() (ComputerUseClickAction, error) {
+	var body ComputerUseClickAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseClickAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseClickAction
+func (t *ComputerUseAction) FromComputerUseClickAction(v ComputerUseClickAction) error {
+	v.Type = "CLICK"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseClickAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseClickAction
+func (t *ComputerUseAction) MergeComputerUseClickAction(v ComputerUseClickAction) error {
+	v.Type = "CLICK"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseButtonDownAction returns the union data inside the ComputerUseAction as a ComputerUseButtonDownAction
+func (t ComputerUseAction) AsComputerUseButtonDownAction() (ComputerUseButtonDownAction, error) {
+	var body ComputerUseButtonDownAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseButtonDownAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseButtonDownAction
+func (t *ComputerUseAction) FromComputerUseButtonDownAction(v ComputerUseButtonDownAction) error {
+	v.Type = "BUTTON_DOWN"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseButtonDownAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseButtonDownAction
+func (t *ComputerUseAction) MergeComputerUseButtonDownAction(v ComputerUseButtonDownAction) error {
+	v.Type = "BUTTON_DOWN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseButtonUpAction returns the union data inside the ComputerUseAction as a ComputerUseButtonUpAction
+func (t ComputerUseAction) AsComputerUseButtonUpAction() (ComputerUseButtonUpAction, error) {
+	var body ComputerUseButtonUpAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseButtonUpAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseButtonUpAction
+func (t *ComputerUseAction) FromComputerUseButtonUpAction(v ComputerUseButtonUpAction) error {
+	v.Type = "BUTTON_UP"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseButtonUpAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseButtonUpAction
+func (t *ComputerUseAction) MergeComputerUseButtonUpAction(v ComputerUseButtonUpAction) error {
+	v.Type = "BUTTON_UP"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseDragAction returns the union data inside the ComputerUseAction as a ComputerUseDragAction
+func (t ComputerUseAction) AsComputerUseDragAction() (ComputerUseDragAction, error) {
+	var body ComputerUseDragAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseDragAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseDragAction
+func (t *ComputerUseAction) FromComputerUseDragAction(v ComputerUseDragAction) error {
+	v.Type = "DRAG"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseDragAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseDragAction
+func (t *ComputerUseAction) MergeComputerUseDragAction(v ComputerUseDragAction) error {
+	v.Type = "DRAG"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseScrollAction returns the union data inside the ComputerUseAction as a ComputerUseScrollAction
+func (t ComputerUseAction) AsComputerUseScrollAction() (ComputerUseScrollAction, error) {
+	var body ComputerUseScrollAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseScrollAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseScrollAction
+func (t *ComputerUseAction) FromComputerUseScrollAction(v ComputerUseScrollAction) error {
+	v.Type = "SCROLL"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseScrollAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseScrollAction
+func (t *ComputerUseAction) MergeComputerUseScrollAction(v ComputerUseScrollAction) error {
+	v.Type = "SCROLL"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseKeyPressAction returns the union data inside the ComputerUseAction as a ComputerUseKeyPressAction
+func (t ComputerUseAction) AsComputerUseKeyPressAction() (ComputerUseKeyPressAction, error) {
+	var body ComputerUseKeyPressAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseKeyPressAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseKeyPressAction
+func (t *ComputerUseAction) FromComputerUseKeyPressAction(v ComputerUseKeyPressAction) error {
+	v.Type = "KEY_PRESS"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseKeyPressAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseKeyPressAction
+func (t *ComputerUseAction) MergeComputerUseKeyPressAction(v ComputerUseKeyPressAction) error {
+	v.Type = "KEY_PRESS"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseKeyDownAction returns the union data inside the ComputerUseAction as a ComputerUseKeyDownAction
+func (t ComputerUseAction) AsComputerUseKeyDownAction() (ComputerUseKeyDownAction, error) {
+	var body ComputerUseKeyDownAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseKeyDownAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseKeyDownAction
+func (t *ComputerUseAction) FromComputerUseKeyDownAction(v ComputerUseKeyDownAction) error {
+	v.Type = "KEY_DOWN"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseKeyDownAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseKeyDownAction
+func (t *ComputerUseAction) MergeComputerUseKeyDownAction(v ComputerUseKeyDownAction) error {
+	v.Type = "KEY_DOWN"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseKeyUpAction returns the union data inside the ComputerUseAction as a ComputerUseKeyUpAction
+func (t ComputerUseAction) AsComputerUseKeyUpAction() (ComputerUseKeyUpAction, error) {
+	var body ComputerUseKeyUpAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseKeyUpAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseKeyUpAction
+func (t *ComputerUseAction) FromComputerUseKeyUpAction(v ComputerUseKeyUpAction) error {
+	v.Type = "KEY_UP"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseKeyUpAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseKeyUpAction
+func (t *ComputerUseAction) MergeComputerUseKeyUpAction(v ComputerUseKeyUpAction) error {
+	v.Type = "KEY_UP"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseTypeTextAction returns the union data inside the ComputerUseAction as a ComputerUseTypeTextAction
+func (t ComputerUseAction) AsComputerUseTypeTextAction() (ComputerUseTypeTextAction, error) {
+	var body ComputerUseTypeTextAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseTypeTextAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseTypeTextAction
+func (t *ComputerUseAction) FromComputerUseTypeTextAction(v ComputerUseTypeTextAction) error {
+	v.Type = "TYPE_TEXT"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseTypeTextAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseTypeTextAction
+func (t *ComputerUseAction) MergeComputerUseTypeTextAction(v ComputerUseTypeTextAction) error {
+	v.Type = "TYPE_TEXT"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseWaitAction returns the union data inside the ComputerUseAction as a ComputerUseWaitAction
+func (t ComputerUseAction) AsComputerUseWaitAction() (ComputerUseWaitAction, error) {
+	var body ComputerUseWaitAction
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseWaitAction overwrites any union data inside the ComputerUseAction as the provided ComputerUseWaitAction
+func (t *ComputerUseAction) FromComputerUseWaitAction(v ComputerUseWaitAction) error {
+	v.Type = "WAIT"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseWaitAction performs a merge with any union data inside the ComputerUseAction, using the provided ComputerUseWaitAction
+func (t *ComputerUseAction) MergeComputerUseWaitAction(v ComputerUseWaitAction) error {
+	v.Type = "WAIT"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ComputerUseAction) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ComputerUseAction) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "BUTTON_DOWN":
+		return t.AsComputerUseButtonDownAction()
+	case "BUTTON_UP":
+		return t.AsComputerUseButtonUpAction()
+	case "CLICK":
+		return t.AsComputerUseClickAction()
+	case "DRAG":
+		return t.AsComputerUseDragAction()
+	case "KEY_DOWN":
+		return t.AsComputerUseKeyDownAction()
+	case "KEY_PRESS":
+		return t.AsComputerUseKeyPressAction()
+	case "KEY_UP":
+		return t.AsComputerUseKeyUpAction()
+	case "MOVE":
+		return t.AsComputerUseMoveAction()
+	case "SCROLL":
+		return t.AsComputerUseScrollAction()
+	case "TYPE_TEXT":
+		return t.AsComputerUseTypeTextAction()
+	case "WAIT":
+		return t.AsComputerUseWaitAction()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ComputerUseAction) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ComputerUseAction) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsComputerUseInterfaceOpenMessage0 returns the union data inside the ComputerUseInterfaceOpenMessage as a ComputerUseInterfaceOpenMessage0
+func (t ComputerUseInterfaceOpenMessage) AsComputerUseInterfaceOpenMessage0() (ComputerUseInterfaceOpenMessage0, error) {
+	var body ComputerUseInterfaceOpenMessage0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseInterfaceOpenMessage0 overwrites any union data inside the ComputerUseInterfaceOpenMessage as the provided ComputerUseInterfaceOpenMessage0
+func (t *ComputerUseInterfaceOpenMessage) FromComputerUseInterfaceOpenMessage0(v ComputerUseInterfaceOpenMessage0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseInterfaceOpenMessage0 performs a merge with any union data inside the ComputerUseInterfaceOpenMessage, using the provided ComputerUseInterfaceOpenMessage0
+func (t *ComputerUseInterfaceOpenMessage) MergeComputerUseInterfaceOpenMessage0(v ComputerUseInterfaceOpenMessage0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsComputerUseInterfaceOpenMessage1 returns the union data inside the ComputerUseInterfaceOpenMessage as a ComputerUseInterfaceOpenMessage1
+func (t ComputerUseInterfaceOpenMessage) AsComputerUseInterfaceOpenMessage1() (ComputerUseInterfaceOpenMessage1, error) {
+	var body ComputerUseInterfaceOpenMessage1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromComputerUseInterfaceOpenMessage1 overwrites any union data inside the ComputerUseInterfaceOpenMessage as the provided ComputerUseInterfaceOpenMessage1
+func (t *ComputerUseInterfaceOpenMessage) FromComputerUseInterfaceOpenMessage1(v ComputerUseInterfaceOpenMessage1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeComputerUseInterfaceOpenMessage1 performs a merge with any union data inside the ComputerUseInterfaceOpenMessage, using the provided ComputerUseInterfaceOpenMessage1
+func (t *ComputerUseInterfaceOpenMessage) MergeComputerUseInterfaceOpenMessage1(v ComputerUseInterfaceOpenMessage1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ComputerUseInterfaceOpenMessage) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.App != nil {
+		object["app"], err = json.Marshal(t.App)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'app': %w", err)
+		}
+	}
+
+	object["sessionId"], err = json.Marshal(t.SessionId)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'sessionId': %w", err)
+	}
+
+	if t.Url != nil {
+		object["url"], err = json.Marshal(t.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
+		}
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *ComputerUseInterfaceOpenMessage) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["app"]; found {
+		err = json.Unmarshal(raw, &t.App)
+		if err != nil {
+			return fmt.Errorf("error reading 'app': %w", err)
+		}
+	}
+
+	if raw, found := object["sessionId"]; found {
+		err = json.Unmarshal(raw, &t.SessionId)
+		if err != nil {
+			return fmt.Errorf("error reading 'sessionId': %w", err)
+		}
+	}
+
+	if raw, found := object["url"]; found {
+		err = json.Unmarshal(raw, &t.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
+		}
+	}
+
+	return err
+}
+
 // AsWebsocketConnectionPluginConstraint returns the union data inside the ConnectionPluginRegistrationRequest as a WebsocketConnectionPluginConstraint
 func (t ConnectionPluginRegistrationRequest) AsWebsocketConnectionPluginConstraint() (WebsocketConnectionPluginConstraint, error) {
 	var body WebsocketConnectionPluginConstraint
@@ -19164,6 +20531,139 @@ func (t EndpointGroupsManageOperation) MarshalJSON() ([]byte, error) {
 
 func (t *EndpointGroupsManageOperation) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMessageMedia0 returns the union data inside the MessageMedia as a MessageMedia0
+func (t MessageMedia) AsMessageMedia0() (MessageMedia0, error) {
+	var body MessageMedia0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMessageMedia0 overwrites any union data inside the MessageMedia as the provided MessageMedia0
+func (t *MessageMedia) FromMessageMedia0(v MessageMedia0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMessageMedia0 performs a merge with any union data inside the MessageMedia, using the provided MessageMedia0
+func (t *MessageMedia) MergeMessageMedia0(v MessageMedia0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMessageMedia1 returns the union data inside the MessageMedia as a MessageMedia1
+func (t MessageMedia) AsMessageMedia1() (MessageMedia1, error) {
+	var body MessageMedia1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMessageMedia1 overwrites any union data inside the MessageMedia as the provided MessageMedia1
+func (t *MessageMedia) FromMessageMedia1(v MessageMedia1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMessageMedia1 performs a merge with any union data inside the MessageMedia, using the provided MessageMedia1
+func (t *MessageMedia) MergeMessageMedia1(v MessageMedia1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MessageMedia) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	{
+		raw, marshalErr := json.Marshal(t.Data)
+		if marshalErr != nil {
+			return nil, fmt.Errorf("error marshaling 'data': %w", marshalErr)
+		}
+		// Optional scalar fields whose pointers were explicitly skipped use their zero value as absence.
+		if string(raw) != "null" && string(raw) != "\"\"" && string(raw) != "0" && string(raw) != "false" {
+			object["data"] = raw
+		}
+	}
+
+	{
+		raw, marshalErr := json.Marshal(t.MimeType)
+		if marshalErr != nil {
+			return nil, fmt.Errorf("error marshaling 'mimeType': %w", marshalErr)
+		}
+		// Optional scalar fields whose pointers were explicitly skipped use their zero value as absence.
+		if string(raw) != "null" && string(raw) != "\"\"" && string(raw) != "0" && string(raw) != "false" {
+			object["mimeType"] = raw
+		}
+	}
+
+	if t.Url != nil {
+		object["url"], err = json.Marshal(t.Url)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'url': %w", err)
+		}
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *MessageMedia) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["data"]; found {
+		err = json.Unmarshal(raw, &t.Data)
+		if err != nil {
+			return fmt.Errorf("error reading 'data': %w", err)
+		}
+	}
+
+	if raw, found := object["mimeType"]; found {
+		err = json.Unmarshal(raw, &t.MimeType)
+		if err != nil {
+			return fmt.Errorf("error reading 'mimeType': %w", err)
+		}
+	}
+
+	if raw, found := object["url"]; found {
+		err = json.Unmarshal(raw, &t.Url)
+		if err != nil {
+			return fmt.Errorf("error reading 'url': %w", err)
+		}
+	}
+
 	return err
 }
 

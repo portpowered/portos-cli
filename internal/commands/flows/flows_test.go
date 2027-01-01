@@ -175,6 +175,41 @@ func TestRunsSayWhatEachOneDid(t *testing.T) {
 	}
 }
 
+func TestRunWaitsForTheEnd(t *testing.T) {
+	const run = flowPath + "/runs/r"
+	page := func(status string) answer {
+		return answer{body: `{"results":[{"id":"runs/r","status":"` + status + `","startTime":"2026-12-29T15:20:03Z"}]}`}
+	}
+	flow := `{"id":"` + flowID + `","enabled":true,"name":{"type":"PLAIN","value":"Evening"},"nodes":[{"type":"message-source","properties":{"query":{"and":[` +
+		`{"match":{"key":"header.namespace","value":"n"}},{"match":{"key":"header.name","value":"m"}}]}}}]}`
+	body := "{}"
+	for name, tc := range map[string]struct {
+		pages    []answer
+		ended    answer
+		watchFor time.Duration
+		printed  string
+		notice   string
+	}{
+		"ends later":           {[]answer{page("RUNNING"), page("RUNNING"), page("COMPLETED")}, answer{body: "{}"}, time.Minute, "completed", ""},
+		"was over already":     {[]answer{page("COMPLETED")}, refusal(http.StatusConflict), time.Minute, "completed", ""},
+		"goes on for too long": {[]answer{page("RUNNING")}, answer{body: "{}"}, 0, "running", "port flows runs " + flowID},
+		"refuses to end":       {[]answer{page("RUNNING")}, refusal(http.StatusBadRequest), 0, "running", "its run stays open"},
+	} {
+		command, _, out := setup(map[string][]answer{
+			"GET " + flowPath: {{body: flow}}, "POST " + flowPath + "/runs": {{body: `{"id":"runs/r","status":"RUNNING"}`}},
+			"POST " + run + "/messages": {tc.ended}, "GET " + flowPath + "/runs": tc.pages, "GET " + run + "/messages": {{body: `{}`}},
+		})
+		command.watchFor = tc.watchFor
+		var notices strings.Builder
+		if err := command.Run(t.Context(), RunParams{ID: flowID, Body: &body, Notices: &notices}); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+		if !strings.Contains(out.out.String(), tc.printed) || !strings.Contains(notices.String(), tc.notice) || (tc.notice == "") != (notices.Len() == 0) {
+			t.Errorf("%s: printed %q, noticed %q", name, out.out.String(), notices.String())
+		}
+	}
+}
+
 func TestDurations(t *testing.T) {
 	for iso, short := range map[string]string{"PT3M": "3m", "PT24H": "24h", "PT1M30S": "1m30s", "PT0S": "0s", "PT1H0M5S": "1h0m5s"} {
 		d, err := parseISODuration(iso)

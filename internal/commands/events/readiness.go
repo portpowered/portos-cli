@@ -24,7 +24,8 @@ const (
 // cannot be made never fails the command.
 func (w Watch) WarnIfSilent(ctx context.Context, query *api.Query, out io.Writer) {
 	source := TermIn(query, "endpoint.id")
-	if event, known := Matching(query); out == nil || source == "" || (known && event.fromPortOS) {
+	event, known := Matching(query)
+	if out == nil || source == "" || (known && event.fromPortOS) {
 		return
 	}
 	ctx, cancel := context.WithTimeout(ctx, readinessTimeout)
@@ -36,6 +37,9 @@ func (w Watch) WarnIfSilent(ctx context.Context, query *api.Query, out io.Writer
 	namespace := TermIn(query, "header.namespace")
 	var off, unknown string
 	for _, route := range routes {
+		if linkedaccount.ReportsState(route.AssociatedPluginId, namespace, TermIn(query, "header.name")) && (!known || event.attribute) {
+			return
+		}
 		if !linkedaccount.SendsEventsOf(route.AssociatedPluginId, namespace) {
 			continue
 		}

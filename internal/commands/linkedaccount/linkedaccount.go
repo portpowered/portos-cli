@@ -28,6 +28,9 @@ const (
 const (
 	tuyaPlugin = "port1/systems/zero/plugins/a753ea8d-5d41-468f-8fda-bc193b2e3bc5"
 	ringPlugin = "port1/systems/zero/plugins/8f3c2a1b-4e5d-4c6b-9a8b-7c6d5e4f3a2b"
+	// devicePlugin connects devices that customers and makers build themselves.
+	devicePlugin = "port1/systems/zero/plugins/ba3ab3a3-c7ea-4eaa-90a7-4ecd28fe856f"
+	sonosPlugin  = "port1/systems/zero/plugins/9d21576b-e2fe-4d6a-99ab-4fc969a08d53"
 )
 
 // liveSources maps each integration that can send live events to the interfaces it sends them for. The API
@@ -39,10 +42,30 @@ var liveSources = map[string][]string{
 }
 
 // SupportedSources names what sends live events today, then what no real device has proven yet.
-const SupportedSources = "Tuya switches and plugs. Still being tested: Tuya wireless buttons, Ring doorbell presses and Ring motion"
+const SupportedSources = "Tuya switches and plugs, motion on Ring cameras, and custom devices. Still being tested: Tuya wireless buttons, Ring doorbells, and play, pause and volume on Sonos speakers"
 
 // SendsLiveEvents reports whether the integration with this plugin ID can send live events.
 func SendsLiveEvents(pluginID string) bool { return len(liveSources[pluginID]) > 0 }
+
+// sonosStates names the states whose changes Sonos reports to Port OS, by interface.
+var sonosStates = map[string]string{
+	api.INTERFACE_PORTOS_MEDIA_PLAYER: api.INTERFACE_PORTOS_MEDIA_PLAYER_ATTRIBUTE_PLAYBACK_STATE,
+	api.INTERFACE_PORTOS_SPEAKER:      api.INTERFACE_PORTOS_SPEAKER_ATTRIBUTE_VOLUME,
+}
+
+// NeedsNoSetting reports whether changes of this plugin ID's devices reach Port OS without a
+// live-events setting.
+func NeedsNoSetting(pluginID string) bool { return pluginID == devicePlugin || pluginID == sonosPlugin }
+
+// ReportsState reports whether the devices of this plugin ID send changes of one state without a
+// live-events setting. No name asks about any state of the interface.
+func ReportsState(pluginID, namespace, name string) bool {
+	if pluginID == sonosPlugin {
+		state, known := sonosStates[namespace]
+		return namespace == "" || known && (name == "" || name == state)
+	}
+	return pluginID == devicePlugin
+}
 
 // SendsEventsOf reports whether the integration can send live events of one interface. An empty namespace
 // asks about any interface.
@@ -172,6 +195,9 @@ func (c *Command) SetEvents(ctx context.Context, params EventsParams) error {
 		return c.explain(fmt.Errorf("failed to read %s %s: %w", noun, params.ID, err))
 	}
 	pluginID := apiresource.ValueOr(link.AssociatedPluginId, "")
+	if NeedsNoSetting(pluginID) {
+		return exitcode.NewInvalidArgument(errors.New("this device always sends its own changes, so there is nothing to turn on or off"))
+	}
 	if !SendsLiveEvents(pluginID) {
 		return exitcode.NewInvalidArgument(fmt.Errorf("this account's integration cannot send live events, so nothing was changed. Supported today: %s", SupportedSources))
 	}

@@ -14,11 +14,12 @@ import (
 )
 
 const (
-	tuyaPluginID  = "port1/systems/zero/plugins/a753ea8d-5d41-468f-8fda-bc193b2e3bc5"
-	ringPluginID  = "port1/systems/zero/plugins/8f3c2a1b-4e5d-4c6b-9a8b-7c6d5e4f3a2b"
-	otherPluginID = "port1/systems/zero/plugins/hue"
-	accountID     = self + "/auth-links/01900000-0000-7000-8000-00000000000d"
-	accountShort  = "al/AZAAAAAAcACAAAAAAAAADQ"
+	tuyaPluginID   = "port1/systems/zero/plugins/a753ea8d-5d41-468f-8fda-bc193b2e3bc5"
+	ringPluginID   = "port1/systems/zero/plugins/8f3c2a1b-4e5d-4c6b-9a8b-7c6d5e4f3a2b"
+	devicePluginID = "port1/systems/zero/plugins/ba3ab3a3-c7ea-4eaa-90a7-4ecd28fe856f"
+	otherPluginID  = "port1/systems/zero/plugins/hue"
+	accountID      = self + "/auth-links/01900000-0000-7000-8000-00000000000d"
+	accountShort   = "al/AZAAAAAAcACAAAAAAAAADQ"
 )
 
 // accountJSON carries what the API returns, including the secret references the CLI must not repeat.
@@ -79,6 +80,8 @@ func TestSubscriptionCreateSaysWhyItCannotFire(t *testing.T) {
 		{"off", "power.changed", route(tuyaPluginID), accountJSON(tuyaPluginID, false), "Warning: live events are off"},
 		{"not readable by a paired login", "power.changed", route(tuyaPluginID), "", "This login cannot check that"},
 		{"unsupported", "power.changed", route(otherPluginID), "", "cannot send live events"},
+		{"custom device", "power.changed", route(devicePluginID), "", ""},
+		{"button on a custom device", "button.pressed", route(devicePluginID), "", "cannot send live events"},
 		{"routes not readable", "power.changed", "", "", ""},
 		{"Ring press", "doorbell.chime", route(ringPluginID), accountJSON(ringPluginID, true), ""},
 		{"Ring motion", "motion.detected", route(ringPluginID), accountJSON(ringPluginID, true), ""},

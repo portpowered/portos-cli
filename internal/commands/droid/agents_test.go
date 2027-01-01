@@ -13,6 +13,8 @@ import (
 	"github.com/portpowered/portos-cli/internal/exitcode"
 )
 
+const linkID = owner + "/auth-links/chatgpt"
+
 func droid(runtime, extra string) step {
 	return step{body: `{"id":"` + agentID + `","name":{"type":"PLAIN","value":"Front door"},"modelRuntime":"` + runtime + `","etag":"\"4\"","ownerId":"` + owner + `","principalId":"p","createdAt":"2026-12-28T00:00:00Z"` + extra + `}`}
 }
@@ -46,17 +48,21 @@ func TestCreateSendsWhatTheFlagsName(t *testing.T) {
 func TestSettingsThatCannotBeSaved(t *testing.T) {
 	missing := filepath.Join(t.TempDir(), "missing.txt")
 	for want, params := range map[string]CreateParams{
-		"skydive or gpt-live":  {Runtime: "gpt-5"},
-		"not both":             {Settings: Settings{Instructions: text("a"), InstructionsFile: text("b")}},
-		"failed to read":       {Settings: Settings{InstructionsFile: &missing}},
-		"8000 characters":      {Settings: Settings{Instructions: text(strings.Repeat("é", maxInstructions+1))}},
-		"300 characters":       {Settings: Settings{Greeting: text(strings.Repeat("é", maxGreeting+1))}, Runtime: "gpt-live"},
-		"only for droids with": {Settings: Settings{Greeting: text("Hi")}},
-		"--effort must be":     {Settings: Settings{Effort: text("max")}},
-		"--speech-eagerness m": {Settings: Settings{SpeechEagerness: text("eager")}, Runtime: "gpt-live"},
-		"--voice is only":      {Settings: Settings{Voice: text("vesper")}},
-		"--speech-eagerness i": {Settings: Settings{SpeechEagerness: text("low")}},
-		"the name is empty":    {Settings: Settings{Name: text(" ")}},
+		"skydive or gpt-live":                      {Runtime: "gpt-5"},
+		"not both":                                 {Settings: Settings{Instructions: text("a"), InstructionsFile: text("b")}},
+		"failed to read":                           {Settings: Settings{InstructionsFile: &missing}},
+		"8000 characters":                          {Settings: Settings{Instructions: text(strings.Repeat("é", maxInstructions+1))}},
+		"300 characters":                           {Settings: Settings{Greeting: text(strings.Repeat("é", maxGreeting+1))}, Runtime: "gpt-live"},
+		"only for droids with":                     {Settings: Settings{Greeting: text("Hi")}},
+		"--effort must be":                         {Settings: Settings{Effort: text("max")}},
+		"--speech-eagerness m":                     {Settings: Settings{SpeechEagerness: text("eager")}, Runtime: "gpt-live"},
+		"--voice is only":                          {Settings: Settings{Voice: text("vesper")}},
+		"--speech-eagerness i":                     {Settings: Settings{SpeechEagerness: text("low")}},
+		"--apps takes midi,":                       {Settings: Settings{Apps: text("notes,mail")}},
+		"--apps and --account":                     {Settings: Settings{Apps: text("")}, Runtime: "gpt-live"},
+		"only for droids with the runtime skydive": {Settings: Settings{Account: text(linkID)}, Runtime: "gpt-live"},
+		"of the kind auth-lin":                     {Settings: Settings{Account: text(agentID)}},
+		"the name is empty":                        {Settings: Settings{Name: text(" ")}},
 	} {
 		command, _, _ := setup(t)
 		exits(t, command.Create(t.Context(), params), exitcode.ExitInvalid, want)
@@ -85,6 +91,28 @@ func TestEditKeepsTheRest(t *testing.T) {
 	}
 	if want := "\n  voice:    vesper\n  speech eagerness: high\n  effort:   low"; !strings.Contains(printed.out.String(), want) {
 		t.Errorf("printed %s, want %s", printed.out.String(), want)
+	}
+}
+
+func TestEditChoosesAppsAndAccount(t *testing.T) {
+	for name, tc := range map[string]struct {
+		settings             Settings
+		saved, want, printed string
+	}{
+		"two apps":          {Settings{Apps: text("notes, DEVICES,notes")}, `,"apps":["NOTES","DEVICES"],"authLinkId":"` + linkID + `"`, `"apps":["NOTES","DEVICES"],"authLinkId":"` + linkID + `",`, "\n  apps:     notes, devices\n  account:  " + linkID},
+		"no apps":           {Settings{Apps: text("")}, `,"apps":[],"authLinkId":"` + linkID + `"`, `"apps":[],"authLinkId":"` + linkID + `",`, "\n  apps:     none\n"},
+		"the usual account": {Settings{Account: text("")}, `,"apps":["MIDI"]`, `{"apps":["MIDI"],"id"`, "\n  apps:     midi"},
+	} {
+		command, fake, printed := setup(t, droid("SKYDIVE", `,"apps":["MIDI"],"authLinkId":"`+linkID+`"`), droid("SKYDIVE", tc.saved))
+		if err := command.Edit(t.Context(), EditParams{ID: agentID, Settings: tc.settings}); err != nil {
+			t.Fatal(err)
+		}
+		if body := fake.sent[1].body; !strings.Contains(body, tc.want) {
+			t.Errorf("%s: sent %s, want %s", name, body, tc.want)
+		}
+		if !strings.Contains(printed.out.String(), tc.printed) {
+			t.Errorf("%s: printed %s, want %s", name, printed.out.String(), tc.printed)
+		}
 	}
 }
 

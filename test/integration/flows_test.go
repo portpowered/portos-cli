@@ -104,7 +104,7 @@ func TestFlowsCreateRefusesWrongFlagsBeforeItSaves(t *testing.T) {
 	named := []string{"--name", "Receptionist", "--run-droid", droidAgentID}
 	motion := append(slices.Clone(named), "--when", lampID, "--event", "motion.detected")
 	for want, args := range map[string][]string{
-		"--name and --run-droid are required":                       {"--when", lampID, "--event", "motion.detected"},
+		"--name and either --run-droid or --send are required":      {"--when", lampID, "--event", "motion.detected"},
 		"say what starts the flow":                                  named,
 		"unknown event \"motion\"":                                  append(slices.Clone(named), "--when", lampID, "--event", "motion"),
 		"could start each other forever":                            append(slices.Clone(named), "--when", lampID, "--event", "agent.session_finished"),
@@ -118,9 +118,9 @@ func TestFlowsCreateRefusesWrongFlagsBeforeItSaves(t *testing.T) {
 		"--cooldown must be a duration":                             append(slices.Clone(motion), "--cooldown", "5"),
 		"is not a full ID of the kind endpoints":                    append(slices.Clone(named), "--when", droidAgentID, "--event", "motion.detected"),
 		"use --file alone, without --cooldown, --name":              {"--file", saved, "--name", "Receptionist", "--cooldown", "5m"},
-		"holds a saved flow. To create a copy, remove its id":       {"--file", saved},
-		"no such file":                                              {"--file", saved + ".missing"},
-		"must hold one flow as a JSON object":                       {"--file", broken},
+		"holds a saved flow. To change it, use port flows edit. To create a copy, remove its id, etag and ownerId": {"--file", saved},
+		"no such file":                        {"--file", saved + ".missing"},
+		"must hold one flow as a JSON object": {"--file", broken},
 	} {
 		fake := &fakeAPI{responses: flowAnswers()}
 		_, _, err := runCLI(t, fake, append([]string{"flows", "create"}, args...)...)
@@ -182,9 +182,10 @@ func TestFlowsCommandsPrintOneJSONDocument(t *testing.T) {
 	}{
 		{[]string{"create", "--name", "Receptionist", "--when", lampID, "--event", "motion.detected", "--run-droid", droidAgentID}, "nodes"},
 		{[]string{"list"}, "flows"}, {[]string{"show", flowID}, "nodes"}, {[]string{"enable", flowID}, "nodes"},
+		{[]string{"edit", flowID, "--name", "Porch"}, "nodes"}, {[]string{"run", flowID}, "messages"},
 		{[]string{"disable", flowID}, "nodes"}, {[]string{"runs", flowID}, "runs"}, {[]string{"delete", flowID, "--yes"}, "deletedId"},
 	} {
-		stdout, stderr, err := runCLI(t, &fakeAPI{responses: flowAnswers()}, append(append([]string{"flows"}, tc.args...), "--json")...)
+		stdout, stderr, err := runCLI(t, &fakeAPI{responses: runAnswers(motionFlow("true"), "COMPLETED")}, append(append([]string{"flows"}, tc.args...), "--json")...)
 		if err != nil {
 			t.Fatalf("%v: %v\n%s", tc.args, err, stderr)
 		}

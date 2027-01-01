@@ -3,13 +3,16 @@ package main
 import (
 	"bytes"
 	"go/ast"
+	"go/build"
 	"go/importer"
 	"go/parser"
 	"go/token"
 	"go/types"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -167,6 +170,12 @@ type PowerInterfacePowerAttribute struct{}
 	if err != nil {
 		t.Fatal(err)
 	}
+	// A test built with -trimpath does not know its GOROOT, which the importer needs.
+	goroot, err := exec.Command("go", "env", "GOROOT").Output()
+	if err != nil {
+		t.Fatal(err)
+	}
+	build.Default.GOROOT = strings.TrimSpace(string(goroot))
 	checker := types.Config{Importer: importer.Default()}
 	if _, err := checker.Check("fixture", files, []*ast.File{output, stub}, nil); err != nil {
 		t.Fatalf("generated constructors and metadata do not compile: %v", err)

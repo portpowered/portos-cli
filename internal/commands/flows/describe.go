@@ -16,6 +16,7 @@ const (
 	messageSource = "message-source"
 	scheduler     = "scheduler"
 	runAgent      = "run-agent"
+	sendCommand   = "endpoint-dispatch"
 
 	// defaultCooldown is what a run-agent step without a cooldown uses.
 	defaultCooldown = 5 * time.Minute
@@ -130,7 +131,11 @@ func (c *Command) triggerText(ctx context.Context, t trigger) string {
 			whens = append(whens, "an event that its query names")
 			continue
 		}
-		whens = append(whens, fmt.Sprintf(wordings[event.Name].happens, c.deviceName(ctx, device)))
+		happens := wordings[event.Name].happens
+		if state := events.TermIn(query, stateKey); event.Name == events.PowerChanged && state != "" {
+			happens = "%s turns " + strings.ToLower(state)
+		}
+		whens = append(whens, fmt.Sprintf(happens, c.deviceName(ctx, device)))
 	}
 	for _, schedule := range t.schedules {
 		whens = append(whens, schedule.text())
@@ -155,29 +160,46 @@ func (c *Command) print(ctx context.Context, flow api.Flow) error {
 	}
 	started := triggerOf(flow)
 	lines := []string{flow.Id, "  name:     " + flow.Name.Value, "  status:   " + status(flow), "  when:     " + c.triggerText(ctx, started)}
-	runs := nodesOf(flow, runAgent)
-	for _, node := range runs {
-		settings := settingsOf[runAgentSettings](node)
-		lines = append(lines, "  run:      "+c.runText(ctx, settings))
-		if settings.EndpointID != "" && settings.EndpointID != started.device() {
-			lines = append(lines, "  on:       "+c.deviceName(ctx, settings.EndpointID))
+	var others []string
+	actions := 0
+	for _, node := range resource.ValueOr(flow.Nodes, nil) {
+		switch kind := resource.ValueOr(node.Type, ""); kind {
+		case messageSource, scheduler:
+		case runAgent:
+			actions++
+			lines = append(lines, c.runLines(ctx, settingsOf[runAgentSettings](node), started.device())...)
+		case sendCommand:
+			actions++
+			lines = append(lines, "  send:     "+c.sendText(ctx, settingsOf[sendSettings](node)))
+		default:
+			others = append(others, kind)
 		}
-		cooldown, err := parseISODuration(settings.Cooldown)
-		if settings.Cooldown == "" {
-			cooldown, err = defaultCooldown, nil
-		}
-		text := shortDuration(cooldown)
-		if err != nil {
-			text = settings.Cooldown
-		} else if cooldown == 0 {
-			text = "none"
-		}
-		lines = append(lines, "  cooldown: "+text)
 	}
-	if len(runs) == 0 {
-		lines = append(lines, "  steps:    "+stepsText(flow))
+	if len(others) > 0 {
+		lines = append(lines, "  steps:    "+strings.Join(others, ", "))
+	} else if actions == 0 {
+		lines = append(lines, "  steps:    none")
 	}
 	return c.output.Print(strings.Join(lines, "\n"))
+}
+
+// runLines describe one run-agent step. The device is left out when it is the one that sends the event.
+func (c *Command) runLines(ctx context.Context, settings runAgentSettings, trigger string) []string {
+	lines := []string{"  run:      " + c.runText(ctx, settings)}
+	if settings.EndpointID != "" && settings.EndpointID != trigger {
+		lines = append(lines, "  on:       "+c.deviceName(ctx, settings.EndpointID))
+	}
+	cooldown, err := parseISODuration(settings.Cooldown)
+	if settings.Cooldown == "" {
+		cooldown, err = defaultCooldown, nil
+	}
+	text := shortDuration(cooldown)
+	if err != nil {
+		text = settings.Cooldown
+	} else if cooldown == 0 {
+		text = "none"
+	}
+	return append(lines, "  cooldown: "+text)
 }
 
 // runText names the droid, its runtime and its longest run. What can't be read is left out.
@@ -214,17 +236,4 @@ func longestRun(agent api.Agent) time.Duration {
 // runtimeName writes GPT_LIVE as gpt-live, the way the droid commands take it.
 func runtimeName(agent api.Agent) string {
 	return strings.ReplaceAll(strings.ToLower(string(agent.ModelRuntime)), "_", "-")
-}
-
-func stepsText(flow api.Flow) string {
-	var steps []string
-	for _, node := range resource.ValueOr(flow.Nodes, nil) {
-		if kind := resource.ValueOr(node.Type, ""); kind != messageSource && kind != scheduler {
-			steps = append(steps, kind)
-		}
-	}
-	if len(steps) == 0 {
-		return "none"
-	}
-	return strings.Join(steps, ", ")
 }

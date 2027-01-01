@@ -41,9 +41,10 @@ The connection is kept alive and is opened again after a network loss, a
 server restart or sleep, for as long as it takes. A paired listener reports
 that on stderr. After a gap of up to 30 minutes, one late message arrives if
 a switch ended in a different state. Changes that cancelled out, and changes
-in a longer gap, are not sent, and a press or motion in a gap is lost. Read
-the device's current state after a reconnect. It exits with status 3 when the
-pairing was revoked or expired.
+in a longer gap, are not sent. A press or motion in a gap is usually lost, but
+one from the last two minutes can still arrive. Read the device's current state
+after a reconnect. It exits with status 3 when the pairing was revoked or
+expired.
 
 Use Ctrl+C (SIGINT) or SIGTERM to gracefully shut down.`,
 		RunE: func(cmd *cobra.Command, args []string) error {

@@ -97,6 +97,9 @@ const (
 	// INTERFACE_PORTOS_COLOR_TEMPERATURE represents the port1/systems/zero/capability-interfaces/color-temperature namespace
 	INTERFACE_PORTOS_COLOR_TEMPERATURE = "port1/systems/zero/capability-interfaces/color-temperature"
 
+	// INTERFACE_PORTOS_COMPUTER_USE represents the port1/systems/zero/capability-interfaces/computer-use namespace
+	INTERFACE_PORTOS_COMPUTER_USE = "port1/systems/zero/capability-interfaces/computer-use"
+
 	// INTERFACE_PORTOS_CONNECTIVITY represents the port1/systems/zero/capability-interfaces/connectivity namespace
 	INTERFACE_PORTOS_CONNECTIVITY = "port1/systems/zero/capability-interfaces/connectivity"
 
@@ -210,6 +213,9 @@ const (
 
 	// INTERFACE_PORTOS_MEDIA_SEARCH represents the port1/systems/zero/capability-interfaces/media-search namespace
 	INTERFACE_PORTOS_MEDIA_SEARCH = "port1/systems/zero/capability-interfaces/media-search"
+
+	// INTERFACE_PORTOS_MESSAGING represents the port1/systems/zero/capability-interfaces/messaging namespace
+	INTERFACE_PORTOS_MESSAGING = "port1/systems/zero/capability-interfaces/messaging"
 
 	// INTERFACE_PORTOS_MICROWAVE_OVEN represents the port1/systems/zero/capability-interfaces/microwave-oven namespace
 	INTERFACE_PORTOS_MICROWAVE_OVEN = "port1/systems/zero/capability-interfaces/microwave-oven"
@@ -412,6 +418,22 @@ const (
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_INCREASE_COLOR_TEMPERATURE       = "increase-color-temperature"
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_SET_COLOR_TEMPERATURE            = "set-color-temperature"
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_SET_RELATIVE_COLOR_TEMPERATURE   = "set-relative-color-temperature"
+	INTERFACE_PORTOS_COMPUTER_USE_END_SESSION                           = "end-session"
+	INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_RESPONSE                  = "end-session-response"
+	INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW                          = "focus-window"
+	INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_RESPONSE                 = "focus-window-response"
+	INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS                          = "list-windows"
+	INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_RESPONSE                 = "list-windows-response"
+	INTERFACE_PORTOS_COMPUTER_USE_OBSERVE                               = "observe"
+	INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_RESPONSE                      = "observe-response"
+	INTERFACE_PORTOS_COMPUTER_USE_OPEN                                  = "open"
+	INTERFACE_PORTOS_COMPUTER_USE_OPEN_RESPONSE                         = "open-response"
+	INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS                       = "perform-actions"
+	INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_RESPONSE              = "perform-actions-response"
+	INTERFACE_PORTOS_COMPUTER_USE_START_SESSION                         = "start-session"
+	INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_RESPONSE                = "start-session-response"
+	INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS                          = "stop-actions"
+	INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_RESPONSE                 = "stop-actions-response"
 	INTERFACE_PORTOS_CONTACTS_PROVIDER_LIST_CONTACTS                    = "list-contacts"
 	INTERFACE_PORTOS_CONTACTS_PROVIDER_LIST_CONTACTS_RESPONSE           = "list-contacts-response"
 	INTERFACE_PORTOS_CONTENT_LAUNCHER_LAUNCH_CONTENT                    = "launch-content"
@@ -520,6 +542,8 @@ const (
 	INTERFACE_PORTOS_MEDIA_SEARCH_GET_MEDIA                             = "get-media"
 	INTERFACE_PORTOS_MEDIA_SEARCH_MEDIA_DETAILS                         = "media-details"
 	INTERFACE_PORTOS_MEDIA_SEARCH_SEARCH_MEDIA                          = "search-media"
+	INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE                             = "send-message"
+	INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_RESPONSE                    = "send-message-response"
 	INTERFACE_PORTOS_MODEL_CATALOG_MODELS_LISTED                        = "models-listed"
 	INTERFACE_PORTOS_MODEL_CATALOG_QUERY_MODELS                         = "query-models"
 	INTERFACE_PORTOS_MOTION_SENSOR_MOTION_DETECTED                      = "motion-detected"
@@ -744,6 +768,38 @@ const (
 
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_SET_RELATIVE_COLOR_TEMPERATURE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/color-temperature/set-relative-color-temperature"
 
+	INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/end-session"
+
+	INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/end-session-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/focus-window"
+
+	INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/focus-window-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/list-windows"
+
+	INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/list-windows-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/observe"
+
+	INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/observe-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_OPEN_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/open"
+
+	INTERFACE_PORTOS_COMPUTER_USE_OPEN_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/open-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/perform-actions"
+
+	INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/perform-actions-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/start-session"
+
+	INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/start-session-response"
+
+	INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/stop-actions"
+
+	INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/stop-actions-response"
+
 	INTERFACE_PORTOS_CONTACTS_PROVIDER_LIST_CONTACTS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/contacts-provider/list-contacts"
 
 	INTERFACE_PORTOS_CONTACTS_PROVIDER_LIST_CONTACTS_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/contacts-provider/list-contacts-response"
@@ -959,6 +1015,10 @@ const (
 	INTERFACE_PORTOS_MEDIA_SEARCH_MEDIA_DETAILS_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/media-search/media-details"
 
 	INTERFACE_PORTOS_MEDIA_SEARCH_SEARCH_MEDIA_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/media-search/search-media"
+
+	INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/messaging/send-message"
+
+	INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_RESPONSE_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/messaging/send-message-response"
 
 	INTERFACE_PORTOS_MODEL_CATALOG_MODELS_LISTED_MESSAGE_TYPE = "port1/systems/zero/capability-interfaces/model-catalog/models-listed"
 
@@ -1882,6 +1942,230 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "ColorTemperatureInterfaceSetRelativeColorTemperature",
 		PayloadTypeName: "ColorTemperatureInterfaceSetRelativeColorTemperatureMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_COLOR_TEMPERATURE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/end-session": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_END_SESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "end-session",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "End the session and release every key and button it holds.",
+		FuncName:        "ComputerUseInterfaceEndSession",
+		PayloadTypeName: "ComputerUseInterfaceEndSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/end-session-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "end-session-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The session ended and nothing is held.",
+		FuncName:        "ComputerUseInterfaceEndSessionResponse",
+		PayloadTypeName: "ComputerUseInterfaceEndSessionResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/focus-window": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "focus-window",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Bring a window to the front, restoring it when minimized.",
+		FuncName:        "ComputerUseInterfaceFocusWindow",
+		PayloadTypeName: "ComputerUseInterfaceFocusWindowMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/focus-window-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "focus-window-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The window that is now in front.",
+		FuncName:        "ComputerUseInterfaceFocusWindowResponse",
+		PayloadTypeName: "ComputerUseInterfaceFocusWindowResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/list-windows": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "list-windows",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "List the open windows this session may use, the front one first.",
+		FuncName:        "ComputerUseInterfaceListWindows",
+		PayloadTypeName: "ComputerUseInterfaceListWindowsMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/list-windows-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "list-windows-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The open windows the session may use.",
+		FuncName:        "ComputerUseInterfaceListWindowsResponse",
+		PayloadTypeName: "ComputerUseInterfaceListWindowsResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/observe": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_OBSERVE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "observe",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Take a picture of a window. The answer has the observationId that perform-actions needs.",
+		FuncName:        "ComputerUseInterfaceObserve",
+		PayloadTypeName: "ComputerUseInterfaceObserveMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/observe-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "observe-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The picture and its observationId.",
+		FuncName:        "ComputerUseInterfaceObserveResponse",
+		PayloadTypeName: "ComputerUseInterfaceObserveResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/open": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_OPEN",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "open",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Open an application by name, a web page, or a page in a named browser. Give app, url or both.",
+		FuncName:        "ComputerUseInterfaceOpen",
+		PayloadTypeName: "ComputerUseInterfaceOpenMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/open-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_OPEN_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "open-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The application that was started. Its window may not be open yet.",
+		FuncName:        "ComputerUseInterfaceOpenResponse",
+		PayloadTypeName: "ComputerUseInterfaceOpenResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/perform-actions": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "perform-actions",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Perform ordered mouse and keyboard actions on the observed window. The whole list is checked before the first one runs. Later actions do not run after one fails.",
+		FuncName:        "ComputerUseInterfacePerformActions",
+		PayloadTypeName: "ComputerUseInterfacePerformActionsMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/perform-actions-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "perform-actions-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "How far the actions got. Never resend actions after STOPPED or UNKNOWN without observing first.",
+		FuncName:        "ComputerUseInterfacePerformActionsResponse",
+		PayloadTypeName: "ComputerUseInterfacePerformActionsResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/start-session": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_START_SESSION",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "start-session",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Ask to use the computer. The session is limited to applications its owner has allowed.",
+		FuncName:        "ComputerUseInterfaceStartSession",
+		PayloadTypeName: "ComputerUseInterfaceStartSessionMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/start-session-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "start-session-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The session that started and what it may use.",
+		FuncName:        "ComputerUseInterfaceStartSessionResponse",
+		PayloadTypeName: "ComputerUseInterfaceStartSessionResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/stop-actions": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "stop-actions",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "",
+		Description:     "Stop the running perform-actions at once and release every held key and button. The session stays open.",
+		FuncName:        "ComputerUseInterfaceStopActions",
+		PayloadTypeName: "ComputerUseInterfaceStopActionsMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/stop-actions-response": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "stop-actions-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "",
+		Description:     "The actions stopped and nothing is held.",
+		FuncName:        "ComputerUseInterfaceStopActionsResponse",
+		PayloadTypeName: "ComputerUseInterfaceStopActionsResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
 	},
 
 	"port1/systems/zero/capability-interfaces/contacts-provider/list-contacts": {
@@ -3394,6 +3678,34 @@ var MessagesTypes = map[string]MessageTypeInfo{
 		FuncName:        "MediaSearchInterfaceSearchMedia",
 		PayloadTypeName: "MediaSearchInterfaceSearchMediaMessage",
 		NamespaceConst:  "INTERFACE_PORTOS_MEDIA_SEARCH",
+	},
+
+	"port1/systems/zero/capability-interfaces/messaging/send-message": {
+		ConstName:       "INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE",
+		Namespace:       "port1/systems/zero/capability-interfaces/messaging",
+		Name:            "send-message",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "in",
+		Title:           "MessagingInterfaceSendMessageMessage",
+		Description:     "Send a text, a picture or a video to a contact from the endpoint's linked account. Wait for the result. A refusal sent nothing; after an unknown outcome, ask the user before sending again.",
+		FuncName:        "MessagingInterfaceSendMessage",
+		PayloadTypeName: "MessagingInterfaceSendMessageMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_MESSAGING",
+	},
+
+	"port1/systems/zero/capability-interfaces/messaging/send-message-response": {
+		ConstName:       "INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_RESPONSE",
+		Namespace:       "port1/systems/zero/capability-interfaces/messaging",
+		Name:            "send-message-response",
+		Version:         "1.0",
+		Type:            "message",
+		Directionality:  "out",
+		Title:           "MessagingInterfaceSendMessageResponseMessage",
+		Description:     "The messaging service accepted the message. This does not prove that it was delivered or read.",
+		FuncName:        "MessagingInterfaceSendMessageResponse",
+		PayloadTypeName: "MessagingInterfaceSendMessageResponseMessage",
+		NamespaceConst:  "INTERFACE_PORTOS_MESSAGING",
 	},
 
 	"port1/systems/zero/capability-interfaces/model-catalog/models-listed": {
@@ -5951,6 +6263,278 @@ func NewColorTemperatureInterfaceSetRelativeColorTemperatureMessage(payload Colo
 	}
 }
 
+// NewComputerUseInterfaceEndSessionMessage creates a new end-session message
+func NewComputerUseInterfaceEndSessionMessage(payload ComputerUseInterfaceEndSessionMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_END_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceEndSessionResponseMessage creates a new end-session-response message
+func NewComputerUseInterfaceEndSessionResponseMessage(payload ComputerUseInterfaceEndSessionResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_END_SESSION_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceFocusWindowMessage creates a new focus-window message
+func NewComputerUseInterfaceFocusWindowMessage(payload ComputerUseInterfaceFocusWindowMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceFocusWindowResponseMessage creates a new focus-window-response message
+func NewComputerUseInterfaceFocusWindowResponseMessage(payload ComputerUseInterfaceFocusWindowResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_FOCUS_WINDOW_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceListWindowsMessage creates a new list-windows message
+func NewComputerUseInterfaceListWindowsMessage(payload ComputerUseInterfaceListWindowsMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceListWindowsResponseMessage creates a new list-windows-response message
+func NewComputerUseInterfaceListWindowsResponseMessage(payload ComputerUseInterfaceListWindowsResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_LIST_WINDOWS_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceObserveMessage creates a new observe message
+func NewComputerUseInterfaceObserveMessage(payload ComputerUseInterfaceObserveMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_OBSERVE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceObserveResponseMessage creates a new observe-response message
+func NewComputerUseInterfaceObserveResponseMessage(payload ComputerUseInterfaceObserveResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_OBSERVE_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceOpenMessage creates a new open message
+func NewComputerUseInterfaceOpenMessage(payload ComputerUseInterfaceOpenMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_OPEN_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_OPEN,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceOpenResponseMessage creates a new open-response message
+func NewComputerUseInterfaceOpenResponseMessage(payload ComputerUseInterfaceOpenResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_OPEN_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_OPEN_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfacePerformActionsMessage creates a new perform-actions message
+func NewComputerUseInterfacePerformActionsMessage(payload ComputerUseInterfacePerformActionsMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfacePerformActionsResponseMessage creates a new perform-actions-response message
+func NewComputerUseInterfacePerformActionsResponseMessage(payload ComputerUseInterfacePerformActionsResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_PERFORM_ACTIONS_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceStartSessionMessage creates a new start-session message
+func NewComputerUseInterfaceStartSessionMessage(payload ComputerUseInterfaceStartSessionMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_START_SESSION,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceStartSessionResponseMessage creates a new start-session-response message
+func NewComputerUseInterfaceStartSessionResponseMessage(payload ComputerUseInterfaceStartSessionResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_START_SESSION_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceStopActionsMessage creates a new stop-actions message
+func NewComputerUseInterfaceStopActionsMessage(payload ComputerUseInterfaceStopActionsMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceStopActionsResponseMessage creates a new stop-actions-response message
+func NewComputerUseInterfaceStopActionsResponseMessage(payload ComputerUseInterfaceStopActionsResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      INTERFACE_PORTOS_COMPUTER_USE_STOP_ACTIONS_RESPONSE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
 // NewContactsProviderInterfaceListContactsMessage creates a new list-contacts message
 func NewContactsProviderInterfaceListContactsMessage(payload ContactsProviderInterfaceListContactsMessage) Message {
 	messageType := INTERFACE_PORTOS_CONTACTS_PROVIDER_LIST_CONTACTS_MESSAGE_TYPE
@@ -7781,6 +8365,40 @@ func NewMediaSearchInterfaceSearchMediaMessage(payload MediaSearchInterfaceSearc
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_MEDIA_SEARCH,
 			Name:      INTERFACE_PORTOS_MEDIA_SEARCH_SEARCH_MEDIA,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewMessagingInterfaceSendMessageMessage creates a new send-message message
+func NewMessagingInterfaceSendMessageMessage(payload MessagingInterfaceSendMessageMessage) Message {
+	messageType := INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_MESSAGING,
+			Name:      INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE,
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewMessagingInterfaceSendMessageResponseMessage creates a new send-message-response message
+func NewMessagingInterfaceSendMessageResponseMessage(payload MessagingInterfaceSendMessageResponseMessage) Message {
+	messageType := INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_RESPONSE_MESSAGE_TYPE
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_MESSAGING,
+			Name:      INTERFACE_PORTOS_MESSAGING_SEND_MESSAGE_RESPONSE,
 			Version:   "1.0",
 		},
 		Body: body,
@@ -9960,6 +10578,7 @@ const (
 	INTERFACE_PORTOS_COLOR_ATTRIBUTE_COLOR                                             = "color"
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_ATTRIBUTE_COLOR_TEMPERATURE_IN_KELVIN           = "color-temperature-in-kelvin"
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_ATTRIBUTE_RELATIVE_COLOR_TEMPERATURE            = "relative-color-temperature"
+	INTERFACE_PORTOS_COMPUTER_USE_ATTRIBUTE_READINESS                                  = "readiness"
 	INTERFACE_PORTOS_CONNECTIVITY_ATTRIBUTE_NETWORK_THROUGHPUT                         = "network-throughput"
 	INTERFACE_PORTOS_CONNECTIVITY_ATTRIBUTE_RADIO_DIAGNOSTICS                          = "radio-diagnostics"
 	INTERFACE_PORTOS_CONNECTIVITY_ATTRIBUTE_REACHABILITY                               = "reachability"
@@ -10108,6 +10727,8 @@ const (
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_ATTRIBUTE_COLOR_TEMPERATURE_IN_KELVIN_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/color-temperature/color-temperature-in-kelvin"
 
 	INTERFACE_PORTOS_COLOR_TEMPERATURE_ATTRIBUTE_RELATIVE_COLOR_TEMPERATURE_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/color-temperature/relative-color-temperature"
+
+	INTERFACE_PORTOS_COMPUTER_USE_ATTRIBUTE_READINESS_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/computer-use/readiness"
 
 	INTERFACE_PORTOS_CONNECTIVITY_ATTRIBUTE_NETWORK_THROUGHPUT_ATTRIBUTE_TYPE = "port1/systems/zero/capability-interfaces/connectivity/network-throughput"
 
@@ -10651,6 +11272,20 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		PayloadTypeName: "ColorTemperatureInterfaceRelativeColorTemperatureAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_COLOR_TEMPERATURE",
 		AttributeName:   "relative-color-temperature",
+	},
+
+	"port1/systems/zero/capability-interfaces/computer-use/readiness": {
+		ConstName:       "INTERFACE_PORTOS_COMPUTER_USE_ATTRIBUTE_READINESS",
+		Namespace:       "port1/systems/zero/capability-interfaces/computer-use",
+		Name:            "readiness",
+		Version:         "1.0",
+		Type:            "attribute-definition",
+		Title:           "",
+		Description:     "Whether the computer can be used now, and what is in the way when it cannot.",
+		FuncName:        "ComputerUseInterfaceReadiness",
+		PayloadTypeName: "ComputerUseInterfaceReadinessAttribute",
+		NamespaceConst:  "INTERFACE_PORTOS_COMPUTER_USE",
+		AttributeName:   "readiness",
 	},
 
 	"port1/systems/zero/capability-interfaces/connectivity/network-throughput": {
@@ -11220,7 +11855,7 @@ var AttributesTypes = map[string]AttributeTypeInfo{
 		Version:         "1.0",
 		Type:            "attribute-definition",
 		Title:           "",
-		Description:     "The percentage the device is set to.",
+		Description:     "The percentage the device is set to, or the level it reports, such as how full a tank is.",
 		FuncName:        "PercentageInterfacePercentage",
 		PayloadTypeName: "PercentageInterfacePercentageAttribute",
 		NamespaceConst:  "INTERFACE_PORTOS_PERCENTAGE",
@@ -12430,6 +13065,24 @@ func NewColorTemperatureInterfaceRelativeColorTemperatureAttributeMessage(payloa
 		Header: &MessageHeader{
 			Namespace: INTERFACE_PORTOS_COLOR_TEMPERATURE,
 			Name:      "relative-color-temperature",
+			Version:   "1.0",
+		},
+		Body: body,
+	}
+}
+
+// NewComputerUseInterfaceReadinessAttributeMessage creates a new message wrapper for readiness attribute
+// The operation name in the message header will be the attribute name: readiness
+func NewComputerUseInterfaceReadinessAttributeMessage(payload ComputerUseInterfaceReadinessAttribute) Message {
+	messageType := "port1/systems/zero/capability-interfaces/computer-use/readiness"
+	bodyData, _ := json.Marshal(payload)
+	var body map[string]interface{}
+	json.Unmarshal(bodyData, &body)
+	return Message{
+		Type: &messageType,
+		Header: &MessageHeader{
+			Namespace: INTERFACE_PORTOS_COMPUTER_USE,
+			Name:      "readiness",
 			Version:   "1.0",
 		},
 		Body: body,

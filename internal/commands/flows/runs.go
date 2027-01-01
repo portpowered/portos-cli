@@ -58,19 +58,32 @@ func (c *Command) runs(ctx context.Context, flowPath string, page url.Values) ([
 	}
 	runs := make([]Run, len(response.Results))
 	for i, run := range response.Results {
-		runs[i] = Run{FlowRun: run, Messages: []api.FlowRunMessage{}}
-		id := resource.ValueOr(run.Id, "")
-		var messages struct {
-			Results []api.FlowRunMessage `json:"results"`
-		}
-		if err := c.client.Resources().Read(ctx, flowPath+"/runs/"+url.PathEscape(id[strings.LastIndex(id, "/")+1:])+"/messages", nil, &messages); err != nil {
-			return nil, nil, fmt.Errorf("the messages of run %s: %w", id, err)
-		}
-		if messages.Results != nil {
-			runs[i].Messages = messages.Results
+		var err error
+		if runs[i], err = c.withMessages(ctx, flowPath, run); err != nil {
+			return nil, nil, err
 		}
 	}
 	return runs, response.PaginationContext, nil
+}
+
+func (c *Command) withMessages(ctx context.Context, flowPath string, run api.FlowRun) (Run, error) {
+	found := Run{FlowRun: run, Messages: []api.FlowRunMessage{}}
+	var messages struct {
+		Results []api.FlowRunMessage `json:"results"`
+	}
+	if err := c.client.Resources().Read(ctx, runPath(flowPath, run)+"/messages", nil, &messages); err != nil {
+		return found, fmt.Errorf("the messages of run %s: %w", resource.ValueOr(run.Id, ""), err)
+	}
+	if messages.Results != nil {
+		found.Messages = messages.Results
+	}
+	return found, nil
+}
+
+// runPath is where the messages of a run are, below the path of its flow.
+func runPath(flowPath string, run api.FlowRun) string {
+	id := resource.ValueOr(run.Id, "")
+	return flowPath + "/runs/" + url.PathEscape(id[strings.LastIndex(id, "/")+1:])
 }
 
 // text is one line for each droid that the run started or didn't start, or one line for the whole run.
